@@ -53,6 +53,7 @@ export function PwaManager({ locale }: { locale: Locale }) {
       if (document.visibilityState === 'visible') void active?.update().catch(() => undefined);
     };
     document.addEventListener('visibilitychange', onVisible);
+    void navigator.serviceWorker.ready.then((ready) => ready.active?.postMessage('CACHE_LOCALE'));
     void navigator.serviceWorker
       .register('/sw.js')
       .catch(() => undefined)
