@@ -1,4 +1,4 @@
-import { quoteName } from './css';
+import { quoteName, unicodeRange } from './css';
 import { CssExportError } from './model';
 
 export interface SelfHostFont {
@@ -6,6 +6,7 @@ export interface SelfHostFont {
   fileName: string;
   weight: number;
   style: 'normal' | 'italic';
+  unicodeRange?: string | undefined;
 }
 
 const FORMATS: Record<string, string> = {
@@ -61,6 +62,7 @@ export function selfHostFontFaces(
         `  font-weight: ${font.weight};`,
         '  font-display: swap;',
         `  src: url("${url}")${format ? ` format("${format}")` : ''};`,
+        ...unicodeRange(font.unicodeRange),
         '}',
       ].join('\n'),
     );

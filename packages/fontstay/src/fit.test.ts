@@ -80,6 +80,32 @@ describe('fit', () => {
     expect(ranged.css).toContain('unicode-range: U+');
   });
 
+  it('gives the faces of a split font pair their own unicode-range without the option', async () => {
+    const parsed = parseFontBuffer(Uint8Array.from(fixture('fonts/FiraSans-Regular.ttf')).buffer);
+    const subset = (name: string, keep: (point: number) => boolean) => ({
+      fileName: `${name}.ttf`,
+      metrics: {
+        ...parsed,
+        codePoints: parsed.codePoints.filter(keep),
+        advances: parsed.advances.filter((_, index) => keep(parsed.codePoints[index] ?? 0)),
+      },
+    });
+    const result = await fitFonts({
+      fonts: [
+        subset('latin', (point) => point < 0x250),
+        subset('cyrillic', (point) => point >= 0x400 && point < 0x530),
+      ],
+      audience: 'defaults',
+      systems: ['windows'],
+      locale: 'ru',
+      optimize: false,
+    });
+    const faces = result.input.fontFaces.split('\n\n');
+    expect(faces.length).toBeGreaterThan(1);
+    expect(faces.every((face) => face.includes('unicode-range: U+'))).toBe(true);
+    expect(faces.some((face) => face.includes('unicode-range: U+4'))).toBe(true);
+  });
+
   it('merges several fonts into one stylesheet', async () => {
     const result = await fit({
       fonts: [sourceSans(), fira()],

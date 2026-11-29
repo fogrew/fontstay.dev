@@ -16,6 +16,7 @@ export {
   type SplitIssue,
   type SplitIssueKind,
 } from './lib/split-audit';
+export { type FaceCoverage, splitRanges } from './lib/split-ranges';
 export { resolveStack } from './lib/stack';
 export {
   type PlatformResolution,

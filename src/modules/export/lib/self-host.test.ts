@@ -36,6 +36,15 @@ describe('selfHostFontFaces', () => {
     `);
   });
 
+  it('emits a validated unicode-range', () => {
+    expect(selfHostFontFaces([{ ...roboto, unicodeRange: 'U+41-42' }])).toContain(
+      '  unicode-range: U+41-42;',
+    );
+    expect(() => selfHostFontFaces([{ ...roboto, unicodeRange: 'U+41;}' }])).toThrow(
+      CssExportError,
+    );
+  });
+
   it('removes duplicates and honours the base path', () => {
     const css = selfHostFontFaces([roboto, roboto], 'assets/f');
     expect(css.match(/@font-face/g)).toHaveLength(1);

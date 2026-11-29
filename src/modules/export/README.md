@@ -25,7 +25,8 @@ unicode ranges and framework formats belong to subsequent export tasks.
 
 ## Self-hosted fonts
 
-`selfHostFontFaces` emits `@font-face` rules (`font-display: swap`) whose `src` points at `/fonts/<file>`; the
+`selfHostFontFaces` emits `@font-face` rules (`font-display: swap`) whose `src` points at `/fonts/<file>`; the caller
+passes a `unicodeRange` for files that would otherwise replace each other (`splitRanges` of `fallback-fit`). The
 generator prepends them for Google Fonts and Fontsource when self-hosting is on (the default). The existing
 Download action then returns a zip with the selected export format, `fonts/`, `fonts.css`, a README and one
 `licenses/<font-file>.txt` per font file. Uploaded font files are included too. The license entries use the font's

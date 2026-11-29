@@ -45,7 +45,7 @@ export function quoteName(name: string): string {
 const UNICODE_RANGE = /^U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?(, U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?)*$/;
 const MAX_UNICODE_RANGE_LENGTH = 100_000;
 
-function unicodeRange(value: string | undefined): string[] {
+export function unicodeRange(value: string | undefined): string[] {
   if (value === undefined) return [];
   if (value.length > MAX_UNICODE_RANGE_LENGTH || !UNICODE_RANGE.test(value)) {
     throw new CssExportError('invalid-unicode-range');

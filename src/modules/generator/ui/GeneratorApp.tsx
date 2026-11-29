@@ -48,7 +48,12 @@ import {
   type SelfHostFont,
   selfHostFontFaces,
 } from '@/modules/export';
-import { compactRanges, formatUnicodeRange, StackResolveError } from '@/modules/fallback-fit';
+import {
+  compactRanges,
+  formatUnicodeRange,
+  StackResolveError,
+  splitRanges,
+} from '@/modules/fallback-fit';
 import { detailsToggleId, LazyFontDetails } from '@/modules/font-details';
 import {
   collectionMemberIndices,
@@ -98,7 +103,6 @@ import {
   displayName,
   fitLanguage,
   isNoCoverage,
-  isScriptPair,
   LOW_COVERAGE,
   uncoveredFamilies,
 } from '../lib/compute';
@@ -163,6 +167,7 @@ import {
   pinFitValues,
   type ShareInput,
 } from '../lib/share-build';
+import { splitFontRanges } from '../lib/split-fonts';
 import {
   clearStorage,
   loadSettings,
@@ -846,16 +851,13 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     () => (selected ? compactRanges(selected.metrics.codePoints) : []),
     [selected],
   );
-  const isSplit = ({ origin, metrics }: LoadedFont) =>
-    fonts.some(
-      (other) =>
-        (origin && other.origin && isSubsetSibling(origin, other.origin)) ||
-        (script &&
-          other.metrics.names.family === metrics.names.family &&
-          other.metrics.style.weight === metrics.style.weight &&
-          other.metrics.style.italic === metrics.style.italic &&
-          isScriptPair(metrics, other.metrics, script.probe)),
-    );
+  const splitIds = useMemo(() => {
+    const ranges = splitFontRanges(fonts.map((font) => font.metrics));
+    return new Set(fonts.filter((_, index) => ranges[index]).map((font) => font.id));
+  }, [fonts]);
+  const isSplit = ({ id, origin }: LoadedFont) =>
+    splitIds.has(id) ||
+    fonts.some((other) => origin && other.origin && isSubsetSibling(origin, other.origin));
   const scriptsOf = (font: LoadedFont, candidate: Candidate, applied: Overrides) =>
     perScript
       ? scriptFaces(
@@ -1101,7 +1103,19 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       font,
     };
   });
-  const selfHostFonts = archiveFonts.filter(({ font }) => Boolean(font.origin));
+  const webFonts = archiveFonts.filter(({ font }) => Boolean(font.origin));
+  const webRanges = splitRanges(
+    webFonts.map(({ family, weight, style, font }) => ({
+      family,
+      weight,
+      italic: style === 'italic',
+      codePoints: font.metrics.codePoints,
+    })),
+  );
+  const selfHostFonts = webFonts.map((face, index) => ({
+    ...face,
+    unicodeRange: webRanges[index],
+  }));
   let selfHostCss = '';
   let selfHostCssFailed = false;
   if (selfHost && selfHostFonts.length > 0) {
