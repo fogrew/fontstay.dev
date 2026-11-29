@@ -119,10 +119,11 @@ function lookup(url) {
 }
 
 async function offlineHome(url) {
+  const cache = await caches.open(CACHE);
   for (const locale of new Set([localeOf(url), 'en', ...Object.keys(LOCALES)])) {
-    if (!locale) continue;
-    const hit = await lookup(new URL(`/${locale}/`, self.location.origin));
-    if (hit) return hit;
+    if (locale && (await cache.match(`${MARKER}${locale}`))) {
+      return lookup(new URL(`/${locale}/`, self.location.origin));
+    }
   }
   return undefined;
 }

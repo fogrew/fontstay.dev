@@ -81,6 +81,19 @@ test('another locale is cached when visited and then works offline', async ({ pa
   await context.setOffline(false);
 });
 
+test('offline pages that are not cached fall back to the visited locale', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/ru/');
+  await controlled(page);
+  expect(await cachedLocales(page)).toEqual(['ru']);
+  await context.setOffline(true);
+  await page.goto('/en/guide/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await context.setOffline(false);
+});
+
 test('the manifest is linked and describes an installable app', async ({ page, request }) => {
   await page.goto('/en/');
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
@@ -144,7 +157,9 @@ test.describe('update flow', () => {
     await page.goto(`${base}/he/`);
     await page.waitForFunction(() => document.querySelector('astro-island:not([ssr])'));
     await page.waitForTimeout(2000);
-    expect(await cachedLocales(page)).toEqual(['en', 'ru']);
+    const { locales, paths } = await cached(page);
+    expect(locales).toEqual(['en', 'ru']);
+    expect(paths.filter((path) => /^\/he\/|^\/_astro\/he\./.test(path))).toEqual([]);
     await page.goto(`${base}/en/`);
 
     const chunks = join(directory, '_astro');
@@ -169,6 +184,20 @@ test.describe('update flow', () => {
       '/en/changelog/?since=0.0.0',
     );
 
+    // Opened while the update waits: the waiting worker has to cache it.
+    await page.goto(`${base}/es/`);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () => {
+            const cache = await caches.open('fontstay-patched');
+            return Boolean(await cache.match('/__locale/es'));
+          }),
+        { timeout: 20_000 },
+      )
+      .toBe(true);
+    await page.goto(`${base}/en/`);
+
     await toast.getByRole('button', { name: 'Update' }).click();
     const updated = page.getByRole('status').filter({ hasText: 'updated from 0.0.0 to 9.9.9' });
     await expect(updated).toBeVisible({ timeout: 20_000 });
@@ -179,7 +208,7 @@ test.describe('update flow', () => {
     await updated.getByRole('button', { name: 'Dismiss' }).click();
     await expect(updated).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => caches.keys())).toEqual(['fontstay-patched']);
-    expect(await cachedLocales(page)).toEqual(['en', 'ru']);
+    expect(await cachedLocales(page)).toEqual(['en', 'es', 'ru']);
   });
 });
 
