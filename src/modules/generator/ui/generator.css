@@ -1341,8 +1341,16 @@ html[data-transition] .ff-export[data-expanded] .ff-export__fullscreen[open] .ff
   display: none;
 }
 .ff-article-view__loupe:focus-visible {
+  outline: none;
+}
+.ff-article-view__loupe:focus-visible::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
   outline: 3px solid var(--ff-focus);
-  outline-offset: 2px;
+  outline-offset: -3px;
+  pointer-events: none;
 }
 .ff-article-view__controls.ff-toolbar {
   position: relative;
@@ -1406,8 +1414,14 @@ html[data-transition] .ff-export[data-expanded] .ff-export__fullscreen[open] .ff
     position: sticky;
     inset-block-start: 0;
     z-index: 10;
+    margin-block: calc(-1 * var(--ff-space-4)) calc(-1 * var(--ff-space-3));
     padding-block: var(--ff-space-2);
     background: var(--ff-bg);
+  }
+  @media (min-width: 64rem) {
+    .ff-article-view__controls.ff-toolbar {
+      margin-block-start: calc(-1 * var(--ff-space-3));
+    }
   }
   .ff-toolbar .ff-popover__panel {
     max-block-size: min(100dvh - 10rem, var(--ff-popover-room, 100dvh));
@@ -1619,6 +1633,7 @@ html[data-transition] .ff-export[data-expanded] .ff-export__fullscreen[open] .ff
 }
 .ff-article-view__frame[data-constrained] {
   outline: 1px dashed var(--ff-border);
+  margin-block-start: 1px;
 }
 .ff-article-view__resize {
   position: absolute;
