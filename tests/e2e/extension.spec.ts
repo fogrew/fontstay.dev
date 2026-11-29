@@ -20,7 +20,8 @@ const font = readFileSync(`${root}tests/fixtures/fonts/SourceSansPro-Regular.wof
 
 const DEMO_SITE = `<!doctype html><title>Demo site</title>
 <style>
-@font-face { font-family: "Demo Sans"; src: url(/font.woff2) format("woff2"); }
+@font-face { font-family: "Demo Sans"; src: url(/cyrillic.woff2) format("woff2"); unicode-range: U+0400-045F; }
+@font-face { font-family: "Demo Sans"; src: url(/font.woff2) format("woff2"); unicode-range: U+0000-00FF; }
 body { font-family: "Demo Sans", sans-serif; font-size: 17px; }
 </style>
 <h1>Hello from the demo site</h1>
@@ -33,8 +34,7 @@ test.afterEach(async () => {
   context = undefined;
 });
 
-test('the extension sends the page to the import page of fontstay.dev', async ({ baseURL }) => {
-  test.setTimeout(90_000);
+async function sendDemoSite(baseURL: string | undefined, language: string) {
   const extension = prepareExtension(baseURL ?? '');
   context = await chromium.launchPersistentContext('', {
     channel: 'chromium',
@@ -47,7 +47,7 @@ test('the extension sends the page to the import page of fontstay.dev', async ({
     );
   });
   await context.route('https://site.test/**', (route) => {
-    const isFont = new URL(route.request().url()).pathname === '/font.woff2';
+    const isFont = new URL(route.request().url()).pathname.endsWith('.woff2');
     return route.fulfill({
       status: 200,
       headers: { 'content-type': isFont ? 'font/woff2' : 'text/html' },
@@ -70,18 +70,38 @@ test('the extension sends the page to the import page of fontstay.dev', async ({
   const opened = context.waitForEvent('page');
   const worker = await readyWorker();
   if (!worker) throw new Error('extension service worker is not ready');
-  await worker.evaluate(async () => {
+  await worker.evaluate(async (tag) => {
     const scope = globalThis as unknown as {
-      chrome: { tabs: { query: (query: object) => Promise<unknown[]> } };
+      chrome: {
+        i18n: { getUILanguage: () => string };
+        tabs: { query: (query: object) => Promise<unknown[]> };
+      };
       fontstaySend: (tab: unknown) => Promise<void>;
     };
+    scope.chrome.i18n.getUILanguage = () => tag;
     const [tab] = await scope.chrome.tabs.query({ active: true, currentWindow: true });
     await scope.fontstaySend(tab);
-  });
-  const generator = await opened;
+  }, language);
+  return opened;
+}
+
+test('the extension sends the page to the import page of fontstay.dev', async ({ baseURL }) => {
+  test.setTimeout(90_000);
+  const generator = await sendDemoSite(baseURL, 'en-US');
   const confirm = generator.getByRole('region', { name: 'Import from https://site.test?' });
   await expect(confirm).toBeVisible({ timeout: 20_000 });
   await expect(confirm).toContainText('1 font files');
+});
+
+test('the extension keeps the script file of the opened locale', async ({ baseURL }) => {
+  test.setTimeout(90_000);
+  const generator = await sendDemoSite(baseURL, 'ru-RU');
+  const confirm = generator.getByRole('region', { name: 'Импортировать с https://site.test?' });
+  await expect(confirm).toBeVisible({ timeout: 20_000 });
+  await expect(generator).toHaveURL(/\/ru\//);
+  await expect(confirm).toContainText('Файлов шрифтов: 2');
+  await expect(confirm).toContainText('кириллица');
+  await confirm.screenshot({ path: 'test-results/extension-ru.png' });
 });
 
 test('the extensions page offers the bookmarklet without inline handlers', async ({

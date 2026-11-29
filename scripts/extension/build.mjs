@@ -6,7 +6,7 @@ const source = readFileSync(
   'utf8',
 );
 
-export const runner = `${source.replace(/^export /m, '')}\nfontstayCollect(window, document, { base64: true });\n`;
+export const runner = `${source.replace(/^export /m, '')}\nfontstayCollect(window, document, { base64: true, scriptPoint: globalThis.fontstayScriptPoint });\n`;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(new URL('../../extension/collect-run.js', import.meta.url), runner);

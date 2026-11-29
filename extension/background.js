@@ -1,6 +1,30 @@
 const ORIGIN = 'https://fontstay.dev';
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
+// the site's locales with their script code points, checked against the site by a unit test
+const LOCALES = {
+  en: 0,
+  ru: 0x430,
+  ar: 0x627,
+  es: 0,
+  pt: 0,
+  vi: 0x1ea1,
+  th: 0xe01,
+  el: 0x3b1,
+  zh: 0,
+  ja: 0,
+};
+
+function pickLocale(tag) {
+  const lowered = tag.toLowerCase();
+  const names = Object.keys(LOCALES);
+  for (const wanted of [lowered, lowered.split('-')[0]]) {
+    const match = names.find((name) => name.toLowerCase() === wanted);
+    if (match) return match;
+  }
+  return 'en';
+}
+
 const makeToken = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) => ALPHABET[byte % 62]).join('');
 
@@ -45,8 +69,16 @@ async function sendTab(tab) {
   const mine = ++generation;
   await setStatus('', 'Send this page to fontstay');
   if (tab.id === undefined || !/^https?:/.test(tab.url ?? '')) return;
+  const locale = pickLocale(chrome.i18n.getUILanguage());
   let payload;
   try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: (point) => {
+        globalThis.fontstayScriptPoint = point;
+      },
+      args: [LOCALES[locale]],
+    });
     const [injection] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       files: ['collect-run.js'],
@@ -61,7 +93,6 @@ async function sendTab(tab) {
     return;
   }
   const token = makeToken();
-  const locale = chrome.i18n.getUILanguage().startsWith('ru') ? 'ru' : 'en';
   const created = await chrome.tabs.create({
     url: `${ORIGIN}/${locale}/import/#t=${token}&via=ext`,
   });

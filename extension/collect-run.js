@@ -344,4 +344,4 @@ async function fontstayCollect(win, doc, options = {}) {
   };
 }
 
-fontstayCollect(window, document, { base64: true });
+fontstayCollect(window, document, { base64: true, scriptPoint: globalThis.fontstayScriptPoint });

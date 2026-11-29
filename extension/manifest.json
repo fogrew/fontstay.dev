@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "fontstay import",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Send the fonts, text and sizes of the current page to fontstay.dev.",
   "action": { "default_title": "Send this page to fontstay" },
   "permissions": ["activeTab", "scripting"],
