@@ -318,7 +318,7 @@ test('right sidebar headers carry an icon and the overlay layers panel explains 
   await closePanels(page);
   if (!(await aside.isVisible())) await page.locator('.ff-toolbar__settings-toggle').click();
   const headers = aside.locator('.ff-dock__toggle');
-  await expect(headers.first()).toBeVisible();
+  await expect(aside.getByRole('button', { name: 'Font features and axes' })).toBeVisible();
   await expect(aside.locator('.ff-dock__toggle svg')).toHaveCount(await headers.count());
   await openPopover(aside, 'Overlay layers');
   const layers = aside.getByRole('group', { name: 'Overlay layers' });
@@ -2532,10 +2532,9 @@ test.describe('the first visit', () => {
     const names = () =>
       page.evaluate(async () => (await indexedDB.databases()).map((db) => db.name));
     expect(await names()).toContain('fontstay-import');
+    const reloaded = page.waitForEvent('load');
     await page.getByRole('button', { name: 'Forget', exact: true }).click();
-    await expect
-      .poll(() => names().catch(() => ['navigating']), { timeout: 15_000 })
-      .not.toContain('fontstay-import');
+    await reloaded;
     await waitForGenerator(page);
     expect(await names()).not.toContain('fontstay-import');
     await context.close();
@@ -3125,8 +3124,10 @@ test('the layout shift badge is compact', async ({ page }) => {
   await expect(badge.locator('.ff-shift__score')).toHaveAttribute('data-rating', 'good');
   await expect(badge).toContainText(/🟢 \d\.\d{3}/);
   await expect(badge.locator('.ff-shift__arrow')).toHaveCount(0);
-  const box = await badge.boundingBox();
-  expect(box?.width).toBeLessThan(180);
+  // the badge unmounts while the preview is measured again
+  await expect
+    .poll(async () => (await badge.boundingBox())?.width ?? Number.POSITIVE_INFINITY)
+    .toBeLessThan(180);
   await expect(page.getByRole('button', { name: 'Layout shift by width' })).toHaveCount(0);
 });
 
