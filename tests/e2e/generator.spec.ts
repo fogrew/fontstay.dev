@@ -908,7 +908,8 @@ test('the article follows the interface language and loads its text on demand', 
     const sample = article.locator('.ff-article__emoji');
     await expect(sample).toHaveText('😀 🌈 ❤️ 👍🏽 👩🏽‍💻 👨‍👩‍👧‍👦 🇨🇾 🇯🇵 1️⃣ #️⃣');
     await expect(sample).toHaveAttribute('aria-hidden', 'true');
-    await expect(sample).toHaveAttribute('dir', 'ltr');
+    await expect(sample.locator('span')).toHaveAttribute('dir', 'ltr');
+    await expect(sample).toHaveCSS('direction', direction);
     await expect(article.locator(':scope > section:last-child .ff-article__glyphs')).toBeVisible();
     await expect(article.locator(':scope > section:last-child > :last-child')).toHaveClass(
       /ff-article__emoji/,

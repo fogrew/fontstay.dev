@@ -347,8 +347,8 @@ function ArticleBody({
           {heading(article.glyphsHeading)}
         </h4>
         <p class="ff-article__text ff-article__glyphs">{body(article.glyphs)}</p>
-        <p class="ff-article__text ff-article__emoji" dir="ltr" aria-hidden="true">
-          {EMOJI_SAMPLE}
+        <p class="ff-article__text ff-article__emoji" aria-hidden="true">
+          <span dir="ltr">{EMOJI_SAMPLE}</span>
         </p>
       </section>
     </>
