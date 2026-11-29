@@ -428,3 +428,26 @@ describe('fontstayCollect', () => {
     });
   });
 });
+
+describe('fontstayCollect with a sliced script', () => {
+  it('keeps the Latin rule and the one slice covering most points', async () => {
+    const face = (range: string, file: string) =>
+      faceRule({ family: 'J', src: `url(/${file}.woff2)`, range });
+    const { win, doc } = page([
+      face('U+4E00', 'han'),
+      face('U+0041-004D, U+0061, U+4E00', 'partial'),
+      face('U+3042', 'one'),
+      face('U+0020-007E, U+3040-30FF', 'kana'),
+      face('U+3042-3046', 'some'),
+      face('U+0041-004D, U+0061, U+3042', 'later'),
+      face('U+0000-00FF', 'latin'),
+    ]);
+    const result = await fontstayCollect(win, doc, {
+      scriptPoint: [0x3042, 0x3044, 0x3046, 0x30a2],
+    });
+    expect(result.faces.map((item: { url: string }) => item.url.split('/').pop())).toEqual([
+      'latin.woff2',
+      'kana.woff2',
+    ]);
+  });
+});

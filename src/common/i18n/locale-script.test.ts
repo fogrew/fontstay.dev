@@ -28,9 +28,10 @@ describe('added locale scripts', () => {
     }
   });
 
-  it('does not probe a single code point for sliced CJK web fonts', () => {
-    for (const locale of ['ja', 'ko', 'zh', 'zh-Hant']) {
-      expect(localeScriptPoint(locale)).toBeUndefined();
+  it('probes sliced Chinese and Japanese fonts with several points, Korean with none', () => {
+    for (const locale of ['ja', 'zh', 'zh-Hant']) {
+      expect(localeScriptPoint(locale)).toEqual(expect.any(Array));
     }
+    expect(localeScriptPoint('ko')).toBeUndefined();
   });
 });

@@ -1,9 +1,12 @@
+import { countCovered, latinCoverage } from '@/common/lib';
 export const MAX_SHEETS = 6;
 export const MAX_FACES = 64;
 export const MAX_RULES = 256;
 export const MAX_RANGE = 1500;
 export const MAX_CSS = 500_000;
 const MAX_STARTS = 5000;
+const MAX_FACE_RULES = 1024;
+const MAX_SCORED_RANGE = 4096;
 const MAX_TAG = 2000;
 const MAX_INLINE = 20;
 
@@ -134,8 +137,8 @@ export interface ScannedRule {
 
 export interface ScannedPart {
   face: ScannedFace;
-  latin: boolean;
-  script?: boolean;
+  latin: number;
+  script?: number;
 }
 
 export interface ScannedCss {
@@ -231,36 +234,22 @@ function bestUrl(source: string, base: string): string {
   return best;
 }
 
-const LATIN_POINTS = [0x41, 0x61];
-
-function covers(range: string, points: readonly number[]): boolean {
-  if (!range) return true;
-  return range.split(',').some((part) => {
-    const match = /^u\+([0-9a-f?]+)(?:-([0-9a-f]+))?$/i.exec(part.trim());
-    if (!match) return false;
-    const text = match[1] ?? '';
-    const wild = text.includes('?');
-    const low = Number.parseInt(text.replace(/\?/g, '0'), 16);
-    const high = wild
-      ? Number.parseInt(text.replace(/\?/g, 'f'), 16)
-      : match[2]
-        ? Number.parseInt(match[2], 16)
-        : low;
-    return points.some((point) => point >= low && point <= high);
-  });
-}
-
 export function includesScript(
   value: {
     faces: readonly { family: string; weight: number; style: string; url?: string }[];
     rules?: readonly { unicodeRange?: string }[];
     files: readonly unknown[];
   },
-  point?: number,
+  scriptPoint?: number | number[],
 ): boolean {
-  if (point === undefined) return false;
+  if (scriptPoint === undefined) return false;
+  const sliced = Array.isArray(scriptPoint);
+  const points = [scriptPoint].flat();
   const split = value.rules?.some(
-    ({ unicodeRange = '' }) => !covers(unicodeRange, LATIN_POINTS) && covers(unicodeRange, [point]),
+    ({ unicodeRange }) =>
+      unicodeRange &&
+      (sliced || !latinCoverage(unicodeRange)) &&
+      countCovered(unicodeRange, points) > 0,
   );
   const groups = new Map<string, (string | undefined)[]>();
   for (const { family, weight, style, url } of value.faces) {
@@ -277,7 +266,9 @@ export function includesScript(
   );
 }
 
-export function scanCss(source: string, base: string, scriptPoint?: number): ScannedCss {
+export function scanCss(source: string, base: string, scriptPoint?: number | number[]): ScannedCss {
+  const sliced = Array.isArray(scriptPoint);
+  const points = scriptPoint === undefined ? [] : [scriptPoint].flat();
   const css = stripComments(source.slice(0, MAX_CSS));
   const lower = asciiLower(css);
   const faces: ScannedCss['faces'] = [];
@@ -298,7 +289,7 @@ export function scanCss(source: string, base: string, scriptPoint?: number): Sca
   }
 
   position = 0;
-  for (let count = 0; count < MAX_STARTS && rules.length < MAX_RULES; count++) {
+  for (let count = 0; count < MAX_STARTS && faces.length < MAX_FACE_RULES; count++) {
     const start = lower.indexOf('@font-face', position);
     if (start < 0) break;
     let cursor = start + 10;
@@ -313,17 +304,21 @@ export function scanCss(source: string, base: string, scriptPoint?: number): Sca
     const values = declarations(css.slice(cursor + 1, end));
     const family = unquote(values.get('font-family') ?? '').slice(0, 200);
     if (!family) continue;
-    const range = (values.get('unicode-range') ?? '').slice(0, MAX_RANGE);
+    const fullRange = (values.get('unicode-range') ?? '').slice(0, MAX_SCORED_RANGE);
+    const range = fullRange.slice(0, MAX_RANGE);
     const weight = (values.get('font-weight') ?? '').slice(0, 20);
     const style = /italic|oblique/i.test(values.get('font-style') ?? '') ? 'italic' : 'normal';
-    rules.push({ family, weight, style, ...(range ? { unicodeRange: range } : {}) });
+    if (rules.length < MAX_RULES)
+      rules.push({ family, weight, style, ...(range ? { unicodeRange: range } : {}) });
     const url = bestUrl(values.get('src') ?? '', base);
-    const latin = covers(range, LATIN_POINTS);
-    const script = !latin && scriptPoint !== undefined && covers(range, [scriptPoint]);
+    const latin = latinCoverage(fullRange);
+    // a slice may hold Latin letters too, next to the Latin file
+    const eligible = sliced ? Boolean(fullRange) : !latin;
+    const score = eligible ? countCovered(fullRange, points) : 0;
     faces.push({
       face: { family, weight: weightOf(weight), style, ...(url ? { url } : {}) },
       latin,
-      ...(script ? { script } : {}),
+      ...(score > 0 ? { script: score } : {}),
     });
   }
   return { faces, rules, imports };
@@ -336,8 +331,14 @@ export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {
   const keyOf = ({ face }: ScannedPart) =>
     `${face.family.toLowerCase()}|${face.weight}|${face.style}`;
   const based = new Set(parts.filter((part) => !part.script).map(keyOf));
+  const best = new Map<string, ScannedPart>();
+  for (const part of parts) {
+    if (part.script && part.script > (best.get(keyOf(part))?.script ?? 0))
+      best.set(keyOf(part), part);
+  }
   for (const part of parts) {
     const key = keyOf(part);
+    if (part.script && best.get(key) !== part) continue;
     if (part.script && based.has(key)) {
       if (!extra.has(key) && extra.size < MAX_FACES) extra.set(key, part.face);
       continue;
@@ -347,7 +348,7 @@ export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {
       if (result.length >= MAX_FACES) continue;
       slots.set(key, result.length);
       result.push(part);
-    } else if (part.latin && !result[slot]?.latin) {
+    } else if (part.latin > (result[slot]?.latin ?? 0)) {
       result[slot] = part;
     }
   }

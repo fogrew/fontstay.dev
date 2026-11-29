@@ -100,6 +100,8 @@ export async function fontstayCollect(win, doc, options = {}) {
       return points.some((point) => point >= low && point <= high);
     });
   };
+  const count = (range, list) => list.filter((code) => covers(range, [code])).length;
+  const ascii = [...Array(95).keys()].map((code) => code + 32);
 
   const parts = new Map();
   const faceRules = [];
@@ -111,22 +113,26 @@ export async function fontstayCollect(win, doc, options = {}) {
     queued.add(url);
     pending.push(url);
   };
+  const wanted = [].concat(options.scriptPoint || []);
   const addFace = (face, range) => {
-    const base = covers(range, [0x41, 0x61]);
-    const script = !base && options.scriptPoint && covers(range, [options.scriptPoint]);
+    const base = covers(range, [0x41, 0x61]) ? count(range, ascii) : 0;
+    const score = (wanted.length > 1 ? range : !base) ? count(range, wanted) : 0;
     const key = `${face.family.toLowerCase()}|${face.weight}|${face.style}`;
-    const id = `${key}|${script ? 1 : 0}|${base ? 1 : 0}`;
-    if (!parts.has(id) && parts.size < MAX_PARTS) parts.set(id, { face, key, base, script });
+    const id = `${key}|${score ? 's' : !!base}`;
+    const kept = parts.get(id);
+    if (kept ? (score ? score > kept.score : base > kept.base) : parts.size < MAX_PARTS) {
+      parts.set(id, { face, key, base, score });
+    }
   };
   const mergeParts = () => {
     const all = [...parts.values()];
-    const based = new Set(all.filter((part) => !part.script).map((part) => part.key));
+    const based = new Set(all.filter((part) => !part.score).map((part) => part.key));
     const main = new Map();
     const extra = new Map();
     for (const part of all) {
-      if (part.script && based.has(part.key)) {
-        if (!extra.has(part.key)) extra.set(part.key, part);
-      } else if (!main.has(part.key) || (part.base && !main.get(part.key).base)) {
+      if (part.score && based.has(part.key)) {
+        extra.set(part.key, part);
+      } else if (!main.has(part.key) || part.base > main.get(part.key).base) {
         main.set(part.key, part);
       }
     }

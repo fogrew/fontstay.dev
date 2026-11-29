@@ -11,11 +11,15 @@ export const LOW_COVERAGE = 0.9;
 const SAMPLE_COVERAGE = 0.8;
 const CYRILLIC_PROBE = 'абвгдежзийклмнопрстуфхцчшщъыьэюя';
 
-export function covers(web: Pick<FontMetrics, 'codePoints'>, text: string): boolean {
+export function covers(
+  web: Pick<FontMetrics, 'codePoints'>,
+  text: string,
+  share = SAMPLE_COVERAGE,
+): boolean {
   const covered = new Set(web.codePoints);
   const letters = [...text].filter((char) => char.trim() !== '');
   const present = letters.filter((char) => covered.has(char.codePointAt(0) ?? -1)).length;
-  return letters.length === 0 || present / letters.length >= SAMPLE_COVERAGE;
+  return letters.length === 0 || present / letters.length >= share;
 }
 
 const LATIN_PROBE = 'abcdefghijklmnopqrstuvwxyz';
@@ -23,11 +27,12 @@ const LATIN_PROBE = 'abcdefghijklmnopqrstuvwxyz';
 export function uncoveredFamilies(
   fonts: readonly { fileName: string; metrics: Pick<FontMetrics, 'codePoints' | 'names'> }[],
   probe: string,
+  share?: number,
 ): string[] {
   const families = new Map<string, boolean>();
   for (const { fileName, metrics } of fonts) {
     const name = metrics.names.family?.trim().slice(0, 200) || fileName;
-    families.set(name, families.get(name) === true || covers(metrics, probe));
+    families.set(name, families.get(name) === true || covers(metrics, probe, share));
   }
   return [...families].filter(([, covered]) => !covered).map(([name]) => name);
 }
@@ -50,6 +55,21 @@ export function fitLanguage(
 }
 
 export const coversLatin = (web: Pick<FontMetrics, 'codePoints'>) => covers(web, LATIN_PROBE);
+
+const CJK_SPANS = [
+  [0x2e80, 0x9fff],
+  [0xf900, 0xfaff],
+  [0xff00, 0xffef],
+  [0x20000, 0x3ffff],
+] as const;
+
+// a CJK file without Latin letters: its few spaces and marks must not carry a Latin fit
+export function cjkOnlyPoints(web: Pick<FontMetrics, 'codePoints'>): number[] | undefined {
+  if (coversLatin(web)) return undefined;
+  const all = [...web.codePoints];
+  const own = all.filter((point) => CJK_SPANS.some(([from, to]) => point >= from && point <= to));
+  return own.length > all.length / 2 ? own : undefined;
+}
 
 export function sampleText(web: FontMetrics, preferred: string): string {
   if (covers(web, preferred)) return preferred;

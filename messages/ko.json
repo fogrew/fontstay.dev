@@ -265,6 +265,7 @@
   "source_script_preselected": "사용자 언어에 맞춰 {script}가 미리 선택되어 있습니다. 이를 변경할 수 있습니다.",
   "source_script_missing": "이 카탈로그에는 이 계열에 대한 {script} 부분 집합이 나열되어 있지 않습니다.",
   "source_script_split": "{script}는 여기에서 여러 개의 작은 파일로 분할되어 있으므로, 이 목록에서 추가할 수 없습니다.",
+  "source_script_slice": "{script} 글꼴은 번호가 붙은 조각으로 제공됩니다. 가장 흔한 문자가 담긴 조각 하나만 추가되며, 나머지 문자는 대체 글꼴로 표시됩니다.",
   "source_script_mark": "{script}가 있습니까?",
   "script_not_covered": "{script} 글꼴이 {fonts}에 포함되어 있지 않습니다. 해당 스크립트의 텍스트는 다른 글꼴로 대체됩니다.",
   "import_script_included": "이 사이트는 글꼴을 문자 체계별로 분류하며, {script} 파일도 포함되어 있습니다.",

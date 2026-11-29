@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { type Locale, localeScript, localeScriptName, messagesFor } from '@/common/i18n';
+import {
+  isSlicedSubset,
+  type Locale,
+  localeScript,
+  localeScriptName,
+  messagesFor,
+  SLICE_COVERAGE,
+} from '@/common/i18n';
 import {
   Accordion,
   Button,
@@ -100,6 +107,7 @@ import {
 import type { ShiftReport, ToolHost } from '@/modules/webmcp';
 import { fallbackRatio, measureWebRatio } from '../lib/calibration';
 import {
+  cjkOnlyPoints,
   displayName,
   fitLanguage,
   isNoCoverage,
@@ -630,8 +638,9 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   });
   const language: Language = fitLanguage(selected?.metrics, locale);
   const script = localeScript(locale);
+  const scriptShare = script && isSlicedSubset(script.subset) ? SLICE_COVERAGE : undefined;
   const scriptless = useMemo(
-    () => (script ? uncoveredFamilies(fonts, script.probe) : []),
+    () => (script ? uncoveredFamilies(fonts, script.probe, scriptShare) : []),
     [fonts, script],
   );
   const [variantsReady, setVariantsReady] = useState(false);
@@ -886,6 +895,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     return t[`script_${script}`]();
   };
   const coverageRange = coverageRanges.length > 0 ? formatUnicodeRange(coverageRanges) : undefined;
+  const selectedCjk = selected && cjkOnlyPoints(selected.metrics);
   let simulation: PanelInput | undefined;
   let output: ReturnType<typeof buildCss> | undefined;
   if (selected && plan && previewPick) {
@@ -902,7 +912,11 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                 candidate,
                 adjustmentOf(baseOf(candidate), manualOf(id)),
               ),
-              unicodeRange: rangeOn ? coverageRange : undefined,
+              unicodeRange: selectedCjk
+                ? formatUnicodeRange(compactRanges(selectedCjk))
+                : rangeOn
+                  ? coverageRange
+                  : undefined,
               ...descriptorsOf(candidate.style),
             },
           ]
@@ -993,9 +1007,12 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       if (failure instanceof StackResolveError) return undefined;
       throw failure;
     }
-    const ranges = compactRanges(font.metrics.codePoints);
+    const cjk = cjkOnlyPoints(font.metrics);
+    const ranges = compactRanges(cjk ?? font.metrics.codePoints);
     const range =
-      (rangeOn || isSplit(font)) && ranges.length > 0 ? formatUnicodeRange(ranges) : undefined;
+      (cjk || rangeOn || isSplit(font)) && ranges.length > 0
+        ? formatUnicodeRange(ranges)
+        : undefined;
     const adjust = (candidate: Candidate) =>
       adjustmentOf(
         { ...candidate.adjustment, ...optimized[valueKeyOf(font.id, candidate.id)] },

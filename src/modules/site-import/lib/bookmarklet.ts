@@ -46,7 +46,7 @@ export interface BookmarkletOptions {
 export function bookmarkletSource(options: BookmarkletOptions): string {
   const wrapper = WRAPPER.replaceAll('__TARGET__', () => JSON.stringify(options.origin))
     .replaceAll('__PATH__', () => JSON.stringify(importPath(options.locale)))
-    .replaceAll('__SCRIPT__', () => String(localeScriptPoint(options.locale) ?? 0))
+    .replaceAll('__SCRIPT__', () => JSON.stringify(localeScriptPoint(options.locale) ?? 0))
     .replaceAll('__COPIED__', () => JSON.stringify(options.copied))
     .replaceAll('__FAILED__', () => JSON.stringify(options.failed));
   const body = collector.replace(/^export /m, '');

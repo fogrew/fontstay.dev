@@ -1,4 +1,5 @@
 import { type Locale, localeScriptName, localeScriptPoint, messagesFor } from '@/common/i18n';
+import { hasSlices } from '@/common/lib';
 import { Button } from '@/common/ui';
 import type { SiteImport } from '@/modules/import-receiver';
 import { includesScript } from '../lib/scan';
@@ -25,6 +26,7 @@ export function ImportConfirm({
 }) {
   const t = messagesFor(locale);
   const title = t.import_confirm_title({ origin: value.origin });
+  const point = localeScriptPoint(locale);
   const missing = value.faces.filter((face) => face.url).slice(0, 12);
   return (
     <section class="ff-site-import__confirm" aria-label={title}>
@@ -40,9 +42,11 @@ export function ImportConfirm({
           {t.import_confirm_elements({ count: value.blocks.length })}
         </p>
       )}
-      {includesScript(value, localeScriptPoint(locale)) && (
+      {includesScript(value, point) && (
         <p class="ff-muted ff-site-import__line">
-          {t.import_script_included({ script: localeScriptName(locale) })}
+          {Array.isArray(point) && hasSlices(value.rules ?? [])
+            ? t.source_script_slice({ script: localeScriptName(locale) })
+            : t.import_script_included({ script: localeScriptName(locale) })}
         </p>
       )}
       <SplitWarnings locale={locale} rules={value.rules ?? []} />

@@ -265,6 +265,7 @@
   "source_script_preselected": "{script} está pré-selecionado para o seu idioma. Você pode mudar isso.",
   "source_script_missing": "O catálogo não lista o subconjunto {script} para esta família.",
   "source_script_split": "{script} está dividido aqui em muitos arquivos pequenos, por isso não pode ser adicionado por esta lista.",
+  "source_script_slice": "As fontes de {script} vêm em fatias numeradas. Apenas a fatia com os caracteres mais comuns é adicionada; os demais usam fontes de reserva.",
   "source_script_mark": "Inclui {script}",
   "script_not_covered": "Sem cobertura de {script} em: {fonts}. O texto nessa escrita usará outras fontes.",
   "import_script_included": "Este site divide as fontes por escrita: os arquivos de {script} também são incluídos.",

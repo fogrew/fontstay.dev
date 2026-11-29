@@ -265,6 +265,7 @@
   "source_script_preselected": "已為您的語言預設選取 {script}。您可以進行變更。",
   "source_script_missing": "該目錄中未列出此族系的 {script} 子集。",
   "source_script_split": "{script} 在此處被分割成許多小檔案，因此無法從此清單中新增。",
+  "source_script_slice": "{script}字型以編號分割成多個子集檔案。這裡只加入包含最常用字元的一個子集，其他字元使用備用字型顯示。",
   "source_script_mark": "具有 {script}",
   "script_not_covered": "{script} 未涵蓋於：{fonts}。該字型中的文字將回退至其他字型。",
   "import_script_included": "本網站依字體類型分類字型：其中也包含 {script} 檔案。",
