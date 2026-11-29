@@ -518,6 +518,8 @@
   "script_latin": "Latin",
   "script_cyrillic": "Kirin",
   "script_greek": "Hy Lạp",
+  "script_arabic": "Ả Rập",
+  "script_thai": "Thái",
   "stack_legend": "Danh sách cho văn bản mà phông chữ không vẽ được",
   "stack_note": "Khi phông chữ web không có glyph cho một hệ chữ, trình duyệt lấy khoảng trắng từ phông chữ web và chữ cái từ một phông chữ hệ thống, nên mỗi từ bị định hình theo từng mảnh. Một quy tắc :lang() cho mỗi hệ chữ đặt các phông chữ hệ thống có hệ chữ đó lên đầu. Quy tắc áp dụng cho bản xuất CSS và biến, và ghi đè font-family trên các phần tử phù hợp, nên chữ Latin bên trong chúng cũng dùng phông chữ hệ thống.",
   "stack_arabic": "Ả Rập (ar, fa, ur)",

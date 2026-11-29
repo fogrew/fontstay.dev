@@ -172,7 +172,7 @@ async function fitFont(
               ...new Map(
                 [chosen[0], ...chosen].map(({ candidate }) => [candidate.id, candidate]),
               ).values(),
-            ],
+            ].filter((candidate) => candidate.language === language),
           },
           optimizer,
         )
@@ -196,7 +196,7 @@ async function fitFont(
           ? scriptFaces(
               metrics,
               candidate.fit,
-              language,
+              candidate.language,
               candidate.adjustment,
               adjustment,
               options.unicodeRange ?? false,

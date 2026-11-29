@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'vitest';
+import { languageWeights } from '@/modules/fallback-fit';
+import { fitLanguage } from './compute';
+import { font } from './font.test-util';
+import { rankFor } from './per-os';
+import { detectScripts, scriptFaces, scriptWeights } from './scripts';
+
+const span = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, index) => from + index);
+
+const latin = span(0x20, 0x7e);
+const greek = span(0x370, 0x3ff);
+const arabic = span(0x621, 0x652);
+const thai = span(0x0e01, 0x0e3a).concat(span(0x0e40, 0x0e4e));
+const vietnamese = [0x102, 0x103, 0x110, 0x111, 0x1a0, 0x1a1, 0x1af, 0x1b0].concat(
+  span(0x1ea0, 0x1ef9),
+);
+const vietnameseText = [...new Set([...latin, ...span(0xc0, 0x17f), ...vietnamese])].sort(
+  (a, b) => a - b,
+);
+
+const ids = (web: ReturnType<typeof font>, os: Parameters<typeof rankFor>[1], language: 'th') =>
+  rankFor(web, os, language).candidates.map((item) => item.id);
+
+describe('reference weights', () => {
+  it.each([
+    ['el', 0x3b1],
+    ['ar', 0x627],
+    ['th', 0x0e32],
+    ['vi', 0x1ebf],
+  ] as const)('has letters of its own for %s', (language, letter) => {
+    const weights = languageWeights(language);
+    expect(weights.find(({ codePoint }) => codePoint === letter)?.weight).toBeGreaterThan(0);
+    expect(weights.some(({ codePoint }) => codePoint === 0x20)).toBe(true);
+  });
+
+  it.each(['greek', 'arabic', 'thai'] as const)('weighs %s letters for its own face', (script) => {
+    const weights = scriptWeights(script);
+    expect(weights.length).toBeGreaterThan(20);
+    expect(weights.every(({ codePoint }) => codePoint > 0x36f)).toBe(true);
+  });
+});
+
+describe('fitLanguage', () => {
+  it.each([
+    ['el', greek],
+    ['ar', arabic],
+    ['th', thai],
+    ['vi', vietnamese],
+  ] as const)('follows a %s file on its own locale only', (locale, codePoints) => {
+    const web = font(codePoints, 500);
+    expect(fitLanguage(web, locale)).toBe(locale);
+    expect(fitLanguage(web, 'en')).toBe('en');
+    expect(fitLanguage(font(latin, 500), locale)).toBe('en');
+  });
+
+  it('ignores locales without a frequency profile', () => {
+    expect(fitLanguage(font(latin, 500), 'ja')).toBe('en');
+    expect(fitLanguage(font(latin, 500), '__proto__')).toBe('en');
+  });
+});
+
+describe('rankFor with a script profile', () => {
+  it('falls back to Latin for a system font without the script', () => {
+    const web = font([...latin, ...arabic], 500);
+    const android = rankFor(web, 'android', 'ar').candidates;
+    expect(android.find((item) => item.id === 'roboto')?.language).toBe('en');
+    const windows = rankFor(web, 'windows', 'ar').candidates;
+    expect(windows[0]?.language).toBe('ar');
+    expect(windows.find((item) => item.id === 'arial')?.language).toBe('ar');
+  });
+
+  it('offers a script-only file only system fonts that draw the script', () => {
+    const web = font(thai, 500);
+    expect(ids(web, 'windows', 'th')).toContain('tahoma');
+    expect(ids(web, 'windows', 'th')).not.toContain('arial');
+    expect(ids(web, 'android', 'th')).not.toContain('roboto');
+  });
+
+  it.each([
+    ['el', greek],
+    ['vi', vietnamese],
+    ['ar', arabic],
+  ] as const)('fits a %s subset file on its own letters', (language, codePoints) => {
+    const web = font(codePoints, 500);
+    const arial = rankFor(web, 'windows', language).candidates.find((item) => item.id === 'arial');
+    expect(arial?.language).toBe(language);
+    expect(arial?.coverage).toBeGreaterThan(0.95);
+  });
+
+  it('keeps the Vietnamese profile for a full font', () => {
+    const web = font(vietnameseText, 500);
+    const vi = rankFor(web, 'windows', 'vi').candidates.find((item) => item.id === 'arial');
+    const en = rankFor(web, 'windows', 'en').candidates.find((item) => item.id === 'arial');
+    expect(vi?.language).toBe('vi');
+    expect(vi?.adjustment.sizeAdjust).not.toBeCloseTo(en?.adjustment.sizeAdjust ?? 0, 4);
+    expect(detectScripts(web.codePoints)).toEqual(['latin']);
+  });
+});
+
+describe('scriptFaces for Arabic and Thai', () => {
+  it.each([
+    ['arabic', arabic, 'U+600-6FF, U+750-77F'],
+    ['thai', thai, 'U+E00-E7F'],
+  ] as const)('adds a %s face with its own size-adjust', (script, letters, range) => {
+    const web = font([...latin, ...letters], 500);
+    web.advances = Float64Array.from(web.codePoints, (codePoint) =>
+      codePoint > 0x500 ? 800 : 500,
+    );
+    const tahoma = rankFor(web, 'windows', 'en').candidates.find((item) => item.id === 'tahoma');
+    if (!tahoma) throw new Error('no Tahoma');
+    const faces = scriptFaces(web, tahoma.fit, 'en', tahoma.adjustment, tahoma.adjustment);
+    expect(faces.map((face) => [face.script, face.unicodeRange])).toEqual([[script, range]]);
+    expect(faces[0]?.adjustment.sizeAdjust).toBeGreaterThan(tahoma.adjustment.sizeAdjust);
+  });
+});

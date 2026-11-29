@@ -20,9 +20,9 @@
 @font-face {
   font-family: "Fira Sans Fallback";
   src: local("Trebuchet MS"), local("TrebuchetMS");
-  size-adjust: 101.9142%;
-  ascent-override: 91.7439%;
-  descent-override: 26.0023%;
+  size-adjust: 101.7848%;
+  ascent-override: 91.8605%;
+  descent-override: 26.0353%;
   line-gap-override: 0%;
   unicode-range: U+370-3FF, U+1F00-1FFF;
 }

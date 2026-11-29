@@ -855,12 +855,12 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
           other.metrics.style.italic === metrics.style.italic &&
           isScriptPair(metrics, other.metrics, script.probe)),
     );
-  const scriptsOf = (font: LoadedFont, candidate: Candidate, lang: Language, applied: Overrides) =>
+  const scriptsOf = (font: LoadedFont, candidate: Candidate, applied: Overrides) =>
     perScript
       ? scriptFaces(
           font.metrics,
           candidate.fit,
-          lang,
+          candidate.language,
           candidate.adjustment,
           applied,
           rangeOn || isSplit(font),
@@ -880,8 +880,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   );
   const stackLabel = (script: StackScript) => t[`stack_${script}`]();
   const scriptLabel = (script: ScriptId) => {
-    if (script === 'cyrillic') return t.script_cyrillic();
-    return script === 'greek' ? t.script_greek() : t.script_latin();
+    return t[`script_${script}`]();
   };
   const coverageRange = coverageRanges.length > 0 ? formatUnicodeRange(coverageRanges) : undefined;
   let simulation: PanelInput | undefined;
@@ -898,7 +897,6 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
               scripts: scriptsOf(
                 selected,
                 candidate,
-                language,
                 adjustmentOf(baseOf(candidate), manualOf(id)),
               ),
               unicodeRange: rangeOn ? coverageRange : undefined,
@@ -1008,7 +1006,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
               family: candidate.family,
               localNames: candidate.localNames,
               adjustment: adjust(candidate),
-              scripts: scriptsOf(font, candidate, lang, adjust(candidate)),
+              scripts: scriptsOf(font, candidate, adjust(candidate)),
               unicodeRange: range,
               ...descriptorsOf(candidate.style),
             },
@@ -1044,7 +1042,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       css,
       fallback,
       adjustment: fallback ? adjust(fallback) : undefined,
-      scripts: fallback ? scriptsOf(font, fallback, lang, adjust(fallback)) : undefined,
+      scripts: fallback ? scriptsOf(font, fallback, adjust(fallback)) : undefined,
       anyRanking: anyFontRanking,
       candidates: [
         ...new Map(fontChosen.map((item) => [item.candidate.id, item.candidate])).values(),
@@ -1466,7 +1464,10 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
           fallbackFactor(entry.candidate, selected),
         );
         if (font) {
-          value = worstShift({ web, language, blocks: importedLayout?.blocks }, font);
+          value = worstShift(
+            { web, language: entry.candidate.language, blocks: importedLayout?.blocks },
+            font,
+          );
         }
       }
       shiftCache.set(key, value);
@@ -1577,6 +1578,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
           blocks: importedLayout?.blocks,
         };
         for (const [index, candidate] of job.faces.entries()) {
+          if (candidate.language !== job.language) continue;
           const free = spacingOn && jobIndex === 0 && index === 0;
           const result = await optimizeFace({
             candidate,

@@ -15,6 +15,7 @@ import {
   DEFAULT_VIEWPORTS,
   type PredictModel,
   predictViewport,
+  type SampleLanguage,
   sampleBlocks,
   widthMismatch,
 } from '@/modules/layout-shift';
@@ -28,9 +29,10 @@ import {
   type StyleVariant,
 } from '@/modules/os-fonts';
 import { articleBlocks, BUILT_IN } from './articles';
+import { coversLatin } from './compute';
 import { fallbackPredictFont, webPredictFont } from './predict-input';
 
-export type Language = 'en' | 'ru';
+export type Language = SampleLanguage;
 export type FontStyleKey = 'regular' | StyleVariant;
 
 export function styleKeyOf(style: { weight: number; italic: boolean }): FontStyleKey {
@@ -85,6 +87,7 @@ export interface Candidate {
   adjustment: FitAdjustment;
   coverage: number;
   latinOnly: boolean;
+  language: Language;
   fit: FitFont | null;
   native: Vertical;
   style: FontStyleKey;
@@ -173,7 +176,8 @@ function documentsFor(language: Language, imported?: readonly Block[]): Block[][
   if (imported && imported.length > 0) return [[...imported]];
   const cached = documents.get(language);
   if (cached) return cached;
-  const list = [sampleBlocks(language), articleBlocks(BUILT_IN[language === 'ru' ? 'ru' : 'en'])];
+  const article = language === 'en' || language === 'ru' ? BUILT_IN[language] : undefined;
+  const list = [sampleBlocks(language), ...(article ? [articleBlocks(article)] : [])];
   documents.set(language, list);
   return list;
 }
@@ -200,6 +204,28 @@ function predictCandidate(
   };
 }
 
+const OWN_LETTERS: Record<Exclude<Language, 'en'>, RegExp> = {
+  ru: /[\u0400-\u04ff]/u,
+  el: /[\u0370-\u03ff]/u,
+  ar: /[\u0621-\u064a]/u,
+  th: /[\u0e01-\u0e4e]/u,
+  vi: /[\u00c0-\u01b0\u1ea0-\u1ef9]/u,
+};
+const OWN_COVERAGE = 0.9;
+
+function draws(font: FitFont, language: Language): boolean {
+  if (language === 'en') return true;
+  const covered = new Set(font.codePoints);
+  let total = 0;
+  let present = 0;
+  for (const { codePoint, weight } of languageWeights(language)) {
+    if (!OWN_LETTERS[language].test(String.fromCodePoint(codePoint))) continue;
+    total += weight;
+    if (covered.has(codePoint)) present += weight;
+  }
+  return present >= total * OWN_COVERAGE;
+}
+
 export function rankFor(
   web: FontMetrics,
   os: OsId,
@@ -207,17 +233,30 @@ export function rankFor(
   style: FontStyleKey = 'regular',
   imported?: readonly Block[],
 ): Ranking {
-  const weights = languageWeights(language);
-  const own = fitFont(web, web, weights);
-  const model = {
-    web: webPredictFont(web, {
-      web: {
-        ascent: own.ascentOverride,
-        descent: own.descentOverride,
-        lineGap: own.lineGapOverride,
-      },
-    }),
-    language,
+  const basisOf = (used: Language) => {
+    const weights = languageWeights(used);
+    const own = fitFont(web, web, weights);
+    const model = {
+      web: webPredictFont(web, {
+        web: {
+          ascent: own.ascentOverride,
+          descent: own.descentOverride,
+          lineGap: own.lineGapOverride,
+        },
+      }),
+      language: used,
+    };
+    return { language: used, weights, own, model };
+  };
+  const primary = basisOf(language);
+  const { own } = primary;
+  // a system font without the script is fitted on Latin, when the web font has it
+  let latin: ReturnType<typeof basisOf> | undefined;
+  const basisFor = (fallback: FitFont) => {
+    if (draws(fallback, language)) return primary;
+    if (!coversLatin(web)) return undefined;
+    latin ??= basisOf('en');
+    return latin;
   };
   const candidates: Candidate[] = [];
   for (const base of fonts()) {
@@ -226,22 +265,25 @@ export function rankFor(
     const font = variant ? { ...base, ...variant } : base;
     try {
       if (font.fit) {
-        const result = fitFont(web, font.fit, weights);
+        const basis = basisFor(font.fit);
+        if (!basis) continue;
+        const result = fitFont(web, font.fit, basis.weights);
         const candidate: Candidate = {
           id: font.id,
           family: font.family,
           localNames: font.localNames,
           category: font.category,
           adjustment: result,
-          coverage: own.coverage > 0 ? Math.min(1, result.coverage / own.coverage) : 0,
+          coverage: basis.own.coverage > 0 ? Math.min(1, result.coverage / basis.own.coverage) : 0,
           latinOnly: false,
+          language: basis.language,
           fit: font.fit,
           native: font.native,
           style: variant ? style : 'regular',
           cost: 1,
           shift: null,
         };
-        Object.assign(candidate, predictCandidate(candidate, model, imported));
+        Object.assign(candidate, predictCandidate(candidate, basis.model, imported));
         candidates.push(candidate);
       } else if (font.latinWidthEm !== null && language === 'en') {
         candidates.push({
@@ -252,6 +294,7 @@ export function rankFor(
           adjustment: fitFromAverages(web, own.targetWidthEm, font.latinWidthEm),
           coverage: 1,
           latinOnly: true,
+          language,
           fit: null,
           native: font.native,
           style: 'regular',
@@ -265,6 +308,7 @@ export function rankFor(
   }
   candidates.sort(
     (a, b) =>
+      Number(b.language === language) - Number(a.language === language) ||
       Number(b.coverage >= 0.95) - Number(a.coverage >= 0.95) ||
       a.cost - b.cost ||
       Math.abs(Math.log(a.adjustment.sizeAdjust)) - Math.abs(Math.log(b.adjustment.sizeAdjust)),
@@ -347,6 +391,7 @@ export function consolidate(
     const top = best.get(os);
     return (
       top !== undefined &&
+      candidate.language === top.language &&
       candidate.coverage >= 0.95 &&
       candidate.cost <= top.cost + Math.max(COST_TOLERANCE, top.cost * COST_RELATIVE)
     );

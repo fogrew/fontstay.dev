@@ -45,26 +45,37 @@ rendered-text optimization is a separate plan task.
 
 ## Frequency profiles
 
-`languageWeights('en' | 'ru')` returns fresh mutable copies. English is the Latin
-profile shipped in Capsize unpack 4.0.1, based on 4,999 English Wikinews abstracts.
-Russian counts Cyrillic U+0400–04FF and ASCII space, digits and punctuation in
-`# text = ` lines of UD Russian GSD's training corpus at commit
-`0f34b7362ac3c3facd1d6ff4b876d241bb15793e` (3,850 sentences). Case is preserved.
+`languageWeights(language)` returns fresh mutable copies for `en`, `ru`, `el`, `ar`,
+`th` and `vi`. English is the Latin profile shipped in Capsize unpack 4.0.1, based on
+4,999 English Wikinews abstracts. The others count the letters of the script and ASCII
+space, digits and punctuation in the `# text` lines of one Universal Dependencies file
+each, with case preserved (Vietnamese counts all Latin letters, NFC, with the space the
+treebank puts before punctuation removed):
+
+| Language | Treebank file (commit)                                 | Sentences | License      |
+| -------- | ------------------------------------------------------ | --------- | ------------ |
+| `ru`     | UD_Russian-GSD `ru_gsd-ud-train.conllu` (`0f34b73`)    | 3,850     | CC BY-SA 4.0 |
+| `el`     | UD_Greek-GUD `el_gud-ud-train.conllu` (`90c70c0`)      | 1,071     | CC BY-SA 4.0 |
+| `ar`     | UD_Arabic-PUD `ar_pud-ud-test.conllu` (`c606299`)      | 1,000     | CC BY-SA 3.0 |
+| `th`     | UD_Thai-PUD `th_pud-ud-test.conllu` (`6943238`)        | 1,000     | CC BY-SA 3.0 |
+| `vi`     | UD_Vietnamese-VTB `vi_vtb-ud-train.conllu` (`fa71308`) | 1,400     | CC BY-SA 4.0 |
+
 These are corpus profiles, not universal frequencies for every kind of text.
 Custom `GlyphWeight[]` supports other scripts and language distributions.
 
-The Russian derived frequency data retains CC BY-SA 4.0 attribution to Ryan
-McDonald, Vitaly Nikolaev and Olga Lyashevskaya; the corpus text is not included.
-The English profile is distributed under Capsize's MIT license. See `CREDITS.md`.
-Regenerate with extracted Capsize unpack 4.0.1 `dist/shared-DtMtfMHK.mjs` and the
-pinned `ru_gsd-ud-train.conllu` file:
+The fit sums raw glyph advances without shaping. For Arabic this means isolated letter
+forms: the optimizer corrects the primary fit with shaped width ratios, but a separate
+Arabic face on a Latin primary fit is not corrected.
+
+The derived frequency data keeps the attribution and license of its corpus (see
+`CREDITS.md`); no corpus text is included. The English profile is distributed under
+Capsize's MIT license. Regenerate with extracted Capsize unpack 4.0.1
+`dist/shared-DtMtfMHK.mjs` and the pinned files in the order above; the script checks
+the SHA-256 of every input:
 
 ```sh
-node scripts/build-fit-weights.mjs <capsize-module> <russian-corpus>
+node scripts/build-fit-weights.mjs <capsize-module> <ru> <el> <ar> <th> <vi>
 ```
-
-Corpus SHA-256: `0ae33a4bbda12697e2eb0a32af4971bda73af5852c8521744a974a316c02bab5`.
-Capsize module SHA-256: `5ca69373ed87a373946ac1c8a582f1a000c52c001bd4fc3319fce96d14ff7650`.
 
 ## Reference tests
 

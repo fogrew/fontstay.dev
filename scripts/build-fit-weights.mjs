@@ -1,14 +1,38 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const [capsizeFile, corpusFile] = process.argv.slice(2);
-if (!capsizeFile || !corpusFile)
-  throw new Error('Expected Capsize unpack weightings module and Russian GSD train corpus paths');
+const CORPORA = {
+  ru: {
+    sha256: '0ae33a4bbda12697e2eb0a32af4971bda73af5852c8521744a974a316c02bab5',
+    letters: '\u0400-\u04ff',
+  },
+  el: {
+    sha256: '5cc9ca2876872d87e8d5f6ee2bcd40151617f6aa92a406a94474fdfc341e243f',
+    letters: '\u0370-\u03ff',
+  },
+  ar: {
+    sha256: 'befc6dd18b5b8803644ae8208e2e5f52c0957a36437627c05110914ec42281a3',
+    letters: '\u0600-\u06ff',
+  },
+  th: {
+    sha256: '0eeeaf5cf4352df2fe0b7f114e29d5ab5c1f54476faf64e99313de14d588a31b',
+    letters: '\u0e00-\u0e7f',
+  },
+  vi: {
+    sha256: '1df180722db99b724f7368aca50597133bee28606de3394cd8d12a57da89978d',
+    letters: 'A-Za-z\u00c0-\u01b0\u1ea0-\u1ef9',
+  },
+};
+const SHARED = '\u0020-\u0040\u005b-\u0060\u007b-\u007e';
+
+const [capsizeFile, ...corpusFiles] = process.argv.slice(2);
+if (!capsizeFile || corpusFiles.length !== Object.keys(CORPORA).length)
+  throw new Error(
+    `Expected the Capsize unpack weightings module and the corpora: ${Object.keys(CORPORA)}`,
+  );
+const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const capsize = readFileSync(capsizeFile, 'utf8');
-if (
-  createHash('sha256').update(capsize).digest('hex') !==
-  '5ca69373ed87a373946ac1c8a582f1a000c52c001bd4fc3319fce96d14ff7650'
-)
+if (sha256(capsize) !== '5ca69373ed87a373946ac1c8a582f1a000c52c001bd4fc3319fce96d14ff7650')
   throw new Error('Unexpected Capsize unpack version');
 const marker = 'var weightings_default = ';
 if (!capsize.includes(marker)) throw new Error('Missing Capsize weightings');
@@ -16,30 +40,35 @@ const start = capsize.indexOf(marker) + marker.length;
 const end = capsize.indexOf('\n};', start) + 2;
 if (end <= start) throw new Error('Incomplete Capsize weightings');
 const latin = JSON.parse(capsize.slice(start, end).replace(/([:\s])\.(\d)/g, '$10.$2')).latin;
-const corpus = readFileSync(corpusFile, 'utf8');
-const corpusSha256 = createHash('sha256').update(corpus).digest('hex');
-if (corpusSha256 !== '0ae33a4bbda12697e2eb0a32af4971bda73af5852c8521744a974a316c02bab5')
-  throw new Error('Unexpected Russian corpus version');
-const counts = new Map();
-let sentences = 0;
-for (const line of corpus.split('\n')) {
-  if (!line.startsWith('# text = ')) continue;
-  sentences++;
-  for (const char of line.slice('# text = '.length).trimEnd()) {
-    if (!/[\u0400-\u04ff\u0020-\u0040\u005b-\u0060\u007b-\u007e]/u.test(char)) continue;
-    counts.set(char, (counts.get(char) ?? 0) + 1);
-  }
-}
+
 const entries = (weights) =>
   Object.entries(weights)
     .map(([char, weight]) => ({ codePoint: char.codePointAt(0), weight }))
     .sort((a, b) => a.codePoint - b.codePoint);
-const output = {
-  en: entries(latin),
-  ru: entries(Object.fromEntries(counts)),
-};
+
+const output = { en: entries(latin) };
+for (const [index, [language, { sha256: expected, letters }]] of Object.entries(
+  CORPORA,
+).entries()) {
+  const corpus = readFileSync(corpusFiles[index], 'utf8');
+  if (sha256(corpus) !== expected) throw new Error(`Unexpected ${language} corpus version`);
+  const wanted = new RegExp(`[${letters}${SHARED}]`, 'u');
+  const counts = new Map();
+  let sentences = 0;
+  for (const line of corpus.split('\n')) {
+    const match = /^# text = ?(.*)$/.exec(line.trimEnd());
+    if (!match) continue;
+    sentences++;
+    // the Vietnamese treebank writes punctuation as separate tokens
+    const text = language === 'vi' ? match[1].replace(/ (?=[,.:;!?])/g, '') : match[1];
+    for (const char of text.normalize('NFC')) {
+      if (wanted.test(char)) counts.set(char, (counts.get(char) ?? 0) + 1);
+    }
+  }
+  output[language] = entries(Object.fromEntries(counts));
+  console.log(JSON.stringify({ language, sentences, characters: output[language].length }));
+}
 writeFileSync(
   new URL('../src/modules/fallback-fit/lib/frequencies.json', import.meta.url),
   `${JSON.stringify(output, null, 2)}\n`,
 );
-console.log(JSON.stringify({ sentences, corpusSha256 }));

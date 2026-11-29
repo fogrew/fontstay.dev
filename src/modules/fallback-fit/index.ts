@@ -39,4 +39,4 @@ export {
   subsetCoverage,
   UnicodeRangeError,
 } from './lib/unicode-range';
-export { languageWeights } from './lib/weights';
+export { languageWeights, type WeightsLanguage } from './lib/weights';

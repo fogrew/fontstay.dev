@@ -518,6 +518,8 @@
   "script_latin": "拉丁文",
   "script_cyrillic": "西里尔文",
   "script_greek": "希腊文",
+  "script_arabic": "阿拉伯文",
+  "script_thai": "泰文",
   "stack_legend": "字体无法绘制的文本所用的字体栈",
   "stack_note": "当网页字体没有某种文字的字形时，浏览器会从网页字体取空格、从系统字体取字母，因此每个单词都会被拆开分段排版。每种文字一条 :lang() 规则，把包含该文字的系统字体放在最前面。它作用于 CSS 和变量导出，并会覆盖匹配元素上的 font-family，因此其中的拉丁文本也会使用系统字体。",
   "stack_arabic": "阿拉伯文（ar、fa、ur）",

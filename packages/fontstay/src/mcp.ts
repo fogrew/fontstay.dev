@@ -79,8 +79,9 @@ const FIT_PROPERTIES = {
   },
   locale: {
     type: 'string',
-    enum: ['en', 'ru'],
-    description: 'Frequency profile of the fit. "ru" applies to fonts that cover Cyrillic.',
+    enum: ['en', 'ru', 'el', 'ar', 'th', 'vi'],
+    description:
+      'Frequency profile of the fit. A value other than "en" applies to fonts that cover that script (Vietnamese letters for "vi").',
   },
   kind: {
     type: 'string',
@@ -226,7 +227,7 @@ async function fitOf(input: Json, format: ExportFormat): Promise<FitOutput> {
     ...(audience !== undefined ? { audience } : {}),
     ...(systems ? { systems } : {}),
     ...(kind ? { kind } : {}),
-    locale: choiceOf(input, 'locale', ['en', 'ru'] as const) ?? 'en',
+    locale: choiceOf(input, 'locale', ['en', 'ru', 'el', 'ar', 'th', 'vi'] as const) ?? 'en',
     unicodeRange: booleanOf(input, 'unicode_range') ?? false,
     scripts: booleanOf(input, 'scripts') ?? true,
     ...(stackScripts ? { stackScripts } : {}),

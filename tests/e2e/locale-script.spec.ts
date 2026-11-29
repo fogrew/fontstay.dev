@@ -104,3 +104,24 @@ test('the fallback faces of two subset files do not override each other', async 
     })
     .toBe(true);
 });
+
+const sizes = async (page: Page, locale: string, file: string) => {
+  await open(page, locale);
+  await page.locator('input[type="file"][accept*="woff2"]').setInputFiles(`${fonts}${file}`);
+  await openStep(page, 'export');
+  const css = page.locator('#ff-dock pre').first();
+  await expect(css).toContainText('size-adjust');
+  return (await css.textContent()) ?? '';
+};
+
+test('a font with Arabic letters gets its own Arabic face on the English page', async ({
+  page,
+}) => {
+  expect(await sizes(page, 'en', 'Mada-VF.woff2')).toContain('unicode-range: U+600-6FF, U+750-77F');
+});
+
+test('the Arabic page fits the primary face on Arabic', async ({ page }) => {
+  const css = await sizes(page, 'ar', 'Mada-VF.woff2');
+  expect(css).toContain('unicode-range: U+41-5A');
+  expect(css).not.toContain('unicode-range: U+600-6FF');
+});
