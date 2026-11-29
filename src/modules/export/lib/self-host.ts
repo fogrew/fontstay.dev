@@ -1,5 +1,4 @@
-import { splitRanges } from '@/modules/fallback-fit';
-import { quoteName } from './css';
+import { quoteName, unicodeRange } from './css';
 import { CssExportError } from './model';
 
 export interface SelfHostFont {
@@ -7,7 +6,7 @@ export interface SelfHostFont {
   fileName: string;
   weight: number;
   style: 'normal' | 'italic';
-  codePoints?: ArrayLike<number> & Iterable<number>;
+  unicodeRange?: string | undefined;
 }
 
 const FORMATS: Record<string, string> = {
@@ -47,23 +46,14 @@ export function selfHostFontFaces(
 ): string {
   const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
   if (!/^[\w./~-]*$/.test(base)) throw new CssExportError('invalid-name');
-  const ranges = splitRanges(
-    fonts.map((font) => ({
-      family: font.family,
-      weight: font.weight,
-      italic: font.style === 'italic',
-      codePoints: font.codePoints ?? [],
-    })),
-  );
   const rules = new Set<string>();
-  for (const [index, font] of fonts.entries()) {
+  for (const font of fonts) {
     if (!Number.isInteger(font.weight) || font.weight < 1 || font.weight > 1000)
       throw new CssExportError('invalid-weight');
     if (!font.fileName?.isWellFormed() || [...font.fileName].some(isControl))
       throw new CssExportError('invalid-name');
     const format = FORMATS[font.fileName.split('.').pop()?.toLowerCase() ?? ''];
     const url = `${base}${encodeURIComponent(font.fileName)}`;
-    const range = ranges[index];
     rules.add(
       [
         '@font-face {',
@@ -72,7 +62,7 @@ export function selfHostFontFaces(
         `  font-weight: ${font.weight};`,
         '  font-display: swap;',
         `  src: url("${url}")${format ? ` format("${format}")` : ''};`,
-        ...(range ? [`  unicode-range: ${range};`] : []),
+        ...unicodeRange(font.unicodeRange),
         '}',
       ].join('\n'),
     );

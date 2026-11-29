@@ -36,16 +36,13 @@ describe('selfHostFontFaces', () => {
     `);
   });
 
-  it('gives each file of a subset pair its own unicode-range', () => {
-    const css = selfHostFontFaces([
-      { ...roboto, codePoints: [0x41, 0x42] },
-      { ...roboto, fileName: 'Roboto-400-cyrillic.woff2', codePoints: [0x410] },
-      { ...roboto, fileName: 'Roboto-700-latin.woff2', weight: 700, codePoints: [0x41] },
-    ]);
-    const rules = css.split('\n\n');
-    expect(rules[0]).toContain('  unicode-range: U+41-42;');
-    expect(rules[1]).toContain('  unicode-range: U+410;');
-    expect(rules[2]).not.toContain('unicode-range');
+  it('emits a validated unicode-range', () => {
+    expect(selfHostFontFaces([{ ...roboto, unicodeRange: 'U+41-42' }])).toContain(
+      '  unicode-range: U+41-42;',
+    );
+    expect(() => selfHostFontFaces([{ ...roboto, unicodeRange: 'U+41;}' }])).toThrow(
+      CssExportError,
+    );
   });
 
   it('removes duplicates and honours the base path', () => {

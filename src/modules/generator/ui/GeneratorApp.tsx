@@ -48,7 +48,12 @@ import {
   type SelfHostFont,
   selfHostFontFaces,
 } from '@/modules/export';
-import { compactRanges, formatUnicodeRange, StackResolveError } from '@/modules/fallback-fit';
+import {
+  compactRanges,
+  formatUnicodeRange,
+  StackResolveError,
+  splitRanges,
+} from '@/modules/fallback-fit';
 import { detailsToggleId, LazyFontDetails } from '@/modules/font-details';
 import {
   collectionMemberIndices,
@@ -1087,7 +1092,6 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     return {
       family: font.origin?.family ?? entry.family,
       fileName: exportFontName(font),
-      codePoints: font.metrics.codePoints,
       weight: originStyle?.weight ?? (styleOf(font).includes('bold') ? 700 : 400),
       style: originStyle
         ? originStyle.italic
@@ -1099,7 +1103,19 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       font,
     };
   });
-  const selfHostFonts = archiveFonts.filter(({ font }) => Boolean(font.origin));
+  const webFonts = archiveFonts.filter(({ font }) => Boolean(font.origin));
+  const webRanges = splitRanges(
+    webFonts.map(({ family, weight, style, font }) => ({
+      family,
+      weight,
+      italic: style === 'italic',
+      codePoints: font.metrics.codePoints,
+    })),
+  );
+  const selfHostFonts = webFonts.map((face, index) => ({
+    ...face,
+    unicodeRange: webRanges[index],
+  }));
   let selfHostCss = '';
   let selfHostCssFailed = false;
   if (selfHost && selfHostFonts.length > 0) {
