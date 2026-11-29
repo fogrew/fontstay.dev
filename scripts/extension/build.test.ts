@@ -12,7 +12,7 @@ describe('extension build', () => {
   });
 
   it('asks for base64 files because injection results must be serializable', () => {
-    expect(runner).toContain('fontstayCollect(window, document, { base64: true })');
+    expect(runner).toContain('{ base64: true, scriptPoint: globalThis.fontstayScriptPoint }');
     expect(runner).not.toMatch(/^export /m);
   });
 });
