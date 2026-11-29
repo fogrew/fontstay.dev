@@ -10,7 +10,8 @@ Content Security Policy blocks bookmarklets.
 - `background.js`: on a click it injects `collect-run.js` into the active tab, opens
   `https://fontstay.dev/<locale>/import/#t=<token>&via=ext` and hands the result to the content script.
   `<locale>` follows the browser's UI language (English when the site does not have it), and the
-  collector keeps that locale's script file next to the Latin one. A new site locale has to be
+  collector keeps that locale's script file next to the Latin one (not for `en`, `es`, `pt`, which
+  need none, or `ja`, `zh`, whose fonts come in numbered slices). A new site locale has to be
   added to `LOCALES` (a unit test fails until it is).
 - `relay.js`: content script of the import page. It posts the data to the page with the token.
 - `collect-run.js`: generated from `src/modules/site-import/collector/collect.js` by

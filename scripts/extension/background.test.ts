@@ -35,6 +35,14 @@ async function click(language: string) {
 }
 
 describe('extension background', () => {
+  it('lists no locale the site lacks', () => {
+    const names = new Function('chrome', 'self', `${source}\nreturn Object.keys(LOCALES);`)(
+      { action: { onClicked: { addListener: () => {} } } },
+      {},
+    );
+    expect([...names].sort()).toEqual([...settings.locales].sort());
+  });
+
   it.each(settings.locales)('opens %s and collects its script', async (locale) => {
     expect(await click(locale)).toEqual({ locale, point: localeScriptPoint(locale) ?? 0 });
   });
