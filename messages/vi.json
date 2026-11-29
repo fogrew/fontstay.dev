@@ -564,7 +564,7 @@
   "import_direct_status": "Trang web trả về lỗi. Hãy kiểm tra địa chỉ hoặc dùng bookmarklet hoặc tiện ích mở rộng bên dưới.",
   "import_direct_stylesheets": "Đọc được trang nhưng không đọc được stylesheet của nó (CORS). Hãy dùng bookmarklet hoặc tiện ích mở rộng bên dưới.",
   "import_direct_none": "Không tìm thấy tệp phông chữ nào trong các style đọc được. Hãy dùng bookmarklet hoặc tiện ích mở rộng bên dưới để đọc trang đang mở.",
-  "import_stylesheet_too_large": "Một biểu định kiểu quá lớn nên không đọc được toàn bộ, vì vậy có thể thiếu một số phông chữ hoặc độ đậm.",
+  "import_stylesheet_incomplete": "Không phải mọi biểu định kiểu đều được đọc toàn bộ, vì vậy có thể thiếu một số phông chữ hoặc độ đậm.",
   "import_paste_error": "Văn bản đã dán không phải là dữ liệu nhập hợp lệ.",
   "import_confirm_title": "Nhập từ {origin}?",
   "import_confirm_summary": "{files} tệp phông chữ, {faces} khai báo phông chữ.",

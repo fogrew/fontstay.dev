@@ -38,7 +38,7 @@ export function ImportConfirm({
         })}
       </p>
       {value.truncated && (
-        <p class="ff-muted ff-site-import__line">{t.import_stylesheet_too_large()}</p>
+        <p class="ff-muted ff-site-import__line">{t.import_stylesheet_incomplete()}</p>
       )}
       {value.blocks.length > 0 && (
         <p class="ff-muted ff-site-import__line">

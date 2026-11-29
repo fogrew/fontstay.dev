@@ -196,6 +196,7 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
       const base = result.value.url;
       const imports = take(scanCss(decode(result.value.bytes), base, options.scriptPoint));
       if (depth + 1 < IMPORT_DEPTH) enqueue(imports);
+      else truncated ||= imports.some((url) => !seen.has(url));
     });
   }
 

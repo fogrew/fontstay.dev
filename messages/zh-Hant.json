@@ -564,7 +564,7 @@
   "import_direct_status": "該網站回傳錯誤訊息。請檢查網址，或使用下方的書籤小程式或擴充功能。",
   "import_direct_stylesheets": "該頁面雖然可以正常瀏覽，但其樣式表無法載入（CORS）。請使用下方的書籤小程式或擴充功能。",
   "import_direct_none": "在可讀樣式中未找到任何字型檔案。請使用下方的書籤小程式或擴充功能來閱讀即時頁面。",
-  "import_stylesheet_too_large": "有一個樣式表過大，無法完整讀取，因此可能缺少部分字型或字重。",
+  "import_stylesheet_incomplete": "並非所有樣式表都完整讀取，因此可能缺少部分字型或字重。",
   "import_paste_error": "所貼上的文字並非有效的匯入資料。",
   "import_confirm_title": "從 {origin} 匯入？",
   "import_confirm_summary": "{files} 字型檔案、{faces} 字型宣告。",

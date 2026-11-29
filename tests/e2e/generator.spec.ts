@@ -2783,7 +2783,7 @@ test('the import says when a stylesheet was too large to read', async ({ page })
   await page.getByLabel('Page or stylesheet address').fill('large.test');
   await page.getByRole('button', { name: 'Fetch fonts' }).click();
   const confirm = page.getByRole('region', { name: 'Import from https://large.test?' });
-  await expect(confirm).toContainText('too large to read in full');
+  await expect(confirm).toContainText('Not all stylesheets were read in full');
 });
 
 test('a site without CORS headers falls back to the bookmarklet with an explanation', async ({
