@@ -839,7 +839,7 @@
   "cli_col_meaning": "ಅರ್ಥ",
   "cli_opt_systems": "ಹೊಂದಿಕೊಳ್ಳುವ ವ್ಯವಸ್ಥೆಗಳು: windows, macos, ios, android, linux, chromeos. ಡೀಫಾಲ್ಟ್: ಪ್ರೇಕ್ಷಕರಲ್ಲಿ ಕನಿಷ್ಠ 1% ಪಾಲು ಹೊಂದಿರುವ ಪ್ರತಿ ಸಿಸ್ಟಮ್.",
   "cli_opt_audience": "Browserslist ಕ್ವೆರಿ, ಐಚ್ಛಿಕವಾಗಿ “os <system>” ಮತ್ತು “not os <system>” ಭಾಗಗಳೊಂದಿಗೆ. ಡೀಫಾಲ್ಟ್: baseline widely available.",
-  "cli_opt_format": "ಔಟ್ಪುಟ್ ಸ್ವರೂಪ, ಕೆಳಗೆ ನೋಡಿ. ಡೀಫಾಲ್ಟ್: ಸಿಎಸ್ಎಸ್.",
+  "cli_opt_format": "ಔಟ್ಪುಟ್ ಸ್ವರೂಪ, ಕೆಳಗೆ ನೋಡಿ. ಡೀಫಾಲ್ಟ್: css.",
   "cli_opt_kind": "ಫಾಲ್ಬ್ಯಾಕ್ಗಳ ಸಾಮಾನ್ಯ ಕುಟುಂಬ: sans-serif, serif, monospace, cursive. ಡೀಫಾಲ್ಟ್: ಫಾಂಟ್ ಪತ್ತೆ.",
   "cli_opt_locale": "ಹೊಂದಾಣಿಕೆಯ ಆವರ್ತನ ಪ್ರೊಫೈಲ್: en, ru, el, ar, th, vi. ಡೀಫಾಲ್ಟ್: en.",
   "cli_opt_range": "ಪ್ರತಿ ಫಾಂಟ್ ಒಳಗೊಂಡಿರುವ ಗ್ಲಿಫ್‌ಗಳೊಂದಿಗೆ unicode-range ಸೇರಿಸಿ.",

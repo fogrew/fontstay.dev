@@ -839,7 +839,7 @@
   "cli_col_meaning": "ትርጉም",
   "cli_opt_systems": "የሚስማሙ ስርዓቶች፦ windows, macos, ios, android, linux, chromeos። ነባሪ፦ በታዳሚው ውስጥ ቢያንስ 1% ድርሻ ያለው እያንዳንዱ ስርዓት።",
   "cli_opt_audience": "የBrowserslist መጠይቅ፣ እንደ አማራጭ ከ«os <system>» እና «not os <system>» ክፍሎች ጋር። ነባሪ፦ baseline widely available.",
-  "cli_opt_format": "የውጤት ቅርጸት, ከታች ይመልከቱ. ነባሪ ፡ ሲኤስኤስ።",
+  "cli_opt_format": "የውጤት ቅርጸት, ከታች ይመልከቱ. ነባሪ ፡ css።",
   "cli_opt_kind": "የተተኪዎቹ አጠቃላይ ቤተሰብ፦ sans-serif, serif, monospace, cursive። ነባሪ፦ ከቅርጸ-ቁምፊው የሚታወቅ።",
   "cli_opt_locale": "የማጣጣሚያው የድግግሞሽ መገለጫ፦ en, ru, el, ar, th, vi. ነባሪ፦ en.",
   "cli_opt_range": "እያንዳንዱ ቅርጸ-ቁምፊ የሚሸፍናቸውን ግሊፎች የያዘ unicode-range ያክሉ።",

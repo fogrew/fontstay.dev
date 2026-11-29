@@ -41,6 +41,7 @@ describe('messagesFor', () => {
   it.each([
     ['report_loading_swap', ['font-display: swap']],
     ['cli_opt_systems', ['windows', 'macos', 'ios', 'android', 'linux', 'chromeos']],
+    ['cli_opt_format', ['css']],
     ['cli_opt_kind', ['sans-serif', 'monospace', 'cursive']],
     ['cli_library_text', ['fitFiles', 'FitRunError', 'invalid-audience', 'no-systems', 'no-fit']],
     ['cli_library_text', ['FontParseError', 'invalid-font', 'index.d.ts']],

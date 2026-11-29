@@ -839,7 +839,7 @@
   "cli_col_meaning": "मतलब",
   "cli_opt_systems": "फिट करने योग्य सिस्टम: windows, macos, ios, android, linux, chromeos। डिफ़ॉल्ट: दर्शकों में कम से कम 1% हिस्सेदारी वाला प्रत्येक सिस्टम।",
   "cli_opt_audience": "Browserslist क्वेरी, वैकल्पिक रूप से “os <system>” और “not os <system>” भागों के साथ। डिफ़ॉल्ट: बेसलाइन व्यापक रूप से उपलब्ध है।",
-  "cli_opt_format": "आउटपुट स्वरूप, नीचे देखें। डिफ़ॉल्ट: सीएसएस.",
+  "cli_opt_format": "आउटपुट स्वरूप, नीचे देखें। डिफ़ॉल्ट: css।",
   "cli_opt_kind": "फ़ॉलबैक का सामान्य परिवार: sans-serif, serif, monospace, cursive। डिफ़ॉल्ट: फ़ॉन्ट से पता लगाया गया.",
   "cli_opt_locale": "फ़िट की आवृत्ति प्रोफ़ाइल: en, ru, el, ar, th, vi. डिफ़ॉल्ट: en.",
   "cli_opt_range": "प्रत्येक फ़ॉन्ट में शामिल ग्लिफ़ के साथ unicode-range जोड़ें।",
