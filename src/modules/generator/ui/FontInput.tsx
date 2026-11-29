@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { type Locale, localeScriptName, localeScriptPoint, messagesFor } from '@/common/i18n';
+import { hasSlices } from '@/common/lib';
 import { Button } from '@/common/ui';
 import { type FontOrigin, ServiceLink, useFamilySearch } from '@/modules/font-sources';
 import type { SiteImport } from '@/modules/import-receiver';
@@ -238,6 +239,14 @@ export function FontInput({
         {css?.tooLarge && <p class="ff-drop__paragraph ff-error">{t.cssimport_too_large()}</p>}
         {empty && <p class="ff-drop__paragraph ff-error">{t.cssimport_none()}</p>}
       </div>
+      {css &&
+        Array.isArray(localeScriptPoint(locale)) &&
+        css.entries.some(({ face }) => face.script) &&
+        hasSlices(css.rules) && (
+          <p class="ff-drop__paragraph ff-muted" role="status">
+            {t.source_script_slice({ script: localeScriptName(locale) })}
+          </p>
+        )}
       {css && css.rules.length > 1 && <SplitWarnings locale={locale} rules={css.rules} />}
       {css && css.entries.length > 0 && (
         <ul class="ff-generator__list ff-cssimport__list" aria-label={t.cssimport_faces()}>

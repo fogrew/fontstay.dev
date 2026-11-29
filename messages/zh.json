@@ -265,6 +265,7 @@
   "source_script_preselected": "已根据你的语言预选{script}。你可以更改。",
   "source_script_missing": "目录中该字体系列没有{script}子集。",
   "source_script_split": "{script}在此被拆分为许多小文件，因此无法从此列表添加。",
+  "source_script_slice": "{script}字体按编号分成多个子集文件。这里只添加包含最常用字符的一个子集，其他字符使用备用字体显示。",
   "source_script_mark": "包含{script}",
   "script_not_covered": "以下字体不支持{script}：{fonts}。相应文字将使用其他字体显示。",
   "import_script_included": "该网站按文字系统拆分字体：{script}文件也已包含。",

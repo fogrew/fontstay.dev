@@ -12,7 +12,7 @@ import { CssExportError, type ExportInput, quoteName } from '@/modules/export';
 import { compactRanges, formatUnicodeRange, StackResolveError } from '@/modules/fallback-fit';
 import type { FontMetrics } from '@/modules/font-metrics';
 import { type Category, loadVariantMetrics, type OsId } from '@/modules/os-fonts';
-import { fitLanguage, isNoCoverage } from './compute';
+import { cjkOnlyPoints, fitLanguage, isNoCoverage } from './compute';
 import { adjustmentOf, buildCss, fallbackFamilyName, type Overrides } from './css';
 import { loadingCss, loadingScript } from './loading';
 import { newOptimizerState, type OptimizerState, optimizeFaces } from './optimize-fit';
@@ -177,12 +177,14 @@ async function fitFont(
       : { found: new Map<string, Overrides>(), webRatioFailed: false };
   const optimized = optimizedFit.found;
 
-  const ranges = compactRanges(metrics.codePoints);
-  const range = options.unicodeRange
-    ? ranges.length > 0
-      ? formatUnicodeRange(ranges)
-      : undefined
-    : splitRange;
+  const cjk = cjkOnlyPoints(metrics);
+  const ranges = compactRanges(cjk ?? metrics.codePoints);
+  const range =
+    cjk || options.unicodeRange
+      ? ranges.length > 0
+        ? formatUnicodeRange(ranges)
+        : undefined
+      : splitRange;
   const perScript = options.scripts ?? true;
   const faces = plan.order.flatMap((id) => {
     const candidate = chosen.find((item) => item.faceId === id)?.candidate;

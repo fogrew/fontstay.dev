@@ -115,7 +115,7 @@ describe('scanCss', () => {
       style: 'italic',
       url: 'https://example.com/i.woff2',
     });
-    expect(css.faces[0]?.latin).toBe(true);
+    expect(css.faces[0]?.latin).toBeGreaterThan(0);
   });
 
   it('stays fast on a hostile src value', () => {
@@ -355,5 +355,30 @@ describe('mergeFaces with a locale script', () => {
     const faces = mergeFaces(scanCss(many, 'https://a.test/', 0x430).faces);
     expect(faces).toHaveLength(64);
     expect(faces.slice(0, 40).every((face) => face.url?.endsWith('lat.woff2'))).toBe(true);
+  });
+});
+
+describe('numbered slices in a scanned sheet', () => {
+  const rule = (range: string, file: string, weight = 400) =>
+    `@font-face{font-family:J;font-weight:${weight};src:url(/${file}.woff2);unicode-range:${range}}`;
+  const points = [0x3042, 0x3044, 0x3046, 0x30a2];
+  const sheet = (weight: number) =>
+    [
+      ...Array.from({ length: 150 }, (_, index) => rule('U+4E00', `han${index}`, weight)),
+      rule('U+0041-004D, U+0061, U+4E00', `partial${weight}`, weight),
+      rule('U+3042', `one${weight}`, weight),
+      rule('U+0020-007E, U+3040-30FF', `kana${weight}`, weight),
+      rule('U+0000-00FF', `latin${weight}`, weight),
+    ].join('');
+
+  it('keeps Latin and one slice per weight beyond the stored rule limit', () => {
+    const { faces, rules } = scanCss(sheet(400) + sheet(700), 'https://site.test/a.css', points);
+    expect(mergeFaces(faces).map((face) => face.url?.split('/').pop())).toEqual([
+      'latin400.woff2',
+      'latin700.woff2',
+      'kana400.woff2',
+      'kana700.woff2',
+    ]);
+    expect(rules).toHaveLength(256);
   });
 });

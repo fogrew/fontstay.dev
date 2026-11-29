@@ -31,7 +31,7 @@ export type DirectResult = { ok: true; value: SiteImport } | { ok: false; reason
 export interface DirectOptions {
   fetcher?: typeof fetch;
   signal?: AbortSignal;
-  scriptPoint?: number | undefined;
+  scriptPoint?: number | number[] | undefined;
 }
 
 class Failure extends Error {

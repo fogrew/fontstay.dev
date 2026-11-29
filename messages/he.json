@@ -265,6 +265,7 @@
   "source_script_preselected": "{script} נבחר מראש עבור השפה שלך. אתה יכול לשנות את זה.",
   "source_script_missing": "הקטלוג אינו מפרט קבוצת משנה {script} למשפחה זו.",
   "source_script_split": "{script} מפוצל להרבה קבצים קטנים כאן, כך שלא ניתן להוסיף אותו מרשימה זו.",
+  "source_script_slice": "גופני {script} מגיעים בפרוסות ממוספרות. נוספת רק הפרוסה האחת עם התווים הנפוצים ביותר; תווים אחרים מוצגים בגופני גיבוי.",
   "source_script_mark": "יש {script}",
   "script_not_covered": "אין כיסוי {script} ב: {fonts}. טקסט בסקריפט זה נופל בחזרה לגופנים אחרים.",
   "import_script_included": "אתר זה מפצל את הגופנים שלו לפי סקריפט: גם קבצי {script} כלולים.",

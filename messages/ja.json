@@ -265,6 +265,7 @@
   "source_script_preselected": "お使いの言語に合わせて{script}をあらかじめ選択しました。変更できます。",
   "source_script_missing": "カタログにはこのファミリーの{script}サブセットがありません。",
   "source_script_split": "{script}はここでは多数の小さなファイルに分割されているため、この一覧からは追加できません。",
+  "source_script_slice": "{script}のフォントは番号付きの分割ファイルで配信されます。よく使われる文字を含むファイルを1つだけ追加し、ほかの文字は代替フォントで表示されます。",
   "source_script_mark": "{script}あり",
   "script_not_covered": "{script}に対応していません：{fonts}。この文字のテキストは別のフォントで表示されます。",
   "import_script_included": "このサイトは文字体系ごとにフォントを分割しています。{script}のファイルも含まれます。",

@@ -265,6 +265,7 @@
   "source_script_preselected": "{script} is preselected for your language. You can change it.",
   "source_script_missing": "The catalog lists no {script} subset for this family.",
   "source_script_split": "{script} is split into many small files here, so it cannot be added from this list.",
+  "source_script_slice": "{script} fonts come in numbered slices. Only the one slice with the most common characters is added; other characters use fallback fonts.",
   "source_script_mark": "Has {script}",
   "script_not_covered": "No {script} coverage in: {fonts}. Text in that script falls back to other fonts.",
   "import_script_included": "This site splits its fonts by script: the {script} files are included too.",

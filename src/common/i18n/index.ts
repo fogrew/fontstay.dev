@@ -1,10 +1,13 @@
 export { catalogs } from './catalog';
 export { catalogUrl } from './catalog-url';
 export {
+  isSlicedSubset,
   type LocaleScript,
   localeScript,
   localeScriptName,
   localeScriptPoint,
+  SLICE_COVERAGE,
+  slicedPoints,
 } from './locale-script';
 export {
   assertIsLocale,

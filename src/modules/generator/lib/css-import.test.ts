@@ -261,3 +261,49 @@ describe('parseFontFaces with a locale script', () => {
     expect(parseFontFaces(rule('U+0000-00FF, U+0400-045F', 'all'), 0x430)).toHaveLength(1);
   });
 });
+
+describe('parseFontFaces with a sliced script', () => {
+  const rule = (range: string, file: string) =>
+    `@font-face{font-family:J;src:url(https://cdn.example/${file}.woff2);unicode-range:${range}}`;
+  const points = [0x3042, 0x3044, 0x3046, 0x30a2];
+  const css = [
+    rule('U+4E00-4EFF', 'han'),
+    rule('U+3042', 'one'),
+    rule('U+0020-007E, U+3040-30FF', 'kana'),
+    rule('U+3042-3046', 'some'),
+    rule('U+0000-00FF', 'latin'),
+  ].join('');
+  const urls = (text: string) =>
+    parseFontFaces(text, points).map((face) => face.sources[0]?.url.split('/').pop());
+
+  it('keeps the Latin rule and the one slice covering most points', () => {
+    expect(urls(css)).toEqual(['latin.woff2', 'kana.woff2']);
+    expect(parseFontFaces(css, points)[1]).toMatchObject({ script: true });
+  });
+
+  it('keeps a slice as the main file when there is no Latin rule', () => {
+    expect(urls(rule('U+3042', 'one') + rule('U+3040-30FF', 'kana'))).toEqual(['kana.woff2']);
+  });
+
+  it('leaves a face without a range alone', () => {
+    const faces = parseFontFaces('@font-face{font-family:J;src:url(a.woff2)}', points);
+    expect(faces).toEqual([expect.not.objectContaining({ script: true })]);
+  });
+});
+
+describe('a slice with some Latin letters ahead of the Latin rule', () => {
+  const rule = (range: string, file: string) =>
+    `@font-face{font-family:J;src:url(https://cdn.example/${file}.woff2);unicode-range:${range}}`;
+  const css = [
+    rule('U+0041-004D, U+0061, U+4E00', 'partial'),
+    rule('U+3040-30FF', 'kana'),
+    rule('U+0000-00FF', 'latin'),
+  ].join('');
+  const urls = (points?: number[]) =>
+    parseFontFaces(css, points).map((face) => face.sources[0]?.url.split('/').pop());
+
+  it('does not take the slice for the Latin file', () => {
+    expect(urls([0x3042, 0x3044])).toEqual(['latin.woff2', 'kana.woff2']);
+    expect(urls()).toEqual(['latin.woff2']);
+  });
+});

@@ -265,6 +265,7 @@
   "source_script_preselected": "{script} ለእርስዎ ቋንቋ ተመርጧል። ልትለውጠው ትችላለህ።",
   "source_script_missing": "ካታሎግ ቁጥር {script} ን ይዘረዝራል ለዚህ ቤተሰብ.",
   "source_script_split": "{script} እዚህ በብዙ ትናንሽ ፋይሎች የተከፋፈለ ነው ፣ ስለዚህ ከዚህ ዝርዝር ሊታከል አይችልም።",
+  "source_script_slice": "የ{script} ቅርጸ-ቁምፊዎች በቁጥር በተለዩ ቁርጥራጮች ይመጣሉ። በጣም የተለመዱ ቁምፊዎችን የያዘው አንድ ቁራጭ ብቻ ይታከላል፤ ሌሎች ቁምፊዎች ተጠባባቂ ቅርጸ-ቁምፊዎችን ይጠቀማሉ።",
   "source_script_mark": "አለው {script}",
   "script_not_covered": "ቁጥር {script} ሽፋን በ: {fonts}. በዚህ ስክሪፕት ውስጥ ያለው ጽሑፍ ወደ ሌሎች ቅርጸ-ቁምፊዎች ይመለሳል ።",
   "import_script_included": "ይህ ጣቢያ በስክሪፕት ቅርጸ-ቁምፊውን ይከፋፍላል-የ {script} ፋይሎች እንዲሁ ተካትተዋል።",

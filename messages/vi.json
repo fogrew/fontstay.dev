@@ -265,6 +265,7 @@
   "source_script_preselected": "Bộ ký tự {script} được chọn sẵn theo ngôn ngữ của bạn. Bạn có thể thay đổi.",
   "source_script_missing": "Danh mục không liệt kê bộ ký tự {script} cho họ phông này.",
   "source_script_split": "{script} ở đây được chia thành nhiều tệp nhỏ nên không thể thêm từ danh sách này.",
+  "source_script_slice": "Phông chữ {script} được chia thành các phần đánh số. Chỉ một phần chứa các ký tự phổ biến nhất được thêm vào; các ký tự khác dùng phông dự phòng.",
   "source_script_mark": "Có {script}",
   "script_not_covered": "Không hỗ trợ {script}: {fonts}. Văn bản đó sẽ hiển thị bằng phông khác.",
   "import_script_included": "Trang này chia phông theo bộ chữ: các tệp {script} cũng được đưa vào.",

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { FontSourceError } from './download';
-import { cssUrl, decodeCatalog, downloadFont, isFileUrl, parseGoogleCss } from './google';
+import {
+  cssUrl,
+  decodeCatalog,
+  downloadFont,
+  isFileUrl,
+  parseGoogleCss,
+  pickSlice,
+} from './google';
 import { bestMatchIndex, parseStyle, searchFamilies } from './types';
 
 const families = decodeCatalog({
@@ -156,5 +163,61 @@ describe('downloadFont', () => {
 describe('decodeCatalog license', () => {
   it('maps the license index to its name', () => {
     expect(families.map((family) => family.license)).toEqual(['OFL-1.1', 'Apache-2.0', 'OFL-1.1']);
+  });
+});
+
+describe('numbered slices', () => {
+  const slice = (name: string, range: string, host = 'fonts.gstatic.com') =>
+    `@font-face { src: url(https://${host}/s/jp/${name}.woff2) format('woff2'); unicode-range: ${range}; }\n`;
+  const sliced = [
+    slice('0', 'U+4E00-4EFF'),
+    slice('1', 'U+3042, U+3044'),
+    slice('119', 'U+3040-30FF'),
+    `/* latin */\n${slice('latin', 'U+0000-00FF')}`,
+  ].join('');
+  const points = [0x3042, 0x3044, 0x3046, 0x30a2];
+  const url = cssUrl('Noto Sans JP', '400');
+  const download = (css: string, files: Record<string, Response> = {}) =>
+    downloadFont(
+      'Noto Sans JP',
+      '400',
+      'japanese',
+      fakeFetch({ [url]: new Response(css), ...files }),
+    );
+
+  it('takes the one slice that covers most of the probe', async () => {
+    expect(pickSlice(sliced, points)).toBe('https://fonts.gstatic.com/s/jp/119.woff2');
+    const file = await download(sliced, {
+      'https://fonts.gstatic.com/s/jp/119.woff2': new Response(new Uint8Array([1, 2, 3])),
+    });
+    expect(file.name).toBe('Noto-Sans-JP-400-japanese.woff2');
+  });
+
+  it('takes nothing when no slice covers half of the probe', async () => {
+    expect(pickSlice(slice('1', 'U+3042'), points)).toBeUndefined();
+    await expect(download(slice('latin', 'U+0000-00FF'))).rejects.toMatchObject({
+      code: 'no-subset',
+    });
+  });
+
+  it('refuses a slice outside gstatic', async () => {
+    await expect(
+      download(slice('119', 'U+3040-30FF', 'fonts.gstatic.com.evil.example')),
+    ).rejects.toMatchObject({ code: 'bad-file' });
+  });
+
+  it('ignores rules without a range and stops at the rule limit', () => {
+    expect(pickSlice('@font-face { src: url(https://x/a) }', points)).toBeUndefined();
+    const filler = slice('f', 'U+4E00').repeat(512);
+    expect(pickSlice(`${filler}${slice('119', 'U+3040-30FF')}`, points)).toBeUndefined();
+    expect(pickSlice('@font-face { unterminated', points)).toBeUndefined();
+  });
+});
+
+describe('hostile face blocks', () => {
+  it('reads an unterminated run of url( in linear time', () => {
+    const started = performance.now();
+    pickSlice(`@font-face{${'url('.repeat(200_000)}}`, [0x3042]);
+    expect(performance.now() - started).toBeLessThan(1000);
   });
 });

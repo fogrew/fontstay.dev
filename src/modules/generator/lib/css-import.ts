@@ -1,3 +1,5 @@
+import { countCovered, latinCoverage } from '@/common/lib';
+
 export const MAX_CSS_CHARS = 14_000_000;
 export const MAX_FACES = 64;
 const MAX_RULES = 1024;
@@ -105,25 +107,6 @@ const weightKey = (weight: string) => {
 };
 const styleKey = (style: string) => (/italic|oblique/i.test(style) ? 'italic' : 'normal');
 
-const LATIN_POINTS = [0x41, 0x61];
-
-function covers(range: string | undefined, points: readonly number[]): boolean {
-  if (!range) return true;
-  return range.split(',').some((part) => {
-    const match = /^u\+([0-9a-f?]{1,6})(?:-([0-9a-f]{1,6}))?$/i.exec(part.trim());
-    if (!match) return false;
-    const first = match[1] ?? '';
-    const wild = first.includes('?');
-    const low = Number.parseInt(first.replace(/\?/g, '0'), 16);
-    const high = wild
-      ? Number.parseInt(first.replace(/\?/g, 'f'), 16)
-      : match[2]
-        ? Number.parseInt(match[2], 16)
-        : low;
-    return points.some((point) => point >= low && point <= high);
-  });
-}
-
 export interface FaceRuleText {
   family: string;
   weight: string;
@@ -163,13 +146,16 @@ export function parseFaceRules(css: string): FaceRuleText[] {
   return rules;
 }
 
-export function parseFontFaces(css: string, scriptPoint?: number): ImportedFace[] {
+export function parseFontFaces(css: string, scriptPoint?: number | number[]): ImportedFace[] {
+  const sliced = Array.isArray(scriptPoint);
+  const points = scriptPoint === undefined ? [] : [scriptPoint].flat();
+  const scores = new Map<string, number>();
   if (css.length > MAX_CSS_CHARS) return [];
   const clean = stripComments(css);
   const lower = clean.toLowerCase();
   const faces: ImportedFace[] = [];
   const slots = new Map<string, number>();
-  const latin = new Set<ImportedFace>();
+  const latin = new Map<ImportedFace, number>();
   const extra = new Map<string, ImportedFace>();
   const after = new Map<string, number>();
   let rules = 0;
@@ -199,15 +185,19 @@ export function parseFontFaces(css: string, scriptPoint?: number): ImportedFace[
       skipped: 0,
     };
     const range = values.get('unicode-range')?.slice(0, 4096);
-    const base = covers(range, LATIN_POINTS);
-    if (!base && scriptPoint !== undefined && covers(range, [scriptPoint])) face.script = true;
+    const base = latinCoverage(range);
+    const score = countCovered(range, points);
+    // a slice may hold Latin letters too, next to the Latin file
+    if (score > 0 && (sliced ? Boolean(range) : !base)) face.script = true;
     const key = `${family.toLowerCase()}|${weightKey(face.weight)}|${styleKey(face.style)}`;
     if (face.script) {
       const kept = extra.get(key);
-      if (kept) kept.skipped++;
-      else if (extra.size < MAX_FACES) {
+      if (kept && score <= (scores.get(key) ?? 0)) kept.skipped++;
+      else if (kept || extra.size < MAX_FACES) {
+        if (kept) face.skipped = kept.skipped + 1;
+        else after.set(key, faces.length);
         extra.set(key, face);
-        after.set(key, faces.length);
+        scores.set(key, score);
       }
       continue;
     }
@@ -216,14 +206,14 @@ export function parseFontFaces(css: string, scriptPoint?: number): ImportedFace[
       if (faces.length >= MAX_FACES) continue;
       slots.set(key, faces.length);
       faces.push(face);
-      if (base) latin.add(face);
+      latin.set(face, base);
       continue;
     }
     const current = faces[slot];
     if (!current) continue;
-    if (base && !latin.has(current)) {
+    if (base > (latin.get(current) ?? 0)) {
       face.skipped = current.skipped + 1;
-      latin.add(face);
+      latin.set(face, base);
       faces[slot] = face;
     } else current.skipped++;
   }

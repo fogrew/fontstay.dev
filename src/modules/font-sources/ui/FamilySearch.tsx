@@ -1,5 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { type Locale, localeScript, localeScriptName, messagesFor } from '@/common/i18n';
+import {
+  isSlicedSubset,
+  type Locale,
+  localeScript,
+  localeScriptName,
+  messagesFor,
+} from '@/common/i18n';
 import { Button, Icon, Popover, ScrollShadow, ToggleGroup, transition } from '@/common/ui';
 import { FontSourceError } from '../lib/download';
 import {
@@ -51,7 +57,11 @@ const defaultFontsource = (families: readonly FontFamily[]) => {
 };
 const SOFT_LIMIT = 12;
 const GUESS_BYTES = 20_000;
-const scriptsOf = (family: FontFamily) => family.subsets.filter((name) => !CJK_SUBSETS.has(name));
+// of the sliced subsets only the one of the locale can be picked
+const scriptsOf = (family: FontFamily, preferred: string) =>
+  family.subsets.filter(
+    (name) => !CJK_SUBSETS.has(name) || (name === preferred && isSlicedSubset(name)),
+  );
 
 export function useFamilySearch({
   locale,
@@ -95,7 +105,7 @@ export function useFamilySearch({
   const declined = useRef(false);
   const script = localeScript(locale);
   const scriptName = localeScriptName(locale);
-  const split = script !== undefined && CJK_SUBSETS.has(script.subset);
+  const sliced = script !== undefined && isSlicedSubset(script.subset);
   const preferred = script?.subset ?? '';
 
   useEffect(() => {
@@ -158,7 +168,7 @@ export function useFamilySearch({
   const choose = (hit: Hit, animate = true) => {
     if (isChosen(hit)) return;
     const { family } = hit;
-    const names = scriptsOf(family);
+    const names = scriptsOf(family, preferred);
     const apply = () => {
       setChosen(hit);
       setStyles(new Set([family.styles.includes('400') ? '400' : (family.styles[0] ?? '400')]));
@@ -240,15 +250,18 @@ export function useFamilySearch({
     }
     setSubsets(next);
   };
+  const unpickable = !sliced && CJK_SUBSETS.has(preferred);
   const scriptNote = !(script && chosen)
     ? ''
     : !chosen.family.subsets.includes(script.subset)
       ? t.source_script_missing({ script: scriptName })
-      : split
+      : unpickable
         ? t.source_script_split({ script: scriptName })
-        : subsets.has(script.subset)
-          ? t.source_script_preselected({ script: scriptName })
-          : '';
+        : !subsets.has(script.subset)
+          ? ''
+          : sliced
+            ? t.source_script_slice({ script: scriptName })
+            : t.source_script_preselected({ script: scriptName });
 
   const add = async () => {
     if (!chosen || count === 0 || count > slots) return;
@@ -322,7 +335,9 @@ export function useFamilySearch({
         <fieldset class="ff-toggle-set">
           <legend class="ff-toggle-set__legend">{t.source_subset_label()}</legend>
           {[false, true].map((ext) => {
-            const names = scriptsOf(chosen.family).filter((name) => name.endsWith('-ext') === ext);
+            const names = scriptsOf(chosen.family, preferred).filter(
+              (name) => name.endsWith('-ext') === ext,
+            );
             const label = ext ? t.source_subset_ext() : t.source_subset_base();
             return names.length === 0 ? null : (
               <div class="ff-toggle-group" key={String(ext)}>

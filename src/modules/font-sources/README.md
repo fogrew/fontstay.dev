@@ -13,9 +13,17 @@ list, search, style and subset UI; a `FontSource` supplies the catalog and the d
   and style built from validated parts.
 
 On a non-English page the picker preselects the script of the locale next to Latin
-(`localeScript` in `@/common/i18n`) and lists families that have it first. CJK scripts are served in
-numbered slices, so they cannot be picked; the Fontsource catalog lists only `latin`. Pasted CSS,
-site import and the bookmarklet keep the `unicode-range` rule of that script next to the Latin one.
+(`localeScript` in `@/common/i18n`) and lists families that have it first. The Fontsource catalog
+lists only `latin`. Pasted CSS, site import, the bookmarklet and the extension keep the
+`unicode-range` rule of that script next to the Latin one.
+
+Japanese and Chinese come in about a hundred numbered slices per style. Only one slice per style is
+taken: the one whose `unicode-range` covers most of the probe characters of the script
+(`slicedPoints`). The picker also requires it to cover at least half of them. On those locales the
+picker offers the subset of the
+locale; the other CJK subsets, Korean included (#641), cannot be picked. No CJK fallback metrics are fitted: a slice without
+Latin letters gets fallback faces limited to its CJK characters, so they never take over the Latin
+text.
 
 Both catalogs carry a license index per family (`licenses` list plus one number per family): Google families get it from the `ofl/`, `apache/` and `ufl/` directories of `github.com/google/fonts`, Fontsource families from the API `license` field.
 

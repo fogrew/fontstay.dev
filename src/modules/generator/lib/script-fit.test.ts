@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { languageWeights } from '@/modules/fallback-fit';
-import { fitLanguage } from './compute';
+import { cjkOnlyPoints, fitLanguage } from './compute';
 import { font } from './font.test-util';
 import { rankFor } from './per-os';
 import { detectScripts, scriptFaces, scriptWeights } from './scripts';
@@ -125,5 +125,21 @@ describe('width-only system fonts on a script profile', () => {
     const web = font(codePoints, 500);
     const mac = rankFor(web, 'macos', 'ar').candidates;
     expect(mac.find((item) => item.latinOnly)?.language).toBe('en');
+  });
+});
+
+describe('cjkOnlyPoints', () => {
+  const web = (text: string) => ({
+    codePoints: Uint32Array.from([...text], (char) => char.codePointAt(0) ?? 0),
+  });
+
+  it('keeps only the CJK points of a slice with a few ASCII marks', () => {
+    expect(cjkOnlyPoints(web(' "あい漢'))).toEqual([...web('あい漢').codePoints]);
+  });
+
+  it('leaves Latin fonts and other scripts alone', () => {
+    expect(cjkOnlyPoints(web('abcdefghijklmnopqrstuvwxyzあいう'))).toBeUndefined();
+    expect(cjkOnlyPoints(web(' абвгд'))).toBeUndefined();
+    expect(cjkOnlyPoints(web(''))).toBeUndefined();
   });
 });
