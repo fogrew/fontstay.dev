@@ -905,6 +905,15 @@ test('the article follows the interface language and loads its text on demand', 
     await expect(article).toHaveAttribute('lang', lang);
     await expect(article).toHaveAttribute('dir', direction);
     await expect(article.locator('.ff-article__title').last()).not.toBeEmpty();
+    const sample = article.locator('.ff-article__emoji');
+    await expect(sample).toHaveText('😀 🌈 ❤️ 👍🏽 👩🏽‍💻 👨‍👩‍👧‍👦 🇨🇾 🇯🇵 1️⃣ #️⃣');
+    await expect(sample).toHaveAttribute('aria-hidden', 'true');
+    await expect(sample.locator('span')).toHaveAttribute('dir', 'ltr');
+    await expect(sample).toHaveCSS('direction', direction);
+    await expect(article.locator(':scope > section:last-child .ff-article__glyphs')).toBeVisible();
+    await expect(article.locator(':scope > section:last-child > :last-child')).toHaveClass(
+      /ff-article__emoji/,
+    );
   }
 });
 
@@ -1548,7 +1557,7 @@ for (const [name, width] of [
   ['desktop', 1500],
   ['phone', 320],
 ] as const) {
-  test(`${name}: the size cascade ends the article and adds no layout shift`, async ({ page }) => {
+  test(`${name}: the emoji sample ends the article and adds no layout shift`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(() => {
       const state = window as unknown as { shifts: number };
@@ -1592,6 +1601,7 @@ for (const [name, width] of [
     });
     expect(order).toBe(true);
     await expect(page0.getByRole('heading', { name: 'Size cascade' })).toBeAttached();
+    await expect(page0.locator(':scope > section:last-child .ff-article__emoji')).toBeVisible();
     await page.waitForTimeout(1500);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
