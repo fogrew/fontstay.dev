@@ -382,3 +382,53 @@ describe('numbered slices in a scanned sheet', () => {
     expect(rules).toHaveLength(256);
   });
 });
+
+describe('large stylesheets', () => {
+  const face = (family: string) => `@font-face{font-family:${family};src:url(/f.woff2)}`;
+  const css = (body: string) => ({ body, type: 'text/css' });
+  const html = {
+    body: '<link rel="stylesheet" href="/a.css"><link rel="stylesheet" href="/big.css">',
+  };
+
+  it('reads a sheet over 500,000 characters to its end', () => {
+    const scan = scanCss(`${face('A').repeat(12_000)}${face('Last')}`, 'https://a.test/');
+    expect(scan.truncated).toBe(true);
+    const fits = scanCss(
+      `${face('A').repeat(3000)}${' '.repeat(600_000)}${face('Last')}`,
+      'https://a.test/',
+    );
+    expect(fits.faces.at(-1)?.face.family).toBe('Last');
+    expect(fits.truncated).toBe(false);
+  });
+
+  it.each(['"image/*"', "'*/*'", '"a\\"/*"'])('keeps the rules after the string %s', (text) => {
+    const scan = scanCss(`a[accept=${text}]{}${face('A')}`, 'https://a.test/');
+    expect(scan.faces.map((part) => part.face.family)).toEqual(['A']);
+  });
+
+  it('does not call an unclosed block too large', () => {
+    expect(scanCss('@font-face{font-family:A', 'https://a.test/').truncated).toBe(false);
+  });
+
+  it('marks the import when a stylesheet is too large', async () => {
+    const result = await directImport('https://a.test/', {
+      fetcher: site({
+        'https://a.test/': html,
+        'https://a.test/a.css': css(face('A')),
+        'https://a.test/big.css': css(' '.repeat(3_000_001)),
+        'https://a.test/f.woff2': { body: FONT, type: 'font/woff2' },
+      }),
+    });
+    expect(result).toMatchObject({ ok: true, value: { truncated: true } });
+  });
+
+  it.each([
+    ['linked', 'https://a.test/', { 'https://a.test/': html }],
+    ['given', 'https://a.test/big.css', {}],
+  ])('names the reason when the only %s stylesheet is too large', async (_name, start, extra) => {
+    const result = await directImport(start, {
+      fetcher: site({ ...extra, 'https://a.test/big.css': css(' '.repeat(3_000_001)) }),
+    });
+    expect(result).toEqual({ ok: false, reason: 'too-large' });
+  });
+});

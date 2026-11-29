@@ -564,6 +564,7 @@
   "import_direct_status": "网站返回了错误。请检查地址，或使用下方的书签小程序或扩展。",
   "import_direct_stylesheets": "页面可以读取，但其样式表无法读取（CORS）。请使用下方的书签小程序或扩展。",
   "import_direct_none": "在可读取的样式中未找到字体文件。请使用下方的书签小程序或扩展来读取已打开的页面。",
+  "import_stylesheet_too_large": "有一个样式表过大，无法完整读取，因此可能缺少部分字体或字重。",
   "import_paste_error": "粘贴的文本不是有效的导入数据。",
   "import_confirm_title": "从 {origin} 导入？",
   "import_confirm_summary": "{files} 个字体文件，{faces} 条字体声明。",

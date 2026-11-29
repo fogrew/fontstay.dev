@@ -2758,6 +2758,34 @@ test('the generator reads a site directly when it sends CORS headers', async ({ 
   await expect(page.getByRole('button', { name: /^Remove: font\.woff2/ })).toBeVisible();
 });
 
+test('the import says when a stylesheet was too large to read', async ({ page }) => {
+  await page.route('https://large.test/**', (route) => {
+    const { pathname } = new URL(route.request().url());
+    const font = pathname === '/font.woff2';
+    const sheet = pathname === '/big.css';
+    return route.fulfill({
+      status: 200,
+      headers: {
+        'content-type': font ? 'font/woff2' : sheet ? 'text/css' : 'text/html',
+        'access-control-allow-origin': '*',
+      },
+      body: font
+        ? readFileSync(sourceSans)
+        : sheet
+          ? ' '.repeat(3_000_001)
+          : `<link rel="stylesheet" href="/big.css">${DEMO_SITE}`,
+    });
+  });
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await openStep(page, 'inputs');
+  await page.getByRole('button', { name: 'import from a website…' }).click();
+  await page.getByLabel('Page or stylesheet address').fill('large.test');
+  await page.getByRole('button', { name: 'Fetch fonts' }).click();
+  const confirm = page.getByRole('region', { name: 'Import from https://large.test?' });
+  await expect(confirm).toContainText('too large to read in full');
+});
+
 test('a site without CORS headers falls back to the bookmarklet with an explanation', async ({
   page,
 }) => {

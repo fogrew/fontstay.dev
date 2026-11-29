@@ -37,6 +37,9 @@ export function ImportConfirm({
           faces: value.faces.length,
         })}
       </p>
+      {value.truncated && (
+        <p class="ff-muted ff-site-import__line">{t.import_stylesheet_too_large()}</p>
+      )}
       {value.blocks.length > 0 && (
         <p class="ff-muted ff-site-import__line">
           {t.import_confirm_elements({ count: value.blocks.length })}

@@ -3,9 +3,9 @@ export const MAX_SHEETS = 6;
 export const MAX_FACES = 64;
 export const MAX_RULES = 256;
 export const MAX_RANGE = 1500;
-export const MAX_CSS = 500_000;
+export const MAX_CSS = 3_000_000;
 const MAX_STARTS = 5000;
-const MAX_FACE_RULES = 1024;
+const MAX_FACE_RULES = 4096;
 const MAX_SCORED_RANGE = 4096;
 const MAX_TAG = 2000;
 const MAX_INLINE = 20;
@@ -145,6 +145,7 @@ export interface ScannedCss {
   faces: ScannedPart[];
   rules: ScannedRule[];
   imports: string[];
+  truncated: boolean;
 }
 
 const RANK: Record<string, number> = {
@@ -156,19 +157,9 @@ const RANK: Record<string, number> = {
   otf: 3,
 };
 
-function stripComments(css: string): string {
-  let result = '';
-  let position = 0;
-  for (let count = 0; count < MAX_STARTS; count++) {
-    const start = css.indexOf('/*', position);
-    if (start < 0) break;
-    result += css.slice(position, start);
-    const end = css.indexOf('*/', start + 2);
-    if (end < 0) return result;
-    position = end + 2;
-  }
-  return result + css.slice(position);
-}
+// strings are matched first so a comment opener inside one is kept
+const stripComments = (css: string) =>
+  css.replace(/(\\.|"(?:\\.|[^"\\\n]+)*"?|'(?:\\.|[^'\\\n]+)*'?)|\/\*.*?(?:\*\/|$)/gs, '$1');
 
 function declarations(block: string): Map<string, string> {
   const result = new Map<string, string>();
@@ -299,7 +290,10 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       continue;
     }
     const end = css.indexOf('}', cursor + 1);
-    if (end < 0) break;
+    if (end < 0) {
+      position = css.length;
+      break;
+    }
     position = end + 1;
     const values = declarations(css.slice(cursor + 1, end));
     const family = unquote(values.get('font-family') ?? '').slice(0, 200);
@@ -321,7 +315,8 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       ...(score > 0 ? { script: score } : {}),
     });
   }
-  return { faces, rules, imports };
+  const truncated = source.length > MAX_CSS || lower.indexOf('@font-face', position) >= 0;
+  return { faces, rules, imports, truncated };
 }
 
 export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {

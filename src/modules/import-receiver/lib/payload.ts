@@ -9,7 +9,7 @@ export const MAX_RANGE = 1500;
 export const MAX_BLOCKS = 60;
 export const MAX_BLOCK_TEXT = 400;
 export const MAX_URL = 2000;
-export const MAX_METADATA_BYTES = 200_000;
+export const MAX_METADATA_BYTES = 500_000;
 
 export const ROLES = ['body', 'h1', 'h2', 'h3', 'button'] as const;
 export type Role = (typeof ROLES)[number];
@@ -68,6 +68,7 @@ export interface SiteImport {
   blocks: ImportedBlock[];
   viewport: number;
   files: ImportedFile[];
+  truncated?: boolean;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -243,6 +244,7 @@ export function sanitizeImport(raw: unknown, origin: string, verified: boolean):
     blocks: blocks(raw.blocks),
     viewport: number(raw.viewport, 200, 10_000) ?? 0,
     files: files(raw.files),
+    ...(raw.truncated === true ? { truncated: true } : {}),
   };
   const empty = result.faces.length + result.used.length + result.files.length === 0;
   return empty ? null : result;
