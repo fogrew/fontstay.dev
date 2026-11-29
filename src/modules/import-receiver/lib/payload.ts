@@ -68,6 +68,7 @@ export interface SiteImport {
   blocks: ImportedBlock[];
   viewport: number;
   files: ImportedFile[];
+  truncated?: boolean;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -243,6 +244,7 @@ export function sanitizeImport(raw: unknown, origin: string, verified: boolean):
     blocks: blocks(raw.blocks),
     viewport: number(raw.viewport, 200, 10_000) ?? 0,
     files: files(raw.files),
+    ...(raw.truncated === true ? { truncated: true } : {}),
   };
   const empty = result.faces.length + result.used.length + result.files.length === 0;
   return empty ? null : result;

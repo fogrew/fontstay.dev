@@ -3,9 +3,9 @@ export const MAX_SHEETS = 6;
 export const MAX_FACES = 64;
 export const MAX_RULES = 256;
 export const MAX_RANGE = 1500;
-export const MAX_CSS = 500_000;
+export const MAX_CSS = 3_000_000;
 const MAX_STARTS = 5000;
-const MAX_FACE_RULES = 1024;
+const MAX_FACE_RULES = 4096;
 const MAX_SCORED_RANGE = 4096;
 const MAX_TAG = 2000;
 const MAX_INLINE = 20;
@@ -145,6 +145,7 @@ export interface ScannedCss {
   faces: ScannedPart[];
   rules: ScannedRule[];
   imports: string[];
+  truncated: boolean;
 }
 
 const RANK: Record<string, number> = {
@@ -321,7 +322,10 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       ...(score > 0 ? { script: score } : {}),
     });
   }
-  return { faces, rules, imports };
+  const truncated =
+    source.length > MAX_CSS ||
+    (faces.length >= MAX_FACE_RULES && lower.indexOf('@font-face', position) >= 0);
+  return { faces, rules, imports, truncated };
 }
 
 export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {

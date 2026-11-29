@@ -451,3 +451,58 @@ describe('fontstayCollect with a sliced script', () => {
     ]);
   });
 });
+
+describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
+  const run = async (css: string) => {
+    const { win, doc } = page([]);
+    doc.styleSheets.push({
+      href: 'https://cdn.test/x.css',
+      get cssRules(): never {
+        throw new Error('cross-origin');
+      },
+    } as never);
+    win.fetch.mockImplementation(async (url: string) => ({
+      ok: true,
+      headers: { get: () => null },
+      arrayBuffer: async () => (url.endsWith('.css') ? encode(css) : new Uint8Array([1]).buffer),
+    }));
+    const started = performance.now();
+    const result = await fontstayCollect(win, doc);
+    return { result, elapsed: performance.now() - started };
+  };
+
+  it.each([
+    ['semicolons', `@font-face{font-family:a;${';'.repeat(400_000)}}`],
+    ['open parentheses', `@font-face{font-family:a;${'(;'.repeat(200_000)}}`],
+    ['unclosed comments', '/*'.repeat(200_000)],
+    ['unclosed blocks', '@font-face{'.repeat(40_000)],
+    ['unclosed imports', '@import url('.repeat(40_000)],
+    ['unclosed urls', `@font-face{font-family:a;src:${'url('.repeat(100_000)}}`],
+    ['spaces in a url', `@font-face{font-family:a;src:url(${' '.repeat(400_000)}}`],
+  ])('reads %s without backtracking', async (_name, css) => {
+    expect((await run(css)).elapsed).toBeLessThan(3000);
+  });
+
+  it('keeps semicolons inside parentheses and quotes around URLs', async () => {
+    const { result } = await run(
+      '@font-face { src: url(data:font/woff2;charset=utf-8;base64,AA) format("woff2"), url( "b.woff2" ) format("woff2"); font-family: A }',
+    );
+    expect(result.faces).toEqual([
+      expect.objectContaining({ family: 'A', url: 'https://cdn.test/b.woff2' }),
+    ]);
+  });
+
+  it('reads a sheet over 500,000 characters to its end', async () => {
+    const filler = `@font-face{font-family:A;unicode-range:U+4E00;src:url(a.woff2)}\n`.repeat(
+      20_000,
+    );
+    const { result } = await run(`${filler}@font-face{font-family:Last;src:url(l.woff2)}`);
+    expect(result.faces.map((face: { family: string }) => face.family)).toEqual(['A', 'Last']);
+    expect(result.truncated).toBe(false);
+  });
+
+  it('says so when a sheet is too large to read', async () => {
+    const { result } = await run(' '.repeat(3_000_001));
+    expect(result.truncated).toBe(true);
+  });
+});

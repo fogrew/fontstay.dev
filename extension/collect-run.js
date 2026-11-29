@@ -19,14 +19,13 @@ async function fontstayCollect(win, doc, options = {}) {
   const MAX_BLOCK_TEXT = 400;
   const BLOCKS = 'h1,h2,h3,p,li,blockquote,button';
   const CHROME = 'body > header,nav,footer,aside,[aria-hidden="true"]';
-  const MAX_CSS = 500000;
+  const MAX_CSS = 3e6;
   const readBounded = async (response, limit, budget) => {
-    if (!response.ok || Number(response.headers.get('content-length')) > limit) {
-      throw new Error('skipped');
-    }
+    if (!response.ok) throw new Error('skipped');
+    if (Number(response.headers.get('content-length')) > limit) throw new RangeError();
     if (!response.body) {
       const buffer = await response.arrayBuffer();
-      if (buffer.byteLength > limit) throw new Error('skipped');
+      if (buffer.byteLength > limit) throw new RangeError();
       return buffer;
     }
     const reader = response.body.getReader();
@@ -39,7 +38,7 @@ async function fontstayCollect(win, doc, options = {}) {
       if (budget) budget.left -= value.byteLength;
       if (size > limit || (budget && budget.left < 0)) {
         await reader.cancel();
-        throw new Error('skipped');
+        throw new RangeError();
       }
       chunks.push(value);
     }
@@ -70,12 +69,13 @@ async function fontstayCollect(win, doc, options = {}) {
     }
   };
   const bestUrl = (src, base) => {
-    const pattern = /url\(\s*["']?([^"')]+)["']?\s*\)(?:\s*format\(\s*["']?([^"')]+)["']?\s*\))?/gi;
+    const pattern = /url\(([^()]+)\)(?:\s*format\(([^()]+)\))?/gi;
     let best = '';
     let bestRank = 99;
     for (const match of src.matchAll(pattern)) {
-      const href = secure(match[1], base);
-      const kind = (match[2] || match[1].split('?')[0].split('.').pop() || '').toLowerCase();
+      const link = unquote(match[1]);
+      const href = link && secure(link, base);
+      const kind = unquote(match[2] || link.split('?')[0].split('.').pop()).toLowerCase();
       const rank = Object.hasOwn(RANK, kind) ? RANK[kind] : 50;
       if (href && rank < bestRank) {
         best = href;
@@ -85,22 +85,16 @@ async function fontstayCollect(win, doc, options = {}) {
     return best;
   };
 
-  const covers = (range, points) => {
-    if (!range) return true;
-    return range.split(',').some((part) => {
+  const count = (range, list) => {
+    if (!range) return list.length;
+    const spans = range.split(',').flatMap((part) => {
       const match = /^u\+([0-9a-f?]+)(?:-([0-9a-f]+))?$/i.exec(part.trim());
-      if (!match) return false;
-      const wild = match[1].includes('?');
-      const low = Number.parseInt(match[1].replace(/\?/g, '0'), 16);
-      const high = wild
-        ? Number.parseInt(match[1].replace(/\?/g, 'f'), 16)
-        : match[2]
-          ? Number.parseInt(match[2], 16)
-          : low;
-      return points.some((point) => point >= low && point <= high);
+      if (!match) return [];
+      const ends = [match[1].replace(/\?/g, '0'), (match[2] || match[1]).replace(/\?/g, 'f')];
+      return [ends.map((hex) => Number.parseInt(hex, 16))];
     });
+    return list.filter((code) => spans.some(([low, high]) => code >= low && code <= high)).length;
   };
-  const count = (range, list) => list.filter((code) => covers(range, [code])).length;
   const ascii = [...Array(95).keys()].map((code) => code + 32);
 
   const parts = new Map();
@@ -115,7 +109,7 @@ async function fontstayCollect(win, doc, options = {}) {
   };
   const wanted = [].concat(options.scriptPoint || []);
   const addFace = (face, range) => {
-    const base = covers(range, [0x41, 0x61]) ? count(range, ascii) : 0;
+    const base = count(range, [65, 97]) ? count(range, ascii) : 0;
     const score = (wanted.length > 1 ? range : !base) ? count(range, wanted) : 0;
     const key = `${face.family.toLowerCase()}|${face.weight}|${face.style}`;
     const id = `${key}|${score ? 's' : !!base}`;
@@ -181,17 +175,15 @@ async function fontstayCollect(win, doc, options = {}) {
     }
   };
   const textRules = (text) => {
-    const css = text.slice(0, MAX_CSS).replace(/\/\*[\s\S]*?\*\//g, '');
+    const css = text.replace(/\/\*[\s\S]*?(\*\/|$)/g, '');
     const imports = [];
-    for (const match of css.matchAll(
-      /@import\s+(?:url\(\s*["']?([^"')]+)["']?\s*\)|["']([^"']+)["'])/gi,
-    )) {
-      imports.push(match[1] || match[2]);
+    for (const match of css.matchAll(/@import\s+(?:url\(\s*["']?|["'])([^"'()]+)/gi)) {
+      imports.push(match[1]);
     }
     const rules = [];
-    for (const block of css.matchAll(/@font-face\s*\{([^}]*)\}/gi)) {
+    for (const block of css.matchAll(/@font-face\s*\{([^{}]*)\}/gi)) {
       const props = new Map();
-      for (const declaration of block[1].split(/;(?![^(]*\))/)) {
+      for (const declaration of block[1].match(/(?:[^;(]+|\([^)]*\)?)+/g) || []) {
         const colon = declaration.indexOf(':');
         if (colon > 0) {
           props.set(
@@ -211,6 +203,7 @@ async function fontstayCollect(win, doc, options = {}) {
       defer(sheet.href, doc.baseURI);
     }
   }
+  let truncated = false;
   for (let depth = 0; depth < 2 && pending.length > 0; depth++) {
     const batch = pending.splice(0);
     const texts = await Promise.allSettled(
@@ -223,6 +216,7 @@ async function fontstayCollect(win, doc, options = {}) {
       }),
     );
     texts.forEach((result, position) => {
+      truncated ||= result.reason instanceof RangeError;
       if (result.status !== 'fulfilled') return;
       const { rules, imports } = textRules(result.value);
       walk(rules, batch[position]);
@@ -347,6 +341,7 @@ async function fontstayCollect(win, doc, options = {}) {
     blocks,
     viewport: win.innerWidth,
     files,
+    truncated,
   };
 }
 

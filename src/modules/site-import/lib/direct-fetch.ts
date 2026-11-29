@@ -24,6 +24,7 @@ export type DirectFailure =
   | 'unreachable'
   | 'status'
   | 'stylesheets'
+  | 'too-large'
   | 'no-fonts';
 
 export type DirectResult = { ok: true; value: SiteImport } | { ok: false; reason: DirectFailure };
@@ -40,6 +41,12 @@ class Failure extends Error {
   }
 }
 
+class TooLarge extends Failure {
+  constructor(reason: DirectFailure = 'unreachable') {
+    super(reason);
+  }
+}
+
 interface Loaded {
   bytes: ArrayBuffer;
   url: string;
@@ -47,12 +54,12 @@ interface Loaded {
 }
 
 async function readBounded(response: Response, limit: number, budget?: { left: number }) {
-  if (Number(response.headers.get('content-length')) > limit) throw new Failure('unreachable');
+  if (Number(response.headers.get('content-length')) > limit) throw new TooLarge();
   const reader = response.body?.getReader();
   if (!reader) {
     const buffer = await response.arrayBuffer();
     if (budget) budget.left -= buffer.byteLength;
-    if (buffer.byteLength > limit || (budget && budget.left < 0)) throw new Failure('unreachable');
+    if (buffer.byteLength > limit || (budget && budget.left < 0)) throw new TooLarge();
     return buffer;
   }
   const chunks: Uint8Array[] = [];
@@ -64,7 +71,7 @@ async function readBounded(response: Response, limit: number, budget?: { left: n
     if (budget) budget.left -= value.byteLength;
     if (size > limit || (budget && budget.left < 0)) {
       await reader.cancel();
-      throw new Failure('unreachable');
+      throw new TooLarge();
     }
     chunks.push(value);
   }
@@ -109,10 +116,12 @@ async function load(
     await response.body?.cancel().catch(() => undefined);
     throw new Failure('status');
   }
+  const type = response.headers.get('content-type') ?? '';
   try {
     const bytes = await readBounded(response, limit, budget);
-    return { bytes, url: parsed.href, type: response.headers.get('content-type') ?? '' };
+    return { bytes, url: parsed.href, type };
   } catch (error) {
+    if (error instanceof TooLarge && /text\/css/i.test(type)) throw new TooLarge('too-large');
     throw error instanceof Failure ? error : new Failure('unreachable');
   }
 }
@@ -135,16 +144,18 @@ export async function directImport(
 }
 
 async function collect(startUrl: string, options: DirectOptions): Promise<SiteImport> {
-  const page = await load(startUrl, MAX_HTML, options);
+  const page = await load(startUrl, MAX_CSS, options);
   const parts: ScannedCss['faces'] = [];
   const rules: ScannedRule[] = [];
   const seen = new Set<string>();
   let queue: string[] = [];
   let failed = 0;
+  let truncated = false;
 
   const take = (css: ScannedCss) => {
     parts.push(...css.faces);
     rules.push(...css.rules);
+    truncated ||= css.truncated;
     return css.imports;
   };
   const enqueue = (urls: string[]) => {
@@ -159,6 +170,7 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
   if (isCss) {
     enqueue(take(scanCss(decode(page.bytes), page.url, options.scriptPoint)));
   } else {
+    if (page.bytes.byteLength > MAX_HTML) throw new Failure('unreachable');
     const scan = scanPage(decode(page.bytes), page.url);
     const inlineImports = scan.inline.flatMap((text) =>
       take(scanCss(text, page.url, options.scriptPoint)),
@@ -174,6 +186,7 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
     results.forEach((result) => {
       if (result.status !== 'fulfilled') {
         failed++;
+        truncated ||= result.reason instanceof TooLarge;
         return;
       }
       const base = result.value.url;
@@ -199,12 +212,14 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
   }
 
   const value = sanitizeImport(
-    { v: 1, title: '', faces, rules, used: [], files },
+    { v: 1, title: '', faces, rules, used: [], files, truncated },
     new URL(page.url).origin,
     true,
   );
   const usable = value && (value.files.length > 0 || value.faces.some((face) => face.url));
-  if (!value || !usable)
+  if (!value || !usable) {
+    if (truncated) throw new Failure('too-large');
     throw new Failure(failed > 0 && faces.length === 0 ? 'stylesheets' : 'no-fonts');
+  }
   return value;
 }

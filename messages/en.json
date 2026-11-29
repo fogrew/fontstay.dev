@@ -564,6 +564,7 @@
   "import_direct_status": "The site answered with an error. Check the address, or use the bookmarklet or the extension below.",
   "import_direct_stylesheets": "The page was readable, but its stylesheets are not (CORS). Use the bookmarklet or the extension below.",
   "import_direct_none": "No font files were found in the readable styles. Use the bookmarklet or the extension below to read the live page.",
+  "import_stylesheet_too_large": "A stylesheet was too large to read in full, so some fonts or weights may be missing.",
   "import_paste_error": "The pasted text is not valid import data.",
   "import_confirm_title": "Import from {origin}?",
   "import_confirm_summary": "{files} font files, {faces} font declarations.",

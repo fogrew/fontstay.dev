@@ -25,6 +25,7 @@ export function DirectFetch({
     unreachable: t.import_direct_unreachable(),
     status: t.import_direct_status(),
     stylesheets: t.import_direct_stylesheets(),
+    'too-large': t.import_stylesheet_too_large(),
     'no-fonts': t.import_direct_none(),
   };
 
