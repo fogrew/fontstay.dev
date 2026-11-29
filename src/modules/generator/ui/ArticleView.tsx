@@ -110,6 +110,7 @@ const MIN_FRAME = 320;
 const FRAME_STEP = 16;
 const FRAME_BIG_STEP = 64;
 const CASCADE_SIZES = [12, 16, 20, 28, 36, 48, 64, 80] as const;
+const EMOJI_SAMPLE = '😀 🌈 ❤️ 👍🏽 👩🏽‍💻 👨‍👩‍👧‍👦 🇨🇾 🇯🇵 1️⃣ #️⃣';
 const SAMPLE_CODE = `@font-face {
   font-family: "Brand Fallback";
   src: local("Arial");
@@ -312,12 +313,6 @@ function ArticleBody({
           </section>
         )}
       </div>
-      <section>
-        <h4 class="ff-article__head ff-article__heading" data-level="heading">
-          {heading(article.glyphsHeading)}
-        </h4>
-        <p class="ff-article__text ff-article__glyphs">{body(article.glyphs)}</p>
-      </section>
       <ScrollShadow>
         <pre
           class="ff-article__code"
@@ -346,6 +341,15 @@ function ArticleBody({
             </li>
           ))}
         </ul>
+      </section>
+      <section>
+        <h4 class="ff-article__head ff-article__heading" data-level="heading">
+          {heading(article.glyphsHeading)}
+        </h4>
+        <p class="ff-article__text ff-article__glyphs">{body(article.glyphs)}</p>
+        <p class="ff-article__text ff-article__emoji" dir="ltr" aria-hidden="true">
+          {EMOJI_SAMPLE}
+        </p>
       </section>
     </>
   );
