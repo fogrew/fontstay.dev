@@ -34,7 +34,34 @@ const canonical = new URL(localizeHref(path, { locale }), Astro.site);
 const title = pageTitle ?? t.seo_home_title();
 const description = pageDescription ?? t.seo_home_description();
 const image = new URL('/og.png', Astro.site);
-const ogLocale = { en: 'en_US', ru: 'ru_RU', ar: 'ar_AR', es: 'es_ES', pt: 'pt_BR', vi: 'vi_VN', th: 'th_TH', el: 'el_GR', zh: 'zh_CN', ja: 'ja_JP' }[locale];
+const ogLocale = {
+  en: 'en_US',
+  ru: 'ru_RU',
+  ar: 'ar_AR',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  vi: 'vi_VN',
+  th: 'th_TH',
+  el: 'el_GR',
+  zh: 'zh_CN',
+  ja: 'ja_JP',
+  he: 'he_IL',
+  hi: 'hi_IN',
+  bn: 'bn_BD',
+  ta: 'ta_IN',
+  ko: 'ko_KR',
+  'zh-Hant': 'zh_TW',
+  km: 'km_KH',
+  te: 'te_IN',
+  gu: 'gu_IN',
+  pa: 'pa_IN',
+  kn: 'kn_IN',
+  ml: 'ml_IN',
+  si: 'si_LK',
+  am: 'am_ET',
+  hy: 'hy_AM',
+  lo: 'lo_LA',
+}[locale];
 const structured = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebApplication',

@@ -13,12 +13,29 @@ const LOCALES = {
   el: 0x3b1,
   zh: 0,
   ja: 0,
+  he: 0x5d0,
+  hi: 0x905,
+  bn: 0x985,
+  ta: 0xb85,
+  ko: 0,
+  'zh-Hant': 0,
+  km: 0x1780,
+  te: 0xc05,
+  gu: 0xa85,
+  pa: 0xa05,
+  kn: 0xc85,
+  ml: 0xd05,
+  si: 0xd85,
+  am: 0x1200,
+  hy: 0x561,
+  lo: 0xe81,
 };
 
 function pickLocale(tag) {
   const lowered = tag.toLowerCase();
   const names = Object.keys(LOCALES);
-  for (const wanted of [lowered, lowered.split('-')[0]]) {
+  const traditional = /^zh-(hant|tw|hk|mo)(-|$)/.test(lowered) ? 'zh-hant' : lowered;
+  for (const wanted of [lowered, traditional, lowered.split('-')[0]]) {
     const match = names.find((name) => name.toLowerCase() === wanted);
     if (match) return match;
   }

@@ -18,6 +18,13 @@ describe('pickLocale', () => {
     expect(pickLocale(['es-MX', 'en'])).toBe('es');
   });
 
+  it('routes Traditional Chinese browser languages to the Traditional interface', () => {
+    expect(pickLocale(['zh-TW', 'en'])).toBe('zh-Hant');
+    expect(pickLocale(['zh-HK', 'en'])).toBe('zh-Hant');
+    expect(pickLocale(['zh-Hant-TW', 'en'])).toBe('zh-Hant');
+    expect(pickLocale(['zh-CN', 'en'])).toBe('zh');
+  });
+
   it('skips unsupported languages', () => {
     expect(pickLocale(['de', 'ru'])).toBe('ru');
   });

@@ -50,6 +50,7 @@ describe('extension background', () => {
   it('falls back to the base language, then to English', async () => {
     expect(await click('ru-RU')).toEqual({ locale: 'ru', point: 0x430 });
     expect(await click('pt-BR')).toEqual({ locale: 'pt', point: 0 });
+    expect(await click('zh-TW')).toEqual({ locale: 'zh-Hant', point: 0 });
     expect(await click('de')).toEqual({ locale: 'en', point: 0 });
     expect(await click('constructor')).toEqual({ locale: 'en', point: 0 });
   });

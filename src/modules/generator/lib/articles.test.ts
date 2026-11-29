@@ -70,6 +70,26 @@ describe('article languages', () => {
       'zh-Hans',
     ]);
     expect(['es', 'pt', 'vi'].map(articleFor)).toEqual(['es', 'pt', 'vi']);
+    for (const locale of [
+      'he',
+      'hi',
+      'bn',
+      'ta',
+      'ko',
+      'zh-Hant',
+      'km',
+      'te',
+      'gu',
+      'pa',
+      'kn',
+      'ml',
+      'si',
+      'am',
+      'hy',
+      'lo',
+    ]) {
+      expect(articleFor(locale)).toBe(locale);
+    }
   });
 
   it('only offers scripts with at least five Google Fonts families', () => {

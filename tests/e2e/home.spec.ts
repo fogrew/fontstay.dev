@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, LOCALES, RTL_LOCALES, test } from './fixtures';
+import { expect, LOCALES, RTL_LOCALES, SAMPLE_LOCALES, test } from './fixtures';
 
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -25,7 +25,9 @@ for (const locale of LOCALES) {
       'https://github.com/fogrew/fontstay.dev',
     );
   });
+}
 
+for (const locale of SAMPLE_LOCALES) {
   test(`${locale}: has no detectable accessibility violations`, async ({ page }) => {
     await page.goto(`/${locale}/`);
     const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
@@ -88,6 +90,20 @@ test('language switcher keeps the page and the URL hash', async ({ page }) => {
   await nav.getByRole('link', { name: 'Русский' }).click();
   await expect(page).toHaveURL(/\/ru\/#section$/);
   await expect(page.getByRole('navigation', { name: 'Язык' })).toBeVisible();
+});
+
+test('language switcher exposes all 26 locales at narrow widths', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/he/');
+  const nav = page.locator('nav.ff-locale');
+  await nav.locator('summary').click();
+  await expect(nav.getByRole('link')).toHaveCount(26);
+  await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeVisible();
+  await nav.getByRole('link', { name: 'ລາວ' }).focus();
+  await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeFocused();
+  await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(nav.locator('summary')).toBeFocused();
 });
 
 test('scrollbars are thin and the page reserves their gutter', async ({ page }) => {

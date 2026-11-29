@@ -1,6 +1,6 @@
 import { expect, LOCALES, test } from './fixtures';
 
-const CJK_LOCALES: readonly string[] = ['zh', 'ja'];
+const CJK_LOCALES: readonly string[] = ['zh', 'zh-Hant', 'ja', 'ko'];
 
 for (const locale of LOCALES) {
   test(`${locale}: pages carry the title, description, Open Graph and structured data`, async ({
@@ -30,6 +30,22 @@ for (const locale of LOCALES) {
           th: 'th_TH',
           zh: 'zh_CN',
           ja: 'ja_JP',
+          he: 'he_IL',
+          hi: 'hi_IN',
+          bn: 'bn_BD',
+          ta: 'ta_IN',
+          ko: 'ko_KR',
+          'zh-Hant': 'zh_TW',
+          km: 'km_KH',
+          te: 'te_IN',
+          gu: 'gu_IN',
+          pa: 'pa_IN',
+          kn: 'kn_IN',
+          ml: 'ml_IN',
+          si: 'si_LK',
+          am: 'am_ET',
+          hy: 'hy_AM',
+          lo: 'lo_LA',
         }[locale],
       );
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -59,6 +75,8 @@ test('sitemap, robots and the share image are served', async ({ request }) => {
   const xml = await sitemap.text();
   expect(xml).toContain('<loc>https://fontstay.dev/en/fonts/arial/</loc>');
   expect(xml).toContain('hreflang="ru" href="https://fontstay.dev/ru/presets/"');
+  expect(xml).toContain('hreflang="he" href="https://fontstay.dev/he/presets/"');
+  expect(xml).toContain('hreflang="zh-Hant" href="https://fontstay.dev/zh-Hant/presets/"');
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Sitemap: https://fontstay.dev/sitemap.xml');
   const image = await request.get('/og.png');

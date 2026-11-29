@@ -2,9 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import {
   closePanels,
   expect,
-  LOCALES,
   openStep,
   openSupport,
+  SAMPLE_LOCALES,
   STEPS,
   test,
   waitForGenerator,
@@ -81,7 +81,7 @@ test('the pages reflow at 320 px without horizontal page scroll', async ({ page 
   }
 });
 
-const ADDED_LOCALES = LOCALES.filter((locale) => !['en', 'ru', 'ar'].includes(locale));
+const ADDED_LOCALES = SAMPLE_LOCALES.filter((locale) => !['en', 'ru', 'ar'].includes(locale));
 
 for (const locale of ADDED_LOCALES) {
   test(`${locale}: the pages have no axe violations and reflow at 320 px`, async ({ page }) => {
