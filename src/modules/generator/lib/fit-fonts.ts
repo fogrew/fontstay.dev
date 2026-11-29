@@ -38,6 +38,7 @@ import {
   uncoveredScripts,
 } from './script-stacks';
 import { scriptFaces } from './scripts';
+import { splitFontRanges, targetFamilyOf } from './split-fonts';
 
 const MIN_SHARE = 1;
 const ALL_SYSTEMS = ['windows', 'macos', 'ios', 'android', 'linux', 'chromeos'] as const;
@@ -109,10 +110,6 @@ interface Picked {
   candidate: Candidate;
 }
 
-function shortFamily(metrics: FontMetrics): string {
-  return metrics.names.family?.trim().slice(0, 200) || 'Custom font';
-}
-
 async function fitFont(
   font: FitFontInput,
   systems: readonly OsId[],
@@ -120,6 +117,7 @@ async function fitFont(
   options: FitOptions,
   strategy: boolean,
   optimizer: OptimizerState | undefined,
+  splitRange: string | undefined,
 ): Promise<{ output: FontOutput; report: FitFontReport } | undefined> {
   const { metrics } = font;
   const language = fitLanguage(metrics, options.locale ?? 'en');
@@ -180,7 +178,11 @@ async function fitFont(
   const optimized = optimizedFit.found;
 
   const ranges = compactRanges(metrics.codePoints);
-  const range = options.unicodeRange && ranges.length > 0 ? formatUnicodeRange(ranges) : undefined;
+  const range = options.unicodeRange
+    ? ranges.length > 0
+      ? formatUnicodeRange(ranges)
+      : undefined
+    : splitRange;
   const perScript = options.scripts ?? true;
   const faces = plan.order.flatMap((id) => {
     const candidate = chosen.find((item) => item.faceId === id)?.candidate;
@@ -199,7 +201,7 @@ async function fitFont(
               candidate.language,
               candidate.adjustment,
               adjustment,
-              options.unicodeRange ?? false,
+              options.unicodeRange || splitRange !== undefined,
             ).map(({ unicodeRange, adjustment: scriptAdjustment }) => ({
               unicodeRange,
               adjustment: scriptAdjustment,
@@ -212,7 +214,7 @@ async function fitFont(
       },
     ];
   });
-  const family = shortFamily(metrics);
+  const family = targetFamilyOf(metrics);
   let css: ReturnType<typeof buildCss>;
   try {
     css = buildCss(family, faces, kind);
@@ -286,8 +288,17 @@ export async function fitFonts(options: FitOptions): Promise<FitResult> {
   const outputs: FontOutput[] = [];
   const reports: FitFontReport[] = [];
   const optimizer = options.optimize === false ? undefined : newOptimizerState();
-  for (const font of options.fonts) {
-    const fitted = await fitFont(font, systems, shares, options, strategy, optimizer);
+  const splits = splitFontRanges(options.fonts.map((font) => font.metrics));
+  for (const [index, font] of options.fonts.entries()) {
+    const fitted = await fitFont(
+      font,
+      systems,
+      shares,
+      options,
+      strategy,
+      optimizer,
+      splits[index],
+    );
     if (!fitted) {
       throw new FitRunError('no-fit', `No fallback could be fitted for ${font.fileName}.`);
     }

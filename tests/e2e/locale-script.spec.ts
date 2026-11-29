@@ -25,7 +25,9 @@ const mockGoogle = async (page: Page) => {
     return route.fulfill({
       status: 200,
       headers: { ...cors, 'content-type': 'font/woff2' },
-      body: readFileSync(`${fonts}SourceSansPro-Regular.woff2`),
+      body: readFileSync(
+        `${fonts}${route.request().url().includes('latin') ? 'SourceSansPro-Regular.woff2' : 'FiraSans-Regular.ttf'}`,
+      ),
     });
   });
   return requested;
@@ -89,7 +91,9 @@ test('a loaded font without the script is reported', async ({ page }) => {
   await expect(page.getByText('Не покрывают набор «кириллица»: Mada')).toBeVisible();
 });
 
-test('the fallback faces of two subset files do not override each other', async ({ page }) => {
+test('the web and fallback faces of two subset files do not override each other', async ({
+  page,
+}) => {
   await mockGoogle(page);
   await open(page, 'ru');
   await choose(page, 'Montserrat');
@@ -97,12 +101,17 @@ test('the fallback faces of two subset files do not override each other', async 
   await openStep(page, 'export');
   const css = page.locator('#ff-dock pre').first();
   await expect(css).toContainText('Fallback');
-  await expect
-    .poll(async () => {
-      const rules = (await css.textContent())?.match(/@font-face \{[^}]*local\([^}]*\}/g) ?? [];
-      return rules.length > 0 && rules.every((rule) => rule.includes('unicode-range'));
-    })
-    .toBe(true);
+  for (const source of ['local(', 'url(']) {
+    await expect
+      .poll(async () => {
+        const rules = ((await css.textContent())?.match(/@font-face \{[^}]*\}/g) ?? []).filter(
+          (rule) => rule.includes(source),
+        );
+        return rules.length > 1 && rules.every((rule) => rule.includes('unicode-range'));
+      })
+      .toBe(true);
+  }
+  await page.screenshot({ path: process.env.SHOT ?? 'test-results/pair.png' });
 });
 
 const sizes = async (page: Page, locale: string, file: string) => {

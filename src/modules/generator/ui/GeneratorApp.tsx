@@ -98,7 +98,6 @@ import {
   displayName,
   fitLanguage,
   isNoCoverage,
-  isScriptPair,
   LOW_COVERAGE,
   uncoveredFamilies,
 } from '../lib/compute';
@@ -163,6 +162,7 @@ import {
   pinFitValues,
   type ShareInput,
 } from '../lib/share-build';
+import { splitFontRanges } from '../lib/split-fonts';
 import {
   clearStorage,
   loadSettings,
@@ -846,16 +846,13 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     () => (selected ? compactRanges(selected.metrics.codePoints) : []),
     [selected],
   );
-  const isSplit = ({ origin, metrics }: LoadedFont) =>
-    fonts.some(
-      (other) =>
-        (origin && other.origin && isSubsetSibling(origin, other.origin)) ||
-        (script &&
-          other.metrics.names.family === metrics.names.family &&
-          other.metrics.style.weight === metrics.style.weight &&
-          other.metrics.style.italic === metrics.style.italic &&
-          isScriptPair(metrics, other.metrics, script.probe)),
-    );
+  const splitIds = useMemo(() => {
+    const ranges = splitFontRanges(fonts.map((font) => font.metrics));
+    return new Set(fonts.filter((_, index) => ranges[index]).map((font) => font.id));
+  }, [fonts]);
+  const isSplit = ({ id, origin }: LoadedFont) =>
+    splitIds.has(id) ||
+    fonts.some((other) => origin && other.origin && isSubsetSibling(origin, other.origin));
   const scriptsOf = (font: LoadedFont, candidate: Candidate, applied: Overrides) =>
     perScript
       ? scriptFaces(
@@ -1090,6 +1087,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     return {
       family: font.origin?.family ?? entry.family,
       fileName: exportFontName(font),
+      codePoints: font.metrics.codePoints,
       weight: originStyle?.weight ?? (styleOf(font).includes('bold') ? 700 : 400),
       style: originStyle
         ? originStyle.italic
