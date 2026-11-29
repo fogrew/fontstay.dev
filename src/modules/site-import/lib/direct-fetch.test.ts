@@ -89,6 +89,13 @@ describe('scanPage', () => {
     scanPage(hostile, 'https://example.com/');
     expect(performance.now() - started).toBeLessThan(2000);
   });
+
+  it.each([' ', 'a ', 'a =', 'a="', '&amp'])('stays fast on tags full of %j', (unit) => {
+    const hostile = `<link ${unit.repeat(1900 / unit.length)}>`.repeat(1000);
+    const started = performance.now();
+    scanPage(hostile, 'https://example.com/');
+    expect(performance.now() - started).toBeLessThan(2000);
+  });
 });
 
 describe('scanCss', () => {
@@ -406,8 +413,117 @@ describe('large stylesheets', () => {
     expect(scan.faces.map((part) => part.face.family)).toEqual(['A']);
   });
 
-  it('does not call an unclosed block too large', () => {
-    expect(scanCss('@font-face{font-family:A', 'https://a.test/').truncated).toBe(false);
+  it('does not call an unclosed block too large, and reads it', () => {
+    const scan = scanCss('@font-face{font-family:A', 'https://a.test/');
+    expect(scan.faces.map((part) => part.face.family)).toEqual(['A']);
+    expect(scan.truncated).toBe(false);
+    expect(scanCss(`${' '.repeat(3_000_000)}x`, 'https://a.test/').truncated).toBe(true);
+    const cut = '@font-face{font-family:A;'.padEnd(3_000_001);
+    expect(scanCss(cut, 'https://a.test/').faces).toEqual([]);
+  });
+
+  it.each([
+    ['@import url( "x(1).css" );', 'x(1).css'],
+    ["@import url('x(1).css');", 'x(1).css'],
+    ['@import url( x(1.css );', 'x(1.css'],
+    ['@IMPORT URL(x(1.css) screen;', 'x(1.css'],
+    ['@import"x(1.css";', 'x(1.css'],
+    ["@import 'x(1.css';", 'x(1.css'],
+  ])('reads the address in %s', (css, file) => {
+    expect(scanCss(css, 'https://a.test/').imports).toEqual([`https://a.test/${file}`]);
+  });
+
+  it.each([
+    'a{b:"x\\\r\n/*"}',
+    'a{b:url(/img/*.png)}',
+    'a{b:URL( /img/*.png )}',
+    'a{b:url(/img\\)/*.png)}',
+  ])('keeps the rules after %j', (css) => {
+    const scan = scanCss(`${css}${face('A')}`, 'https://a.test/');
+    expect(scan.faces.map((part) => part.face.family)).toEqual(['A']);
+  });
+
+  it.each(['\r', '\f'])('ends an unterminated string at %j', (newline) => {
+    const css = `a{b:"x${newline}}/*${face('B')}*/${face('A')}`;
+    const scan = scanCss(css, 'https://a.test/');
+    expect(scan.faces.map((part) => part.face.family)).toEqual(['A']);
+  });
+
+  it.each(['url("a" ', 'url( "a" ', 'myurl(', '-url(', 'éurl('])(
+    'still strips a comment after %s',
+    (value) => {
+      const scan = scanCss(`a{x:${value}/*${face('B')}*/)}${face('A')}`, 'https://a.test/');
+      expect(scan.faces.map((part) => part.face.family)).toEqual(['A']);
+    },
+  );
+
+  it('marks a sheet with more imports than it follows', () => {
+    const sheet = (count: number) =>
+      Array.from({ length: count }, (_, index) => `@import "${index}.css";`).join('');
+    expect(scanCss(sheet(6), 'https://a.test/').skipped).toBe(false);
+    expect(scanCss(`${sheet(6)}@import "0.css";`, 'https://a.test/').skipped).toBe(false);
+    const many = scanCss(sheet(7), 'https://a.test/');
+    expect(many.imports).toHaveLength(6);
+    expect(many.skipped).toBe(true);
+  });
+
+  it.each([
+    ['@import url(', ' '],
+    ['@import url("', ' '],
+    ['@import ', ' '],
+    ['@import url(', 'a '],
+    ['@import "', 'a'],
+    ['url(', ' '],
+    ['', 'url('],
+    ['', 'url( '],
+    ['', 'url(\\a'],
+    ['', '"\\a'],
+    ['', "'"],
+    ['', '/*'],
+    ['', '\r\n'],
+    ['@font-face', ' '],
+    ['@font-face{font-family:a;src:', 'url( '],
+    ['@font-face{font-family:a;unicode-range:', 'u+0,'],
+    ['@font-face{font-family:', '" '],
+  ])('stays fast on %j followed by repeated %j', (head, unit) => {
+    const block = head + unit.repeat(Math.ceil(1980 / unit.length));
+    const sheets = [
+      block.repeat(Math.ceil(3_000_000 / block.length)),
+      head + unit.repeat(Math.ceil(3_000_000 / unit.length)),
+    ];
+    for (const sheet of sheets) {
+      const started = performance.now();
+      scanCss(sheet, 'https://example.com/', 0x430);
+      expect(performance.now() - started).toBeLessThan(2000);
+    }
+  });
+
+  it('marks the import when an @import is too deep to follow', async () => {
+    const result = await directImport('https://a.test/', {
+      fetcher: site({
+        'https://a.test/': html,
+        'https://a.test/a.css': css(`@import "b.css";${face('A')}`),
+        'https://a.test/big.css': css(''),
+        'https://a.test/b.css': css('@import "c.css";'),
+        'https://a.test/f.woff2': { body: FONT, type: 'font/woff2' },
+      }),
+    });
+    expect(result.ok && result.value.truncated).toBe(true);
+  });
+
+  it.each([
+    ['no-fonts', true],
+    ['stylesheets', false],
+  ])('keeps the reason %s when the sheet limit drops an import', async (reason, readable) => {
+    const links = Array.from({ length: 6 }, (_, i) => `<link rel=stylesheet href=/${i}.css>`);
+    const sheets = Array.from({ length: 6 }, (_, i) => [`https://a.test/${i}.css`, css('a{}')]);
+    const result = await directImport('https://a.test/', {
+      fetcher: site({
+        'https://a.test/': { body: `${links.join('')}<style>@import "x.css";</style>` },
+        ...(readable ? Object.fromEntries(sheets) : {}),
+      }),
+    });
+    expect(result).toEqual({ ok: false, reason });
   });
 
   it('marks the import when a stylesheet is too large', async () => {

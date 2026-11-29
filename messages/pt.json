@@ -564,7 +564,7 @@
   "import_direct_status": "O site respondeu com um erro. Verifique o endereço ou use o bookmarklet ou a extensão abaixo.",
   "import_direct_stylesheets": "A página pôde ser lida, mas suas folhas de estilos não (CORS). Use o bookmarklet ou a extensão abaixo.",
   "import_direct_none": "Nenhum arquivo de fonte foi encontrado nos estilos legíveis. Use o bookmarklet ou a extensão abaixo para ler a página aberta.",
-  "import_stylesheet_too_large": "Uma folha de estilos era grande demais para ser lida por inteiro, por isso podem faltar algumas fontes ou pesos.",
+  "import_stylesheet_incomplete": "Nem todas as folhas de estilos foram lidas por inteiro, por isso podem faltar algumas fontes ou pesos.",
   "import_paste_error": "O texto colado não são dados de importação válidos.",
   "import_confirm_title": "Importar de {origin}?",
   "import_confirm_summary": "{files} arquivos de fonte, {faces} declarações de fonte.",

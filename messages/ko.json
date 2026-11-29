@@ -564,7 +564,7 @@
   "import_direct_status": "사이트에서 오류 메시지가 표시되었습니다. 주소를 다시 확인하거나, 아래의 북마크릿 또는 확장 프로그램을 사용해 보세요.",
   "import_direct_stylesheets": "이 페이지는 정상적으로 표시되지만, 스타일시트는 표시되지 않습니다(CORS). 아래의 북마크릿이나 확장 프로그램을 사용해 주세요.",
   "import_direct_none": "읽을 수 있는 스타일에서 글꼴 파일이 발견되지 않았습니다. 아래의 북마크릿이나 확장 프로그램을 사용하여 실제 페이지를 확인해 주세요.",
-  "import_stylesheet_too_large": "스타일시트가 너무 커서 전체를 읽지 못했으므로 일부 글꼴이나 굵기가 빠졌을 수 있습니다.",
+  "import_stylesheet_incomplete": "모든 스타일시트를 전체 읽지는 못했으므로 일부 글꼴이나 굵기가 빠졌을 수 있습니다.",
   "import_paste_error": "붙여넣은 텍스트는 유효한 가져오기 데이터가 아닙니다.",
   "import_confirm_title": "{origin}에서 가져오기?",
   "import_confirm_summary": "{files} 글꼴 파일, {faces} 글꼴 선언.",

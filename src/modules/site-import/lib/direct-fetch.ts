@@ -151,16 +151,22 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
   let queue: string[] = [];
   let failed = 0;
   let truncated = false;
+  let skipped = false;
 
   const take = (css: ScannedCss) => {
     parts.push(...css.faces);
     rules.push(...css.rules);
     truncated ||= css.truncated;
+    skipped ||= css.skipped;
     return css.imports;
   };
   const enqueue = (urls: string[]) => {
     for (const url of urls) {
-      if (seen.size >= MAX_SHEETS || seen.has(url)) continue;
+      if (seen.has(url)) continue;
+      if (seen.size >= MAX_SHEETS) {
+        skipped = true;
+        continue;
+      }
       seen.add(url);
       queue.push(url);
     }
@@ -192,6 +198,7 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
       const base = result.value.url;
       const imports = take(scanCss(decode(result.value.bytes), base, options.scriptPoint));
       if (depth + 1 < IMPORT_DEPTH) enqueue(imports);
+      else skipped ||= imports.some((url) => !seen.has(url));
     });
   }
 
@@ -212,7 +219,7 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
   }
 
   const value = sanitizeImport(
-    { v: 1, title: '', faces, rules, used: [], files, truncated },
+    { v: 1, title: '', faces, rules, used: [], files, truncated: truncated || skipped },
     new URL(page.url).origin,
     true,
   );
