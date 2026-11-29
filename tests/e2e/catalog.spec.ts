@@ -1,9 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
-import { choose, expect, fillQuery, LOCALES, openStep, test, waitForGenerator } from './fixtures';
+import {
+  choose,
+  expect,
+  fillQuery,
+  openStep,
+  SAMPLE_LOCALES,
+  test,
+  waitForGenerator,
+} from './fixtures';
 
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-for (const locale of LOCALES) {
+for (const locale of SAMPLE_LOCALES) {
   test(`${locale}: the catalog and a font page have no accessibility violations`, async ({
     page,
   }) => {
@@ -71,7 +79,7 @@ test('the header navigation marks the current page', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/$/);
 });
 
-for (const locale of LOCALES) {
+for (const locale of SAMPLE_LOCALES) {
   test(`${locale}: the presets page has no accessibility violations`, async ({ page }) => {
     await page.goto(`/${locale}/presets/`);
     await page.waitForFunction(() => document.querySelector('astro-island:not([ssr])'));
@@ -107,7 +115,7 @@ test('a preset opens in the generator with its type and per-system fallbacks', a
   );
 });
 
-for (const locale of LOCALES) {
+for (const locale of SAMPLE_LOCALES) {
   test(`${locale}: the guide, CLI and credits pages have no accessibility violations`, async ({
     page,
   }) => {

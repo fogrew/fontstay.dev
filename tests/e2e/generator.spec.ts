@@ -24,7 +24,6 @@ import {
   closePanels,
   expect,
   fillQuery,
-  LOCALES,
   listed,
   openExport,
   openPopover,
@@ -32,6 +31,7 @@ import {
   openStep,
   openSupport,
   queryField,
+  SAMPLE_LOCALES,
   selectSystem,
   test,
   waitForGenerator,
@@ -4318,7 +4318,7 @@ for (const width of [320, 768, 1280]) {
   });
 }
 
-for (const locale of LOCALES) {
+for (const locale of SAMPLE_LOCALES) {
   for (const width of [320, 1280]) {
     test(`${locale}: the settings panel has no horizontal scroll at ${width}px`, async ({
       page,

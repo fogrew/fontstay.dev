@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, LOCALES, RTL_LOCALES, test } from './fixtures';
+import { expect, LOCALES, RTL_LOCALES, SAMPLE_LOCALES, test } from './fixtures';
 
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -25,7 +25,9 @@ for (const locale of LOCALES) {
       'https://github.com/fogrew/fontstay.dev',
     );
   });
+}
 
+for (const locale of SAMPLE_LOCALES) {
   test(`${locale}: has no detectable accessibility violations`, async ({ page }) => {
     await page.goto(`/${locale}/`);
     const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();

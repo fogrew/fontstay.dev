@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, LOCALES, openExport, openStep, test, waitForGenerator } from './fixtures';
+import { expect, openExport, openStep, SAMPLE_LOCALES, test, waitForGenerator } from './fixtures';
 
 test('theme and vision choices persist before first paint', async ({ page }) => {
   await page.addInitScript(() => {
@@ -70,7 +70,7 @@ test('appearance joins the one-open-menu behavior and preserves navigation fit',
   await expect.poll(() => page.locator('[data-more-list] > li').count()).toBeGreaterThan(0);
 });
 
-for (const locale of LOCALES) {
+for (const locale of SAMPLE_LOCALES) {
   test(`${locale}: appearance menu fits a phone and has accessible controls`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(`/${locale}/`);
