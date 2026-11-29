@@ -157,19 +157,9 @@ const RANK: Record<string, number> = {
   otf: 3,
 };
 
-function stripComments(css: string): string {
-  let result = '';
-  let position = 0;
-  for (let count = 0; count < MAX_STARTS; count++) {
-    const start = css.indexOf('/*', position);
-    if (start < 0) break;
-    result += css.slice(position, start);
-    const end = css.indexOf('*/', start + 2);
-    if (end < 0) return result;
-    position = end + 2;
-  }
-  return result + css.slice(position);
-}
+// strings are matched first so a comment opener inside one is kept
+const stripComments = (css: string) =>
+  css.replace(/(\\.|"(?:\\.|[^"\\\n]+)*"?|'(?:\\.|[^'\\\n]+)*'?)|\/\*.*?(?:\*\/|$)/gs, '$1');
 
 function declarations(block: string): Map<string, string> {
   const result = new Map<string, string>();
@@ -300,7 +290,10 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       continue;
     }
     const end = css.indexOf('}', cursor + 1);
-    if (end < 0) break;
+    if (end < 0) {
+      position = css.length;
+      break;
+    }
     position = end + 1;
     const values = declarations(css.slice(cursor + 1, end));
     const family = unquote(values.get('font-family') ?? '').slice(0, 200);

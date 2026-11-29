@@ -401,6 +401,15 @@ describe('large stylesheets', () => {
     expect(fits.truncated).toBe(false);
   });
 
+  it.each(['"image/*"', "'*/*'", '"a\\"/*"'])('keeps the rules after the string %s', (text) => {
+    const scan = scanCss(`a[accept=${text}]{}${face('A')}`, 'https://a.test/');
+    expect(scan.faces.map((part) => part.face.family)).toEqual(['A']);
+  });
+
+  it('does not call an unclosed block too large', () => {
+    expect(scanCss('@font-face{font-family:A', 'https://a.test/').truncated).toBe(false);
+  });
+
   it('marks the import when a stylesheet is too large', async () => {
     const result = await directImport('https://a.test/', {
       fetcher: site({
