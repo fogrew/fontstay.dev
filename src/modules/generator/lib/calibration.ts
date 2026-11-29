@@ -42,9 +42,13 @@ export async function shapedRatio(
   language: SampleLanguage,
   options: ShapeOptions = {},
 ): Promise<number> {
-  const text = corpusOf(language);
-  const model = textWidth(modelFont(metrics), text, PROBE_PX);
+  const covered = new Set<number>(Array.from(metrics.codePoints));
+  const chars = [...corpusOf(language)];
+  const drawn = (char: string) => covered.has(char.codePointAt(0) ?? -1);
+  const model = textWidth(modelFont(metrics), chars.filter(drawn).join(''), PROBE_PX);
   if (model <= 0) return 1;
+  // a subset file is compared on its own characters only; the non-joiner stands in for the rest
+  const text = chars.map((char) => (drawn(char) ? char : '\u200c')).join('');
   const shaped = await shapedWidthEm(bytes, text, options);
   if (!(shaped > 0)) throw new Error('Shaping produced no width');
   return clamp(shaped * (PROBE_PX / model), language);

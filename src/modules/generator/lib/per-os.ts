@@ -251,13 +251,18 @@ export function rankFor(
   const primary = basisOf(language);
   const { own } = primary;
   // a system font without the script is fitted on Latin, when the web font has it
+  const hasLatin = language !== 'en' && coversLatin(web);
   let latin: ReturnType<typeof basisOf> | undefined;
-  const basisFor = (fallback: FitFont) => {
-    if (draws(fallback, language)) return primary;
-    if (!coversLatin(web)) return undefined;
+  const latinBasis = () => {
     latin ??= basisOf('en');
     return latin;
   };
+  const basisFor = (fallback: FitFont) => {
+    if (draws(fallback, language)) return primary;
+    return hasLatin ? latinBasis() : undefined;
+  };
+  // Russian pages never offered width-only fallbacks
+  const widthOnly = language === 'en' || (hasLatin && language !== 'ru');
   const candidates: Candidate[] = [];
   for (const base of fonts()) {
     if (!preinstalledOn(base.dataset, os)) continue;
@@ -285,16 +290,17 @@ export function rankFor(
         };
         Object.assign(candidate, predictCandidate(candidate, basis.model, imported));
         candidates.push(candidate);
-      } else if (font.latinWidthEm !== null && language === 'en') {
+      } else if (font.latinWidthEm !== null && widthOnly) {
+        const basis = language === 'en' ? primary : latinBasis();
         candidates.push({
           id: font.id,
           family: font.family,
           localNames: font.localNames,
           category: font.category,
-          adjustment: fitFromAverages(web, own.targetWidthEm, font.latinWidthEm),
+          adjustment: fitFromAverages(web, basis.own.targetWidthEm, font.latinWidthEm),
           coverage: 1,
           latinOnly: true,
-          language,
+          language: 'en',
           fit: null,
           native: font.native,
           style: 'regular',

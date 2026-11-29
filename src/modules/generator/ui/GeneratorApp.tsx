@@ -633,23 +633,24 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   const [webK, setWebK] = useState<Record<string, number>>({});
   const [webKFailed, setWebKFailed] = useState<Record<string, boolean>>({});
   const [fallbackK, setFallbackK] = useState<Record<string, number | null>>({});
-  const calibrationKey = (id: string | number, font: LoadedFont) =>
-    `${id}:${fitLanguage(font.metrics, locale)}`;
+  const calibrationKey = (id: string | number, language: Language) => `${id}:${language}`;
   useEffect(() => {
     for (const font of fonts) {
-      const key = calibrationKey(font.id, font);
-      if (webK[key] !== undefined) continue;
-      void measureWebRatio(font.bytes, font.metrics, fitLanguage(font.metrics, locale)).then(
-        ({ ratio, failed }) => {
+      // system fonts without the script are fitted on Latin
+      for (const used of new Set<Language>([fitLanguage(font.metrics, locale), 'en'])) {
+        const key = calibrationKey(font.id, used);
+        if (webK[key] !== undefined) continue;
+        void measureWebRatio(font.bytes, font.metrics, used).then(({ ratio, failed }) => {
           setWebK((current) => ({ ...current, [key]: ratio }));
           setWebKFailed((current) => ({ ...current, [key]: failed }));
-        },
-      );
+        });
+      }
     }
   }, [fonts, locale]);
-  const factorOf = (font: LoadedFont) => webK[calibrationKey(font.id, font)] ?? 1;
-  const fallbackFactor = (candidate: Candidate, font: LoadedFont) =>
-    fallbackK[calibrationKey(candidate.id, font)] ?? 1;
+  const factorOf = (font: LoadedFont, used: Language = fitLanguage(font.metrics, locale)) =>
+    webK[calibrationKey(font.id, used)] ?? 1;
+  const fallbackFactor = (candidate: Candidate) =>
+    fallbackK[calibrationKey(candidate.id, candidate.language)] ?? 1;
   const faceOf = (font: LoadedFont) =>
     faceLabel(
       {
@@ -1454,14 +1455,14 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
           selected.metrics,
           anyRanking,
           variant === 'partial' ? STRATEGY_LINE_HEIGHT : undefined,
-          factorOf(selected),
+          factorOf(selected, entry.candidate.language),
         );
         const font = variantPredictFont(
           entry.candidate,
           adjustmentOf(baseOf(entry.candidate), manualOf(entry.candidate.id)),
           spacingEm,
           variant,
-          fallbackFactor(entry.candidate, selected),
+          fallbackFactor(entry.candidate),
         );
         if (font) {
           value = worstShift(
@@ -1527,9 +1528,9 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     const found: Record<string, number | null> = {};
     for (const job of fitJobs) {
       for (const candidate of job.faces) {
-        const key = calibrationKey(candidate.id, job.font);
+        const key = calibrationKey(candidate.id, candidate.language);
         if (fallbackK[key] === undefined && found[key] === undefined) {
-          found[key] = fallbackRatio(candidate, fitLanguage(job.font.metrics, locale));
+          found[key] = fallbackRatio(candidate, candidate.language);
         }
       }
     }
@@ -1550,7 +1551,8 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     fitJobs.map((job) => [
       job.font.id,
       factorOf(job.font),
-      job.faces.map((candidate) => fallbackFactor(candidate, job.font)),
+      factorOf(job.font, 'en'),
+      job.faces.map(fallbackFactor),
       job.language,
       styleOf(job.font),
       job.faces.map((candidate) => [candidate.id, manualFor(job.font.id, candidate.id)]),
@@ -1572,19 +1574,23 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       const missing: string[] = [];
       let spacingFound: SpacingEm | undefined;
       for (const [jobIndex, job] of fitJobs.entries()) {
-        const model = {
-          web: webPredictFont(job.font.metrics, job.anyRanking, undefined, factorOf(job.font)),
-          language: job.language,
+        const modelOf = (used: Language) => ({
+          web: webPredictFont(
+            job.font.metrics,
+            job.anyRanking,
+            undefined,
+            factorOf(job.font, used),
+          ),
+          language: used,
           blocks: importedLayout?.blocks,
-        };
+        });
         for (const [index, candidate] of job.faces.entries()) {
-          if (candidate.language !== job.language) continue;
           const free = spacingOn && jobIndex === 0 && index === 0;
           const result = await optimizeFace({
             candidate,
             manual: manualFor(job.font.id, candidate.id),
-            widthK: fallbackFactor(candidate, job.font),
-            model,
+            widthK: fallbackFactor(candidate),
+            model: modelOf(candidate.language),
             spacing,
             free,
             manualSpacing: { letter: letterManual, word: wordManual },
@@ -1964,8 +1970,8 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
         : ''
     : '';
   const ratioFailed = allMode
-    ? fonts.some((font) => webKFailed[calibrationKey(font.id, font)])
-    : selected !== undefined && webKFailed[calibrationKey(selected.id, selected)];
+    ? fonts.some((font) => webKFailed[calibrationKey(font.id, fitLanguage(font.metrics, locale))])
+    : selected !== undefined && webKFailed[calibrationKey(selected.id, language)];
   const warnings = (
     <>
       {ratioFailed && (

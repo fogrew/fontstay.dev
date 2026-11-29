@@ -172,7 +172,7 @@ async function fitFont(
               ...new Map(
                 [chosen[0], ...chosen].map(({ candidate }) => [candidate.id, candidate]),
               ).values(),
-            ].filter((candidate) => candidate.language === language),
+            ],
           },
           optimizer,
         )

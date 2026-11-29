@@ -114,3 +114,16 @@ describe('scriptFaces for Arabic and Thai', () => {
     expect(faces[0]?.adjustment.sizeAdjust).toBeGreaterThan(tahoma.adjustment.sizeAdjust);
   });
 });
+
+describe('width-only system fonts on a script profile', () => {
+  const codePoints = [
+    ...Array.from({ length: 95 }, (_, index) => 0x20 + index),
+    ...Array.from({ length: 52 }, (_, index) => 0x621 + index),
+  ];
+
+  it('stay on offer, fitted on Latin', () => {
+    const web = font(codePoints, 500);
+    const mac = rankFor(web, 'macos', 'ar').candidates;
+    expect(mac.find((item) => item.latinOnly)?.language).toBe('en');
+  });
+});
