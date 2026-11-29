@@ -146,6 +146,7 @@ export interface ScannedCss {
   rules: ScannedRule[];
   imports: string[];
   truncated: boolean;
+  skipped: boolean;
 }
 
 const RANK: Record<string, number> = {
@@ -323,8 +324,8 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       ...(score > 0 ? { script: score } : {}),
     });
   }
-  const truncated = cut || skipped || lower.indexOf('@font-face', position) >= 0;
-  return { faces, rules, imports, truncated };
+  const truncated = cut || lower.indexOf('@font-face', position) >= 0;
+  return { faces, rules, imports, truncated, skipped };
 }
 
 export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {

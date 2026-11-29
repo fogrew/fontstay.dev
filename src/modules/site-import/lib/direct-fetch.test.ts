@@ -460,11 +460,11 @@ describe('large stylesheets', () => {
   it('marks a sheet with more imports than it follows', () => {
     const sheet = (count: number) =>
       Array.from({ length: count }, (_, index) => `@import "${index}.css";`).join('');
-    expect(scanCss(sheet(6), 'https://a.test/').truncated).toBe(false);
-    expect(scanCss(`${sheet(6)}@import "0.css";`, 'https://a.test/').truncated).toBe(false);
+    expect(scanCss(sheet(6), 'https://a.test/').skipped).toBe(false);
+    expect(scanCss(`${sheet(6)}@import "0.css";`, 'https://a.test/').skipped).toBe(false);
     const many = scanCss(sheet(7), 'https://a.test/');
     expect(many.imports).toHaveLength(6);
-    expect(many.truncated).toBe(true);
+    expect(many.skipped).toBe(true);
   });
 
   it.each([
@@ -509,6 +509,21 @@ describe('large stylesheets', () => {
       }),
     });
     expect(result.ok && result.value.truncated).toBe(true);
+  });
+
+  it.each([
+    ['no-fonts', true],
+    ['stylesheets', false],
+  ])('keeps the reason %s when the sheet limit drops an import', async (reason, readable) => {
+    const links = Array.from({ length: 6 }, (_, i) => `<link rel=stylesheet href=/${i}.css>`);
+    const sheets = Array.from({ length: 6 }, (_, i) => [`https://a.test/${i}.css`, css('a{}')]);
+    const result = await directImport('https://a.test/', {
+      fetcher: site({
+        'https://a.test/': { body: `${links.join('')}<style>@import "x.css";</style>` },
+        ...(readable ? Object.fromEntries(sheets) : {}),
+      }),
+    });
+    expect(result).toEqual({ ok: false, reason });
   });
 
   it('marks the import when a stylesheet is too large', async () => {
