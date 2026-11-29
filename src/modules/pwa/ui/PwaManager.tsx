@@ -11,6 +11,9 @@ type Toast =
   | { kind: 'update'; version: string | undefined }
   | { kind: 'updated'; from: string; to: string };
 
+const cacheLocale = (worker: ServiceWorker | null | undefined) =>
+  worker?.postMessage('CACHE_LOCALE');
+
 const currentVersion = () => (typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0');
 
 export function PwaManager({ locale }: { locale: Locale }) {
@@ -53,6 +56,15 @@ export function PwaManager({ locale }: { locale: Locale }) {
       if (document.visibilityState === 'visible') void active?.update().catch(() => undefined);
     };
     document.addEventListener('visibilitychange', onVisible);
+    const onTakeover = () => cacheLocale(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', onTakeover);
+    void navigator.serviceWorker.ready.then((ready) => cacheLocale(ready.active));
+    const watch = (worker: ServiceWorker | null) =>
+      worker?.addEventListener('statechange', () => {
+        if (worker.state !== 'installed' || !navigator.serviceWorker.controller) return;
+        cacheLocale(worker);
+        void offer();
+      });
     void navigator.serviceWorker
       .register('/sw.js')
       .catch(() => undefined)
@@ -60,18 +72,18 @@ export function PwaManager({ locale }: { locale: Locale }) {
         if (!reg) return;
         active = reg;
         setRegistration(reg);
-        if (reg.waiting && navigator.serviceWorker.controller) void offer();
-        reg.addEventListener('updatefound', () => {
-          const worker = reg.installing;
-          worker?.addEventListener('statechange', () => {
-            if (worker.state === 'installed' && navigator.serviceWorker.controller) void offer();
-          });
-        });
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          cacheLocale(reg.waiting);
+          void offer();
+        }
+        watch(reg.installing);
+        reg.addEventListener('updatefound', () => watch(reg.installing));
         timer = setInterval(() => void reg.update().catch(() => undefined), CHECK_INTERVAL_MS);
       });
     return () => {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisible);
+      navigator.serviceWorker.removeEventListener('controllerchange', onTakeover);
     };
   }, []);
 

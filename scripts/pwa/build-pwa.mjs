@@ -7,6 +7,11 @@ const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 
 const EXCLUDED = new Set(['sw.js', 'version.json', '_headers', '_redirects']);
+const NOT_PRECACHED = new Set(['og.png', 'robots.txt', 'sitemap.xml']);
+const { locales } = JSON.parse(
+  readFileSync(new URL('../../project.inlang/settings.json', import.meta.url), 'utf8'),
+);
+const LOCALE_PATH = /^(?:_astro\/([^/.]+)\.[\w-]+\.(?:js|json)$|([^/]+)\/)/;
 
 function walk(dir) {
   const files = [];
@@ -30,19 +35,34 @@ for (const path of entries) {
 }
 const build = hash.digest('hex').slice(0, 16);
 
-const urls = entries.map((path) => {
+const toUrl = (path) => {
   if (path === 'index.html') return '/';
   if (path.endsWith('/index.html')) return `/${path.slice(0, -'index.html'.length)}`;
   return `/${path}`;
-});
+};
+
+const shell = [];
+const byLocale = Object.fromEntries(locales.map((locale) => [locale, []]));
+for (const path of entries) {
+  if (NOT_PRECACHED.has(path)) continue;
+  const match = LOCALE_PATH.exec(path);
+  const locale = match?.[1] ?? match?.[2];
+  (locales.includes(locale) ? byLocale[locale] : shell).push(toUrl(path));
+}
+for (const [locale, urls] of Object.entries(byLocale)) {
+  if (!urls.includes(`/${locale}/`) || !urls.some((url) => url.endsWith('.json')))
+    throw new Error(`service worker: no home page or message catalog for ${locale}`);
+}
 
 const template = readFileSync(new URL('./sw.template.js', import.meta.url), 'utf8');
 const worker = template
   .replace('__VERSION__', () => pkg.version)
   .replace('__BUILD__', () => build)
-  .replace('__PRECACHE__', () => JSON.stringify(urls));
+  .replace('__SHELL__', () => JSON.stringify(shell))
+  .replace('__LOCALES__', () => JSON.stringify(byLocale));
 writeFileSync(join(dist, 'sw.js'), worker);
 writeFileSync(join(dist, 'version.json'), `${JSON.stringify({ version: pkg.version, build })}\n`);
+const perLocale = Math.max(...Object.values(byLocale).map((urls) => urls.length));
 console.log(
-  `service worker: ${urls.length} precached files, version ${pkg.version}, build ${build}`,
+  `service worker: ${shell.length} shell files and up to ${perLocale} per visited locale, version ${pkg.version}, build ${build}`,
 );

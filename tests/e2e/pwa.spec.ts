@@ -20,12 +20,32 @@ async function controlled(page: Page) {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
 }
 
+const cached = (page: Page) =>
+  page.evaluate(async () => {
+    const locales: string[] = [];
+    const paths: string[] = [];
+    for (const key of await caches.keys()) {
+      for (const request of await (await caches.open(key)).keys()) {
+        const { pathname } = new URL(request.url);
+        if (pathname.startsWith('/__locale/')) locales.push(pathname.slice('/__locale/'.length));
+        else paths.push(pathname);
+      }
+    }
+    return { locales: locales.sort(), paths };
+  });
+
+const cachedLocales = async (page: Page) => (await cached(page)).locales;
+
 test('the app works offline after the first visit, including the font parser', async ({
   page,
   context,
 }) => {
   await page.goto('/en/');
   await controlled(page);
+  const { locales, paths } = await cached(page);
+  expect(locales).toEqual(['en']);
+  expect(paths.filter((path) => /^\/(ru|he)\/|^\/_astro\/(ru|he)\./.test(path))).toEqual([]);
+  expect(paths).not.toContain('/sitemap.xml');
   await context.setOffline(true);
   await page.reload();
   await page.waitForFunction(() => document.querySelector('astro-island:not([ssr])'));
@@ -34,15 +54,43 @@ test('the app works offline after the first visit, including the font parser', a
   await openSupport(page);
   await expect(page.getByRole('region', { name: 'Browser support' })).toBeVisible();
 
-  await page.goto('/ru/fonts/arial/');
+  await page.goto('/en/fonts/arial/');
   await expect(page.getByRole('heading', { level: 1, name: 'Arial' })).toBeVisible();
   await page.goto('/he/');
-  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1, name: 'fontstay.dev' })).toBeVisible();
   await page.goto('/en/guide/');
   await expect(page.getByRole('heading', { level: 1, name: 'Guide' })).toBeVisible();
   await page.goto('/en/some-unknown-page/');
   await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+  await context.setOffline(false);
+});
+
+test('another locale is cached when visited and then works offline', async ({ page, context }) => {
+  await page.goto('/en/');
+  await controlled(page);
+  await page.goto('/he/');
+  await expect.poll(() => cachedLocales(page), { timeout: 20_000 }).toEqual(['en', 'he']);
+  await context.setOffline(true);
+  await page.goto('/he/fonts/arial/');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByRole('heading', { level: 1, name: 'Arial' })).toBeVisible();
+  await page.goto('/he/');
+  await page.waitForFunction(() => document.querySelector('astro-island:not([ssr])'));
+  await expect(page.locator('input[type="file"][accept*="woff2"]')).toBeAttached();
+  await context.setOffline(false);
+});
+
+test('offline pages that are not cached fall back to the visited locale', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/ru/');
+  await controlled(page);
+  expect(await cachedLocales(page)).toEqual(['ru']);
+  await context.setOffline(true);
+  await page.goto('/en/guide/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await context.setOffline(false);
 });
 
@@ -100,6 +148,19 @@ test.describe('update flow', () => {
     const base = `http://localhost:${port}`;
     await page.goto(`${base}/en/`);
     await controlled(page);
+    await page.goto(`${base}/ru/`);
+    await expect.poll(() => cachedLocales(page), { timeout: 20_000 }).toEqual(['en', 'ru']);
+
+    // A newer deploy: the running worker must not add its files to the old cache.
+    const deployed = '{"version":"9.9.9","build":"patched"}\n';
+    writeFileSync(join(directory, 'version.json'), deployed);
+    await page.goto(`${base}/he/`);
+    await page.waitForFunction(() => document.querySelector('astro-island:not([ssr])'));
+    await page.waitForTimeout(2000);
+    const { locales, paths } = await cached(page);
+    expect(locales).toEqual(['en', 'ru']);
+    expect(paths.filter((path) => /^\/he\/|^\/_astro\/he\./.test(path))).toEqual([]);
+    await page.goto(`${base}/en/`);
 
     const chunks = join(directory, '_astro');
     for (const name of readdirSync(chunks)) {
@@ -114,7 +175,6 @@ test.describe('update flow', () => {
       join(directory, 'sw.js'),
       worker.replace(/const BUILD = '[^']*'/, "const BUILD = 'patched'"),
     );
-    writeFileSync(join(directory, 'version.json'), '{"version":"9.9.9","build":"patched"}\n');
 
     await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.update()));
     const toast = page.getByRole('status').filter({ hasText: 'Version 9.9.9 is available.' });
@@ -123,6 +183,20 @@ test.describe('update flow', () => {
       'href',
       '/en/changelog/?since=0.0.0',
     );
+
+    // Opened while the update waits: the waiting worker has to cache it.
+    await page.goto(`${base}/es/`);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () => {
+            const cache = await caches.open('fontstay-patched');
+            return Boolean(await cache.match('/__locale/es'));
+          }),
+        { timeout: 20_000 },
+      )
+      .toBe(true);
+    await page.goto(`${base}/en/`);
 
     await toast.getByRole('button', { name: 'Update' }).click();
     const updated = page.getByRole('status').filter({ hasText: 'updated from 0.0.0 to 9.9.9' });
@@ -133,6 +207,8 @@ test.describe('update flow', () => {
     );
     await updated.getByRole('button', { name: 'Dismiss' }).click();
     await expect(updated).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => caches.keys())).toEqual(['fontstay-patched']);
+    expect(await cachedLocales(page)).toEqual(['en', 'es', 'ru']);
   });
 });
 
