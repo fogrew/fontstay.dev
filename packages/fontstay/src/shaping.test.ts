@@ -41,3 +41,17 @@ describe('shaping', () => {
     expect(await webRatio(new Uint8Array(64), metrics, 'en')).toBe(1);
   });
 });
+
+describe('shapedRatio on a subset file', () => {
+  it('compares a file without the space on its own characters', async () => {
+    const bytes = fixture('SourceSansPro-Regular.otf');
+    const metrics = parseFontBuffer(bytes.slice(0));
+    const kept = [...metrics.codePoints.keys()].filter((index) => metrics.codePoints[index] !== 32);
+    const subset = {
+      unitsPerEm: metrics.unitsPerEm,
+      codePoints: Uint32Array.from(kept, (index) => metrics.codePoints[index] as number),
+      advances: Float64Array.from(kept, (index) => metrics.advances[index] as number),
+    };
+    expect(await shapedRatio(bytes, subset, 'en')).toBeCloseTo(1, 1);
+  });
+});

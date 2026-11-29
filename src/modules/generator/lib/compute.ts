@@ -1,5 +1,6 @@
 import { FitError } from '@/modules/fallback-fit';
 import type { FontMetrics } from '@/modules/font-metrics';
+import type { Language } from './per-os';
 
 export function isNoCoverage(error: unknown): boolean {
   return error instanceof FitError && error.code === 'no-shared-glyphs';
@@ -39,9 +40,24 @@ export function uncoveredFamilies(
   return [...families].filter(([, covered]) => !covered).map(([name]) => name);
 }
 
-export function fitLanguage(web: Pick<FontMetrics, 'codePoints'> | undefined, locale: string) {
-  return locale === 'ru' && web && covers(web, CYRILLIC_PROBE) ? 'ru' : 'en';
+const PROBES: Record<Exclude<Language, 'en'>, string> = {
+  ru: CYRILLIC_PROBE,
+  el: 'αβγδεζηθικλμνξοπρστυφχψω',
+  ar: 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي',
+  th: 'กขคงจชดตถทนบปพมยรลวสหอ',
+  vi: 'ạảấầẩậắằđơưế',
+};
+
+const isFitted = (locale: string): locale is keyof typeof PROBES => Object.hasOwn(PROBES, locale);
+
+export function fitLanguage(
+  web: Pick<FontMetrics, 'codePoints'> | undefined,
+  locale: string,
+): Language {
+  return isFitted(locale) && web && covers(web, PROBES[locale]) ? locale : 'en';
 }
+
+export const coversLatin = (web: Pick<FontMetrics, 'codePoints'>) => covers(web, LATIN_PROBE);
 
 export function sampleText(web: FontMetrics, preferred: string): string {
   if (covers(web, preferred)) return preferred;

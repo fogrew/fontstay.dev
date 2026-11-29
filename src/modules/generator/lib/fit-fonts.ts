@@ -196,7 +196,7 @@ async function fitFont(
           ? scriptFaces(
               metrics,
               candidate.fit,
-              language,
+              candidate.language,
               candidate.adjustment,
               adjustment,
               options.unicodeRange ?? false,

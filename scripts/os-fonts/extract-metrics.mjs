@@ -37,7 +37,9 @@ const server = await createViteServer({
 
 try {
   const { parseFontBuffer } = await server.ssrLoadModule('/src/modules/font-metrics/lib/parse.ts');
-  const { shapedRatio } = await server.ssrLoadModule('/src/modules/generator/lib/calibration.ts');
+  const { corpusOf, shapedRatio } = await server.ssrLoadModule(
+    '/src/modules/generator/lib/calibration.ts',
+  );
   const { METRICS_SOURCES, SCRIPT_RANGES } = await server.ssrLoadModule(
     '/scripts/os-fonts/metrics-sources.ts',
   );
@@ -120,7 +122,13 @@ try {
       ...new Set([font.names.fullName, font.names.postscript].filter((name) => Boolean(name))),
     ];
     const ratios = {};
-    for (const language of ['en', 'ru']) {
+    const drawn = (language) => {
+      const letters = [...corpusOf(language)].filter((char) => /\p{L}/u.test(char));
+      const present = letters.filter((char) => covered.has(char.codePointAt(0)));
+      return present.length >= letters.length * 0.9;
+    };
+    for (const language of ['en', 'ru', 'el', 'ar', 'th', 'vi']) {
+      if (language !== 'en' && language !== 'ru' && !drawn(language)) continue;
       const ratio = await shapedRatio(bytes, font, language, { variation });
       ratios[language] = Math.round(ratio * 1e6) / 1e6;
     }

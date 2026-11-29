@@ -10,9 +10,9 @@
 @font-face {
   font-family: "Source Sans Pro Fallback Roboto";
   src: local("Roboto Regular"), local("Roboto-Regular");
-  size-adjust: 92.3571%;
-  ascent-override: 106.543%;
-  descent-override: 29.5592%;
+  size-adjust: 92.1027%;
+  ascent-override: 106.8373%;
+  descent-override: 29.6408%;
   line-gap-override: 0%;
   unicode-range: U+370-3FF, U+1F00-1FFF;
 }
@@ -39,10 +39,10 @@
 @font-face {
   font-family: "Source Sans Pro Fallback Arial";
   src: local("Arial"), local("ArialMT");
-  size-adjust: 97.5658%;
-  ascent-override: 100.2945%;
-  descent-override: 28.0931%;
-  line-gap-override: 1.6873%;
+  size-adjust: 97.4601%;
+  ascent-override: 100.4032%;
+  descent-override: 28.1236%;
+  line-gap-override: 1.6892%;
   unicode-range: U+370-3FF, U+1F00-1FFF;
 }
 
@@ -68,10 +68,10 @@
 @font-face {
   font-family: "Source Sans Pro Fallback Liberation Sans";
   src: local("Liberation Sans"), local("LiberationSans");
-  size-adjust: 97.5658%;
-  ascent-override: 100.2945%;
-  descent-override: 28.0931%;
-  line-gap-override: 1.6873%;
+  size-adjust: 97.4601%;
+  ascent-override: 100.4032%;
+  descent-override: 28.1236%;
+  line-gap-override: 1.6892%;
   unicode-range: U+370-3FF, U+1F00-1FFF;
 }
 

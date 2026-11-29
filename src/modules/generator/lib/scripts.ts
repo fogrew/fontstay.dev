@@ -7,11 +7,12 @@ import {
   formatUnicodeRange,
   type GlyphWeight,
   languageWeights,
+  type WeightsLanguage,
 } from '@/modules/fallback-fit';
 import type { FontMetrics } from '@/modules/font-metrics';
 import type { Language } from './per-os';
 
-export const SCRIPT_IDS = ['latin', 'cyrillic', 'greek'] as const;
+export const SCRIPT_IDS = ['latin', 'cyrillic', 'greek', 'arabic', 'thai'] as const;
 export type ScriptId = (typeof SCRIPT_IDS)[number];
 
 type Span = readonly [number, number];
@@ -33,6 +34,11 @@ const SPANS: Record<ScriptId, readonly Span[]> = {
     [0x370, 0x3ff],
     [0x1f00, 0x1fff],
   ],
+  arabic: [
+    [0x600, 0x6ff],
+    [0x750, 0x77f],
+  ],
+  thai: [[0xe00, 0xe7f]],
 };
 
 const rangeOf = (spans: readonly Span[]) =>
@@ -40,41 +46,6 @@ const rangeOf = (spans: readonly Span[]) =>
 
 const MIN_LETTERS = 20;
 const SCRIPT_TOLERANCE = 0.01;
-
-const GREEK_FREQUENCIES: Record<string, number> = {
-  α: 11,
-  ο: 9.5,
-  ε: 8.5,
-  τ: 8,
-  ι: 7.5,
-  ν: 7,
-  σ: 6,
-  ς: 2.5,
-  ρ: 5,
-  η: 4.5,
-  κ: 4.5,
-  π: 4,
-  μ: 3.5,
-  υ: 3.5,
-  λ: 3,
-  δ: 2.5,
-  ω: 2,
-  γ: 1.5,
-  χ: 1.2,
-  θ: 1,
-  φ: 0.9,
-  β: 0.6,
-  ξ: 0.5,
-  ζ: 0.4,
-  ψ: 0.3,
-  ά: 0.8,
-  έ: 0.8,
-  ή: 0.5,
-  ί: 0.6,
-  ό: 0.9,
-  ύ: 0.4,
-  ώ: 0.4,
-};
 
 const inScript = (codePoint: number, script: ScriptId) =>
   SPANS[script].some(([from, to]) => codePoint >= from && codePoint <= to);
@@ -84,7 +55,7 @@ const detected = new WeakMap<object, ScriptId[]>();
 export function detectScripts(codePoints: ArrayLike<number>): ScriptId[] {
   const cached = detected.get(codePoints);
   if (cached) return cached;
-  const counts: Record<ScriptId, number> = { latin: 0, cyrillic: 0, greek: 0 };
+  const counts = Object.fromEntries(SCRIPT_IDS.map((id) => [id, 0])) as Record<ScriptId, number>;
   for (let index = 0; index < codePoints.length; index++) {
     const codePoint = codePoints[index] as number;
     for (const script of SCRIPT_IDS) {
@@ -98,17 +69,27 @@ export function detectScripts(codePoints: ArrayLike<number>): ScriptId[] {
   return result;
 }
 
-export const primaryScript = (language: Language): ScriptId =>
-  language === 'ru' ? 'cyrillic' : 'latin';
+const PRIMARY: Record<Language, ScriptId> = {
+  en: 'latin',
+  vi: 'latin',
+  ru: 'cyrillic',
+  el: 'greek',
+  ar: 'arabic',
+  th: 'thai',
+};
+
+const WEIGHTS: Record<ScriptId, WeightsLanguage> = {
+  latin: 'en',
+  cyrillic: 'ru',
+  greek: 'el',
+  arabic: 'ar',
+  thai: 'th',
+};
+
+export const primaryScript = (language: Language): ScriptId => PRIMARY[language];
 
 export function scriptWeights(script: ScriptId): GlyphWeight[] {
-  if (script === 'greek') {
-    return Object.entries(GREEK_FREQUENCIES).map(([char, weight]) => ({
-      codePoint: char.codePointAt(0) ?? 0,
-      weight,
-    }));
-  }
-  return languageWeights(script === 'cyrillic' ? 'ru' : 'en').filter(
+  return languageWeights(WEIGHTS[script]).filter(
     ({ codePoint }) =>
       /\p{L}/u.test(String.fromCodePoint(codePoint)) && inScript(codePoint, script),
   );

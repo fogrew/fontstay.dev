@@ -53,16 +53,23 @@ export async function optimizeFaces(
   state: OptimizerState,
 ): Promise<{ found: Map<string, Overrides>; webRatioFailed: boolean }> {
   const { metrics, bytes, language, ranking, faces } = input;
-  const measured = bytes ? await measureWebRatio(bytes, metrics, language) : undefined;
-  const webK = measured?.ratio ?? 1;
-  const model = { web: webPredictFont(metrics, ranking, undefined, webK), language };
+  const measured = new Map<Language, { ratio: number; failed: boolean }>();
+  const modelOf = async (used: Language) => {
+    let web = measured.get(used);
+    if (!web && bytes) {
+      web = await measureWebRatio(bytes, metrics, used);
+      measured.set(used, web);
+    }
+    return { web: webPredictFont(metrics, ranking, undefined, web?.ratio ?? 1), language: used };
+  };
+  await modelOf(language);
   const found = new Map<string, Overrides>();
   for (const [index, candidate] of faces.entries()) {
     const free = state.free && index === 0;
     const result = await optimizeFace({
       candidate,
-      widthK: fallbackRatio(candidate, language) ?? 1,
-      model,
+      widthK: fallbackRatio(candidate, candidate.language) ?? 1,
+      model: await modelOf(candidate.language),
       spacing: state.spacing,
       free,
     });
@@ -71,5 +78,5 @@ export async function optimizeFaces(
     if (free) state.spacing = result.spacing;
   }
   state.free = false;
-  return { found, webRatioFailed: measured?.failed ?? false };
+  return { found, webRatioFailed: measured.get(language)?.failed ?? false };
 }

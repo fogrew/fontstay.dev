@@ -39,7 +39,8 @@ Options:
                            config, or baseline widely available if none)
   -f, --format <format>    ${EXPORT_FORMATS.join(', ')} (default: css)
   -k, --kind <kind>        Fallback kind: ${CATEGORIES.join(', ')} (default: detected from the font)
-      --locale <en|ru>     Frequency profile for the fit (default: en)
+      --locale <en|ru|el|ar|th|vi>
+                           Frequency profile for the fit (default: en)
       --unicode-range      Add unicode-range from the glyphs the font covers
       --no-scripts         Do not emit separate faces for other scripts
       --stack-scripts <list>  Comma-separated scripts (${STACK_SCRIPTS.join(', ')}) that get a
@@ -57,6 +58,7 @@ export interface Io {
 }
 
 const LOW_COVERAGE = 0.9;
+const LOCALES = ['en', 'ru', 'el', 'ar', 'th', 'vi'] as const;
 
 class UsageError extends Error {}
 
@@ -164,7 +166,7 @@ export async function run(argv: readonly string[], io: Io): Promise<number> {
     const kind: Category | undefined = values.kind
       ? choice(values.kind, CATEGORIES, '--kind')
       : undefined;
-    const locale = values.locale ? choice(values.locale, ['en', 'ru'] as const, '--locale') : 'en';
+    const locale = values.locale ? choice(values.locale, LOCALES, '--locale') : 'en';
     const audience = values.audience ?? (await projectAudience());
 
     const result = await fitFiles(files, {
