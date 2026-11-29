@@ -111,7 +111,6 @@ test('the web and fallback faces of two subset files do not override each other'
       })
       .toBe(true);
   }
-  await page.screenshot({ path: process.env.SHOT ?? 'test-results/pair.png' });
 });
 
 const sizes = async (page: Page, locale: string, file: string) => {

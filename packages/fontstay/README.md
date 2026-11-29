@@ -28,7 +28,7 @@ fontstay fit regular.woff2 bold.woff2 --format tailwind
 
 Several font files are merged into one stylesheet, as in the app. Warnings (low glyph overlap, systems without fallback fonts) go to stderr. Exit codes: `0` success, `1` failure (unreadable or invalid font, invalid audience), `2` usage error.
 
-Files of one family, weight and style that cover different characters (for example Latin and Cyrillic subsets) always get a `unicode-range` on their faces, with or without `--unicode-range`, so that one does not replace the other.
+Files of one family, weight and style that cover different characters (for example Latin and Cyrillic subsets) always get a `unicode-range` on their faces, with or without `--unicode-range`, so that one does not replace the other (a range longer than 100,000 characters is left out).
 
 By default, `fontstay fit` finds the project's Browserslist config from the current working directory, including `.browserslistrc` and the `browserslist` field in `package.json`. If there is no project config, it uses `baseline widely available`. Pass `--audience` to use a specific query instead of the project config; `--systems` can further restrict the systems fitted.
 
