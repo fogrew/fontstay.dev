@@ -157,9 +157,12 @@ const RANK: Record<string, number> = {
   otf: 3,
 };
 
-// strings are matched first so a comment opener inside one is kept
+// strings and unquoted url() are matched first so a comment opener inside one is kept
 const stripComments = (css: string) =>
-  css.replace(/(\\.|"(?:\\.|[^"\\\n]+)*"?|'(?:\\.|[^'\\\n]+)*'?)|\/\*.*?(?:\*\/|$)/gs, '$1');
+  css.replace(
+    /(\\.|"(?:\\.|[^"\\\n]+)*"?|'(?:\\.|[^'\\\n]+)*'?|(?<![-_\\\p{L}\p{N}])url\(\s*(?!["'\s])(?:\\.|[^\\)]+)*\)?)|\/\*.*?(?:\*\/|$)/gisu,
+    '$1',
+  );
 
 function declarations(block: string): Map<string, string> {
   const result = new Map<string, string>();
@@ -260,23 +263,28 @@ export function includesScript(
 export function scanCss(source: string, base: string, scriptPoint?: number | number[]): ScannedCss {
   const sliced = Array.isArray(scriptPoint);
   const points = scriptPoint === undefined ? [] : [scriptPoint].flat();
-  const css = stripComments(source.slice(0, MAX_CSS));
+  const cut = source.length > MAX_CSS;
+  const css = stripComments(source.slice(0, MAX_CSS).replace(/\r\n?|\f/g, '\n'));
   const lower = asciiLower(css);
   const faces: ScannedCss['faces'] = [];
   const rules: ScannedRule[] = [];
   const imports: string[] = [];
+  let skipped = false;
 
   let position = 0;
-  for (let count = 0; count < MAX_STARTS && imports.length < MAX_SHEETS; count++) {
+  for (let count = 0; count < MAX_STARTS && !skipped; count++) {
     const start = lower.indexOf('@import', position);
     if (start < 0) break;
     position = start + 7;
-    const match = /\s*(?:url\(\s*["']?([^"')]+)["']?\s*\)|["']([^"']+)["'])/y;
-    match.lastIndex = 0;
+    // no two adjacent quantifiers may accept the same character
+    const match =
+      /\s*(?:url\(\s*(?:"([^"]*)"\s*\)|'([^']*)'\s*\)|([^\s"')][^"')]*)\))|"([^"]*)"|'([^']*)')/iy;
     const found = match.exec(css.slice(position, position + MAX_TAG));
-    const href = found?.[1] ?? found?.[2];
+    const href = found?.slice(1).find((group) => group !== undefined);
     const resolved = href ? resolveHttps(href, base) : '';
-    if (resolved) imports.push(resolved);
+    if (!resolved || imports.includes(resolved)) continue;
+    if (imports.length < MAX_SHEETS) imports.push(resolved);
+    else skipped = true;
   }
 
   position = 0;
@@ -289,10 +297,10 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       position = start + 10;
       continue;
     }
-    const end = css.indexOf('}', cursor + 1);
+    let end = css.indexOf('}', cursor + 1);
     if (end < 0) {
-      position = css.length;
-      break;
+      if (cut) break;
+      end = css.length;
     }
     position = end + 1;
     const values = declarations(css.slice(cursor + 1, end));
@@ -315,7 +323,7 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       ...(score > 0 ? { script: score } : {}),
     });
   }
-  const truncated = source.length > MAX_CSS || lower.indexOf('@font-face', position) >= 0;
+  const truncated = cut || skipped || lower.indexOf('@font-face', position) >= 0;
   return { faces, rules, imports, truncated };
 }
 

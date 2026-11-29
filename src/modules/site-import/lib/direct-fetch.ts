@@ -160,7 +160,11 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
   };
   const enqueue = (urls: string[]) => {
     for (const url of urls) {
-      if (seen.size >= MAX_SHEETS || seen.has(url)) continue;
+      if (seen.has(url)) continue;
+      if (seen.size >= MAX_SHEETS) {
+        truncated = true;
+        continue;
+      }
       seen.add(url);
       queue.push(url);
     }
