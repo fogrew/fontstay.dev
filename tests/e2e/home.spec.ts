@@ -99,6 +99,7 @@ test('language switcher exposes all 26 locales at narrow widths', async ({ page 
   await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeVisible();
   await nav.getByRole('link', { name: 'ລາວ' }).focus();
   await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeFocused();
+  await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeInViewport();
   await page.keyboard.press('Escape');
   await expect(nav.locator('summary')).toBeFocused();
 });
