@@ -12,7 +12,11 @@ function matchLocale(tag: string): Locale | undefined {
 
 export function pickLocale(languages: readonly string[]): Locale {
   for (const language of languages) {
-    const match = matchLocale(language) ?? matchLocale(language.split('-')[0] ?? '');
+    const traditionalChinese = /^zh-(?:hant|tw|hk|mo)(?:-|$)/i.test(language);
+    const match =
+      matchLocale(language) ??
+      (traditionalChinese ? matchLocale('zh-Hant') : undefined) ??
+      matchLocale(language.split('-')[0] ?? '');
     if (match) {
       return match;
     }

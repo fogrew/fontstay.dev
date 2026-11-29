@@ -90,6 +90,19 @@ test('language switcher keeps the page and the URL hash', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Язык' })).toBeVisible();
 });
 
+test('language switcher exposes all 26 locales at narrow widths', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/he/');
+  const nav = page.locator('nav.ff-locale');
+  await nav.locator('summary').click();
+  await expect(nav.getByRole('link')).toHaveCount(26);
+  await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeVisible();
+  await nav.getByRole('link', { name: 'ລາວ' }).focus();
+  await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(nav.locator('summary')).toBeFocused();
+});
+
 test('scrollbars are thin and the page reserves their gutter', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/en/');

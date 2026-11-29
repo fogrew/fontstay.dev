@@ -34,6 +34,9 @@ test('the app works offline after the first visit, including the font parser', a
 
   await page.goto('/ru/fonts/arial/');
   await expect(page.getByRole('heading', { level: 1, name: 'Arial' })).toBeVisible();
+  await page.goto('/he/');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByRole('heading', { level: 1, name: 'fontstay.dev' })).toBeVisible();
   await page.goto('/en/guide/');
   await expect(page.getByRole('heading', { level: 1, name: 'Guide' })).toBeVisible();
   await page.goto('/en/some-unknown-page/');

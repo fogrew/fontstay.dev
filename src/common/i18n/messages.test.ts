@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { messagesFor } from './messages';
+import { locales } from './paraglide/runtime.js';
 
 describe('messagesFor', () => {
   it('fills the placeholders of the locale catalog', () => {
@@ -16,7 +17,7 @@ describe('messagesFor', () => {
   });
 
   it('keeps both service tokens in every locale of the input hint', () => {
-    for (const locale of ['en', 'ru', 'es', 'pt', 'ar', 'vi', 'th', 'el', 'zh', 'ja'] as const) {
+    for (const locale of locales) {
       const hint = messagesFor(locale).input_hint_link({
         google: '{google}',
         fontsource: '{fontsource}',
@@ -27,7 +28,7 @@ describe('messagesFor', () => {
   });
 
   it('keeps the placeholders of the family picker row labels in every locale', () => {
-    for (const locale of ['en', 'ru', 'es', 'pt', 'ar', 'vi', 'th', 'el', 'zh'] as const) {
+    for (const locale of locales) {
       const t = messagesFor(locale);
       expect(t.source_license({ license: 'L' })).toContain('L');
       const open = t.source_open({ name: 'N', service: 'S' });
