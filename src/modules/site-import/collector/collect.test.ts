@@ -468,7 +468,8 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
     }));
     const started = performance.now();
     const result = await fontstayCollect(win, doc);
-    return { result, elapsed: performance.now() - started };
+    const fetched = win.fetch.mock.calls.map(([url]) => url);
+    return { result, fetched, elapsed: performance.now() - started };
   };
 
   it.each([
@@ -477,6 +478,7 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
     ['unclosed comments', '/*'.repeat(200_000)],
     ['unclosed blocks', '@font-face{'.repeat(40_000)],
     ['unclosed imports', '@import url('.repeat(40_000)],
+    ['unclosed strings', `"${'\\"'.repeat(200_000)}`],
     ['unclosed urls', `@font-face{font-family:a;src:${'url('.repeat(100_000)}}`],
     ['spaces in a url', `@font-face{font-family:a;src:url(${' '.repeat(400_000)}}`],
   ])('reads %s without backtracking', async (_name, css) => {
@@ -491,6 +493,24 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
       expect.objectContaining({ family: 'A', url: 'https://cdn.test/b.woff2' }),
     ]);
   });
+
+  it.each(['"image/*"', "'*/*'", '"a\\"/*"'])(
+    'keeps the rules after the string %s',
+    async (text) => {
+      const { result } = await run(
+        `a[accept=${text}]{}/* @font-face{font-family:No} */@font-face{font-family:A;src:url(a.woff2)}`,
+      );
+      expect(result.faces.map((face: { family: string }) => face.family)).toEqual(['A']);
+    },
+  );
+
+  it.each(['@import "b(2).css";', "@import url('b(2).css');", '@import url( "b(2).css" );'])(
+    'follows %s',
+    async (css) => {
+      const { fetched } = await run(css);
+      expect(fetched).toContain('https://cdn.test/b(2).css');
+    },
+  );
 
   it('reads a sheet over 500,000 characters to its end', async () => {
     const filler = `@font-face{font-family:A;unicode-range:U+4E00;src:url(a.woff2)}\n`.repeat(

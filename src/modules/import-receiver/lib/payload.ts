@@ -9,7 +9,7 @@ export const MAX_RANGE = 1500;
 export const MAX_BLOCKS = 60;
 export const MAX_BLOCK_TEXT = 400;
 export const MAX_URL = 2000;
-export const MAX_METADATA_BYTES = 200_000;
+export const MAX_METADATA_BYTES = 500_000;
 
 export const ROLES = ['body', 'h1', 'h2', 'h3', 'button'] as const;
 export type Role = (typeof ROLES)[number];

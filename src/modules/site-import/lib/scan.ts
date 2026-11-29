@@ -322,9 +322,7 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
       ...(score > 0 ? { script: score } : {}),
     });
   }
-  const truncated =
-    source.length > MAX_CSS ||
-    (faces.length >= MAX_FACE_RULES && lower.indexOf('@font-face', position) >= 0);
+  const truncated = source.length > MAX_CSS || lower.indexOf('@font-face', position) >= 0;
   return { faces, rules, imports, truncated };
 }
 

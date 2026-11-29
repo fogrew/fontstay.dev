@@ -19,9 +19,8 @@ async function fontstayCollect(win, doc, options = {}) {
   const MAX_BLOCK_TEXT = 400;
   const BLOCKS = 'h1,h2,h3,p,li,blockquote,button';
   const CHROME = 'body > header,nav,footer,aside,[aria-hidden="true"]';
-  const MAX_CSS = 3e6;
   const readBounded = async (response, limit, budget) => {
-    if (!response.ok) throw new Error('skipped');
+    if (!response.ok) throw new Error();
     if (Number(response.headers.get('content-length')) > limit) throw new RangeError();
     if (!response.body) {
       const buffer = await response.arrayBuffer();
@@ -90,8 +89,11 @@ async function fontstayCollect(win, doc, options = {}) {
     const spans = range.split(',').flatMap((part) => {
       const match = /^u\+([0-9a-f?]+)(?:-([0-9a-f]+))?$/i.exec(part.trim());
       if (!match) return [];
-      const ends = [match[1].replace(/\?/g, '0'), (match[2] || match[1]).replace(/\?/g, 'f')];
-      return [ends.map((hex) => Number.parseInt(hex, 16))];
+      return [
+        [match[1].replace(/\?/g, '0'), (match[2] || match[1]).replace(/\?/g, 'f')].map((hex) =>
+          Number.parseInt(hex, 16),
+        ),
+      ];
     });
     return list.filter((code) => spans.some(([low, high]) => code >= low && code <= high)).length;
   };
@@ -103,7 +105,7 @@ async function fontstayCollect(win, doc, options = {}) {
   const queued = new Set();
   const defer = (href, base) => {
     const url = secure(href, base);
-    if (!url || queued.has(url) || queued.size >= MAX_SHEETS) return;
+    if (!url || url.length > 2e3 || queued.has(url) || queued.size >= MAX_SHEETS) return;
     queued.add(url);
     pending.push(url);
   };
@@ -175,10 +177,15 @@ async function fontstayCollect(win, doc, options = {}) {
     }
   };
   const textRules = (text) => {
-    const css = text.replace(/\/\*[\s\S]*?(\*\/|$)/g, '');
+    const css = text.replace(
+      /(\\.|"(\\.|[^"\\\n]+)*"?|'(\\.|[^'\\\n]+)*'?)|\/\*.*?(\*\/|$)/gs,
+      '$1',
+    );
     const imports = [];
-    for (const match of css.matchAll(/@import\s+(?:url\(\s*["']?|["'])([^"'()]+)/gi)) {
-      imports.push(match[1]);
+    for (const match of css.matchAll(
+      /@import\s*(?:url\(\s*|(?=["']))("[^"\n]*|'[^'\n]*|[^"'()\s]+)/gi,
+    )) {
+      imports.push(unquote(match[1]));
     }
     const rules = [];
     for (const block of css.matchAll(/@font-face\s*\{([^{}]*)\}/gi)) {
@@ -203,7 +210,7 @@ async function fontstayCollect(win, doc, options = {}) {
       defer(sheet.href, doc.baseURI);
     }
   }
-  let truncated = false;
+  let cut;
   for (let depth = 0; depth < 2 && pending.length > 0; depth++) {
     const batch = pending.splice(0);
     const texts = await Promise.allSettled(
@@ -212,11 +219,11 @@ async function fontstayCollect(win, doc, options = {}) {
           credentials: 'omit',
           signal: AbortSignal.timeout(8000),
         });
-        return new TextDecoder().decode(await readBounded(response, MAX_CSS));
+        return new TextDecoder().decode(await readBounded(response, 3e6));
       }),
     );
     texts.forEach((result, position) => {
-      truncated ||= result.reason instanceof RangeError;
+      cut ||= result.reason instanceof RangeError;
       if (result.status !== 'fulfilled') return;
       const { rules, imports } = textRules(result.value);
       walk(rules, batch[position]);
@@ -341,7 +348,7 @@ async function fontstayCollect(win, doc, options = {}) {
     blocks,
     viewport: win.innerWidth,
     files,
-    truncated,
+    truncated: cut,
   };
 }
 
