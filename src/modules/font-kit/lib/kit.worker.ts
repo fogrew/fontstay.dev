@@ -21,7 +21,9 @@ const run = createKitEngine({
 const failure = (code: KitErrorCode, reason: LicenseBlockReason | null = null) =>
   scope.postMessage({ ok: false, error: { code, reason } });
 
-scope.onmessage = async ({ data }) => {
+scope.onmessage = async (event) => {
+  if (event.origin !== '') return;
+  const { data } = event;
   if (!isRequest(data)) {
     failure('invalid-request');
     return;
