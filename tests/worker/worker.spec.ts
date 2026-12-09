@@ -130,6 +130,7 @@ test.describe('font kit worker', () => {
     page.on('request', (request) => {
       if (request.url().endsWith('.wasm')) wasm.push(request.url());
     });
+    expect(wasm).toEqual([]);
     const converted = await run(page, 'FiraSans-Regular.ttf', {
       operation: 'convert',
       format: 'woff2',
@@ -169,6 +170,8 @@ test.describe('font kit worker', () => {
         const outcome = await kit.run({ fileName: 'a', ...request } as never);
         return outcome.ok ? 'ok' : outcome.error.code;
       };
+      const bomb = new Uint8Array(woff);
+      new DataView(bomb.buffer).setUint32(44 + 12, 0x7fffffff);
       const base = { operation: 'convert', format: 'woff2' } as const;
       return [
         await code({ bytes: font, operation: 'subset', format: 'woff2', ranges: [[0x20, 0x7e]] }),
@@ -182,6 +185,7 @@ test.describe('font kit worker', () => {
           ranges: [[5, 1]],
           newFamily: 'Zeta',
         }),
+        await code({ bytes: bomb, ...base }),
         await code({ bytes: font, ...base }),
       ];
     });
@@ -191,6 +195,7 @@ test.describe('font kit worker', () => {
       'too-large',
       'invalid-font',
       'invalid-ranges',
+      'too-large',
       'ok',
     ]);
   });

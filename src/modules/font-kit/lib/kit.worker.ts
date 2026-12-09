@@ -3,6 +3,7 @@ import type { LicenseBlockReason } from '@/modules/font-license';
 import { createKitEngine } from './engine';
 import { KitError, type KitErrorCode } from './model';
 import type { KitWorkerRequest, KitWorkerResponse } from './protocol';
+import { isRequest } from './request';
 
 const scope = self as unknown as {
   onmessage: ((event: MessageEvent<KitWorkerRequest>) => void) | null;
@@ -16,21 +17,6 @@ const run = createKitEngine({
     return response.arrayBuffer();
   },
 });
-
-function isRequest(data: unknown): data is KitWorkerRequest {
-  if (typeof data !== 'object' || data === null) return false;
-  const request = data as Record<string, unknown>;
-  return (
-    request.bytes instanceof Uint8Array &&
-    typeof request.fileName === 'string' &&
-    request.fileName.length < 1024 &&
-    (request.operation === 'convert' || request.operation === 'subset') &&
-    (request.format === 'woff' || request.format === 'woff2') &&
-    (request.newFamily === undefined ||
-      (typeof request.newFamily === 'string' && request.newFamily.length < 1024)) &&
-    (request.ranges === undefined || Array.isArray(request.ranges))
-  );
-}
 
 const failure = (code: KitErrorCode, reason: LicenseBlockReason | null = null) =>
   scope.postMessage({ ok: false, error: { code, reason } });
