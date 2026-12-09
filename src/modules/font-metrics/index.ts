@@ -33,3 +33,4 @@ export {
   MAX_FONT_BYTES,
   type VerticalMetrics,
 } from './lib/model';
+export const loadFontParse = () => import('./lib/parse');

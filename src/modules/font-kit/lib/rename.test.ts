@@ -1,0 +1,180 @@
+import { describe, expect, it } from 'vitest';
+import { loadFontParse } from '@/modules/font-metrics';
+import { gateFace } from './gate';
+import { KitError } from './model';
+import { renameFont } from './rename';
+import { readSfnt, writeSfnt } from './sfnt';
+import { fixture } from './test-util';
+
+const mada = fixture('Mada-VF.ttf');
+const gate = await gateFace('subset', mada);
+const reservedNames = gate.info.reservedFontNames;
+
+async function codeOf(run: () => Promise<unknown>) {
+  try {
+    await run();
+    return null;
+  } catch (error) {
+    if (!(error instanceof KitError)) throw error;
+    return error.code;
+  }
+}
+
+const rename = (newFamily: string, source = mada) =>
+  renameFont(source, { reservedNames, newFamily }, gate.font);
+
+describe('renameFont', () => {
+  it('renames family, full and PostScript names and keeps license metadata', async () => {
+    const output = await rename('Zeta Sans');
+    const font = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(font.names.family).toContain('Zeta Sans');
+    expect(font.names.fullName).toContain('Zeta Sans');
+    expect(font.names.postscript).toContain('ZetaSans');
+    expect(font.names.family).not.toContain('Mada');
+    expect(font.details.names.copyright).toBe(gate.font.details.names.copyright);
+    expect(font.details.names.license).toBe(gate.font.details.names.license);
+    expect(font.details.fsType).toBe(gate.font.details.fsType);
+    expect(Array.from(font.codePoints)).toEqual(Array.from(gate.font.codePoints));
+    expect(font.isVariable).toBe(true);
+  });
+
+  it('writes a valid checksum adjustment', async () => {
+    const output = await rename('Zeta Sans');
+    const view = new DataView(output.buffer, output.byteOffset, output.byteLength);
+    let sum = 0;
+    for (let i = 0; i < output.length; i += 4) sum = (sum + view.getUint32(i)) >>> 0;
+    expect(sum).toBe(0xb1b0afba);
+  });
+
+  it('does not mutate the source bytes', async () => {
+    const copy = new Uint8Array(mada);
+    await rename('Zeta Sans');
+    expect(copy).toEqual(mada);
+  });
+
+  it.each([
+    ['', 'empty'],
+    ['   ', 'blank'],
+    ['Source Pro', 'a reserved name'],
+    ['SOURCE', 'a reserved name in other case'],
+    ['Mada', 'the original family'],
+    ['Zeta\u0000', 'a control character'],
+    ['x'.repeat(65), 'too long'],
+    ['ЖЖ', 'no PostScript-safe characters'],
+  ])('rejects the new family %j (%s)', async (family) => {
+    expect(await codeOf(() => rename(family))).toBe('rename-invalid');
+  });
+
+  it('accepts a source whose coverage is smaller than the original font', async () => {
+    const wider = {
+      ...gate.font,
+      codePoints: Uint32Array.from([...gate.font.codePoints, 0x10ffff]),
+    };
+    const output = await renameFont(mada, { reservedNames, newFamily: 'Zeta Sans' }, wider);
+    expect(output.length).toBeGreaterThan(0);
+  });
+
+  it('refuses tables that overlap beyond the input size', async () => {
+    const bytes = new Uint8Array(mada);
+    const view = new DataView(bytes.buffer);
+    for (let i = 0; i < view.getUint16(4); i++) view.setUint32(12 + i * 16 + 12, bytes.length);
+    expect(await codeOf(() => rename('Zeta', bytes))).toBe('rename-unsupported');
+  });
+
+  it('treats a zero-width character inside a reserved name as that name', async () => {
+    expect(await codeOf(() => rename('Sou\u200brce Pro'))).toBe('rename-invalid');
+  });
+
+  it('refuses a name table whose language tags exceed the storage cap', async () => {
+    const tags = 4096;
+    const table = new Uint8Array(6 + 2 + tags * 4 + 0xffff);
+    const view = new DataView(table.buffer);
+    view.setUint16(0, 1);
+    view.setUint16(4, 8 + tags * 4);
+    view.setUint16(6, tags);
+    for (let i = 0; i < tags; i++) view.setUint16(8 + i * 4, 0xffff);
+    const sfnt = readSfnt(mada);
+    const hostile = writeSfnt({
+      ...sfnt,
+      tables: sfnt.tables.map((t) => (t.tag === 'name' ? { tag: 'name', data: table } : t)),
+    });
+    expect(await codeOf(() => rename('Zeta', hostile))).toBe('rename-unsupported');
+  });
+
+  it('treats a combining grapheme joiner inside a reserved name as that name', async () => {
+    expect(await codeOf(() => rename('Sou\u034frce Pro'))).toBe('rename-invalid');
+  });
+
+  it.each(['Sou\u{e0100}rce Pro', 'S\u0327ource', 'Sou\u115frce', 'S\u00f3urce'])(
+    'treats %j as a reserved name',
+    async (family) => {
+      expect(await codeOf(() => rename(family))).toBe('rename-invalid');
+    },
+  );
+
+  it('fails verification when a language tag carries a reserved name', async () => {
+    const tag = new Uint8Array([0, 0x53, 0, 0x6f, 0, 0x75, 0, 0x72, 0, 0x63, 0, 0x65]);
+    const sfnt = readSfnt(mada);
+    const names = sfnt.tables.find((t) => t.tag === 'name');
+    expect(names).toBeDefined();
+    const original = names?.data ?? new Uint8Array();
+    const base = new DataView(original.buffer, original.byteOffset, original.byteLength);
+    expect(base.getUint16(0)).toBe(0);
+    const count = base.getUint16(2);
+    const storage = base.getUint16(4);
+    const header = 6 + count * 12 + 2 + 4;
+    const out = new Uint8Array(header + (original.length - storage) + tag.length);
+    const outView = new DataView(out.buffer);
+    out.set(original.subarray(6, 6 + count * 12), 6);
+    out.set(original.subarray(storage), header);
+    outView.setUint16(0, 1);
+    outView.setUint16(2, count);
+    outView.setUint16(4, header);
+    outView.setUint16(6 + count * 12, 1);
+    outView.setUint16(6 + count * 12 + 2, tag.length);
+    outView.setUint16(6 + count * 12 + 4, original.length - storage);
+    out.set(tag, header + original.length - storage);
+    const hostile = writeSfnt({
+      ...sfnt,
+      tables: sfnt.tables.map((t) => (t.tag === 'name' ? { tag: 'name', data: out } : t)),
+    });
+    expect(await codeOf(() => rename('Zeta', hostile))).toBe('rename-unverified');
+  });
+
+  it('refuses a font without a reserved name', async () => {
+    expect(
+      await codeOf(() => renameFont(mada, { reservedNames: [], newFamily: 'Zeta' }, gate.font)),
+    ).toBe('rename-invalid');
+  });
+
+  it('refuses CFF fonts instead of emitting an unverified rename', async () => {
+    const otf = fixture('SourceSansPro-Regular.otf');
+    const source = await gateFace('subset', otf);
+    expect(
+      await codeOf(() =>
+        renameFont(
+          otf,
+          { reservedNames: source.info.reservedFontNames, newFamily: 'Zeta' },
+          source.font,
+        ),
+      ),
+    ).toBe('rename-unsupported');
+  });
+
+  it('refuses non-sfnt and truncated input', async () => {
+    expect(await codeOf(() => rename('Zeta', new Uint8Array(8)))).toBe('rename-unsupported');
+    expect(await codeOf(() => rename('Zeta', mada.slice(0, 200)))).toBe('rename-unsupported');
+  });
+
+  it('fails verification when a reserved name survives outside the protected fields', async () => {
+    expect(
+      await codeOf(() =>
+        renameFont(
+          mada,
+          { reservedNames: ['Medium', ...reservedNames], newFamily: 'Zeta' },
+          gate.font,
+        ),
+      ),
+    ).toBe('rename-unverified');
+  });
+});
