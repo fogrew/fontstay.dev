@@ -6,16 +6,16 @@ This is a design for [#176](https://github.com/fogrew/fontstay.dev/issues/176), 
 
 ## Existing building blocks
 
-| Capability | Existing implementation | Limit for the new kit |
-|---|---|---|
-| License recognition and notices | `font-license` root API: `analyzeLicense`, `LicenseInfo` | Computes rules; does not run transformations or enforce them in a kit worker |
-| Embedding restrictions | `conversionBlockReason`, `subsettingBlockReason`, `conversionBlocked`, `subsettingBlocked` | Restricted/bitmap-only block both; no-subsetting blocks subsetting only; preview/print and editable are displayed without blocking |
-| License text and provenance | `licenseFile` holds standard OFL/Apache/MIT/Ubuntu/CC0 text and bounded name-table metadata | Must be included per output face; unknown/missing licenses have no standard text |
-| Reserved Font Names | `renameRequired`, `hasReservedFontName`, `reservedFontNames` | Detection exists; no modified-font internal-name rewrite or verification exists |
-| Self-host archive | `export` root `loadSelfHostArchive`, existing original-font archive | Packages original bytes/CSS/license text; this is not a conversion/subsetting license gate. Its README does not supply the new kit's unknown-license responsibility statement |
-| ZIP writer | `export` root `createZip`, safe paths/collision checks, 1000 entries/256 MiB limits | Reuse with a tighter font-kit budget; account for all buffers and optional base64 before allocation |
-| Parsing worker lifecycle | `font-metrics` root `createFontParser`; `common/lib` worker task helper | Parser transfers/detaches its input and handles one operation per worker; a kit needs its own retained/copy-safe source bytes and bounded task protocol |
-| WebAssembly allowance | Generator route already allows same-origin HarfBuzz compilation, documented in `docs/security.md` | No new allowance is needed merely to propose a kit. Any encoder/subsetter must be audited; other routes retain their existing policy |
+| Capability                      | Existing implementation                                                                           | Limit for the new kit                                                                                                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| License recognition and notices | `font-license` root API: `analyzeLicense`, `LicenseInfo`                                          | Computes rules; does not run transformations or enforce them in a kit worker                                                                                                  |
+| Embedding restrictions          | `conversionBlockReason`, `subsettingBlockReason`, `conversionBlocked`, `subsettingBlocked`        | Restricted/bitmap-only block both; no-subsetting blocks subsetting only; preview/print and editable are displayed without blocking                                            |
+| License text and provenance     | `licenseFile` holds standard OFL/Apache/MIT/Ubuntu/CC0 text and bounded name-table metadata       | Must be included per output face; unknown/missing licenses have no standard text                                                                                              |
+| Reserved Font Names             | `renameRequired`, `hasReservedFontName`, `reservedFontNames`                                      | Detection exists; no modified-font internal-name rewrite or verification exists                                                                                               |
+| Self-host archive               | `export` root `loadSelfHostArchive`, existing original-font archive                               | Packages original bytes/CSS/license text; this is not a conversion/subsetting license gate. Its README does not supply the new kit's unknown-license responsibility statement |
+| ZIP writer                      | `export` root `createZip`, safe paths/collision checks, 1000 entries/256 MiB limits               | Reuse with a tighter font-kit budget; account for all buffers and optional base64 before allocation                                                                           |
+| Parsing worker lifecycle        | `font-metrics` root `createFontParser`; `common/lib` worker task helper                           | Parser transfers/detaches its input and handles one operation per worker; a kit needs its own retained/copy-safe source bytes and bounded task protocol                       |
+| WebAssembly allowance           | Generator route already allows same-origin HarfBuzz compilation, documented in `docs/security.md` | No new allowance is needed merely to propose a kit. Any encoder/subsetter must be audited; other routes retain their existing policy                                          |
 
 Read implementation details through entity root APIs. The table names implementation files for reviewers only; it does not authorize deep imports.
 
@@ -41,16 +41,16 @@ The intended boundary is `pages/generator` composing the new module with existin
 
 ## Acceptance and evidence gate
 
-| #176 requirement | Evidence required before closure | Current state |
-|---|---|---|
-| Loaded TTF download as WOFF and WOFF2 | Browser-worker conversion and independent parse/browser-load round trip; metrics/coverage and checksums compared | Not implemented |
-| Subset download from scripts/ranges | Verify requested coverage, shaping closure, unsupported input rejection and unchanged source; RFN-renamed result reparses with correct family | Not implemented |
-| Before/after sizes | UI reports actual source/output byte lengths; cancel/failure does not leave stale size/download state | Not implemented |
-| WASM absent from initial JS | Build chunk inspection, cold-browser network assertion before action, performance budget after build | No new kit WASM introduced by this design |
-| ZIP, CSS, font-display, unicode-range, optional base64 | Download assertions for files, safe paths, correct final names/ranges, archive/base64 limits and license metadata | Original self-host archive exists; new kit absent |
-| License handling first or together | Every residual #188 item above tested at worker, manifest and UI layers | Analysis API present; enforcement/packaging/rename absent |
-| Strict CSP and attribution | Existing route policy enforced, zero violations, same-origin lazy WASM; any policy delta justified and security-reviewed; all new libraries credited | No CSP/dependency changes in this document |
-| Conversion round-trip e2e | Real Chromium worker test plus app download round trip, including hostile/oversized/cancel inputs | Not implemented |
+| #176 requirement                                       | Evidence required before closure                                                                                                                     | Current state                                             |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Loaded TTF download as WOFF and WOFF2                  | Browser-worker conversion and independent parse/browser-load round trip; metrics/coverage and checksums compared                                     | Not implemented                                           |
+| Subset download from scripts/ranges                    | Verify requested coverage, shaping closure, unsupported input rejection and unchanged source; RFN-renamed result reparses with correct family        | Not implemented                                           |
+| Before/after sizes                                     | UI reports actual source/output byte lengths; cancel/failure does not leave stale size/download state                                                | Not implemented                                           |
+| WASM absent from initial JS                            | Build chunk inspection, cold-browser network assertion before action, performance budget after build                                                 | No new kit WASM introduced by this design                 |
+| ZIP, CSS, font-display, unicode-range, optional base64 | Download assertions for files, safe paths, correct final names/ranges, archive/base64 limits and license metadata                                    | Original self-host archive exists; new kit absent         |
+| License handling first or together                     | Every residual #188 item above tested at worker, manifest and UI layers                                                                              | Analysis API present; enforcement/packaging/rename absent |
+| Strict CSP and attribution                             | Existing route policy enforced, zero violations, same-origin lazy WASM; any policy delta justified and security-reviewed; all new libraries credited | No CSP/dependency changes in this document                |
+| Conversion round-trip e2e                              | Real Chromium worker test plus app download round trip, including hostile/oversized/cancel inputs                                                    | Not implemented                                           |
 
 Required commands for the implementation: `pnpm verify`, `pnpm test:e2e` (browser, real-worker and UI suites), and `pnpm cli:build` if public parser/license/export APIs change. Use existing OFL fixtures with their included license files and synthetic license metadata fixtures; do not add proprietary fonts. If a browser-specific format is unsupported, record the tested support matrix rather than claiming universal support.
 
