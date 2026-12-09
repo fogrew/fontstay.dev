@@ -3,32 +3,53 @@ import type { KitFaceRequest } from './engine';
 import { KIT_ERROR_CODES, KIT_TIMEOUT_MS, MAX_KIT_FACE_BYTES, MAX_KIT_OUTPUT_BYTES } from './model';
 import type { KitResult, KitWorkerResponse } from './protocol';
 
-const text = (value: unknown): value is string => typeof value === 'string' && value.length < 4096;
+const REASONS = new Set(['restricted', 'bitmap-only', 'no-subsetting']);
+const MAX_CODE_POINTS = 0x110000;
 
-function isResponse(data: unknown): data is KitWorkerResponse {
+const text = (value: unknown): value is string => typeof value === 'string' && value.length < 4096;
+const textOrNull = (value: unknown) => value === null || text(value);
+const count = (value: unknown, max: number) =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max;
+
+function isLicense(value: unknown): boolean {
+  if (typeof value !== 'object' || value === null) return false;
+  const license = value as Record<string, unknown>;
+  return (
+    textOrNull(license.copyright) &&
+    textOrNull(license.trademark) &&
+    textOrNull(license.license) &&
+    textOrNull(license.licenseUrl) &&
+    (license.fsType === null || count(license.fsType, 0xffff))
+  );
+}
+
+function isResponse(data: unknown, format: string): data is KitWorkerResponse {
   if (typeof data !== 'object' || data === null || !('ok' in data)) return false;
   if (data.ok === false) {
-    const { error } = data as { error?: { code?: unknown } };
-    return KIT_ERROR_CODES.some((code) => code === error?.code);
+    const { error } = data as { error?: { code?: unknown; reason?: unknown } };
+    return (
+      KIT_ERROR_CODES.some((code) => code === error?.code) &&
+      (error?.reason === null || REASONS.has(error?.reason as string))
+    );
   }
   if (data.ok !== true) return false;
   const { result } = data as { result?: Record<string, unknown> };
   if (typeof result !== 'object' || result === null) return false;
-  const { bytes, format, meta, sourceBytes, codePoints } = result;
+  const { bytes, meta, sourceBytes, codePoints } = result;
   const face = meta as Record<string, unknown> | undefined;
   return (
     bytes instanceof Uint8Array &&
     bytes.byteLength > 0 &&
     bytes.byteLength <= MAX_KIT_OUTPUT_BYTES &&
-    (format === 'woff' || format === 'woff2') &&
-    typeof sourceBytes === 'number' &&
-    typeof codePoints === 'number' &&
+    result.format === format &&
+    count(sourceBytes, MAX_KIT_FACE_BYTES) &&
+    count(codePoints, MAX_CODE_POINTS) &&
     typeof face === 'object' &&
     face !== null &&
     text(face.fileName) &&
     text(face.family) &&
-    typeof face.license === 'object' &&
-    face.license !== null
+    (face.renamedFrom === undefined || text(face.renamedFrom)) &&
+    isLicense(face.license)
   );
 }
 
@@ -56,7 +77,7 @@ export function createKitRunner(): KitRunner {
             timeoutMs: KIT_TIMEOUT_MS,
             transfer: [bytes.buffer],
             signal: active.signal,
-            isResponse,
+            isResponse: (data): data is KitWorkerResponse => isResponse(data, request.format),
           },
         );
         return response.ok

@@ -94,10 +94,11 @@ test('main-thread watchdog terminates an infinite loop in a real worker', async 
 });
 
 test.describe('font kit worker', () => {
-  const sizes = async (page: import('@playwright/test').Page, file: string, request: object) =>
+  const run = (page: import('@playwright/test').Page, file: string, request: object) =>
     page.evaluate(
       async ([name, extra]) => {
         const bytes = new Uint8Array(await (await fetch(`/fonts/${name}`)).arrayBuffer());
+        const length = bytes.byteLength;
         const kit = await window.createKit();
         const result = await kit.run({ fileName: 'a', bytes, ...(extra as object) } as never);
         const parsed = result.ok
@@ -106,7 +107,7 @@ test.describe('font kit worker', () => {
         return {
           ok: result.ok,
           code: result.ok ? null : result.error.code,
-          sourceUntouched: bytes.byteLength > 0,
+          callerBufferIntact: bytes.byteLength === length,
           out: result.ok ? result.result.bytes.byteLength : 0,
           family: parsed?.ok ? parsed.font.names.family : null,
           codePoints: parsed?.ok ? parsed.font.codePoints.length : 0,
@@ -117,19 +118,26 @@ test.describe('font kit worker', () => {
       [file, request] as const,
     );
 
-  test('converts to WOFF2 and subsets in a real worker', async ({ page }) => {
+  test('converts to WOFF2 and subsets in a real worker, loading the subset wasm only when needed', async ({
+    page,
+  }) => {
     const errors: string[] = [];
+    const wasm: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
-    const converted = await sizes(page, 'FiraSans-Regular.ttf', {
+    page.on('request', (request) => {
+      if (request.url().endsWith('.wasm')) wasm.push(request.url());
+    });
+    const converted = await run(page, 'FiraSans-Regular.ttf', {
       operation: 'convert',
       format: 'woff2',
     });
-    expect(converted).toMatchObject({ ok: true, isWoff2: true, sourceUntouched: true });
+    expect(converted).toMatchObject({ ok: true, isWoff2: true, callerBufferIntact: true });
     expect(converted.out).toBeLessThan(200_000);
-    const subset = await sizes(page, 'FiraSans-Regular.ttf', {
+    expect(wasm).toEqual([]);
+    const subset = await run(page, 'FiraSans-Regular.ttf', {
       operation: 'subset',
       format: 'woff2',
       ranges: [[0x20, 0x7e]],
@@ -137,7 +145,9 @@ test.describe('font kit worker', () => {
     expect(subset).toMatchObject({ ok: true, isWoff2: true });
     expect(subset.codePoints).toBe(95);
     expect(subset.out).toBeLessThan(converted.out);
-    const renamed = await sizes(page, 'Mada-VF.ttf', {
+    expect(wasm).toHaveLength(1);
+    expect(new URL(wasm[0] ?? '').origin).toBe(new URL(page.url()).origin);
+    const renamed = await run(page, 'Mada-VF.ttf', {
       operation: 'subset',
       format: 'woff',
       ranges: [[0x20, 0x7e]],
@@ -148,52 +158,62 @@ test.describe('font kit worker', () => {
     expect(errors).toEqual([]);
   });
 
-  test('reports typed errors and recovers', async ({ page }) => {
+  test('reports typed errors for hostile input and recovers', async ({ page }) => {
     const result = await page.evaluate(async () => {
       const kit = await window.createKit();
       const font = new Uint8Array(await (await fetch('/fonts/Mada-VF.ttf')).arrayBuffer());
-      const needsName = await kit.run({
-        fileName: 'a',
-        bytes: font,
-        operation: 'subset',
-        format: 'woff2',
-        ranges: [[0x20, 0x7e]],
-      });
-      const garbage = await kit.run({
-        fileName: 'a',
-        bytes: new Uint8Array(64).fill(7),
-        operation: 'convert',
-        format: 'woff2',
-      });
-      const good = await kit.run({
-        fileName: 'a',
-        bytes: font,
-        operation: 'convert',
-        format: 'woff2',
-      });
+      const woff = new Uint8Array(
+        await (await fetch('/fonts/SourceSansPro-Regular.woff')).arrayBuffer(),
+      );
+      const code = async (request: object) => {
+        const outcome = await kit.run({ fileName: 'a', ...request } as never);
+        return outcome.ok ? 'ok' : outcome.error.code;
+      };
+      const base = { operation: 'convert', format: 'woff2' } as const;
       return [
-        needsName.ok ? null : needsName.error.code,
-        garbage.ok ? null : garbage.error.code,
-        good.ok,
+        await code({ bytes: font, operation: 'subset', format: 'woff2', ranges: [[0x20, 0x7e]] }),
+        await code({ bytes: new Uint8Array(64).fill(7), ...base }),
+        await code({ bytes: new Uint8Array(11 * 1024 * 1024), ...base }),
+        await code({ bytes: woff.slice(0, woff.length - 40), ...base }),
+        await code({
+          bytes: font,
+          operation: 'subset',
+          format: 'woff2',
+          ranges: [[5, 1]],
+          newFamily: 'Zeta',
+        }),
+        await code({ bytes: font, ...base }),
       ];
     });
-    expect(result).toEqual(['rename-required', 'unsupported-format', true]);
+    expect(result).toEqual([
+      'rename-required',
+      'unsupported-format',
+      'too-large',
+      'invalid-font',
+      'invalid-ranges',
+      'ok',
+    ]);
   });
 
-  test('can be cancelled', async ({ page }) => {
-    const code = await page.evaluate(async () => {
-      const kit = await window.createKit();
+  test('cancels a running request, terminates its worker and works with a new runner', async ({
+    page,
+  }) => {
+    const result = await page.evaluate(async () => {
       const font = new Uint8Array(await (await fetch('/fonts/Mada-VF.ttf')).arrayBuffer());
-      const pending = kit.run({
+      const request = {
         fileName: 'a',
         bytes: font,
         operation: 'convert',
         format: 'woff2',
-      });
+      } as const;
+      const kit = await window.createKit();
+      const pending = kit.run(request);
+      await new Promise((resolve) => setTimeout(resolve, 30));
       kit.dispose();
-      const result = await pending;
-      return result.ok ? 'ok' : result.error.code;
+      const cancelled = await pending;
+      const again = await (await window.createKit()).run(request);
+      return [cancelled.ok ? 'ok' : cancelled.error.code, again.ok];
     });
-    expect(code).toBe('aborted');
+    expect(result).toEqual(['aborted', true]);
   });
 });
