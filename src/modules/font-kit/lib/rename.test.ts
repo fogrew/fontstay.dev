@@ -112,6 +112,35 @@ describe('renameFont', () => {
     },
   );
 
+  it('fails verification when a language tag carries a reserved name', async () => {
+    const tag = new Uint8Array([0, 0x53, 0, 0x6f, 0, 0x75, 0, 0x72, 0, 0x63, 0, 0x65]);
+    const sfnt = readSfnt(mada);
+    const names = sfnt.tables.find((t) => t.tag === 'name');
+    expect(names).toBeDefined();
+    const original = names?.data ?? new Uint8Array();
+    const base = new DataView(original.buffer, original.byteOffset, original.byteLength);
+    expect(base.getUint16(0)).toBe(0);
+    const count = base.getUint16(2);
+    const storage = base.getUint16(4);
+    const header = 6 + count * 12 + 2 + 4;
+    const out = new Uint8Array(header + (original.length - storage) + tag.length);
+    const outView = new DataView(out.buffer);
+    out.set(original.subarray(6, 6 + count * 12), 6);
+    out.set(original.subarray(storage), header);
+    outView.setUint16(0, 1);
+    outView.setUint16(2, count);
+    outView.setUint16(4, header);
+    outView.setUint16(6 + count * 12, 1);
+    outView.setUint16(6 + count * 12 + 2, tag.length);
+    outView.setUint16(6 + count * 12 + 4, original.length - storage);
+    out.set(tag, header + original.length - storage);
+    const hostile = writeSfnt({
+      ...sfnt,
+      tables: sfnt.tables.map((t) => (t.tag === 'name' ? { tag: 'name', data: out } : t)),
+    });
+    expect(await codeOf(() => rename('Zeta', hostile))).toBe('rename-unverified');
+  });
+
   it('refuses a font without a reserved name', async () => {
     expect(
       await codeOf(() => renameFont(mada, { reservedNames: [], newFamily: 'Zeta' }, gate.font)),

@@ -199,10 +199,15 @@ function rewrite(text: string, id: number, old: string, next: string): string {
 }
 
 function scopedTexts(table: NameTable): string[] {
-  return table.records
-    .filter((record) => !PROTECTED_IDS.has(record.nameId))
-    .map((record) => decode(record) ?? '')
-    .filter(Boolean);
+  const tags = table.langTags.map(
+    (tag) => decode({ platform: 3, encoding: 1, language: 0, nameId: 0, bytes: tag }) ?? '',
+  );
+  return [
+    ...table.records
+      .filter((record) => !PROTECTED_IDS.has(record.nameId))
+      .map((record) => decode(record) ?? ''),
+    ...tags,
+  ].filter(Boolean);
 }
 
 function assertClean(texts: readonly string[], reservedNames: readonly string[]): void {
