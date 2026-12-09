@@ -87,6 +87,7 @@ import {
   type Category,
   loadVariantMetrics,
   type OsId,
+  osFontMetrics,
   osFontsDataset,
 } from '@/modules/os-fonts';
 import {
@@ -96,6 +97,7 @@ import {
   presetCoverage,
   presetName,
   presetPicks,
+  presetTail,
 } from '@/modules/presets';
 import {
   clearPendingStore,
@@ -208,6 +210,7 @@ const isStyleFile = (file: File) => /\.css$/i.test(file.name) || file.type === '
 const MIN_SHARE = 1;
 const MAX_FACES = 16;
 const ALL_SYSTEMS = ['windows', 'macos', 'ios', 'android', 'linux', 'chromeos'] as const;
+const hasMetrics = (fontId: string) => osFontMetrics().some((item) => item.id === fontId);
 const DATA_VERSION = dataVersionOf(
   Object.fromEntries(
     PRESETS.map((item) => [item.id, presetPicks(item, osFontsDataset, ALL_SYSTEMS)]),
@@ -1088,11 +1091,15 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     return archiveFontFileName(font.origin?.source ?? 'local', font.id, name);
   };
   const emojiNames = emojiStack && emojiCandidate ? emojiFonts(systems.filter(isEnabled)) : [];
+  const presetNames =
+    preset && systems.length > 0
+      ? presetTail(preset, osFontsDataset, systems.filter(isEnabled), hasMetrics)
+      : [];
   const exportOutputs: FontOutput[] = exportEntries.map((entry) => ({
     targetFamily: entry.family,
     generic: entry.kind,
     fontFaces: entry.css.fontFaces,
-    families: [...entry.css.families, ...emojiNames.map(quoteName)],
+    families: [...entry.css.families, ...presetNames, ...emojiNames.map(quoteName)],
     systemFonts: [...entry.systemFonts, ...emojiNames],
     strategy: entry.strategy,
     fileName: exportFontName(entry.font),
@@ -1991,7 +1998,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   );
   const presetCover =
     preset && systems.length > 0
-      ? presetCoverage(preset, osFontsDataset, systems.filter(isEnabled))
+      ? presetCoverage(preset, osFontsDataset, systems.filter(isEnabled), hasMetrics)
       : undefined;
   const presetNote = presetCover
     ? !presetCover.applied
