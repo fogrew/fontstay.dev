@@ -1,8 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
 import {
   choose,
+  closePanels,
   expect,
   fillQuery,
+  openExport,
   openStep,
   SAMPLE_LOCALES,
   test,
@@ -215,6 +218,70 @@ test('a preset lists the stack fonts the fallbacks cannot use', async ({ page })
   await openStep(page, 'tuning');
   await expect(page.getByText('Stack preset applied: Slab serif')).toBeVisible();
   await expect(
-    page.getByText('Rockwell, Rockwell Nova, Roboto Slab are not used in the fallbacks'),
+    page.getByText('Rockwell, Rockwell Nova, Roboto Slab get no fitted fallback'),
   ).toBeVisible({ timeout: 15_000 });
+});
+
+test('a preset reaches the generated CSS, other export formats and the share link', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(60_000);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const font = new URL(
+    '../fixtures/fonts/SourceSansPro-Regular.woff2',
+    import.meta.url,
+  ).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+  const generatedCss = (target: Page) =>
+    target.getByRole('region', { name: 'Generated CSS', includeHidden: true });
+  const stack = /font-family: "Source Sans Pro", [^;]*"Arial Nova"[^;]*, sans-serif;/;
+
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page.locator('input[type="file"][accept*="woff2"]').setInputFiles(font);
+  await openStep(page, 'tuning');
+  await expect(generatedCss(page)).toContainText('sans-serif;', { timeout: 15_000 });
+  await expect(generatedCss(page)).not.toContainText('Arial Nova');
+
+  await page.goto('/en/presets/');
+  await page.waitForFunction(() => document.querySelector('astro-island:not([ssr])'));
+  const item = page.locator('li', { has: page.getByRole('heading', { name: 'Neo-grotesque' }) });
+  await item.getByRole('link', { name: 'Open in the generator' }).click();
+  await waitForGenerator(page);
+  await page.locator('input[type="file"][accept*="woff2"]').setInputFiles(font);
+  await openStep(page, 'tuning');
+  await expect(generatedCss(page)).toContainText(stack, { timeout: 15_000 });
+
+  await openExport(page);
+  await choose(page.getByLabel('Format'), { label: 'CSS custom properties' });
+  await expect(page.getByRole('region', { name: 'fallback-fonts.css' })).toContainText(
+    '"Arial Nova"',
+  );
+
+  await closePanels(page);
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Share settings' });
+  await dialog.getByRole('button', { name: 'Copy link' }).click();
+  await expect(dialog.getByRole('status').filter({ hasText: /link was copied/ })).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(dialog).toBeHidden();
+
+  const fresh = await context.browser()?.newContext();
+  if (!fresh) throw new Error('no browser');
+  const other = await fresh.newPage();
+  await other.goto(link);
+  await waitForGenerator(other);
+  await other.locator('input[type="file"][accept*="woff2"]').setInputFiles(font);
+  await openStep(other, 'tuning');
+  await expect(other.getByText('Stack preset applied: Neo-grotesque')).toBeVisible();
+  await expect(generatedCss(other)).toContainText(stack, { timeout: 15_000 });
+  await fresh.close();
+
+  await openStep(page, 'tuning');
+  await page.getByRole('button', { name: 'Clear the preset' }).click();
+  await openExport(page);
+  await expect(page.getByRole('region', { name: 'fallback-fonts.css' })).not.toContainText(
+    'Arial Nova',
+  );
 });

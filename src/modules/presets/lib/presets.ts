@@ -87,6 +87,10 @@ export const PRESETS: readonly Preset[] = [
 
 const MAX_PICKS = 2;
 
+export type FitsFont = (fontId: string) => boolean;
+
+const anyFont: FitsFont = () => true;
+
 export function presetPicks(
   preset: Preset,
   dataset: OsFontsDataset,
@@ -121,6 +125,21 @@ const GENERIC_NAMES = new Set([
   '-apple-system',
 ]);
 
+function fittedFonts(
+  preset: Preset,
+  dataset: OsFontsDataset,
+  systems: readonly OsId[],
+  fits: FitsFont,
+) {
+  const picks = presetPicks(preset, dataset, systems);
+  return new Set(
+    systems
+      .flatMap((os) => picks[os] ?? [])
+      .filter(fits)
+      .map((id) => dataset.fonts.find((font) => font.id === id)),
+  );
+}
+
 export interface PresetCoverage {
   applied: boolean;
   unfitted: string[];
@@ -130,11 +149,9 @@ export function presetCoverage(
   preset: Preset,
   dataset: OsFontsDataset,
   systems: readonly OsId[],
+  fits: FitsFont = anyFont,
 ): PresetCoverage {
-  const picks = presetPicks(preset, dataset, systems);
-  const used = new Set(
-    systems.flatMap((os) => picks[os] ?? []).map((id) => dataset.fonts.find((f) => f.id === id)),
-  );
+  const used = fittedFonts(preset, dataset, systems, fits);
   const unfitted = preset.stack.filter((name) => {
     if (GENERIC_NAMES.has(name)) return false;
     const font = dataset.fonts.find((item) => item.family.toLowerCase() === name.toLowerCase());
@@ -143,8 +160,22 @@ export function presetCoverage(
   return { applied: used.size > 0, unfitted };
 }
 
+const cssName = (name: string) =>
+  GENERIC_NAMES.has(name) || /^[a-z-]+$/i.test(name) ? name : `"${name}"`;
+
 export function cssStack(preset: Preset): string {
-  return preset.stack
-    .map((name) => (GENERIC_NAMES.has(name) || /^[a-z-]+$/i.test(name) ? name : `"${name}"`))
-    .join(', ');
+  return preset.stack.map(cssName).join(', ');
+}
+
+export function presetTail(
+  preset: Preset,
+  dataset: OsFontsDataset,
+  systems: readonly OsId[],
+  fits: FitsFont = anyFont,
+): string[] {
+  const fitted = fittedFonts(preset, dataset, systems, fits);
+  return preset.stack.slice(0, -1).flatMap((name) => {
+    const font = dataset.fonts.find((item) => item.family.toLowerCase() === name.toLowerCase());
+    return font && fitted.has(font) ? [] : [cssName(name)];
+  });
 }

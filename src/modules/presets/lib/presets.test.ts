@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { osFontsDataset } from '@/modules/os-fonts';
-import { cssStack, PRESET_IDS, PRESETS, presetCoverage, presetPicks } from './presets';
+import { osFontMetrics, osFontsDataset } from '@/modules/os-fonts';
+import { cssStack, PRESET_IDS, PRESETS, presetCoverage, presetPicks, presetTail } from './presets';
 
 const SYSTEMS = ['windows', 'macos', 'ios', 'android', 'linux', 'chromeos'] as const;
 
@@ -61,6 +61,55 @@ describe('presets', () => {
     expect(presetCoverage(classic, osFontsDataset, ['windows'])).toEqual({
       applied: true,
       unfitted: ['Liberation Serif', 'Noto Serif'],
+    });
+  });
+
+  it('reports a stack font without metrics as unfitted even when a system ships it', () => {
+    const neo = PRESETS.find((item) => item.id === 'neo-grotesque');
+    if (!neo) throw new Error('missing preset');
+    const fits = (id: string) => osFontMetrics().some((item) => item.id === id);
+    expect(presetCoverage(neo, osFontsDataset, ['macos'], fits).unfitted).toContain(
+      'Helvetica Neue',
+    );
+  });
+
+  describe('presetTail', () => {
+    const fits = (id: string) => osFontMetrics().some((item) => item.id === id);
+    const find = (id: string) => {
+      const preset = PRESETS.find((item) => item.id === id);
+      if (!preset) throw new Error('missing preset');
+      return preset;
+    };
+
+    it('lists the stack fonts that have no fitted fallback, without the generic family', () => {
+      expect(presetTail(find('slab-serif'), osFontsDataset, ['windows'], fits)).toEqual([
+        'Rockwell',
+        '"Rockwell Nova"',
+        '"Roboto Slab"',
+        '"DejaVu Serif"',
+      ]);
+    });
+
+    it('leaves out the fonts that the selected systems fit', () => {
+      const tail = presetTail(find('classic-serif'), osFontsDataset, ['windows'], fits);
+      expect(tail).not.toContain('"Times New Roman"');
+      expect(tail).not.toContain('Georgia');
+      expect(tail).not.toContain('serif');
+    });
+
+    it('keeps CSS keywords unquoted', () => {
+      const tail = presetTail(find('system-ui'), osFontsDataset, ['windows'], fits);
+      expect(tail).toContain('system-ui');
+      expect(tail).toContain('-apple-system');
+      expect(tail).not.toContain('sans-serif');
+    });
+
+    it('changes the output of every preset', () => {
+      for (const preset of PRESETS) {
+        expect(
+          presetTail(preset, osFontsDataset, ['windows', 'macos', 'linux'], fits).length,
+        ).toBeGreaterThan(0);
+      }
     });
   });
 });
