@@ -33,7 +33,7 @@ const normalize = (value: string) =>
   value
     .normalize('NFKC')
     .toLowerCase()
-    .replace(/[\s\-_.\p{Cf}]+/gu, '');
+    .replace(/[\s\-_.\p{Cf}\u3164\u1160]+|\u034f|[\ufe00-\ufe0f]/gu, '');
 const compact = (value: string) => value.replace(/[^A-Za-z0-9]/g, '');
 
 function readNameTable(data: Uint8Array): NameTable {
@@ -74,6 +74,8 @@ function readNameTable(data: Uint8Array): NameTable {
       throw new KitError('rename-unsupported');
     for (let i = 0; i < tags; i++) {
       const at = base + 2 + i * 4;
+      stored += view.getUint16(at);
+      if (stored > MAX_NAME_TABLE_BYTES) throw new KitError('rename-unsupported');
       langTags.push(slice(view.getUint16(at), view.getUint16(at + 2)));
     }
   }
@@ -100,6 +102,7 @@ function writeNameTable(table: NameTable): Uint8Array {
   const placed = records.map((record) => place(record.bytes));
   const tags = table.langTags.map((tag) => place(tag));
   const header = 6 + records.length * 12 + (table.format === 1 ? 2 + tags.length * 4 : 0);
+  if (header > 0xffff) throw new KitError('rename-unverified');
   const out = new Uint8Array(header + size);
   const view = new DataView(out.buffer);
   view.setUint16(0, table.format);
@@ -279,7 +282,12 @@ async function verifyRename(
     request.reservedNames,
   );
   const key = normalize(family);
-  const input = (await loadFontParse()).parseFontBuffer(source.slice().buffer);
+  let input: FontMetrics;
+  try {
+    input = (await loadFontParse()).parseFontBuffer(source.slice().buffer);
+  } catch {
+    throw new KitError('rename-unverified');
+  }
   const sameCoverage =
     after.codePoints.length === input.codePoints.length &&
     after.codePoints.every((point, index) => point === input.codePoints[index]);

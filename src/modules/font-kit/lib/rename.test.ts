@@ -3,6 +3,7 @@ import { loadFontParse } from '@/modules/font-metrics';
 import { gateFace } from './gate';
 import { KitError } from './model';
 import { renameFont } from './rename';
+import { readSfnt, writeSfnt } from './sfnt';
 import { fixture } from './test-util';
 
 const mada = fixture('Mada-VF.ttf');
@@ -82,6 +83,26 @@ describe('renameFont', () => {
 
   it('treats a zero-width character inside a reserved name as that name', async () => {
     expect(await codeOf(() => rename('Sou\u200brce Pro'))).toBe('rename-invalid');
+  });
+
+  it('refuses a name table whose language tags exceed the storage cap', async () => {
+    const tags = 4096;
+    const table = new Uint8Array(6 + 2 + tags * 4 + 0xffff);
+    const view = new DataView(table.buffer);
+    view.setUint16(0, 1);
+    view.setUint16(4, 8 + tags * 4);
+    view.setUint16(6, tags);
+    for (let i = 0; i < tags; i++) view.setUint16(8 + i * 4, 0xffff);
+    const sfnt = readSfnt(mada);
+    const hostile = writeSfnt({
+      ...sfnt,
+      tables: sfnt.tables.map((t) => (t.tag === 'name' ? { tag: 'name', data: table } : t)),
+    });
+    expect(await codeOf(() => rename('Zeta', hostile))).toBe('rename-unsupported');
+  });
+
+  it('treats a combining grapheme joiner inside a reserved name as that name', async () => {
+    expect(await codeOf(() => rename('Sou\u034frce Pro'))).toBe('rename-invalid');
   });
 
   it('refuses a font without a reserved name', async () => {
