@@ -224,7 +224,7 @@ export async function renameFont(
   before: FontMetrics,
 ): Promise<Uint8Array> {
   if (request.reservedNames.length === 0) throw new KitError('rename-invalid');
-  const sfnt = readSfnt(source);
+  const sfnt = readSfnt(source, 'rename-unsupported');
   if (sfnt.tables.some((table) => table.tag === 'CFF ')) throw new KitError('rename-unsupported');
   const nameTable = sfnt.tables.find((table) => table.tag === 'name');
   if (!nameTable) throw new KitError('rename-unsupported');
@@ -260,7 +260,7 @@ export async function renameFont(
     .map((table) =>
       table.tag === 'name' ? { tag: 'name', data: writeNameTable(renamed) } : table,
     );
-  const output = writeSfnt({ version: sfnt.version, tables });
+  const output = writeSfnt({ version: sfnt.version, tables }, 'rename-unsupported');
   await verifyRename(source, output, request, family, before);
   return output;
 }
@@ -278,7 +278,9 @@ async function verifyRename(
   } catch {
     throw new KitError('rename-unverified');
   }
-  const nameTable = readSfnt(output).tables.find((table) => table.tag === 'name');
+  const nameTable = readSfnt(output, 'rename-unverified').tables.find(
+    (table) => table.tag === 'name',
+  );
   if (!nameTable) throw new KitError('rename-unverified');
   assertClean(scopedTexts(readNameTable(nameTable.data)), request.reservedNames);
   const { family: afterFamily, fullName, postscript } = after.names;

@@ -54,7 +54,8 @@
     "fontkitten": "1.0.3",
     "harfbuzzjs": "1.6.4",
     "preact": "11.2.0",
-    "shiki": "4.6.0"
+    "shiki": "4.6.0",
+    "woff2-encoder": "2.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
