@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'vitest';
+import { loadFontParse } from '@/modules/font-metrics';
+import { gateFace } from './gate';
+import { KitError } from './model';
+import { renameFont } from './rename';
+import { fixture } from './test-util';
+
+const mada = fixture('Mada-VF.ttf');
+const gate = await gateFace('subset', mada);
+const reservedNames = gate.info.reservedFontNames;
+
+async function codeOf(run: () => Promise<unknown>) {
+  try {
+    await run();
+    return null;
+  } catch (error) {
+    if (!(error instanceof KitError)) throw error;
+    return error.code;
+  }
+}
+
+const rename = (newFamily: string, source = mada) =>
+  renameFont(source, { reservedNames, newFamily }, gate.font);
+
+describe('renameFont', () => {
+  it('renames family, full and PostScript names and keeps license metadata', async () => {
+    const output = await rename('Zeta Sans');
+    const font = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(font.names.family).toContain('Zeta Sans');
+    expect(font.names.fullName).toContain('Zeta Sans');
+    expect(font.names.postscript).toContain('ZetaSans');
+    expect(font.names.family).not.toContain('Mada');
+    expect(font.details.names.copyright).toBe(gate.font.details.names.copyright);
+    expect(font.details.names.license).toBe(gate.font.details.names.license);
+    expect(font.details.fsType).toBe(gate.font.details.fsType);
+    expect(Array.from(font.codePoints)).toEqual(Array.from(gate.font.codePoints));
+    expect(font.isVariable).toBe(true);
+  });
+
+  it('writes a valid checksum adjustment', async () => {
+    const output = await rename('Zeta Sans');
+    const view = new DataView(output.buffer, output.byteOffset, output.byteLength);
+    let sum = 0;
+    for (let i = 0; i < output.length; i += 4) sum = (sum + view.getUint32(i)) >>> 0;
+    expect(sum).toBe(0xb1b0afba);
+  });
+
+  it('does not mutate the source bytes', async () => {
+    const copy = new Uint8Array(mada);
+    await rename('Zeta Sans');
+    expect(copy).toEqual(mada);
+  });
+
+  it.each([
+    ['', 'empty'],
+    ['   ', 'blank'],
+    ['Source Pro', 'a reserved name'],
+    ['SOURCE', 'a reserved name in other case'],
+    ['Mada', 'the original family'],
+    ['Zeta\u0000', 'a control character'],
+    ['x'.repeat(65), 'too long'],
+    ['ЖЖ', 'no PostScript-safe characters'],
+  ])('rejects the new family %j (%s)', async (family) => {
+    expect(await codeOf(() => rename(family))).toBe('rename-invalid');
+  });
+
+  it('refuses a font without a reserved name', async () => {
+    expect(
+      await codeOf(() => renameFont(mada, { reservedNames: [], newFamily: 'Zeta' }, gate.font)),
+    ).toBe('rename-invalid');
+  });
+
+  it('refuses CFF fonts instead of emitting an unverified rename', async () => {
+    const otf = fixture('SourceSansPro-Regular.otf');
+    const source = await gateFace('subset', otf);
+    expect(
+      await codeOf(() =>
+        renameFont(
+          otf,
+          { reservedNames: source.info.reservedFontNames, newFamily: 'Zeta' },
+          source.font,
+        ),
+      ),
+    ).toBe('rename-unsupported');
+  });
+
+  it('refuses non-sfnt and truncated input', async () => {
+    expect(await codeOf(() => rename('Zeta', new Uint8Array(8)))).toBe('rename-unsupported');
+    expect(await codeOf(() => rename('Zeta', mada.slice(0, 200)))).toBe('rename-unsupported');
+  });
+
+  it('fails verification when a reserved name survives outside the protected fields', async () => {
+    expect(
+      await codeOf(() =>
+        renameFont(
+          mada,
+          { reservedNames: ['Medium', ...reservedNames], newFamily: 'Zeta' },
+          gate.font,
+        ),
+      ),
+    ).toBe('rename-unverified');
+  });
+});

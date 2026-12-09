@@ -1,0 +1,290 @@
+import { type FontMetrics, loadFontParse } from '@/modules/font-metrics';
+import { KitError, MAX_FAMILY_NAME_LENGTH } from './model';
+import { readSfnt, type SfntTable, writeSfnt } from './sfnt';
+
+interface NameRecord {
+  platform: number;
+  encoding: number;
+  language: number;
+  nameId: number;
+  bytes: Uint8Array;
+}
+
+interface NameTable {
+  format: number;
+  records: NameRecord[];
+  langTags: Uint8Array[];
+}
+
+export interface RenameRequest {
+  reservedNames: readonly string[];
+  newFamily: string;
+}
+
+const MAX_NAME_RECORDS = 4096;
+const MAX_NAME_TABLE_BYTES = 1024 * 1024;
+const MAX_POSTSCRIPT_NAME_LENGTH = 63;
+const PROTECTED_IDS = new Set([0, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19]);
+const POSTSCRIPT_IDS = new Set([3, 6, 20, 25]);
+const decoder = new TextDecoder('utf-16be', { fatal: true });
+
+const normalize = (value: string) =>
+  value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s\-_.]+/g, '');
+const compact = (value: string) => value.replace(/[^A-Za-z0-9]/g, '');
+
+function readNameTable(data: Uint8Array): NameTable {
+  if (data.length < 6 || data.length > MAX_NAME_TABLE_BYTES)
+    throw new KitError('rename-unsupported');
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  const format = view.getUint16(0);
+  const count = view.getUint16(2);
+  const storage = view.getUint16(4);
+  if (format > 1 || count > MAX_NAME_RECORDS || 6 + count * 12 > data.length)
+    throw new KitError('rename-unsupported');
+  const slice = (length: number, offset: number) => {
+    const start = storage + offset;
+    if (start > data.length || length > data.length - start)
+      throw new KitError('rename-unsupported');
+    return data.slice(start, start + length);
+  };
+  const records: NameRecord[] = [];
+  for (let i = 0; i < count; i++) {
+    const at = 6 + i * 12;
+    records.push({
+      platform: view.getUint16(at),
+      encoding: view.getUint16(at + 2),
+      language: view.getUint16(at + 4),
+      nameId: view.getUint16(at + 6),
+      bytes: slice(view.getUint16(at + 8), view.getUint16(at + 10)),
+    });
+  }
+  const langTags: Uint8Array[] = [];
+  if (format === 1) {
+    const base = 6 + count * 12;
+    if (base + 2 > data.length) throw new KitError('rename-unsupported');
+    const tags = view.getUint16(base);
+    if (tags > MAX_NAME_RECORDS || base + 2 + tags * 4 > data.length)
+      throw new KitError('rename-unsupported');
+    for (let i = 0; i < tags; i++) {
+      const at = base + 2 + i * 4;
+      langTags.push(slice(view.getUint16(at), view.getUint16(at + 2)));
+    }
+  }
+  return { format, records, langTags };
+}
+
+function writeNameTable(table: NameTable): Uint8Array {
+  const strings: Uint8Array[] = [];
+  let size = 0;
+  const place = (bytes: Uint8Array) => {
+    const offset = size;
+    strings.push(bytes);
+    size += bytes.length;
+    if (size > 0xffff) throw new KitError('rename-unverified');
+    return offset;
+  };
+  const records = [...table.records].sort(
+    (a, b) =>
+      a.platform - b.platform ||
+      a.encoding - b.encoding ||
+      a.language - b.language ||
+      a.nameId - b.nameId,
+  );
+  const placed = records.map((record) => place(record.bytes));
+  const tags = table.langTags.map((tag) => place(tag));
+  const header = 6 + records.length * 12 + (table.format === 1 ? 2 + tags.length * 4 : 0);
+  const out = new Uint8Array(header + size);
+  const view = new DataView(out.buffer);
+  view.setUint16(0, table.format);
+  view.setUint16(2, records.length);
+  view.setUint16(4, header);
+  for (const [i, record] of records.entries()) {
+    const at = 6 + i * 12;
+    view.setUint16(at, record.platform);
+    view.setUint16(at + 2, record.encoding);
+    view.setUint16(at + 4, record.language);
+    view.setUint16(at + 6, record.nameId);
+    view.setUint16(at + 8, record.bytes.length);
+    view.setUint16(at + 10, placed[i] ?? 0);
+  }
+  if (table.format === 1) {
+    const base = 6 + records.length * 12;
+    view.setUint16(base, tags.length);
+    for (const [i, tag] of table.langTags.entries()) {
+      view.setUint16(base + 2 + i * 4, tag.length);
+      view.setUint16(base + 4 + i * 4, tags[i] ?? 0);
+    }
+  }
+  let at = header;
+  for (const bytes of strings) {
+    out.set(bytes, at);
+    at += bytes.length;
+  }
+  return out;
+}
+
+function decode(record: NameRecord): string | null {
+  const { platform, encoding, bytes } = record;
+  if (platform === 0 || (platform === 3 && (encoding === 0 || encoding === 1 || encoding === 10))) {
+    if (bytes.length % 2 !== 0) return null;
+    try {
+      return decoder.decode(bytes);
+    } catch {
+      return null;
+    }
+  }
+  if (platform === 1 && encoding === 0 && bytes.every((byte) => byte < 0x80))
+    return String.fromCharCode(...bytes);
+  return null;
+}
+
+function encode(record: NameRecord, text: string): Uint8Array | null {
+  if (record.platform === 1) {
+    return /^[\x20-\x7e]*$/.test(text) ? Uint8Array.from(text, (c) => c.charCodeAt(0)) : null;
+  }
+  const out = new Uint8Array(text.length * 2);
+  const view = new DataView(out.buffer);
+  for (let i = 0; i < text.length; i++) view.setUint16(i * 2, text.charCodeAt(i));
+  return out;
+}
+
+function sourceFamily(records: readonly NameRecord[]): string | null {
+  for (const id of [16, 1]) {
+    const pool = records.filter((record) => record.nameId === id);
+    const preferred =
+      pool.find((record) => record.platform === 3 && record.language === 0x409) ?? pool[0];
+    const text = preferred ? decode(preferred) : null;
+    if (text) return text;
+  }
+  return null;
+}
+
+function validatedFamily(request: RenameRequest, oldFamily: string): string {
+  const family = request.newFamily.normalize('NFC').trim();
+  if (
+    family.length === 0 ||
+    family.length > MAX_FAMILY_NAME_LENGTH ||
+    /[\p{C}\p{Zl}\p{Zp}]/u.test(family) ||
+    compact(family).length === 0
+  )
+    throw new KitError('rename-invalid');
+  const key = normalize(family);
+  if (
+    key === normalize(oldFamily) ||
+    request.reservedNames.some((name) => normalize(name) && key.includes(normalize(name)))
+  )
+    throw new KitError('rename-invalid');
+  return family;
+}
+
+function replaceAll(text: string, from: string, to: string): string {
+  return from ? text.split(from).join(to) : text;
+}
+
+function rewrite(text: string, id: number, old: string, next: string): string {
+  const postscript = POSTSCRIPT_IDS.has(id) || (id >= 256 && !/\s/.test(text));
+  return postscript ? replaceAll(text, compact(old), compact(next)) : replaceAll(text, old, next);
+}
+
+function scopedTexts(table: NameTable): string[] {
+  return table.records
+    .filter((record) => !PROTECTED_IDS.has(record.nameId))
+    .map((record) => decode(record) ?? '')
+    .filter(Boolean);
+}
+
+function assertClean(texts: readonly string[], reservedNames: readonly string[]): void {
+  const reserved = reservedNames.map(normalize).filter(Boolean);
+  for (const text of texts) {
+    const key = normalize(text);
+    if (reserved.some((name) => key.includes(name))) throw new KitError('rename-unverified');
+  }
+}
+
+export async function renameFont(
+  source: Uint8Array,
+  request: RenameRequest,
+  before: FontMetrics,
+): Promise<Uint8Array> {
+  if (request.reservedNames.length === 0) throw new KitError('rename-invalid');
+  const sfnt = readSfnt(source);
+  if (sfnt.tables.some((table) => table.tag === 'CFF ')) throw new KitError('rename-unsupported');
+  const nameTable = sfnt.tables.find((table) => table.tag === 'name');
+  if (!nameTable) throw new KitError('rename-unsupported');
+  const names = readNameTable(nameTable.data);
+  const oldFamily = sourceFamily(names.records);
+  if (!oldFamily) throw new KitError('rename-unsupported');
+  const family = validatedFamily(request, oldFamily);
+
+  const records: NameRecord[] = [];
+  for (const record of names.records) {
+    if (PROTECTED_IDS.has(record.nameId)) {
+      records.push(record);
+      continue;
+    }
+    const text = decode(record);
+    if (text === null) continue;
+    const bytes = encode(record, rewrite(text, record.nameId, oldFamily, family));
+    if (bytes) records.push({ ...record, bytes });
+  }
+  const renamed = { ...names, records };
+  for (const record of records) {
+    if (record.nameId === 6 && (decode(record)?.length ?? 0) > MAX_POSTSCRIPT_NAME_LENGTH)
+      throw new KitError('rename-invalid');
+  }
+  assertClean(scopedTexts(renamed), request.reservedNames);
+
+  const tables: SfntTable[] = sfnt.tables
+    .filter((table) => table.tag !== 'DSIG')
+    .map((table) =>
+      table.tag === 'name' ? { tag: 'name', data: writeNameTable(renamed) } : table,
+    );
+  const output = writeSfnt({ version: sfnt.version, tables });
+  await verifyRename(output, request, family, before);
+  return output;
+}
+
+async function verifyRename(
+  output: Uint8Array,
+  request: RenameRequest,
+  family: string,
+  before: FontMetrics,
+): Promise<void> {
+  let after: FontMetrics;
+  try {
+    after = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+  } catch {
+    throw new KitError('rename-unverified');
+  }
+  const nameTable = readSfnt(output).tables.find((table) => table.tag === 'name');
+  if (!nameTable) throw new KitError('rename-unverified');
+  assertClean(scopedTexts(readNameTable(nameTable.data)), request.reservedNames);
+  const { family: afterFamily, fullName, postscript } = after.names;
+  assertClean(
+    [afterFamily, fullName, postscript].filter((v): v is string => !!v),
+    request.reservedNames,
+  );
+  const key = normalize(family);
+  const sameCoverage =
+    after.codePoints.length === before.codePoints.length &&
+    after.codePoints.every((point, index) => point === before.codePoints[index]);
+  const preserved =
+    after.details.names.copyright === before.details.names.copyright &&
+    after.details.names.license === before.details.names.license &&
+    after.details.names.licenseUrl === before.details.names.licenseUrl &&
+    after.details.fsType === before.details.fsType;
+  if (
+    !afterFamily ||
+    !normalize(afterFamily).includes(key) ||
+    !fullName ||
+    !normalize(fullName).includes(key) ||
+    !postscript ||
+    !normalize(postscript).includes(normalize(compact(family))) ||
+    !sameCoverage ||
+    !preserved
+  )
+    throw new KitError('rename-unverified');
+}
