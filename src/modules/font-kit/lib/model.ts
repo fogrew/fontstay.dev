@@ -35,3 +35,19 @@ export const MAX_KIT_RANGES = 64;
 export const KIT_TIMEOUT_MS = 60_000;
 export const MAX_FAMILY_NAME_LENGTH = 64;
 export const MAX_KIT_DECODED_BYTES = 64 * 1024 * 1024;
+
+export const KIT_ERROR_CODES: readonly KitErrorCode[] = [
+  'invalid-request',
+  'invalid-font',
+  'too-large',
+  'conversion-blocked',
+  'subsetting-blocked',
+  'rename-required',
+  'rename-invalid',
+  'rename-unsupported',
+  'rename-unverified',
+  'unsupported-format',
+  'unsupported-runtime',
+  'invalid-ranges',
+  'empty-subset',
+];

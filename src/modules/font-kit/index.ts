@@ -1,12 +1,5 @@
-export {
-  type CodePointRange,
-  createKitEngine,
-  type KitEngine,
-  type KitFaceRequest,
-  type KitFaceResult,
-  type KitFormat,
-} from './lib/engine';
-export { assertAllowed, type GateResult, gateFace, licenseInputOf } from './lib/gate';
+export type { KitRunner } from './lib/client';
+export type { CodePointRange, KitFaceRequest, KitFaceResult, KitFormat } from './lib/engine';
 export {
   type KitFaceMeta,
   type KitManifestEntry,
@@ -15,6 +8,7 @@ export {
   readmeText,
 } from './lib/manifest';
 export {
+  KIT_ERROR_CODES,
   KIT_TIMEOUT_MS,
   KitError,
   type KitErrorCode,
@@ -26,10 +20,5 @@ export {
   MAX_KIT_RANGES,
   MAX_KIT_SOURCE_BYTES,
 } from './lib/model';
-export {
-  type FaceContext,
-  type ProcessedFace,
-  type ProcessOptions,
-  processFace,
-} from './lib/process';
-export { type RenameRequest, renameFont } from './lib/rename';
+export type { KitClientErrorCode, KitResult } from './lib/protocol';
+export const loadKitRunner = () => import('./lib/client');

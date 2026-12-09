@@ -1,11 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { runWorkerTask } from '../../src/common/lib';
+import type { KitRunner } from '../../src/modules/font-kit';
 import type { FontParser } from '../../src/modules/font-metrics';
 
 declare global {
   interface Window {
     fontParser: FontParser;
     runWorkerTask: typeof runWorkerTask;
+    createKit: () => Promise<KitRunner>;
   }
 }
 
@@ -89,4 +91,109 @@ test('main-thread watchdog terminates an infinite loop in a real worker', async 
     }
   });
   expect(result).toBe('timeout');
+});
+
+test.describe('font kit worker', () => {
+  const sizes = async (page: import('@playwright/test').Page, file: string, request: object) =>
+    page.evaluate(
+      async ([name, extra]) => {
+        const bytes = new Uint8Array(await (await fetch(`/fonts/${name}`)).arrayBuffer());
+        const kit = await window.createKit();
+        const result = await kit.run({ fileName: 'a', bytes, ...(extra as object) } as never);
+        const parsed = result.ok
+          ? await window.fontParser.parse(result.result.bytes.slice().buffer)
+          : null;
+        return {
+          ok: result.ok,
+          code: result.ok ? null : result.error.code,
+          sourceUntouched: bytes.byteLength > 0,
+          out: result.ok ? result.result.bytes.byteLength : 0,
+          family: parsed?.ok ? parsed.font.names.family : null,
+          codePoints: parsed?.ok ? parsed.font.codePoints.length : 0,
+          isWoff2:
+            result.ok && new DataView(result.result.bytes.buffer).getUint32(0) === 0x774f4632,
+        };
+      },
+      [file, request] as const,
+    );
+
+  test('converts to WOFF2 and subsets in a real worker', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    const converted = await sizes(page, 'FiraSans-Regular.ttf', {
+      operation: 'convert',
+      format: 'woff2',
+    });
+    expect(converted).toMatchObject({ ok: true, isWoff2: true, sourceUntouched: true });
+    expect(converted.out).toBeLessThan(200_000);
+    const subset = await sizes(page, 'FiraSans-Regular.ttf', {
+      operation: 'subset',
+      format: 'woff2',
+      ranges: [[0x20, 0x7e]],
+    });
+    expect(subset).toMatchObject({ ok: true, isWoff2: true });
+    expect(subset.codePoints).toBe(95);
+    expect(subset.out).toBeLessThan(converted.out);
+    const renamed = await sizes(page, 'Mada-VF.ttf', {
+      operation: 'subset',
+      format: 'woff',
+      ranges: [[0x20, 0x7e]],
+      newFamily: 'Zeta Sans',
+    });
+    expect(renamed.ok).toBe(true);
+    expect(renamed.family).toContain('Zeta Sans');
+    expect(errors).toEqual([]);
+  });
+
+  test('reports typed errors and recovers', async ({ page }) => {
+    const result = await page.evaluate(async () => {
+      const kit = await window.createKit();
+      const font = new Uint8Array(await (await fetch('/fonts/Mada-VF.ttf')).arrayBuffer());
+      const needsName = await kit.run({
+        fileName: 'a',
+        bytes: font,
+        operation: 'subset',
+        format: 'woff2',
+        ranges: [[0x20, 0x7e]],
+      });
+      const garbage = await kit.run({
+        fileName: 'a',
+        bytes: new Uint8Array(64).fill(7),
+        operation: 'convert',
+        format: 'woff2',
+      });
+      const good = await kit.run({
+        fileName: 'a',
+        bytes: font,
+        operation: 'convert',
+        format: 'woff2',
+      });
+      return [
+        needsName.ok ? null : needsName.error.code,
+        garbage.ok ? null : garbage.error.code,
+        good.ok,
+      ];
+    });
+    expect(result).toEqual(['rename-required', 'unsupported-format', true]);
+  });
+
+  test('can be cancelled', async ({ page }) => {
+    const code = await page.evaluate(async () => {
+      const kit = await window.createKit();
+      const font = new Uint8Array(await (await fetch('/fonts/Mada-VF.ttf')).arrayBuffer());
+      const pending = kit.run({
+        fileName: 'a',
+        bytes: font,
+        operation: 'convert',
+        format: 'woff2',
+      });
+      kit.dispose();
+      const result = await pending;
+      return result.ok ? 'ok' : result.error.code;
+    });
+    expect(code).toBe('aborted');
+  });
 });
