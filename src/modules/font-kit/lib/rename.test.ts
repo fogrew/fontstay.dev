@@ -105,6 +105,13 @@ describe('renameFont', () => {
     expect(await codeOf(() => rename('Sou\u034frce Pro'))).toBe('rename-invalid');
   });
 
+  it.each(['Sou\u{e0100}rce Pro', 'S\u0327ource', 'Sou\u115frce', 'S\u00f3urce'])(
+    'treats %j as a reserved name',
+    async (family) => {
+      expect(await codeOf(() => rename(family))).toBe('rename-invalid');
+    },
+  );
+
   it('refuses a font without a reserved name', async () => {
     expect(
       await codeOf(() => renameFont(mada, { reservedNames: [], newFamily: 'Zeta' }, gate.font)),

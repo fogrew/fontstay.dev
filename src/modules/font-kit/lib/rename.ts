@@ -31,9 +31,9 @@ const decoder = new TextDecoder('utf-16be', { fatal: true });
 
 const normalize = (value: string) =>
   value
-    .normalize('NFKC')
+    .normalize('NFKD')
     .toLowerCase()
-    .replace(/[\s\-_.\p{Cf}\u3164\u1160]+|\u034f|[\ufe00-\ufe0f]/gu, '');
+    .replace(/[\s\-_.\p{M}\p{Cf}\u115f\u1160\u2800\u3164\uffa0]+/gu, '');
 const compact = (value: string) => value.replace(/[^A-Za-z0-9]/g, '');
 
 function readNameTable(data: Uint8Array): NameTable {

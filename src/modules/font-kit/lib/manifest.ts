@@ -41,6 +41,8 @@ export function licenseFileText(face: KitFaceMeta): string {
       `Modified version of "${oneLine(face.renamedFrom)}", renamed because the license reserves the original font name.`,
     );
   if (copyright) lines.push('', copyright);
+  const trademark = clean(face.license.trademark);
+  if (trademark) lines.push('', trademark);
   if (description) lines.push('', description);
   if (url) lines.push('', url);
   lines.push(

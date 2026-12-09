@@ -23,6 +23,15 @@ describe('licenseFileText', () => {
     expect(text).toContain('PREAMBLE');
   });
 
+  it('keeps the trademark notice', () => {
+    const text = licenseFileText({
+      fileName: 'a.woff2',
+      family: 'Example',
+      license: { ...ofl, trademark: 'Example is a trademark of Acme.' },
+    });
+    expect(text).toContain('Example is a trademark of Acme.');
+  });
+
   it('keeps unknown terms unchanged and never substitutes a standard license', () => {
     const text = licenseFileText({ fileName: 'a.woff2', family: 'Acme', license: unknown });
     expect(text).toContain('Internal use only.');
