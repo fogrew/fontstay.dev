@@ -88,7 +88,7 @@ export function createKitEngine(engine: KitEngine) {
     } catch (error) {
       if (error instanceof KitError) throw error;
       subsetModule = undefined;
-      throw new KitError('invalid-font');
+      throw new KitError(error instanceof RangeError ? 'too-large' : 'invalid-font');
     }
   };
 
