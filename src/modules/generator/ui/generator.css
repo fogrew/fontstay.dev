@@ -1420,7 +1420,7 @@ html[data-transition] .ff-export[data-expanded] .ff-export__fullscreen[open] .ff
   }
   @media (min-width: 64rem) {
     .ff-article-view__controls.ff-toolbar {
-      margin-block-start: calc(-1 * var(--ff-space-3));
+      margin-block-start: calc(3px - var(--ff-space-3));
     }
   }
   .ff-toolbar .ff-popover__panel {
