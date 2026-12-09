@@ -242,7 +242,7 @@
   "font_metrics_gap": "줄 간격",
   "font_metrics_glyphs": "측정 범위 내의 글리프",
   "catalog_generator_open": "{name}을(를) 대체 글꼴로 사용",
-  "catalog_generator_note": "생성기에서 웹 글꼴을 선택하여 {name}에 맞게 조정하세요. 처음 업로드하거나 저장한 웹 글꼴은 목록에 있는 모든 버전에 이 글꼴이 기본 설치된 시스템에서 이 대체 글꼴을 사용합니다. 다른 시스템에서는 자동 선택을 사용합니다.",
+  "catalog_generator_note": "생성기에서 {name}을(를) 처음 표시되는 웹 글꼴에 맞게 조정합니다. 이 대체 글꼴은 목록에 있는 모든 버전에 기본 설치된 시스템에서만 사용됩니다. 다른 시스템에서는 자동 선택을 사용합니다.",
   "catalog_generator_unavailable": "이 글꼴은 아직 미리 선택할 수 없습니다. 지원되는 대체 글꼴 지표와 최소 한 시스템의 목록에 있는 모든 버전에 기본 설치된 상태가 필요합니다.",
   "font_no_metrics": "이 글꼴에 대해서는 아직 측정된 지표가 없습니다.",
   "missing_system": "시스템 UI",
