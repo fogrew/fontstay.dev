@@ -197,12 +197,13 @@ Pure logic (`fallback-fit`, `font-metrics`, `audience`, `layout-shift` scoring, 
   - `astro check` (typecheck incl. `.astro`),
   - `feod-analyzer analyze . --fail-on warning` ([@feod/analyzer](https://fractal-oriented.tech/en/tools/feod-analyzer), MIT) + Biome `noRestrictedImports` patterns for deep imports.
 - **Vitest** (unit + `fast-check` property tests for the solver and range compaction).
-- **Playwright** e2e against `astro preview` (Chromium; WebKit/Firefox if available in CI image).
+- **Playwright** e2e against `astro preview` (Chromium) in a separate GitHub Actions job; a non-required weekly/manual workflow runs the cross-OS rendering probe on Ubuntu, macOS and Windows runners (#7).
 - lefthook `commit-msg`: commitlint (Conventional Commits). Changelog generated from commits by git-cliff into Keep a Changelog format.
-- **Cloudflare Workers Builds** (no GitHub Actions): the build command runs everything, so every PR gets a check run + preview URL, and a failing check fails the deployment:
+- **Cloudflare Workers Builds** produces the static build and preview URL. GitHub Actions separately runs `verify`, commit and branch checks and the Chromium e2e job (`.github/workflows/ci.yml`):
 
   ```
-  pnpm run verify   # biome ci → astro check → feod-analyzer → vitest run → astro build → playwright test
+  pnpm run verify   # lint → CSS/architecture → typecheck → unit tests → build → budget
+  pnpm test:e2e     # separate GitHub Actions job: browser, worker and UI suites
   ```
 
   Deploy: `wrangler deploy` on `main`, `wrangler versions upload` (preview URL) on other branches. `wrangler.jsonc` serves `dist/` as static assets. Node pinned via `.node-version`, pnpm via the `PNPM_VERSION` build variable (the build image default may be older than `packageManager`).
@@ -259,7 +260,7 @@ Each phase ends deployable with a green PR check.
 
 - Full a11y audit, performance (lazy chunks, worker), SEO/meta/OG, guide page, Credits page, README. The guide also covers `@font-face` syntax, descriptor and format support, font licenses and specification links (#102).
 - Split web font audit of imported and pasted `@font-face` rules in the generator, CLI and MCP server (#418).
-- Spike: Playwright in the Cloudflare build container (gVisor, Ubuntu 22.04, no root for `apt` deps), to decide whether e2e can run in the build (#7).
+- Spike: Playwright on real target operating systems for font metrics and fallback-difference screenshots (#7). A separate GitHub Actions workflow (`cross-os.yml`, manual and weekly, not a required check) captures them on Ubuntu, macOS and Windows runners; [see the spike notes](spikes/playwright-os.md). The historical Cloudflare e2e question is separate.
 - More UI languages (the set is chosen after researching the target markets) and a language dropdown instead of the link list in the header (#126).
 
 **Backlog**
@@ -285,4 +286,4 @@ Every external source (data, libraries with notable data, inspiration sites, spe
 
 ## 8. Open questions
 
-1. If Playwright cannot run in the Cloudflare build: allow a single GitHub Actions job for e2e only, or run e2e Chromium-only / locally? (decided by the spike in Phase 9, #7)
+1. Is the runner evidence from `cross-os.yml` enough to close #7, or are real devices (Android/iOS) needed?

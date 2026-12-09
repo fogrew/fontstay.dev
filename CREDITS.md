@@ -64,6 +64,7 @@
 ## Methodology
 
 - [Machado, Oliveira and Fernandes (2009), colour vision deficiency simulation](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html) — severity 1 matrices for protanopia, deuteranopia and tritanopia in the site appearance preview; the simulation is an approximate design check, not a vision correction.
+- [Playwright emulation](https://playwright.dev/docs/emulation), [visual comparisons](https://playwright.dev/docs/test-snapshots) and [CI](https://playwright.dev/docs/ci) documentation (Apache-2.0 project), plus the [GitHub-hosted runners reference](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners) — scope and runner guidance for the cross-OS font rendering job (#7).
 
 - [FEOD — Fractal Entity Oriented Design](https://fractal-oriented.tech/) — project architecture.
 - [Vite Web Workers](https://vite.dev/guide/features.html#web-workers) — bundling dedicated module workers.
