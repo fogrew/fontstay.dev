@@ -34,6 +34,8 @@ export async function parseSource(bytes: Uint8Array): Promise<FontMetrics> {
   } catch (error) {
     if (error instanceof FontParseError && error.code === 'too-large')
       throw new KitError('too-large');
+    if (error instanceof FontParseError && error.code === 'unsupported-format')
+      throw new KitError('unsupported-format');
     throw new KitError('invalid-font');
   }
 }

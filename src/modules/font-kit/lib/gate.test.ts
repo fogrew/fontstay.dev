@@ -55,7 +55,7 @@ describe('gateFace', () => {
   it('rejects empty and non-font input with a typed error', async () => {
     expect((await outcome(() => gateFace('convert', new Uint8Array())))?.code).toBe('invalid-font');
     expect((await outcome(() => gateFace('convert', new Uint8Array(64).fill(7))))?.code).toBe(
-      'invalid-font',
+      'unsupported-format',
     );
   });
 

@@ -58,7 +58,9 @@ export function subsetSfnt(
     if (!pointers.data) throw new KitError('too-large');
     new Uint8Array(hb.memory.buffer, pointers.data, sfnt.length).set(sfnt);
     pointers.blob = hb.hb_blob_create(pointers.data, sfnt.length, MEMORY_MODE_READONLY, 0, 0);
+    if (!pointers.blob) throw new KitError('too-large');
     pointers.face = hb.hb_face_create(pointers.blob, 0);
+    if (!pointers.face) throw new KitError('too-large');
     pointers.input = hb.hb_subset_input_create_or_fail();
     if (!pointers.input) throw new KitError('too-large');
     const unicodes = hb.hb_subset_input_unicode_set(pointers.input);

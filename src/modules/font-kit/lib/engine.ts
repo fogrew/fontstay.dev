@@ -69,8 +69,27 @@ const sameSet = (a: ArrayLike<number>, b: readonly number[]) =>
 export function createKitEngine(engine: KitEngine) {
   let subsetModule: Promise<SubsetWasm> | undefined;
   const subsetter = () => {
-    subsetModule ??= engine.loadSubsetWasm().then(instantiateSubset);
+    subsetModule ??= engine
+      .loadSubsetWasm()
+      .catch(() => {
+        throw new KitError('unsupported-runtime');
+      })
+      .then(instantiateSubset)
+      .catch((error) => {
+        subsetModule = undefined;
+        throw error;
+      });
     return subsetModule;
+  };
+  const subset = async (sfnt: Uint8Array, points: readonly number[]) => {
+    const hb = await subsetter();
+    try {
+      return subsetSfnt(hb, sfnt, points);
+    } catch (error) {
+      if (error instanceof KitError) throw error;
+      subsetModule = undefined;
+      throw new KitError('invalid-font');
+    }
   };
 
   return async function runKitFace(request: KitFaceRequest): Promise<KitFaceResult> {
@@ -87,7 +106,7 @@ export function createKitEngine(engine: KitEngine) {
           ranges.some(([start, end]) => point >= start && point <= end),
         );
         if (kept.length === 0) throw new KitError('empty-subset');
-        const output = subsetSfnt(await subsetter(), sfnt, kept);
+        const output = await subset(sfnt, kept);
         const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
         if (!sameSet(parsed.codePoints, kept)) throw new KitError('invalid-font');
         return output;

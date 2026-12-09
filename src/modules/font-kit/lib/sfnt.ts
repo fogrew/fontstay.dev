@@ -1,4 +1,4 @@
-import { KitError } from './model';
+import { KitError, type KitErrorCode } from './model';
 
 export interface SfntTable {
   tag: string;
@@ -14,14 +14,14 @@ const MAX_SFNT_TABLES = 128;
 const SFNT_VERSIONS = new Set([0x00010000, 0x4f54544f, 0x74727565]);
 const TAG_HEAD = 'head';
 
-export function readSfnt(bytes: Uint8Array): Sfnt {
-  if (bytes.byteLength < 12) throw new KitError('rename-unsupported');
+export function readSfnt(bytes: Uint8Array, code: KitErrorCode = 'invalid-font'): Sfnt {
+  if (bytes.byteLength < 12) throw new KitError(code);
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const version = view.getUint32(0);
-  if (!SFNT_VERSIONS.has(version)) throw new KitError('rename-unsupported');
+  if (!SFNT_VERSIONS.has(version)) throw new KitError(code);
   const count = view.getUint16(4);
   if (count === 0 || count > MAX_SFNT_TABLES || 12 + count * 16 > bytes.byteLength)
-    throw new KitError('rename-unsupported');
+    throw new KitError(code);
   const tables: SfntTable[] = [];
   let total = 0;
   const seen = new Set<string>();
@@ -31,10 +31,10 @@ export function readSfnt(bytes: Uint8Array): Sfnt {
     const offset = view.getUint32(record + 8);
     const length = view.getUint32(record + 12);
     if (seen.has(tag) || offset > bytes.byteLength || length > bytes.byteLength - offset)
-      throw new KitError('rename-unsupported');
+      throw new KitError(code);
     seen.add(tag);
     total += length;
-    if (total > bytes.byteLength) throw new KitError('rename-unsupported');
+    if (total > bytes.byteLength) throw new KitError(code);
     tables.push({ tag, data: bytes.slice(offset, offset + length) });
   }
   return { version, tables };
@@ -53,7 +53,7 @@ export function checksum(data: Uint8Array): number {
   return sum;
 }
 
-export function writeSfnt(sfnt: Sfnt): Uint8Array {
+export function writeSfnt(sfnt: Sfnt, code: KitErrorCode = 'invalid-font'): Uint8Array {
   const tables = [...sfnt.tables].sort((a, b) => (a.tag < b.tag ? -1 : 1));
   const count = tables.length;
   const padded = (length: number) => (length + 3) & ~3;
@@ -76,7 +76,7 @@ export function writeSfnt(sfnt: Sfnt): Uint8Array {
     for (let c = 0; c < 4; c++) out[record + c] = table.tag.charCodeAt(c);
     out.set(table.data, offset);
     if (table.tag === TAG_HEAD) {
-      if (table.data.length < 54) throw new KitError('rename-unsupported');
+      if (table.data.length < 54) throw new KitError(code);
       headOffset = offset;
       view.setUint32(offset + 8, 0);
     }

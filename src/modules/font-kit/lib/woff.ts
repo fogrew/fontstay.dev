@@ -120,6 +120,8 @@ export async function decodeWoff(bytes: Uint8Array): Promise<Uint8Array> {
     throw new KitError('invalid-font');
   const tables: Sfnt['tables'] = [];
   const seen = new Set<string>();
+  const spans: [number, number][] = [];
+  const dataStart = WOFF_HEADER_BYTES + count * WOFF_DIRECTORY_BYTES;
   let decoded = 0;
   for (let i = 0; i < count; i++) {
     const record = WOFF_HEADER_BYTES + i * WOFF_DIRECTORY_BYTES;
@@ -130,10 +132,13 @@ export async function decodeWoff(bytes: Uint8Array): Promise<Uint8Array> {
     if (
       seen.has(tag) ||
       stored > original ||
+      offset < dataStart ||
+      offset % 4 !== 0 ||
       offset > bytes.length ||
       stored > bytes.length - offset
     )
       throw new KitError('invalid-font');
+    spans.push([offset, offset + stored]);
     seen.add(tag);
     decoded += original;
     if (decoded > MAX_KIT_DECODED_BYTES) throw new KitError('too-large');
@@ -147,5 +152,14 @@ export async function decodeWoff(bytes: Uint8Array): Promise<Uint8Array> {
     if (data.length !== original) throw new KitError('invalid-font');
     tables.push({ tag, data });
   }
+  spans.sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < spans.length; i++) {
+    if ((spans[i]?.[0] ?? 0) < (spans[i - 1]?.[1] ?? 0)) throw new KitError('invalid-font');
+  }
+  if (
+    view.getUint32(16) !==
+    12 + count * 16 + tables.reduce((sum, t) => sum + padded(t.data.length), 0)
+  )
+    throw new KitError('invalid-font');
   return writeSfnt({ version: view.getUint32(4), tables });
 }

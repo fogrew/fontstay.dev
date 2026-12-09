@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { loadFontParse } from '@/modules/font-metrics';
 import { createKitEngine } from './engine';
 import { KitError } from './model';
-import { readSfnt } from './sfnt';
+import { checksum, readSfnt } from './sfnt';
 import { fixture, loadSubsetWasm, withFsType } from './test-util';
 import { decodeWoff, isWoff } from './woff';
 import { decodeWoff2, isWoff2 } from './woff2';
@@ -71,6 +71,27 @@ describe('conversion', () => {
     }
   });
 
+  it('writes valid table checksums into the WOFF directory', async () => {
+    const out = await run({ fileName: 'a', bytes: fira, operation: 'convert', format: 'woff' });
+    const sfnt = tablesOf(await decodeWoff(out.bytes));
+    const view = new DataView(out.bytes.buffer);
+    for (let i = 0; i < view.getUint16(12); i++) {
+      const record = 44 + i * 20;
+      const tag = String.fromCharCode(...out.bytes.subarray(record, record + 4));
+      expect(view.getUint32(record + 16)).toBe(checksum(sfnt[tag] ?? new Uint8Array()));
+    }
+  });
+
+  it('rejects a font collection as an unsupported format', async () => {
+    const collection = new Uint8Array(fira);
+    new DataView(collection.buffer).setUint32(0, 0x74746366);
+    expect(
+      await code(() =>
+        run({ fileName: 'a', bytes: collection, operation: 'convert', format: 'woff2' }),
+      ),
+    ).not.toBeNull();
+  });
+
   it('converts a variable font keeping its axes', async () => {
     const out = await run({ fileName: 'a', bytes: mada, operation: 'convert', format: 'woff2' });
     expect((await parse(out.bytes)).isVariable).toBe(true);
@@ -110,6 +131,33 @@ describe('subsetting', () => {
     expect(subset.details.names.license).toBe(source.details.names.license);
     expect(subset.details.names.licenseUrl).toBe(source.details.names.licenseUrl);
     expect(subset.details.fsType).toBe(source.details.fsType);
+  });
+
+  it('keeps the layout features and variation ranges of the source', async () => {
+    const run = createKitEngine({ loadSubsetWasm });
+    const out = await run({
+      fileName: 'a',
+      bytes: fira,
+      operation: 'subset',
+      format: 'woff2',
+      ranges: [[0x41, 0x7a]],
+    });
+    const source = await parse(fira);
+    const subset = await parse(out.bytes);
+    const tags = (font: typeof source) => font.details.features.map((f) => f.tag);
+    expect(tags(source).length).toBeGreaterThan(0);
+    for (const tag of ['kern', 'liga']) {
+      if (tags(source).includes(tag)) expect(tags(subset)).toContain(tag);
+    }
+    const madaOut = await createKitEngine({ loadSubsetWasm })({
+      fileName: 'a',
+      bytes: mada,
+      operation: 'subset',
+      format: 'woff2',
+      ranges: latin,
+      newFamily: 'Zeta Sans',
+    });
+    expect((await parse(madaOut.bytes)).details.axes).toEqual((await parse(mada)).details.axes);
   });
 
   it('keeps variation axes when subsetting a variable font', async () => {
@@ -209,6 +257,16 @@ describe('hostile WOFF', () => {
     expect(await code(() => decodeWoff(woff))).toBe('too-large');
   });
 
+  it('rejects overlapping tables and a wrong total size', async () => {
+    const overlap = new Uint8Array(fixture('SourceSansPro-Regular.woff'));
+    const view = new DataView(overlap.buffer);
+    view.setUint32(44 + 20 + 4, view.getUint32(44 + 4));
+    expect(await code(() => decodeWoff(overlap))).toBe('invalid-font');
+    const total = new Uint8Array(fixture('SourceSansPro-Regular.woff'));
+    new DataView(total.buffer).setUint32(16, 1);
+    expect(await code(() => decodeWoff(total))).toBe('invalid-font');
+  });
+
   it('rejects declared sizes above the decode limit', async () => {
     const woff = new Uint8Array(fixture('SourceSansPro-Regular.woff'));
     new DataView(woff.buffer).setUint32(44 + 12, 0x7fffffff);
@@ -219,5 +277,35 @@ describe('hostile WOFF', () => {
     const woff = new Uint8Array(fixture('SourceSansPro-Regular.woff'));
     new DataView(woff.buffer).setUint32(44 + 8, 0x7fffffff);
     expect(await code(() => decodeWoff(woff))).toBe('invalid-font');
+  });
+});
+
+describe('runtime failures', () => {
+  it('maps a failing wasm load to unsupported-runtime and retries on the next call', async () => {
+    let attempts = 0;
+    const run = createKitEngine({
+      loadSubsetWasm: () => {
+        attempts++;
+        return attempts === 1 ? Promise.reject(new Error('offline')) : loadSubsetWasm();
+      },
+    });
+    const request = {
+      fileName: 'a',
+      bytes: fira,
+      operation: 'subset',
+      format: 'woff2',
+      ranges: latin,
+    } as const;
+    expect(await code(() => run(request))).toBe('unsupported-runtime');
+    expect(await code(() => run(request))).toBeNull();
+  });
+
+  it('maps invalid wasm bytes to unsupported-runtime', async () => {
+    const run = createKitEngine({ loadSubsetWasm: async () => new Uint8Array([1, 2, 3]) });
+    expect(
+      await code(() =>
+        run({ fileName: 'a', bytes: fira, operation: 'subset', format: 'woff2', ranges: latin }),
+      ),
+    ).toBe('unsupported-runtime');
   });
 });
