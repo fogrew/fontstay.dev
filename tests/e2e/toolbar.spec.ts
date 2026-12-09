@@ -7,6 +7,53 @@ const fonts = new URL('../fixtures/fonts/', import.meta.url).pathname.replace(
 const sourceSans = `${fonts}SourceSansPro-Regular.woff2`;
 const WIDTHS = [320, 390, 768, 1024, 1440];
 
+test('the preview controls align with both side panels before and after sticking', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page.locator('input[type="file"][accept*="woff2"]').setInputFiles(sourceSans);
+  const toolbar = page.locator('.ff-article-view__controls');
+  await expect(toolbar).toBeVisible({ timeout: 20_000 });
+  const settingsToggle = toolbar.locator('.ff-toolbar__settings-toggle');
+  if ((await settingsToggle.getAttribute('aria-expanded')) === 'false')
+    await settingsToggle.click();
+  await expect(page.locator('#ff-article-settings')).toBeVisible();
+
+  for (const width of [1024, 1280, 1600]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const stuck of [false, true]) {
+      await page.evaluate((shouldStick) => window.scrollTo(0, shouldStick ? 1000 : 0), stuck);
+      await expect(async () => {
+        const tops = await page.evaluate(() => {
+          const top = (selector: string) => {
+            const element = document.querySelector(selector);
+            if (!element) throw new Error(`Missing ${selector}`);
+            return element.getBoundingClientRect().top;
+          };
+          return {
+            scrollY: window.scrollY,
+            controls: top('.ff-toolbar__settings-toggle'),
+            toolbar: top('.ff-article-view__controls'),
+            left: top('#ff-dock'),
+            right: top('#ff-article-settings'),
+          };
+        });
+        expect(Math.abs(tops.left - tops.right), `${width}px side panels`).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs(tops.controls - tops.left),
+          `${width}px ${stuck ? 'stuck' : 'default'}`,
+        ).toBeLessThanOrEqual(1);
+        if (stuck) {
+          expect(tops.scrollY).toBeGreaterThan(0);
+          expect(tops.toolbar).toBeLessThanOrEqual(8);
+        }
+      }).toPass({ timeout: 5000 });
+    }
+  }
+});
+
 for (const locale of LOCALES) {
   test(`the preview toolbar stays on one row at every width in ${locale}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
