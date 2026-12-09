@@ -54,6 +54,6 @@ The intended boundary is `pages/generator` composing the new module with existin
 
 Required commands for the implementation: `pnpm verify`, `pnpm test:e2e` (browser, real-worker and UI suites), and `pnpm cli:build` if public parser/license/export APIs change. Use existing OFL fixtures with their included license files and synthetic license metadata fixtures; do not add proprietary fonts. If a browser-specific format is unsupported, record the tested support matrix rather than claiming universal support.
 
-## Decision requested from the owner
+## Owner decision
 
-Approve either (a) a separate medium-priority #188 integration prerequisite followed by #176, or (b) the enumerated residual #188 work explicitly within a combined implementation scope. No implementation of that residual scope is authorized by this design. Codec selection and any new dependencies remain subject to the checks above. Until then, keep #176 and #188 open and ship neither conversion nor subsetting.
+The owner approved option (b): the residual #188 license work and #176 ship as one ordered sequence, one pull request per step, license gate first. #176 and #188 stay open until their pull requests land. Codec selection and any new dependency remain subject to the vetting above.
