@@ -77,7 +77,6 @@ import {
   type FontOrigin,
   isHandwritingOrigin,
   isSubsetSibling,
-  parseStyle,
   sameOrigin,
 } from '@/modules/font-sources';
 import type { SiteImport } from '@/modules/import-receiver';
@@ -159,6 +158,7 @@ import {
   uncoveredScripts,
 } from '../lib/script-stacks';
 import { detectScripts, type ScriptId, scriptFaces } from '../lib/scripts';
+import { selfHostFace } from '../lib/self-host-face';
 import {
   DEFAULT_PANEL,
   decodeShareState,
@@ -1110,27 +1110,20 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   const archiveEntries = [
     ...new Map(exportEntries.map((entry) => [entry.font.id, entry] as const)).values(),
   ];
-  const archiveFonts: (SelfHostFont & { font: LoadedFont })[] = archiveEntries.map((entry) => {
-    const font = entry.font;
-    const originStyle = font.origin ? parseStyle(font.origin.style) : null;
-    return {
-      family: font.origin?.family ?? entry.family,
-      fileName: exportFontName(font),
-      weight: originStyle?.weight ?? (styleOf(font).includes('bold') ? 700 : 400),
-      style: originStyle
-        ? originStyle.italic
-          ? 'italic'
-          : 'normal'
-        : styleOf(font).includes('italic')
-          ? 'italic'
-          : 'normal',
-      font,
-    };
-  });
+  const archiveFonts: (SelfHostFont & { font: LoadedFont })[] = archiveEntries.map((entry) => ({
+    ...selfHostFace({
+      family: entry.family,
+      fileName: exportFontName(entry.font),
+      origin: entry.font.origin,
+      bold: styleOf(entry.font).includes('bold'),
+      italic: styleOf(entry.font).includes('italic'),
+    }),
+    font: entry.font,
+  }));
   const webFonts = archiveFonts.filter(({ font }) => Boolean(font.origin));
   const webRanges = splitRanges(
-    webFonts.map(({ family, weight, style, font }) => ({
-      family,
+    webFonts.map(({ weight, style, font }) => ({
+      family: font.origin?.family ?? '',
       weight,
       italic: style === 'italic',
       codePoints: font.metrics.codePoints,

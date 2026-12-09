@@ -2067,6 +2067,12 @@ test('a Fontsource family is downloaded from jsDelivr', async ({ page }) => {
     '/fonts/fontsource-1-Aileron-400-latin.woff2',
   );
   expect(files.get('fonts.css')?.toString()).toContain('Fallback');
+  const faces = files.get('fonts.css')?.toString().split('@font-face') ?? [];
+  const webFace = faces.find((face) =>
+    face.includes('/fonts/fontsource-1-Aileron-400-latin.woff2'),
+  );
+  expect(webFace).toContain('font-family: "Source Sans Pro";');
+  expect(webFace).not.toContain('"aileron"');
   await choose(page.getByLabel('Format'), { label: 'Next.js (next/font/local)' });
   const nextDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download: font.ts' }).click();
