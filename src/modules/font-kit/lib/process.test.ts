@@ -47,6 +47,15 @@ describe('processFace', () => {
     expect(font.names.family).toContain('Zeta Sans');
   });
 
+  it('reports the normalised family that was written into the font', async () => {
+    const out = await processFace('subset', mada, {
+      fileName: 'a.ttf',
+      newFamily: '  Zeta Sans ',
+      transform: identity,
+    });
+    expect(out.meta.family).toBe('Zeta Sans');
+  });
+
   it('does not rename on conversion', async () => {
     const out = await processFace('convert', mada, { fileName: 'a.ttf', transform: identity });
     expect(out.bytes).toEqual(mada);

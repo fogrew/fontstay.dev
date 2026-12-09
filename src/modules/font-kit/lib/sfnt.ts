@@ -23,6 +23,7 @@ export function readSfnt(bytes: Uint8Array): Sfnt {
   if (count === 0 || count > MAX_SFNT_TABLES || 12 + count * 16 > bytes.byteLength)
     throw new KitError('rename-unsupported');
   const tables: SfntTable[] = [];
+  let total = 0;
   const seen = new Set<string>();
   for (let i = 0; i < count; i++) {
     const record = 12 + i * 16;
@@ -32,6 +33,8 @@ export function readSfnt(bytes: Uint8Array): Sfnt {
     if (seen.has(tag) || offset > bytes.byteLength || length > bytes.byteLength - offset)
       throw new KitError('rename-unsupported');
     seen.add(tag);
+    total += length;
+    if (total > bytes.byteLength) throw new KitError('rename-unsupported');
     tables.push({ tag, data: bytes.slice(offset, offset + length) });
   }
   return { version, tables };

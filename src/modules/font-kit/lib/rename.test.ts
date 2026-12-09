@@ -64,6 +64,26 @@ describe('renameFont', () => {
     expect(await codeOf(() => rename(family))).toBe('rename-invalid');
   });
 
+  it('accepts a source whose coverage is smaller than the original font', async () => {
+    const wider = {
+      ...gate.font,
+      codePoints: Uint32Array.from([...gate.font.codePoints, 0x10ffff]),
+    };
+    const output = await renameFont(mada, { reservedNames, newFamily: 'Zeta Sans' }, wider);
+    expect(output.length).toBeGreaterThan(0);
+  });
+
+  it('refuses tables that overlap beyond the input size', async () => {
+    const bytes = new Uint8Array(mada);
+    const view = new DataView(bytes.buffer);
+    for (let i = 0; i < view.getUint16(4); i++) view.setUint32(12 + i * 16 + 12, bytes.length);
+    expect(await codeOf(() => rename('Zeta', bytes))).toBe('rename-unsupported');
+  });
+
+  it('treats a zero-width character inside a reserved name as that name', async () => {
+    expect(await codeOf(() => rename('Sou\u200brce Pro'))).toBe('rename-invalid');
+  });
+
   it('refuses a font without a reserved name', async () => {
     expect(
       await codeOf(() => renameFont(mada, { reservedNames: [], newFamily: 'Zeta' }, gate.font)),

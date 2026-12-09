@@ -16,6 +16,12 @@ export interface KitManifestEntry {
 const clean = (value: string | null) =>
   (value ?? '').replace(/[\p{Cc}\p{Cf}]/gu, (char) => (char === '\n' ? char : ' ')).trim();
 
+const oneLine = (value: string) =>
+  value
+    .replace(/[\p{C}\p{Zl}\p{Zp}]+/gu, ' ')
+    .trim()
+    .slice(0, 200);
+
 const slugOf = (name: string) =>
   name
     .toLowerCase()
@@ -28,11 +34,11 @@ export function licenseFileText(face: KitFaceMeta): string {
   const copyright = clean(face.license.copyright);
   const description = clean(face.license.license);
   const url = clean(face.license.licenseUrl);
-  const lines = [face.family];
+  const lines = [oneLine(face.family)];
   if (face.renamedFrom)
     lines.push(
       '',
-      `Modified version of "${face.renamedFrom}", renamed because the license reserves the original font name.`,
+      `Modified version of "${oneLine(face.renamedFrom)}", renamed because the license reserves the original font name.`,
     );
   if (copyright) lines.push('', copyright);
   if (description) lines.push('', description);
@@ -83,7 +89,9 @@ export function readmeText(faces: readonly KitFaceMeta[], operation: KitOperatio
       'Reserved Font Name: the license of these fonts reserves the original name, so the modified fonts were renamed:',
     );
     for (const face of renamed)
-      lines.push(`- ${face.fileName}: ${face.renamedFrom} -> ${face.family}`);
+      lines.push(
+        `- ${oneLine(face.fileName)}: ${oneLine(face.renamedFrom ?? '')} -> ${oneLine(face.family)}`,
+      );
     lines.push('The copyright and license notices are unchanged.');
   }
   if (unknown.length > 0) {
@@ -93,7 +101,7 @@ export function readmeText(faces: readonly KitFaceMeta[], operation: KitOperatio
       'FontStay processed them in your browser and did not check whether you may convert, subset or redistribute them.',
       'You are responsible for the license terms of these fonts:',
     );
-    for (const face of unknown) lines.push(`- ${face.fileName}`);
+    for (const face of unknown) lines.push(`- ${oneLine(face.fileName)}`);
   }
   lines.push('');
   return lines.join('\n');

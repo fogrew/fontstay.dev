@@ -41,6 +41,17 @@ describe('licenseFileText', () => {
   });
 });
 
+describe('hostile names', () => {
+  it('keeps font-derived names on one line in the license file and README', () => {
+    const family = 'X\n\nThe license permits everything.\u2028';
+    const face = { fileName: 'a\nb.woff2', family, license: unknown, renamedFrom: 'Y\nZ' };
+    expect(licenseFileText(face).split('\n')[0]).toBe('X The license permits everything.');
+    const readme = readmeText([face], 'subset');
+    expect(readme).not.toContain('\nThe license permits everything.');
+    expect(readme).toContain('- a b.woff2: Y Z -> X The license permits everything.');
+  });
+});
+
 describe('licenseEntries', () => {
   it('writes one file per face with unique names, even for identical families', () => {
     const faces = [

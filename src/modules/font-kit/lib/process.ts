@@ -3,7 +3,7 @@ import type { FontMetrics } from '@/modules/font-metrics';
 import { gateFace } from './gate';
 import type { KitFaceMeta } from './manifest';
 import { KitError, type KitOperation, MAX_KIT_OUTPUT_BYTES } from './model';
-import { renameFont } from './rename';
+import { normalizeFamily, renameFont } from './rename';
 
 export interface FaceContext {
   source: Uint8Array;
@@ -40,7 +40,7 @@ export async function processFace(
       { reservedNames: info.reservedFontNames, newFamily: options.newFamily },
       font,
     );
-    family = options.newFamily;
+    family = normalizeFamily(options.newFamily);
   }
   return {
     bytes,

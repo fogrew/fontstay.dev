@@ -23,6 +23,7 @@ export interface RenameRequest {
 
 const MAX_NAME_RECORDS = 4096;
 const MAX_NAME_TABLE_BYTES = 1024 * 1024;
+const MAX_NAME_STORAGE_BYTES = 0xffff;
 const MAX_POSTSCRIPT_NAME_LENGTH = 63;
 const PROTECTED_IDS = new Set([0, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19]);
 const POSTSCRIPT_IDS = new Set([3, 6, 20, 25]);
@@ -32,7 +33,7 @@ const normalize = (value: string) =>
   value
     .normalize('NFKC')
     .toLowerCase()
-    .replace(/[\s\-_.]+/g, '');
+    .replace(/[\s\-_.\p{Cf}]+/gu, '');
 const compact = (value: string) => value.replace(/[^A-Za-z0-9]/g, '');
 
 function readNameTable(data: Uint8Array): NameTable {
@@ -51,8 +52,11 @@ function readNameTable(data: Uint8Array): NameTable {
     return data.slice(start, start + length);
   };
   const records: NameRecord[] = [];
+  let stored = 0;
   for (let i = 0; i < count; i++) {
     const at = 6 + i * 12;
+    stored += view.getUint16(at + 8);
+    if (stored > MAX_NAME_TABLE_BYTES) throw new KitError('rename-unsupported');
     records.push({
       platform: view.getUint16(at),
       encoding: view.getUint16(at + 2),
@@ -162,8 +166,10 @@ function sourceFamily(records: readonly NameRecord[]): string | null {
   return null;
 }
 
+export const normalizeFamily = (value: string) => value.normalize('NFC').trim();
+
 function validatedFamily(request: RenameRequest, oldFamily: string): string {
-  const family = request.newFamily.normalize('NFC').trim();
+  const family = normalizeFamily(request.newFamily);
   if (
     family.length === 0 ||
     family.length > MAX_FAMILY_NAME_LENGTH ||
@@ -220,6 +226,7 @@ export async function renameFont(
   const family = validatedFamily(request, oldFamily);
 
   const records: NameRecord[] = [];
+  let written = 0;
   for (const record of names.records) {
     if (PROTECTED_IDS.has(record.nameId)) {
       records.push(record);
@@ -228,7 +235,10 @@ export async function renameFont(
     const text = decode(record);
     if (text === null) continue;
     const bytes = encode(record, rewrite(text, record.nameId, oldFamily, family));
-    if (bytes) records.push({ ...record, bytes });
+    if (!bytes) continue;
+    written += bytes.length;
+    if (written > MAX_NAME_STORAGE_BYTES) throw new KitError('rename-unverified');
+    records.push({ ...record, bytes });
   }
   const renamed = { ...names, records };
   for (const record of records) {
@@ -243,11 +253,12 @@ export async function renameFont(
       table.tag === 'name' ? { tag: 'name', data: writeNameTable(renamed) } : table,
     );
   const output = writeSfnt({ version: sfnt.version, tables });
-  await verifyRename(output, request, family, before);
+  await verifyRename(source, output, request, family, before);
   return output;
 }
 
 async function verifyRename(
+  source: Uint8Array,
   output: Uint8Array,
   request: RenameRequest,
   family: string,
@@ -268,9 +279,10 @@ async function verifyRename(
     request.reservedNames,
   );
   const key = normalize(family);
+  const input = (await loadFontParse()).parseFontBuffer(source.slice().buffer);
   const sameCoverage =
-    after.codePoints.length === before.codePoints.length &&
-    after.codePoints.every((point, index) => point === before.codePoints[index]);
+    after.codePoints.length === input.codePoints.length &&
+    after.codePoints.every((point, index) => point === input.codePoints[index]);
   const preserved =
     after.details.names.copyright === before.details.names.copyright &&
     after.details.names.license === before.details.names.license &&
