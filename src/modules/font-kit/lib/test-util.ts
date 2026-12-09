@@ -13,3 +13,10 @@ export function withFsType(bytes: Uint8Array, fsType: number): Uint8Array {
   }
   return writeSfnt(sfnt);
 }
+
+export const loadSubsetWasm = async (): Promise<BufferSource> =>
+  new Uint8Array(
+    readFileSync(
+      new URL('../../../../node_modules/harfbuzzjs/dist/harfbuzz-subset.wasm', import.meta.url),
+    ),
+  );

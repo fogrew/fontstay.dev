@@ -1,0 +1,108 @@
+import { loadFontParse } from '@/modules/font-metrics';
+import type { KitFaceMeta } from './manifest';
+import {
+  KitError,
+  type KitOperation,
+  MAX_KIT_DECODED_BYTES,
+  MAX_KIT_FACE_BYTES,
+  MAX_KIT_RANGES,
+} from './model';
+import { processFace } from './process';
+import { readSfnt } from './sfnt';
+import { instantiateSubset, type SubsetWasm, subsetSfnt } from './subset';
+import { decodeWoff, encodeWoff, isWoff } from './woff';
+import { decodeWoff2, encodeWoff2, isWoff2 } from './woff2';
+
+export type KitFormat = 'woff' | 'woff2';
+export type CodePointRange = readonly [start: number, end: number];
+
+export interface KitFaceRequest {
+  fileName: string;
+  bytes: Uint8Array;
+  operation: KitOperation;
+  format: KitFormat;
+  ranges?: readonly CodePointRange[];
+  newFamily?: string;
+}
+
+export interface KitFaceResult {
+  bytes: Uint8Array;
+  format: KitFormat;
+  meta: KitFaceMeta;
+  sourceBytes: number;
+  codePoints: number;
+}
+
+export interface KitEngine {
+  loadSubsetWasm: () => Promise<BufferSource>;
+}
+
+const MAX_CODE_POINT = 0x10ffff;
+
+async function toSfnt(bytes: Uint8Array): Promise<Uint8Array> {
+  if (isWoff2(bytes)) return decodeWoff2(bytes);
+  if (isWoff(bytes)) return decodeWoff(bytes);
+  if (bytes.length > MAX_KIT_DECODED_BYTES) throw new KitError('too-large');
+  return bytes;
+}
+
+function validRanges(ranges: readonly CodePointRange[] | undefined): readonly CodePointRange[] {
+  if (!ranges || ranges.length === 0 || ranges.length > MAX_KIT_RANGES)
+    throw new KitError('invalid-ranges');
+  for (const range of ranges) {
+    const [start, end] = range;
+    if (
+      !Number.isInteger(start) ||
+      !Number.isInteger(end) ||
+      start < 0 ||
+      end > MAX_CODE_POINT ||
+      start > end
+    )
+      throw new KitError('invalid-ranges');
+  }
+  return ranges;
+}
+
+const sameSet = (a: ArrayLike<number>, b: readonly number[]) =>
+  a.length === b.length && b.every((point, index) => point === a[index]);
+
+export function createKitEngine(engine: KitEngine) {
+  let subsetModule: Promise<SubsetWasm> | undefined;
+  const subsetter = () => {
+    subsetModule ??= engine.loadSubsetWasm().then(instantiateSubset);
+    return subsetModule;
+  };
+
+  return async function runKitFace(request: KitFaceRequest): Promise<KitFaceResult> {
+    if (request.bytes.length > MAX_KIT_FACE_BYTES) throw new KitError('too-large');
+    const ranges = request.operation === 'subset' ? validRanges(request.ranges) : [];
+    let kept: number[] = [];
+    const processed = await processFace(request.operation, request.bytes, {
+      fileName: request.fileName,
+      ...(request.newFamily ? { newFamily: request.newFamily } : {}),
+      transform: async ({ source, font }) => {
+        const sfnt = await toSfnt(source);
+        if (request.operation === 'convert') return sfnt;
+        kept = Array.from(font.codePoints).filter((point) =>
+          ranges.some(([start, end]) => point >= start && point <= end),
+        );
+        if (kept.length === 0) throw new KitError('empty-subset');
+        const output = subsetSfnt(await subsetter(), sfnt, kept);
+        const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+        if (!sameSet(parsed.codePoints, kept)) throw new KitError('invalid-font');
+        return output;
+      },
+    });
+    const bytes =
+      request.format === 'woff2'
+        ? await encodeWoff2(processed.bytes)
+        : await encodeWoff(readSfnt(processed.bytes));
+    return {
+      bytes,
+      format: request.format,
+      meta: processed.meta,
+      sourceBytes: request.bytes.length,
+      codePoints: request.operation === 'subset' ? kept.length : 0,
+    };
+  };
+}

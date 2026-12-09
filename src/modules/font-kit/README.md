@@ -8,3 +8,7 @@ License gate and Reserved Font Name handling for the browser font kit (#176, #18
 - `licenseEntries` and `readmeText` build one license file per output face (full standard text for a recognised license, the original terms unchanged for an unknown one) and the kit README, including the plain responsibility statement for unrecognised licenses and the rename note.
 
 Limits (`MAX_KIT_*`, `KIT_TIMEOUT_MS`) are shared by the worker and the UI. The module has no UI and loads no WebAssembly.
+
+## Engine
+
+`createKitEngine({ loadSubsetWasm })` returns `runKitFace`, the only conversion and subsetting entry point: the license gate runs first, then WOFF/WOFF2/sfnt input is decoded (bounded), the face is converted or subset (`harfbuzz-subset.wasm` from `harfbuzzjs`, all name ids and languages kept, variation axes kept, result reparsed and required to cover exactly the requested characters the font has), a Reserved Font Name rename is applied and verified, and the sfnt is encoded to WOFF (`CompressionStream`) or WOFF2 (`woff2-encoder`, lazy). The caller supplies the WebAssembly bytes so the module stays free of bundler URLs.

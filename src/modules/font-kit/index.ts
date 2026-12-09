@@ -1,3 +1,11 @@
+export {
+  type CodePointRange,
+  createKitEngine,
+  type KitEngine,
+  type KitFaceRequest,
+  type KitFaceResult,
+  type KitFormat,
+} from './lib/engine';
 export { assertAllowed, type GateResult, gateFace, licenseInputOf } from './lib/gate';
 export {
   type KitFaceMeta,

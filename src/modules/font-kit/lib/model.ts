@@ -11,7 +11,11 @@ export type KitErrorCode =
   | 'rename-required'
   | 'rename-invalid'
   | 'rename-unsupported'
-  | 'rename-unverified';
+  | 'rename-unverified'
+  | 'unsupported-format'
+  | 'unsupported-runtime'
+  | 'invalid-ranges'
+  | 'empty-subset';
 
 export class KitError extends Error {
   constructor(
@@ -30,3 +34,4 @@ export const MAX_KIT_OUTPUT_BYTES = 128 * 1024 * 1024;
 export const MAX_KIT_RANGES = 64;
 export const KIT_TIMEOUT_MS = 60_000;
 export const MAX_FAMILY_NAME_LENGTH = 64;
+export const MAX_KIT_DECODED_BYTES = 64 * 1024 * 1024;

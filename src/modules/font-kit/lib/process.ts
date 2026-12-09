@@ -14,7 +14,7 @@ export interface FaceContext {
 export interface ProcessOptions {
   fileName: string;
   newFamily?: string;
-  transform: (context: FaceContext) => Uint8Array;
+  transform: (context: FaceContext) => Uint8Array | Promise<Uint8Array>;
 }
 
 export interface ProcessedFace {
@@ -30,7 +30,7 @@ export async function processFace(
   const { info, font, input } = await gateFace(operation, source);
   const renaming = operation === 'subset' && info.renameRequired;
   if (renaming && !options.newFamily) throw new KitError('rename-required');
-  let bytes = options.transform({ source, font, info });
+  let bytes = await options.transform({ source, font, info });
   if (bytes.byteLength > MAX_KIT_OUTPUT_BYTES) throw new KitError('too-large');
   const originalFamily = font.names.family ?? options.fileName;
   let family = originalFamily;
