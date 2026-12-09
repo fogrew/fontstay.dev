@@ -98,3 +98,16 @@ test('the open language menu has no detectable accessibility violations', async 
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test('keeps a single dropdown open between the language and appearance menus', async ({ page }) => {
+  await page.goto('/en/');
+  const appearance = page.locator('[data-appearance-menu]');
+  await appearance.locator('summary').click();
+  await expect(appearance).toHaveJSProperty('open', true);
+  await menu(page).locator('summary').click();
+  await expect(menu(page)).toHaveJSProperty('open', true);
+  await expect(appearance).toHaveJSProperty('open', false);
+  await appearance.locator('summary').click();
+  await expect(appearance).toHaveJSProperty('open', true);
+  await expect(menu(page)).toHaveJSProperty('open', false);
+});
