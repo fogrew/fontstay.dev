@@ -1122,8 +1122,8 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   }));
   const webFonts = archiveFonts.filter(({ font }) => Boolean(font.origin));
   const webRanges = splitRanges(
-    webFonts.map(({ family, weight, style, font }) => ({
-      family,
+    webFonts.map(({ weight, style, font }) => ({
+      family: font.origin?.family ?? '',
       weight,
       italic: style === 'italic',
       codePoints: font.metrics.codePoints,
