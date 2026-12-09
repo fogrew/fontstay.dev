@@ -53,6 +53,26 @@ Run it from the Actions tab ("Cross-OS rendering" → "Run workflow"), or `gh wo
 
 Runner images are shared virtual machines with the stock fonts of the image; they are not the visitors' devices, and Android/iOS are not covered.
 
+## Observed runner results (2026-12-10)
+
+First `workflow_dispatch` run on GitHub-hosted images (Chromium 159.0.8154.6, same commit, same fixture): `macos26` arm64 (Darwin 25.6.0), `win25-vs2026` x64 (10.0.26100), `ubuntu26` x64. Widths are canvas widths of the sample at 32px, followed by the DOM block height in CSS px.
+
+| Face                | macOS runner   | Windows runner | Ubuntu runner  | Local macOS control |
+| ------------------- | -------------- | -------------- | -------------- | ------------------- |
+| Probe Web (fixture) | 1010.751 / 120 | 1010.751 / 120 | 1009.000 / 120 | 1010.751 / 120      |
+| Arial               | 1088.625 / 111 | 1088.625 / 111 | missing        | 1088.625 / 111      |
+| Times New Roman     | 1000.125 / 111 | 1000.125 / 111 | missing        | not recorded        |
+| Helvetica Neue      | 1099.840 / 114 | missing        | missing        | 1099.840 / 114      |
+| Segoe UI            | missing        | 1082.828 / 129 | missing        | missing             |
+| monospace fallback  | 1382.625 / 148 | 1266.750 / 148 | 1387.125 / 152 | not recorded        |
+
+- On every runner the three contexts (native, Windows UA preset, iPhone UA preset) produced identical metrics and PNG hashes, confirming the local control on real Windows and Linux hosts.
+- The macOS runner reproduces the local macOS numbers exactly, so runner results are comparable with a developer machine of the same OS.
+- Arial and Times New Roman have the same widths on the macOS and Windows runners (the same metrics-compatible faces), while the ink and rasterization differ per host: PNG hashes differ on all three OSes.
+- The Ubuntu runner has none of the probed system faces; its web-font width differs slightly (1009.000), which points to different hinting or text shaping rather than different font metrics.
+- Segoe UI is a Windows-only face (129 px block height) and Helvetica Neue a macOS-only one; the monospace fallback differs on every OS, so a stack that ends in a generic family looks different everywhere.
+- Each job took about 2 to 3 seconds of capture time; the workflow total is dominated by dependency and browser installation.
+
 ## Remaining experiment and decision gates
 
 1. Done by the runner job for the stock fonts of each image. Still open: record installed font versions/hashes separately; do not redistribute proprietary font files. Choose a legally usable common web-font fixture and explicitly installed target fallback faces. Compare JSON and web/fallback PNG pairs, recording install time and total capture time per host.

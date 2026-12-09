@@ -1,8 +1,6 @@
 name: Cross-OS rendering
 
 on:
-  push:
-    branches: [chore/7-real-os-ci]
   workflow_dispatch:
   schedule:
     - cron: "17 4 * * 1"
