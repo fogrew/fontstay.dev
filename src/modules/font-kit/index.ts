@@ -1,3 +1,10 @@
+export {
+  buildKitArchive,
+  FONT_DISPLAY_VALUES,
+  type FontDisplay,
+  type KitArchiveOptions,
+  kitFileNames,
+} from './lib/archive';
 export type { KitRunner } from './lib/client';
 export type { CodePointRange, KitFaceRequest, KitFaceResult, KitFormat } from './lib/engine';
 export {

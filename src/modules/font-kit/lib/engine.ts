@@ -1,4 +1,5 @@
-import { loadFontParse } from '@/modules/font-metrics';
+import { type FontMetrics, loadFontParse } from '@/modules/font-metrics';
+import { cssRanges } from './css-ranges';
 import type { KitFaceMeta } from './manifest';
 import {
   KitError,
@@ -31,6 +32,9 @@ export interface KitFaceResult {
   meta: KitFaceMeta;
   sourceBytes: number;
   codePoints: number;
+  cssWeight: string;
+  italic: boolean;
+  unicodeRange: string | null;
 }
 
 export interface KitEngine {
@@ -38,6 +42,12 @@ export interface KitEngine {
 }
 
 const MAX_CODE_POINT = 0x10ffff;
+function cssWeightOf(font: FontMetrics): string {
+  const axis = font.details.axes.find((item) => item.tag === 'wght');
+  if (axis && axis.min < axis.max)
+    return `${Math.round(Math.max(1, axis.min))} ${Math.round(Math.min(1000, axis.max))}`;
+  return String(Math.min(1000, Math.max(1, Math.round(font.style.weight))));
+}
 
 async function toSfnt(bytes: Uint8Array): Promise<Uint8Array> {
   if (isWoff2(bytes)) return decodeWoff2(bytes);
@@ -96,10 +106,12 @@ export function createKitEngine(engine: KitEngine) {
     if (request.bytes.length > MAX_KIT_FACE_BYTES) throw new KitError('too-large');
     const ranges = request.operation === 'subset' ? validRanges(request.ranges) : [];
     let kept: number[] = [];
+    let sourceFont: FontMetrics | undefined;
     const processed = await processFace(request.operation, request.bytes, {
       fileName: request.fileName,
       ...(request.newFamily ? { newFamily: request.newFamily } : {}),
       transform: async ({ source, font }) => {
+        sourceFont = font;
         const sfnt = await toSfnt(source);
         if (request.operation === 'convert') return sfnt;
         kept = Array.from(font.codePoints).filter((point) =>
@@ -122,6 +134,9 @@ export function createKitEngine(engine: KitEngine) {
       meta: processed.meta,
       sourceBytes: request.bytes.length,
       codePoints: request.operation === 'subset' ? kept.length : 0,
+      cssWeight: sourceFont ? cssWeightOf(sourceFont) : '400',
+      italic: sourceFont?.style.italic ?? false,
+      unicodeRange: request.operation === 'subset' ? cssRanges(kept) : null,
     };
   };
 }

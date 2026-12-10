@@ -51,3 +51,7 @@ export const KIT_ERROR_CODES: readonly KitErrorCode[] = [
   'invalid-ranges',
   'empty-subset',
 ];
+
+export const CSS_WEIGHT_PATTERN = /^\d{1,4}( \d{1,4})?$/;
+export const UNICODE_RANGE_PATTERN =
+  /^U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?(, U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?)*$/;

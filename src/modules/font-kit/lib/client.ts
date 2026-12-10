@@ -1,6 +1,13 @@
 import { runWorkerTask, WorkerTaskError } from '@/common/lib';
 import type { KitFaceRequest } from './engine';
-import { KIT_ERROR_CODES, KIT_TIMEOUT_MS, MAX_KIT_FACE_BYTES, MAX_KIT_OUTPUT_BYTES } from './model';
+import {
+  CSS_WEIGHT_PATTERN,
+  KIT_ERROR_CODES,
+  KIT_TIMEOUT_MS,
+  MAX_KIT_FACE_BYTES,
+  MAX_KIT_OUTPUT_BYTES,
+  UNICODE_RANGE_PATTERN,
+} from './model';
 import type { KitResult, KitWorkerResponse } from './protocol';
 
 const REASONS = new Set(['restricted', 'bitmap-only', 'no-subsetting']);
@@ -44,6 +51,13 @@ function isResponse(data: unknown, format: string): data is KitWorkerResponse {
     result.format === format &&
     count(sourceBytes, MAX_KIT_FACE_BYTES) &&
     count(codePoints, MAX_CODE_POINTS) &&
+    typeof result.cssWeight === 'string' &&
+    CSS_WEIGHT_PATTERN.test(result.cssWeight) &&
+    typeof result.italic === 'boolean' &&
+    (result.unicodeRange === null ||
+      (typeof result.unicodeRange === 'string' &&
+        result.unicodeRange.length < 65536 &&
+        UNICODE_RANGE_PATTERN.test(result.unicodeRange))) &&
     typeof face === 'object' &&
     face !== null &&
     text(face.fileName) &&
