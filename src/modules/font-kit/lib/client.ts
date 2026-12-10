@@ -1,6 +1,13 @@
 import { runWorkerTask, WorkerTaskError } from '@/common/lib';
 import type { KitFaceRequest } from './engine';
-import { KIT_ERROR_CODES, KIT_TIMEOUT_MS, MAX_KIT_FACE_BYTES, MAX_KIT_OUTPUT_BYTES } from './model';
+import {
+  CSS_WEIGHT_PATTERN,
+  KIT_ERROR_CODES,
+  KIT_TIMEOUT_MS,
+  MAX_KIT_FACE_BYTES,
+  MAX_KIT_OUTPUT_BYTES,
+  UNICODE_RANGE_PATTERN,
+} from './model';
 import type { KitResult, KitWorkerResponse } from './protocol';
 
 const REASONS = new Set(['restricted', 'bitmap-only', 'no-subsetting']);
@@ -45,14 +52,12 @@ function isResponse(data: unknown, format: string): data is KitWorkerResponse {
     count(sourceBytes, MAX_KIT_FACE_BYTES) &&
     count(codePoints, MAX_CODE_POINTS) &&
     typeof result.cssWeight === 'string' &&
-    /^\d{1,4}( \d{1,4})?$/.test(result.cssWeight) &&
+    CSS_WEIGHT_PATTERN.test(result.cssWeight) &&
     typeof result.italic === 'boolean' &&
     (result.unicodeRange === null ||
       (typeof result.unicodeRange === 'string' &&
         result.unicodeRange.length < 65536 &&
-        /^U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?(, U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?)*$/.test(
-          result.unicodeRange,
-        ))) &&
+        UNICODE_RANGE_PATTERN.test(result.unicodeRange))) &&
     typeof face === 'object' &&
     face !== null &&
     text(face.fileName) &&

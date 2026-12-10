@@ -1,4 +1,5 @@
 import { type FontMetrics, loadFontParse } from '@/modules/font-metrics';
+import { cssRanges } from './css-ranges';
 import type { KitFaceMeta } from './manifest';
 import {
   KitError,
@@ -41,21 +42,6 @@ export interface KitEngine {
 }
 
 const MAX_CODE_POINT = 0x10ffff;
-const MAX_RANGE_RULES = 2000;
-
-function cssRanges(points: readonly number[]): string {
-  const runs: string[] = [];
-  for (let i = 0; i < points.length; ) {
-    let end = i;
-    while (points[end + 1] === (points[end] ?? 0) + 1) end++;
-    const first = (points[i] ?? 0).toString(16).toUpperCase();
-    const last = (points[end] ?? 0).toString(16).toUpperCase();
-    runs.push(end === i ? `U+${first}` : `U+${first}-${last}`);
-    i = end + 1;
-  }
-  return runs.length > MAX_RANGE_RULES ? '' : runs.join(', ');
-}
-
 function cssWeightOf(font: FontMetrics): string {
   const axis = font.details.axes.find((item) => item.tag === 'wght');
   if (axis && axis.min < axis.max)
@@ -150,7 +136,7 @@ export function createKitEngine(engine: KitEngine) {
       codePoints: request.operation === 'subset' ? kept.length : 0,
       cssWeight: sourceFont ? cssWeightOf(sourceFont) : '400',
       italic: sourceFont?.style.italic ?? false,
-      unicodeRange: request.operation === 'subset' ? cssRanges(kept) || null : null,
+      unicodeRange: request.operation === 'subset' ? cssRanges(kept) : null,
     };
   };
 }

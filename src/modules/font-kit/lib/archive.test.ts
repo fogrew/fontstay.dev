@@ -64,6 +64,29 @@ describe('buildKitArchive', () => {
     expect(css).toContain('font-display: optional;');
   });
 
+  it('omits unicode-range for a plain conversion', async () => {
+    const face = await run({ fileName: 'a', bytes: fira, operation: 'convert', format: 'woff' });
+    const zip = entries(
+      buildKitArchive([face], { operation: 'convert', fontDisplay: 'swap', inlineBase64: false }),
+    );
+    const css = new TextDecoder().decode(zip.get('fonts.css'));
+    expect(css).not.toContain('unicode-range');
+    expect(css).toContain('format("woff")');
+    expect(new TextDecoder().decode(zip.get('README.txt'))).toContain('converted fonts');
+  });
+
+  it('rejects untrusted descriptor values and unusable family names', async () => {
+    const face = await latin(fira);
+    const options = { operation: 'subset', fontDisplay: 'swap', inlineBase64: false } as const;
+    for (const bad of [
+      { ...face, cssWeight: '400;}\n@import' },
+      { ...face, unicodeRange: 'U+20; x' },
+      { ...face, format: 'ttf' as never },
+      { ...face, meta: { ...face.meta, family: '' } },
+    ])
+      expect(() => buildKitArchive([bad], options)).toThrow(KitError);
+  });
+
   it('gives faces of one family distinct file names', async () => {
     const face = await latin(fira);
     expect(new Set(kitFileNames([face, face, face])).size).toBe(3);
