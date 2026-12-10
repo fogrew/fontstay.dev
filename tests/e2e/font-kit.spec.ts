@@ -45,6 +45,7 @@ test('the kit panel stays out of the cold load and converts to a WOFF2 archive',
   await expect(kit).toContainText('Kit downloaded');
   const names = await zipNames((await file.path()) as string);
   expect(names).toEqual(expect.arrayContaining(['fonts.css', 'README.txt']));
+  expect(names.some((name) => name.startsWith('licenses/'))).toBe(true);
   expect(names.some((name) => name.endsWith('.woff2'))).toBe(true);
   expect(heavy.some((url) => url.includes('kit.worker'))).toBe(true);
   expect(heavy.some((url) => url.includes('harfbuzz-subset'))).toBe(false);
@@ -87,4 +88,24 @@ test('the open kit panel has no axe violations in subset mode', async ({ page })
   await choose(kit.getByRole('combobox', { name: 'Operation' }), 'subset');
   const results = await new AxeBuilder({ page }).include('.ff-kit').analyze();
   expect(results.violations).toEqual([]);
+});
+
+test('a font whose licence forbids embedding is refused with its reason', async ({ page }) => {
+  const bytes = await readFile(fira);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  for (let index = 0; index < view.getUint16(4); index++) {
+    const record = 12 + index * 16;
+    if (String.fromCharCode(...bytes.subarray(record, record + 4)) === 'OS/2')
+      view.setUint16(view.getUint32(record + 8) + 8, 2);
+  }
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page
+    .locator('input[type="file"][accept*="woff2"]')
+    .setInputFiles({ name: 'Restricted.ttf', mimeType: 'font/ttf', buffer: bytes });
+  await openExport(page);
+  const kit = page.getByRole('region', { name: 'Web font kit' });
+  await kit.getByRole('button', { name: 'Web font kit' }).click();
+  await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
+  await expect(kit.getByRole('alert')).toContainText('forbids embedding or conversion');
 });

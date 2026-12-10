@@ -21,6 +21,10 @@ describe('subsetRanges', () => {
     expect(subsetRanges([], '  ')).toEqual([]);
   });
 
+  it('rejects a custom list longer than the range limit before expanding it', () => {
+    expect(() => subsetRanges(['latin'], Array(200).fill('U+0-10FFFF').join(','))).toThrow();
+  });
+
   it('rejects malformed custom ranges', () => {
     expect(() => subsetRanges(['latin'], 'U+ZZ')).toThrow();
   });

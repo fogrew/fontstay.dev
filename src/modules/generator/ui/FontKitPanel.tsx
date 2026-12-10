@@ -13,6 +13,7 @@ import {
   loadKitArchive,
   loadKitRunner,
   MAX_KIT_FACES,
+  MAX_KIT_RANGES,
   MAX_KIT_SOURCE_BYTES,
 } from '@/modules/font-kit';
 
@@ -39,11 +40,19 @@ export function subsetRanges(selected: readonly SubsetKey[], custom: string): Co
     SUBSET_GROUPS[key].map((name) => SUBSETS[name]),
   );
   if (custom.trim()) parts.push(custom);
-  return parts.length === 0 ? [] : parseUnicodeRange(parts.join(', '));
+  if (parts.length === 0) return [];
+  if (custom.split(',').length > MAX_KIT_RANGES) throw new RangeError('too-many-ranges');
+  return parseUnicodeRange(parts.join(', '));
 }
 
-const formatBytes = (bytes: number) =>
-  bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(bytes < 10240 ? 1 : 0)} kB`;
+const formatBytes = (locale: Locale, bytes: number) =>
+  bytes < 1024
+    ? new Intl.NumberFormat(locale, { style: 'unit', unit: 'byte' }).format(bytes)
+    : new Intl.NumberFormat(locale, {
+        style: 'unit',
+        unit: 'kilobyte',
+        maximumFractionDigits: bytes < 10240 ? 1 : 0,
+      }).format(bytes / 1024);
 
 type Status =
   | { kind: 'idle' }
@@ -75,6 +84,11 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const runner = useRef<KitRunner | undefined>(undefined);
   const cancelled = useRef(false);
+
+  const sourceKey = sources.map((source) => source.id).join(',');
+  useEffect(() => {
+    setStatus((current) => (current.kind === 'working' ? current : { kind: 'idle' }));
+  }, [operation, format, subsets, custom, newFamily, fontDisplay, inline, sourceKey]);
 
   useEffect(
     () => () => {
@@ -139,6 +153,7 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
         loadKitRunner(),
         loadKitArchive(),
       ]);
+      if (cancelled.current) return;
       runner.current?.dispose();
       const active = createKitRunner();
       runner.current = active;
@@ -187,7 +202,7 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
     status.kind === 'error'
       ? `${status.fileName ? `${status.fileName}: ` : ''}${errorText(status.code, status.reason)}`
       : status.kind === 'done'
-        ? t.kit_done({ from: formatBytes(status.from), to: formatBytes(status.to) })
+        ? t.kit_done({ from: formatBytes(locale, status.from), to: formatBytes(locale, status.to) })
         : '';
 
   return (
@@ -288,9 +303,7 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
           >
             {working ? t.kit_building() : t.kit_build()}
           </button>
-          <LiveRegion>
-            {status.kind === 'done' || status.kind === 'error' ? message : ''}
-          </LiveRegion>
+          <LiveRegion>{status.kind === 'done' ? message : ''}</LiveRegion>
           {status.kind === 'error' && (
             <p class="ff-error" role="alert">
               {message}
