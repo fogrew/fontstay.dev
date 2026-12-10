@@ -55,3 +55,6 @@ export const KIT_ERROR_CODES: readonly KitErrorCode[] = [
 export const CSS_WEIGHT_PATTERN = /^\d{1,4}( \d{1,4})?$/;
 export const UNICODE_RANGE_PATTERN =
   /^U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?(, U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?)*$/;
+
+export const FONT_DISPLAY_VALUES = ['auto', 'block', 'swap', 'fallback', 'optional'] as const;
+export type FontDisplay = (typeof FONT_DISPLAY_VALUES)[number];

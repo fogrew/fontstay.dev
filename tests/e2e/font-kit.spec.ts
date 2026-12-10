@@ -1,0 +1,90 @@
+import { readFile } from 'node:fs/promises';
+import AxeBuilder from '@axe-core/playwright';
+import { choose, expect, openExport, test, waitForGenerator } from './fixtures';
+
+const fonts = new URL('../fixtures/fonts/', import.meta.url).pathname.replace(
+  /^\/([A-Za-z]:)/,
+  '$1',
+);
+const fira = `${fonts}FiraSans-Regular.ttf`;
+
+async function load(page: import('@playwright/test').Page) {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page.locator('input[type="file"][accept*="woff2"]').setInputFiles(fira);
+  await openExport(page);
+  const kit = page.getByRole('region', { name: 'Web font kit' });
+  await kit.getByRole('button', { name: 'Web font kit' }).click();
+  return kit;
+}
+
+async function zipNames(path: string) {
+  const bytes = await readFile(path);
+  return [
+    ...bytes.toString('latin1').matchAll(/(?:fonts|licenses)\/[\w.-]+|fonts\.css|README\.txt/g),
+  ]
+    .map((match) => match[0])
+    .filter((name, index, all) => all.indexOf(name) === index);
+}
+
+test('the kit panel stays out of the cold load and converts to a WOFF2 archive', async ({
+  page,
+}) => {
+  const heavy: string[] = [];
+  page.on('request', (request) => {
+    if (/harfbuzz-subset|kit\.worker/.test(new URL(request.url()).pathname))
+      heavy.push(request.url());
+  });
+  const kit = await load(page);
+  await expect(kit).toBeVisible();
+  expect(heavy).toEqual([]);
+  const download = page.waitForEvent('download');
+  await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe('font-kit.zip');
+  await expect(kit).toContainText('Kit downloaded');
+  const names = await zipNames((await file.path()) as string);
+  expect(names).toEqual(expect.arrayContaining(['fonts.css', 'README.txt']));
+  expect(names.some((name) => name.endsWith('.woff2'))).toBe(true);
+  expect(heavy.some((url) => url.includes('kit.worker'))).toBe(true);
+  expect(heavy.some((url) => url.includes('harfbuzz-subset'))).toBe(false);
+});
+
+test('subsetting loads the subset engine only on demand and downloads WOFF2 files', async ({
+  page,
+}) => {
+  const subsetWasm: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('harfbuzz-subset')) subsetWasm.push(request.url());
+  });
+  const kit = await load(page);
+  await choose(kit.getByRole('combobox', { name: 'Operation' }), 'subset');
+  expect(subsetWasm).toEqual([]);
+  const download = page.waitForEvent('download');
+  await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
+  const names = await zipNames((await (await download).path()) as string);
+  expect(names.some((name) => name.endsWith('.woff2'))).toBe(true);
+  expect(subsetWasm.length).toBeGreaterThan(0);
+});
+
+test('a reserved font name asks for a new family name before subsetting', async ({ page }) => {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page
+    .locator('input[type="file"][accept*="woff2"]')
+    .setInputFiles(`${fonts}SourceSansPro-Regular.otf`);
+  await openExport(page);
+  const kit = page.getByRole('region', { name: 'Web font kit' });
+  await kit.getByRole('button', { name: 'Web font kit' }).click();
+  await choose(kit.getByRole('combobox', { name: 'Operation' }), 'subset');
+  await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
+  await expect(kit.getByRole('alert')).toContainText('Enter a new family name');
+  await expect(kit.getByLabel('New family name')).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('the open kit panel has no axe violations in subset mode', async ({ page }) => {
+  const kit = await load(page);
+  await choose(kit.getByRole('combobox', { name: 'Operation' }), 'subset');
+  const results = await new AxeBuilder({ page }).include('.ff-kit').analyze();
+  expect(results.violations).toEqual([]);
+});

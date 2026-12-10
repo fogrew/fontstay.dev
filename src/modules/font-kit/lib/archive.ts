@@ -3,15 +3,14 @@ import type { KitFaceResult } from './engine';
 import { licenseEntries, readmeText } from './manifest';
 import {
   CSS_WEIGHT_PATTERN,
+  FONT_DISPLAY_VALUES,
+  type FontDisplay,
   KitError,
   type KitOperation,
   MAX_KIT_FACES,
   MAX_KIT_OUTPUT_BYTES,
   UNICODE_RANGE_PATTERN,
 } from './model';
-
-export const FONT_DISPLAY_VALUES = ['auto', 'block', 'swap', 'fallback', 'optional'] as const;
-export type FontDisplay = (typeof FONT_DISPLAY_VALUES)[number];
 
 export interface KitArchiveOptions {
   operation: KitOperation;
