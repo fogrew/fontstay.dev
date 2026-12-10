@@ -44,6 +44,15 @@ function isResponse(data: unknown, format: string): data is KitWorkerResponse {
     result.format === format &&
     count(sourceBytes, MAX_KIT_FACE_BYTES) &&
     count(codePoints, MAX_CODE_POINTS) &&
+    typeof result.cssWeight === 'string' &&
+    /^\d{1,4}( \d{1,4})?$/.test(result.cssWeight) &&
+    typeof result.italic === 'boolean' &&
+    (result.unicodeRange === null ||
+      (typeof result.unicodeRange === 'string' &&
+        result.unicodeRange.length < 65536 &&
+        /^U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?(, U\+[0-9A-F]{1,6}(-[0-9A-F]{1,6})?)*$/.test(
+          result.unicodeRange,
+        ))) &&
     typeof face === 'object' &&
     face !== null &&
     text(face.fileName) &&

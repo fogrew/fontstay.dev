@@ -160,6 +160,23 @@ describe('subsetting', () => {
     expect((await parse(madaOut.bytes)).details.axes).toEqual((await parse(mada)).details.axes);
   });
 
+  it('reports the css weight, style and actual unicode-range of the output', async () => {
+    const run = createKitEngine({ loadSubsetWasm });
+    const out = await run({
+      fileName: 'a',
+      bytes: mada,
+      operation: 'subset',
+      format: 'woff2',
+      ranges: [[0x20, 0x7e]],
+      newFamily: 'Zeta Sans',
+    });
+    expect(out.cssWeight).toMatch(/^\d+ \d+$/);
+    expect(out.italic).toBe(false);
+    expect(out.unicodeRange).toMatch(/^U\+20-7E/);
+    const whole = await run({ fileName: 'a', bytes: fira, operation: 'convert', format: 'woff' });
+    expect(whole).toMatchObject({ cssWeight: '400', unicodeRange: null });
+  });
+
   it('keeps variation axes when subsetting a variable font', async () => {
     const run = createKitEngine({ loadSubsetWasm });
     const out = await run({

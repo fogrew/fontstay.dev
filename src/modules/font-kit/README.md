@@ -18,3 +18,7 @@ Table checksums of the input are not trusted: every output recomputes them (dire
 ## Worker and client
 
 `loadKitRunner()` lazily loads the client (`createKitRunner`), which runs each request in a fresh module worker (`kit.worker.ts`) with the `KIT_TIMEOUT_MS` deadline, `AbortSignal`-style cancel through `dispose()`, a copy of the input bytes (the caller's buffer is never transferred) and response validation. The worker fetches `harfbuzz-subset.wasm` same-origin and runs `createKitEngine`; every failure comes back as a typed code (`KitClientErrorCode`). The module root exports only types, limits, error codes and the manifest builders, so importing it does not pull a codec into the initial bundle.
+
+## Archive
+
+`buildKitArchive(faces, { operation, fontDisplay, inlineBase64 })` composes `fonts/`, one `licenses/<face>.txt` per output face, a generated `fonts.css` and `README.txt` with the shared `createZip`. File names are slugged and de-duplicated per face, the CSS names the final (renamed) family, the selected `font-display`, the real `unicode-range` of the subset and, optionally, the fonts as base64 (counted against the output budget).
