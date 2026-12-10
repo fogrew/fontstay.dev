@@ -4,9 +4,14 @@
   <body>
     <script>
       import { runWorkerTask } from '@/common/lib';
+      import { loadKitRunner } from '@/modules/font-kit';
       import { createFontParser } from '@/modules/font-metrics';
 
-      Object.assign(window, { fontParser: createFontParser(), runWorkerTask });
+      Object.assign(window, {
+        fontParser: createFontParser(),
+        runWorkerTask,
+        createKit: async () => (await loadKitRunner()).createKitRunner(),
+      });
     </script>
   </body>
 </html>

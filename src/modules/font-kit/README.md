@@ -14,3 +14,7 @@ Limits (`MAX_KIT_*`, `KIT_TIMEOUT_MS`) are shared by the worker and the UI. The 
 `createKitEngine({ loadSubsetWasm })` returns `runKitFace`, the only conversion and subsetting entry point: the license gate runs first, then WOFF/WOFF2/sfnt input is decoded (bounded), the face is converted or subset (`harfbuzz-subset.wasm` from `harfbuzzjs`, all name ids and languages kept, variation axes kept, result reparsed and required to cover exactly the requested characters the font has), a Reserved Font Name rename is applied and verified, and the sfnt is encoded to WOFF (`CompressionStream`) or WOFF2 (`woff2-encoder`, lazy). The caller supplies the WebAssembly bytes so the module stays free of bundler URLs.
 
 Table checksums of the input are not trusted: every output recomputes them (directory checksums, `head.checkSumAdjustment`, WOFF `origChecksum`). A wasm out-of-memory is reported as `too-large` and the instance is discarded.
+
+## Worker and client
+
+`loadKitRunner()` lazily loads the client (`createKitRunner`), which runs each request in a fresh module worker (`kit.worker.ts`) with the `KIT_TIMEOUT_MS` deadline, `AbortSignal`-style cancel through `dispose()`, a copy of the input bytes (the caller's buffer is never transferred) and response validation. The worker fetches `harfbuzz-subset.wasm` same-origin and runs `createKitEngine`; every failure comes back as a typed code (`KitClientErrorCode`). The module root exports only types, limits, error codes and the manifest builders, so importing it does not pull a codec into the initial bundle.

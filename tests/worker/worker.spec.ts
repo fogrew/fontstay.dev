@@ -1,11 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { runWorkerTask } from '../../src/common/lib';
+import type { KitRunner } from '../../src/modules/font-kit';
 import type { FontParser } from '../../src/modules/font-metrics';
 
 declare global {
   interface Window {
     fontParser: FontParser;
     runWorkerTask: typeof runWorkerTask;
+    createKit: () => Promise<KitRunner>;
   }
 }
 
@@ -89,4 +91,134 @@ test('main-thread watchdog terminates an infinite loop in a real worker', async 
     }
   });
   expect(result).toBe('timeout');
+});
+
+test.describe('font kit worker', () => {
+  const run = (page: import('@playwright/test').Page, file: string, request: object) =>
+    page.evaluate(
+      async ([name, extra]) => {
+        const bytes = new Uint8Array(await (await fetch(`/fonts/${name}`)).arrayBuffer());
+        const length = bytes.byteLength;
+        const kit = await window.createKit();
+        const result = await kit.run({ fileName: 'a', bytes, ...(extra as object) } as never);
+        const parsed = result.ok
+          ? await window.fontParser.parse(result.result.bytes.slice().buffer)
+          : null;
+        return {
+          ok: result.ok,
+          code: result.ok ? null : result.error.code,
+          callerBufferIntact: bytes.byteLength === length,
+          out: result.ok ? result.result.bytes.byteLength : 0,
+          family: parsed?.ok ? parsed.font.names.family : null,
+          codePoints: parsed?.ok ? parsed.font.codePoints.length : 0,
+          isWoff2:
+            result.ok && new DataView(result.result.bytes.buffer).getUint32(0) === 0x774f4632,
+        };
+      },
+      [file, request] as const,
+    );
+
+  test('converts to WOFF2 and subsets in a real worker, loading the subset wasm only when needed', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    const wasm: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    page.on('request', (request) => {
+      if (request.url().endsWith('.wasm')) wasm.push(request.url());
+    });
+    expect(wasm).toEqual([]);
+    const converted = await run(page, 'FiraSans-Regular.ttf', {
+      operation: 'convert',
+      format: 'woff2',
+    });
+    expect(converted).toMatchObject({ ok: true, isWoff2: true, callerBufferIntact: true });
+    expect(converted.out).toBeLessThan(200_000);
+    expect(wasm).toEqual([]);
+    const subset = await run(page, 'FiraSans-Regular.ttf', {
+      operation: 'subset',
+      format: 'woff2',
+      ranges: [[0x20, 0x7e]],
+    });
+    expect(subset).toMatchObject({ ok: true, isWoff2: true });
+    expect(subset.codePoints).toBe(95);
+    expect(subset.out).toBeLessThan(converted.out);
+    expect(wasm).toHaveLength(1);
+    expect(new URL(wasm[0] ?? '').origin).toBe(new URL(page.url()).origin);
+    const renamed = await run(page, 'Mada-VF.ttf', {
+      operation: 'subset',
+      format: 'woff',
+      ranges: [[0x20, 0x7e]],
+      newFamily: 'Zeta Sans',
+    });
+    expect(renamed.ok).toBe(true);
+    expect(renamed.family).toContain('Zeta Sans');
+    expect(errors).toEqual([]);
+  });
+
+  test('reports typed errors for hostile input and recovers', async ({ page }) => {
+    const result = await page.evaluate(async () => {
+      const kit = await window.createKit();
+      const font = new Uint8Array(await (await fetch('/fonts/Mada-VF.ttf')).arrayBuffer());
+      const woff = new Uint8Array(
+        await (await fetch('/fonts/SourceSansPro-Regular.woff')).arrayBuffer(),
+      );
+      const code = async (request: object) => {
+        const outcome = await kit.run({ fileName: 'a', ...request } as never);
+        return outcome.ok ? 'ok' : outcome.error.code;
+      };
+      const bomb = new Uint8Array(woff);
+      new DataView(bomb.buffer).setUint32(44 + 12, 0x7fffffff);
+      const base = { operation: 'convert', format: 'woff2' } as const;
+      return [
+        await code({ bytes: font, operation: 'subset', format: 'woff2', ranges: [[0x20, 0x7e]] }),
+        await code({ bytes: new Uint8Array(64).fill(7), ...base }),
+        await code({ bytes: new Uint8Array(11 * 1024 * 1024), ...base }),
+        await code({ bytes: woff.slice(0, woff.length - 40), ...base }),
+        await code({
+          bytes: font,
+          operation: 'subset',
+          format: 'woff2',
+          ranges: [[5, 1]],
+          newFamily: 'Zeta',
+        }),
+        await code({ bytes: bomb, ...base }),
+        await code({ bytes: font, ...base }),
+      ];
+    });
+    expect(result).toEqual([
+      'rename-required',
+      'unsupported-format',
+      'too-large',
+      'invalid-font',
+      'invalid-ranges',
+      'too-large',
+      'ok',
+    ]);
+  });
+
+  test('cancels a running request, terminates its worker and works with a new runner', async ({
+    page,
+  }) => {
+    const result = await page.evaluate(async () => {
+      const font = new Uint8Array(await (await fetch('/fonts/Mada-VF.ttf')).arrayBuffer());
+      const request = {
+        fileName: 'a',
+        bytes: font,
+        operation: 'convert',
+        format: 'woff2',
+      } as const;
+      const kit = await window.createKit();
+      const pending = kit.run(request);
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      kit.dispose();
+      const cancelled = await pending;
+      const again = await (await window.createKit()).run(request);
+      return [cancelled.ok ? 'ok' : cancelled.error.code, again.ok];
+    });
+    expect(result).toEqual(['aborted', true]);
+  });
 });
