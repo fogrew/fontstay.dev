@@ -1,10 +1,4 @@
-export {
-  buildKitArchive,
-  FONT_DISPLAY_VALUES,
-  type FontDisplay,
-  type KitArchiveOptions,
-  kitFileNames,
-} from './lib/archive';
+export type { KitArchiveOptions } from './lib/archive';
 export type { KitRunner } from './lib/client';
 export type { CodePointRange, KitFaceRequest, KitFaceResult, KitFormat } from './lib/engine';
 export {
@@ -15,6 +9,8 @@ export {
   readmeText,
 } from './lib/manifest';
 export {
+  FONT_DISPLAY_VALUES,
+  type FontDisplay,
   KIT_ERROR_CODES,
   KIT_TIMEOUT_MS,
   KitError,
@@ -29,3 +25,4 @@ export {
 } from './lib/model';
 export type { KitClientErrorCode, KitResult } from './lib/protocol';
 export const loadKitRunner = () => import('./lib/client');
+export const loadKitArchive = () => import('./lib/archive');

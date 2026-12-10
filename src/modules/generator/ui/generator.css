@@ -1875,3 +1875,37 @@ html:not([data-sidebar-right="open"]) .ff-article-view__settings {
     flex-basis: 40%;
   }
 }
+
+.ff-kit {
+  margin-block-start: var(--ff-space-4);
+  padding-block-start: var(--ff-space-4);
+  border-block-start: 1px solid var(--ff-border);
+}
+.ff-kit__body {
+  display: grid;
+  gap: var(--ff-space-3);
+  padding-block-start: var(--ff-space-3);
+}
+.ff-kit__ranges {
+  display: grid;
+  gap: var(--ff-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ff-kit__legend {
+  padding: 0;
+  font-weight: 600;
+}
+.ff-kit__check {
+  display: flex;
+  align-items: center;
+  gap: var(--ff-space-2);
+}
+.ff-kit__text {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.ff-kit__build {
+  justify-self: start;
+}

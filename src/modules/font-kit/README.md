@@ -22,3 +22,7 @@ Table checksums of the input are not trusted: every output recomputes them (dire
 ## Archive
 
 `buildKitArchive(faces, { operation, fontDisplay, inlineBase64 })` composes `fonts/`, one `licenses/<face>.txt` per output face, a generated `fonts.css` and `README.txt` with the shared `createZip`. File names are slugged and de-duplicated per face, the CSS names the final (renamed) family, the selected `font-display`, the real `unicode-range` of the subset and, optionally, the fonts as base64 (counted against the output budget).
+
+## Generator panel
+
+`FontKitPanel` (generator module, Export column, closed by default) converts the loaded fonts to WOFF2 or WOFF, or subsets them by script and custom ranges, and downloads `font-kit.zip`. Faces run one at a time through `loadKitRunner`; the archive is built by the lazily loaded `loadKitArchive`, so neither the worker nor the subsetting wasm is requested before a build. A font that carries a Reserved Font Name asks for a required new family name (no suggestion), and a blocked licence names its reason. `MAX_KIT_FACES` and `MAX_KIT_SOURCE_BYTES` are checked before any work starts.

@@ -191,6 +191,7 @@ import { ArticleView } from './ArticleView';
 import { CoverageMap } from './CoverageMap';
 import { type ExportChoice, ExportPanel, effectiveFormat, exportFileFor } from './ExportPanel';
 import { FontInput } from './FontInput';
+import { FontKitPanel } from './FontKitPanel';
 import { ShareDialog } from './ShareDialog';
 import { ToolIcon } from './ToolIcons';
 import './generator.css';
@@ -2317,24 +2318,32 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
               />
             ),
             content: exportFile ? (
-              <ExportPanel
-                locale={locale}
-                chosen={exportChoice}
-                onFormat={setExportChoice}
-                file={exportFile}
-                reordered={reordered}
-                multi={allMode}
-                label={exportLabel}
-                selfHost={
-                  selfHostFonts.length > 0
-                    ? {
-                        checked: selfHost,
-                        onChange: setSelfHost,
-                        failed: selfHostFailed || selfHostCssFailed,
-                      }
-                    : undefined
-                }
-              />
+              <>
+                <ExportPanel
+                  locale={locale}
+                  chosen={exportChoice}
+                  onFormat={setExportChoice}
+                  file={exportFile}
+                  reordered={reordered}
+                  multi={allMode}
+                  label={exportLabel}
+                  selfHost={
+                    selfHostFonts.length > 0
+                      ? {
+                          checked: selfHost,
+                          onChange: setSelfHost,
+                          failed: selfHostFailed || selfHostCssFailed,
+                        }
+                      : undefined
+                  }
+                />
+                {fonts.length > 0 && (
+                  <FontKitPanel
+                    locale={locale}
+                    sources={fonts.map(({ id, fileName, bytes }) => ({ id, fileName, bytes }))}
+                  />
+                )}
+              </>
             ) : (
               <p class="ff-generator__empty">{t.results_empty()}</p>
             ),
