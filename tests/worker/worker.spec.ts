@@ -158,6 +158,13 @@ test.describe('font kit worker', () => {
     });
     expect(renamed.ok).toBe(true);
     expect(renamed.family).toContain('Zeta Sans');
+    const convertedRfn = await run(page, 'Mada-VF.ttf', {
+      operation: 'convert',
+      format: 'woff2',
+      newFamily: 'Zeta Sans',
+    });
+    expect(convertedRfn.ok).toBe(true);
+    expect(convertedRfn.family).toContain('Zeta Sans');
     expect(errors).toEqual([]);
   });
 
@@ -189,6 +196,7 @@ test.describe('font kit worker', () => {
         }),
         await code({ bytes: bomb, ...base }),
         await code({ bytes: font, ...base }),
+        await code({ bytes: font, ...base, newFamily: 'Zeta Sans' }),
       ];
     });
     expect(result).toEqual([
@@ -198,6 +206,7 @@ test.describe('font kit worker', () => {
       'invalid-font',
       'invalid-ranges',
       'too-large',
+      'rename-required',
       'ok',
     ]);
   });
@@ -229,6 +238,7 @@ test.describe('font kit worker', () => {
         bytes: font,
         operation: 'convert',
         format: 'woff2',
+        newFamily: 'Zeta Sans',
       } as const;
       const kit = await window.createKit();
       const pending = kit.run(request);

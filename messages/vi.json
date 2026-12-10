@@ -882,7 +882,7 @@
   "kit_extended": "{name} mở rộng",
   "kit_custom_label": "Điểm mã bổ sung",
   "kit_family_label": "Tên họ phông mới",
-  "kit_family_hint": "Bắt buộc khi giấy phép bảo lưu tên phông. Tập con được phát hành với tên này.",
+  "kit_family_hint": "Bắt buộc khi giấy phép bảo lưu tên phông. Phông đã chuyển đổi và tập con được phát hành với tên này.",
   "kit_display_label": "font-display",
   "kit_inline_label": "Nhúng phông vào CSS dạng base64",
   "kit_build": "Tạo bộ (ZIP)",

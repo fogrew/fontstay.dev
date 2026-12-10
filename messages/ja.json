@@ -882,7 +882,7 @@
   "kit_extended": "{name}（拡張）",
   "kit_custom_label": "追加のコードポイント",
   "kit_family_label": "新しいファミリー名",
-  "kit_family_hint": "ライセンスがフォント名を予約している場合は必須です。サブセットはこの名前で公開されます。",
+  "kit_family_hint": "ライセンスがフォント名を予約している場合は必須です。変換したフォントとサブセットはこの名前で公開されます。",
   "kit_display_label": "font-display",
   "kit_inline_label": "フォントをbase64としてCSSに埋め込む",
   "kit_build": "キットを作成（ZIP）",

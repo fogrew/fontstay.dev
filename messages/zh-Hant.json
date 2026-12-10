@@ -882,7 +882,7 @@
   "kit_extended": "{name}擴充",
   "kit_custom_label": "額外的碼位",
   "kit_family_label": "新字型家族名稱",
-  "kit_family_hint": "當授權保留字型名稱時必須填寫。子集將以此名稱發布。",
+  "kit_family_hint": "當授權保留字型名稱時必須填寫。轉換後的字型和子集將以此名稱發布。",
   "kit_display_label": "font-display",
   "kit_inline_label": "將字型以 base64 嵌入 CSS",
   "kit_build": "產生套件（ZIP）",

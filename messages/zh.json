@@ -882,7 +882,7 @@
   "kit_extended": "{name}扩展",
   "kit_custom_label": "额外的码点",
   "kit_family_label": "新字体族名称",
-  "kit_family_hint": "当许可证保留字体名称时必须填写。子集将以此名称发布。",
+  "kit_family_hint": "当许可证保留字体名称时必须填写。转换后的字体和子集将以此名称发布。",
   "kit_display_label": "font-display",
   "kit_inline_label": "将字体以 base64 嵌入 CSS",
   "kit_build": "生成套件（ZIP）",

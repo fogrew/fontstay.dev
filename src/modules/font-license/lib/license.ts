@@ -174,7 +174,7 @@ export function analyzeLicense(input: LicenseInput): LicenseInfo {
   const subsettingBlockReason = conversionBlockReason ?? (noSubsetting ? 'no-subsetting' : null);
   const conversionBlocked = conversionBlockReason !== null;
   const subsettingBlocked = subsettingBlockReason !== null;
-  const renameRequired = !subsettingBlocked && reserved.present && kind === 'ofl';
+  const renameRequired = !conversionBlocked && reserved.present && kind === 'ofl';
   const notices: LicenseNotice[] = [];
   if (embedding === 'restricted') notices.push('restricted');
   if (bitmapOnly) notices.push('bitmap-only');

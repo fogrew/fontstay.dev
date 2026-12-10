@@ -882,7 +882,7 @@
   "kit_extended": "{name} מורחב",
   "kit_custom_label": "נקודות קוד נוספות",
   "kit_family_label": "שם משפחה חדש",
-  "kit_family_hint": "נדרש כשהרישיון שומר את שם הגופן. תת־הקבוצות מתפרסמות בשם זה.",
+  "kit_family_hint": "נדרש כשהרישיון שומר את שם הגופן. גופנים שהומרו ותת־קבוצות מתפרסמים בשם זה.",
   "kit_display_label": "font-display",
   "kit_inline_label": "הטמעת הגופנים ב־CSS כ־base64",
   "kit_build": "יצירת ערכה (ZIP)",

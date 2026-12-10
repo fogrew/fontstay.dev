@@ -882,7 +882,7 @@
   "kit_extended": "{name} extended",
   "kit_custom_label": "Extra code points",
   "kit_family_label": "New family name",
-  "kit_family_hint": "Required when the license reserves the font name. Subsets are published under this name instead.",
+  "kit_family_hint": "Required when the license reserves the font name. Converted and subset fonts are published under this name instead.",
   "kit_display_label": "font-display",
   "kit_inline_label": "Embed fonts in the CSS as base64",
   "kit_build": "Build kit (ZIP)",

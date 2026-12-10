@@ -80,11 +80,12 @@ export function readmeText(faces: readonly KitFaceMeta[], operation: KitOperatio
     '',
     'Each font in fonts/ has its own license file in licenses/.',
   ];
-  if (operation === 'subset')
-    lines.push(
-      '',
-      'The fonts were reduced to the selected characters. This modifies the original fonts.',
-    );
+  lines.push(
+    '',
+    operation === 'subset'
+      ? 'The fonts were reduced to the selected characters. This modifies the original fonts.'
+      : 'The fonts were converted to a web font format. This modifies the original fonts.',
+  );
   if (renamed.length > 0) {
     lines.push(
       '',

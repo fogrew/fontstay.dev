@@ -882,7 +882,7 @@
   "kit_extended": "{name} ส่วนขยาย",
   "kit_custom_label": "โค้ดพอยต์เพิ่มเติม",
   "kit_family_label": "ชื่อแฟมิลีใหม่",
-  "kit_family_hint": "จำเป็นเมื่อใบอนุญาตสงวนชื่อฟอนต์ ชุดย่อยจะเผยแพร่ภายใต้ชื่อนี้",
+  "kit_family_hint": "จำเป็นเมื่อใบอนุญาตสงวนชื่อฟอนต์ ฟอนต์ที่แปลงและชุดย่อยจะเผยแพร่ภายใต้ชื่อนี้",
   "kit_display_label": "font-display",
   "kit_inline_label": "ฝังฟอนต์ใน CSS แบบ base64",
   "kit_build": "สร้างชุด (ZIP)",

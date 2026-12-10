@@ -882,7 +882,7 @@
   "kit_extended": "{name} የተራዘመ",
   "kit_custom_label": "ተጨማሪ የኮድ ነጥቦች",
   "kit_family_label": "አዲስ የቤተሰብ ስም",
-  "kit_family_hint": "ፈቃዱ የፊደሉን ስም ሲያስቀምጥ ያስፈልጋል። ንዑስ ስብስቦች በዚህ ስም ይታተማሉ።",
+  "kit_family_hint": "ፈቃዱ የፊደሉን ስም ሲያስቀምጥ ያስፈልጋል። የተለወጡ እና ንዑስ ስብስብ ፊደሎች በዚህ ስም ይታተማሉ።",
   "kit_display_label": "font-display",
   "kit_inline_label": "ፊደላትን እንደ base64 በCSS ውስጥ አስገባ",
   "kit_build": "ስብስብ ፍጠር (ZIP)",

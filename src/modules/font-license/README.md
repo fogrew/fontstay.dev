@@ -4,7 +4,7 @@ Pure license analysis of a loaded font from its name table (copyright, trademark
 
 - restricted embedding or bitmap-only: conversion and subsetting are blocked;
 - no-subsetting bit: subsetting is blocked;
-- OFL with a Reserved Font Name: a subset (modified) font must be renamed;
+- OFL with a Reserved Font Name: every font the kit produces, converted or subset, is a modified version and must be renamed (`renameRequired`; false only when conversion is blocked);
 - unrecognised or missing license: a non-blocking notice, the user stays responsible.
 
 `conversionBlockReason` and `subsettingBlockReason` identify the reason for each blocked action. For a recognised license, `licenseFile` supplies the full standard license text, plus bounded name-table copyright, license description and URL for a later LICENSE file. The actual conversion and subsetting kit remains part of #176.

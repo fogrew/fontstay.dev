@@ -882,7 +882,7 @@
   "kit_extended": "{name} extendido",
   "kit_custom_label": "Puntos de código adicionales",
   "kit_family_label": "Nuevo nombre de familia",
-  "kit_family_hint": "Obligatorio cuando la licencia reserva el nombre de la fuente. Los subconjuntos se publican con este nombre.",
+  "kit_family_hint": "Obligatorio cuando la licencia reserva el nombre de la fuente. Las fuentes convertidas y los subconjuntos se publican con este nombre.",
   "kit_display_label": "font-display",
   "kit_inline_label": "Incrustar las fuentes en el CSS como base64",
   "kit_build": "Crear kit (ZIP)",

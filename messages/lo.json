@@ -882,7 +882,7 @@
   "kit_extended": "{name} ສ່ວນຂະຫຍາຍ",
   "kit_custom_label": "ຈຸດລະຫັດເພີ່ມເຕີມ",
   "kit_family_label": "ຊື່ຄອບຄົວໃໝ່",
-  "kit_family_hint": "ຈຳເປັນເມື່ອໃບອະນຸຍາດສະຫງວນຊື່ຟອນ. ຊຸດຍ່ອຍຈະເຜີຍແຜ່ພາຍໃຕ້ຊື່ນີ້.",
+  "kit_family_hint": "ຈຳເປັນເມື່ອໃບອະນຸຍາດສະຫງວນຊື່ຟອນ. ຟອນທີ່ປ່ຽນແລ້ວ ແລະ ຊຸດຍ່ອຍຈະເຜີຍແຜ່ພາຍໃຕ້ຊື່ນີ້.",
   "kit_display_label": "font-display",
   "kit_inline_label": "ຝັງຟອນໃນ CSS ເປັນ base64",
   "kit_build": "ສ້າງຊຸດ (ZIP)",

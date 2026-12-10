@@ -81,11 +81,13 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
   const [fontDisplay, setFontDisplay] = useState<FontDisplay>('swap');
   const [inline, setInline] = useState(false);
   const [open, setOpen] = useState(false);
+  const [renameNeeded, setRenameNeeded] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const runner = useRef<KitRunner | undefined>(undefined);
   const cancelled = useRef(false);
 
   const sourceKey = sources.map((source) => source.id).join(',');
+  useEffect(() => setRenameNeeded(false), [sourceKey]);
   useEffect(() => {
     setStatus((current) => (current.kind === 'working' ? current : { kind: 'idle' }));
   }, [operation, format, subsets, custom, newFamily, fontDisplay, inline, sourceKey]);
@@ -166,10 +168,11 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
           operation,
           format,
           ...(ranges ? { ranges } : {}),
-          ...(operation === 'subset' && newFamily.trim() ? { newFamily: newFamily.trim() } : {}),
+          ...(newFamily.trim() ? { newFamily: newFamily.trim() } : {}),
         });
         if (cancelled.current) return;
         if (!outcome.ok) {
+          if (outcome.error.code.startsWith('rename-')) setRenameNeeded(true);
           setStatus({
             kind: 'error',
             code: outcome.error.code,
@@ -258,23 +261,25 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
                   onInput={(event) => setCustom(event.currentTarget.value)}
                 />
               </label>
-              <label class="ff-field">
-                <span>{t.kit_family_label()}</span>
-                <input
-                  class="ff-control ff-kit__text"
-                  type="text"
-                  autocomplete="off"
-                  maxLength={64}
-                  value={newFamily}
-                  aria-describedby="ff-kit-family-hint"
-                  aria-invalid={status.kind === 'error' && status.code === 'rename-required'}
-                  onInput={(event) => setNewFamily(event.currentTarget.value)}
-                />
-                <span class="ff-muted" id="ff-kit-family-hint">
-                  {t.kit_family_hint()}
-                </span>
-              </label>
             </>
+          )}
+          {renameNeeded && (
+            <label class="ff-field">
+              <span>{t.kit_family_label()}</span>
+              <input
+                class="ff-control ff-kit__text"
+                type="text"
+                autocomplete="off"
+                maxLength={64}
+                value={newFamily}
+                aria-describedby="ff-kit-family-hint"
+                aria-invalid={status.kind === 'error' && status.code.startsWith('rename-')}
+                onInput={(event) => setNewFamily(event.currentTarget.value)}
+              />
+              <span class="ff-muted" id="ff-kit-family-hint">
+                {t.kit_family_hint()}
+              </span>
+            </label>
           )}
           <Select
             label={t.kit_display_label()}

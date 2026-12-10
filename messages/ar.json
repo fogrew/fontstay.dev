@@ -882,7 +882,7 @@
   "kit_extended": "{name} الموسّع",
   "kit_custom_label": "نقاط رمز إضافية",
   "kit_family_label": "اسم العائلة الجديد",
-  "kit_family_hint": "مطلوب عندما يحجز الترخيص اسم الخط. تُنشر المجموعات الفرعية بهذا الاسم.",
+  "kit_family_hint": "مطلوب عندما يحجز الترخيص اسم الخط. تُنشر الخطوط المحوَّلة والمجموعات الفرعية بهذا الاسم.",
   "kit_display_label": "font-display",
   "kit_inline_label": "تضمين الخطوط في CSS بصيغة base64",
   "kit_build": "إنشاء الحزمة (ZIP)",
