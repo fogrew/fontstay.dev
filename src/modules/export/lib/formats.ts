@@ -119,12 +119,17 @@ function fontsOf(family: ExportFamily): readonly ExportFont[] {
 
 const rangesOf = (range: string) => range.split(', ');
 
+const rangedFonts = (family: ExportFamily) => {
+  const ranged = fontsOf(family).filter((font) => font.unicodeRange);
+  const key = (font: ExportFont) => `${font.weight}/${font.style}`;
+  return ranged.filter((font) => ranged.filter((other) => key(other) === key(font)).length > 1);
+};
+
+const rangeOf = (family: ExportFamily, font: ExportFont) =>
+  rangedFonts(family).includes(font) ? font.unicodeRange : undefined;
+
 const rangedFiles = (input: ExportInput) =>
-  input.families.flatMap((family) =>
-    fontsOf(family)
-      .filter((font) => font.unicodeRange)
-      .map(fileOf),
-  );
+  input.families.flatMap((family) => rangedFonts(family).map(fileOf));
 
 const perFileRangeNote = (input: ExportInput, tool: string) => {
   const files = rangedFiles(input);
@@ -191,7 +196,13 @@ function nuxtBlock(family: ExportFamily): string {
 function astroBlock(input: ExportInput, family: ExportFamily): string {
   const variants = fontsOf(family).map(
     (font) =>
-      `{ weight: ${font.weight}, style: ${quoted(font.style)}, src: [${quoted(`./src/assets/fonts/${fileOf(font)}`)}]${font.unicodeRange ? `, unicodeRange: [${rangesOf(font.unicodeRange).map(quoted).join(', ')}]` : ''} }`,
+      `{ weight: ${font.weight}, style: ${quoted(font.style)}, src: [${quoted(`./src/assets/fonts/${fileOf(font)}`)}]${
+        rangeOf(family, font)
+          ? `, unicodeRange: [${rangesOf(rangeOf(family, font) ?? '')
+              .map(quoted)
+              .join(', ')}]`
+          : ''
+      } }`,
   );
   return [
     '    {',
@@ -225,7 +236,7 @@ function wordpressFamily(family: ExportFamily, slug: string) {
       fontWeight: String(font.weight),
       fontStyle: font.style,
       src: [`file:./assets/fonts/${encodeURIComponent(fileOf(font))}`],
-      ...(font.unicodeRange ? { unicodeRange: font.unicodeRange } : {}),
+      ...(rangeOf(family, font) ? { unicodeRange: rangeOf(family, font) } : {}),
     })),
   };
 }

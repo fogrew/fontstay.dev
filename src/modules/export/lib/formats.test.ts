@@ -263,3 +263,26 @@ describe('per-file unicode-range', () => {
     expect(buildExport('wordpress', input).text).not.toContain('unicodeRange');
   });
 });
+
+describe('a lone ranged file', () => {
+  const lone: ExportInput = {
+    ...input,
+    families: [
+      {
+        ...inter,
+        fonts: [
+          { fileName: 'A.woff2', weight: 400, style: 'normal', unicodeRange: 'U+0000-00FF' },
+          { fileName: 'B.woff2', weight: 700, style: 'normal', unicodeRange: 'U+0400-045F' },
+        ],
+      },
+    ],
+  };
+
+  it.each(['astro', 'wordpress', 'next', 'nuxt'] as const)(
+    'adds no range or note to the %s export',
+    (format) => {
+      const { text } = buildExport(format, lone);
+      expect(text).not.toMatch(/unicodeRange|unicode-range/);
+    },
+  );
+});
