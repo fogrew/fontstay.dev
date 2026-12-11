@@ -375,6 +375,35 @@ describe('renameFont fallback on static families', () => {
     expect(new TextDecoder('latin1').decode(name?.data)).not.toContain('Q\0u\0x');
   });
 
+  it('keeps the style of a legacy name when the PostScript name has no style suffix', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      style: 'Medium',
+      postscript: 'FooMedium',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans Medium');
+  });
+
+  it('renames a font whose legacy family starts with a non-Latin word', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo', legacyFamily: 'Фууу', style: 'Light' });
+    const parsed = await fallback(source);
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    const name = readSfnt(await renamed(source)).tables.find((table) => table.tag === 'name');
+    expect(new TextDecoder('latin1').decode(name?.data)).not.toContain('\x04\x24');
+  });
+
+  it('strips the style from a long separator run in linear time', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      legacyFamily: `a${' '.repeat(30000)}b`,
+      style: 'y',
+      postscript: 'Foo-y',
+    });
+    const started = performance.now();
+    await codeOf(() => renamed(source));
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
   it('drops localized family records it cannot rewrite', async () => {
     const source = staticLight({ family: 'フー', language: 0x411 });
     const { font } = await gateFace('convert', source);

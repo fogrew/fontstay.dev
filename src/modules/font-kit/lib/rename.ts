@@ -182,7 +182,10 @@ function stripStyle(family: string, suffix: string): string {
     const start = words[words.length - count]?.index ?? 0;
     if (family.length - start > MAX_STYLE_LENGTH) continue;
     const key = normalize(family.slice(start));
-    if (key && suffix.startsWith(key)) return family.slice(0, start).replace(/[\s\-_]+$/, '');
+    if (!key || !suffix.startsWith(key)) continue;
+    let end = start;
+    while (end > 0 && /[\s\-_]/.test(family.charAt(end - 1))) end--;
+    return family.slice(0, end);
   }
   return family;
 }
@@ -221,6 +224,8 @@ function reservedPlan(
 ): ReservedPlan {
   if (request.reservedNames.length > 0)
     return { reserved: [...request.reservedNames], replaced: [oldFamily], fallback: false };
+  const brandOf = (name: string) => name.split(/[\s\-_]+/)[0] ?? '';
+  const oldKey = normalize(oldFamily);
   const families = new Set<string>([oldFamily]);
   const stems = new Set<string>();
   const suffix = styleSuffix(records);
@@ -228,23 +233,25 @@ function reservedPlan(
     const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
     if (!text || !normalize(text)) continue;
     families.add(text);
-    stems.add(record.nameId === 1 ? stripStyle(text, suffix) : text);
+    if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
+    if (record.nameId === 16) stems.add(text);
+    else {
+      const stem = stripStyle(text, suffix);
+      if (stem !== text) stems.add(stem);
+      else if (!normalize(text).includes(oldKey)) stems.add(brandOf(text));
+    }
   }
-  if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
-  const brandOf = (name: string) => name.split(/[\s\-_]+/)[0] ?? '';
   const isBrand = (word: string) => normalize(word).length >= MIN_BRAND_LENGTH;
   const brands = [...families].map(brandOf).filter(isBrand);
   const oldBrand = brandOf(oldFamily);
-  const legacy = [...stems].filter(
-    (stem) => stem !== oldFamily && compact(stem).length >= MIN_BRAND_LENGTH,
-  );
+  const legacy = [...stems].filter((stem) => stem !== oldFamily && isBrand(stem));
   const replaced = [
     ...new Set([
       ...[oldFamily, ...legacy].sort((a, b) => b.length - a.length),
       ...(isBrand(oldBrand) && compact(oldBrand).length >= MIN_BRAND_LENGTH ? [oldBrand] : []),
     ]),
   ];
-  return { reserved: [...new Set([...families, ...brands])], replaced, fallback: true };
+  return { reserved: [...new Set([...families, ...brands, ...legacy])], replaced, fallback: true };
 }
 
 function validatedFamily(request: RenameRequest, oldFamily: string): string {
