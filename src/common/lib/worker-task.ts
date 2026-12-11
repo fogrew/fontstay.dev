@@ -57,7 +57,6 @@ export function runWorkerTask<Request, Response>(
     try {
       let started = !handshake;
       if (handshake) timer = setTimeout(() => fail('timeout'), options.startupTimeoutMs);
-      options.signal?.addEventListener('abort', abort, { once: true });
       worker = createWorker();
       worker.onmessage = (event: MessageEvent<Response>) => {
         if (!started) {
@@ -82,6 +81,7 @@ export function runWorkerTask<Request, Response>(
         fail('worker-error');
       };
       worker.onmessageerror = () => fail('worker-error');
+      options.signal?.addEventListener('abort', abort, { once: true });
       if (!handshake) send();
     } catch {
       fail('worker-error');

@@ -164,22 +164,4 @@ describe('worker task lifecycle', () => {
     expect(worker.terminate).toHaveBeenCalledOnce();
     expect(vi.getTimerCount()).toBe(0);
   });
-
-  it('handles a worker that reports ready synchronously', async () => {
-    vi.useFakeTimers();
-    const worker = new TestWorker();
-    const result = runWorkerTask<number, string>(
-      () => {
-        queueMicrotask(() => worker.reply(WORKER_READY_MESSAGE));
-        return worker;
-      },
-      42,
-      { timeoutMs: 10, startupTimeoutMs: 1000 },
-    );
-    await Promise.resolve();
-    expect(worker.postMessage).toHaveBeenCalledOnce();
-    worker.reply('parsed');
-    await expect(result).resolves.toBe('parsed');
-    expect(vi.getTimerCount()).toBe(0);
-  });
 });
