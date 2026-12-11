@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildId } from './build-id.mjs';
+import { hashShared } from './hash-shared.mjs';
 
 const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
@@ -22,6 +23,8 @@ function walk(dir) {
   }
   return files;
 }
+
+hashShared(dist);
 
 const entries = walk(dist)
   .map((file) => relative(dist, file).split(sep).join('/'))
