@@ -3,6 +3,7 @@ import { directImport } from './direct-fetch';
 import {
   includesScript,
   isPrivateHost,
+  mergeAll,
   mergeFaces,
   parsePublicUrl,
   scanCss,
@@ -638,7 +639,7 @@ describe('large stylesheets', () => {
         'https://a.test/f.woff2': { body: FONT, type: 'font/woff2' },
       }),
     });
-    expect(result.ok && result.value.truncated).toBe(true);
+    expect(result.ok && result.value.limits).toEqual(['sheets']);
   });
 
   it.each([
@@ -676,5 +677,94 @@ describe('large stylesheets', () => {
       fetcher: site({ ...extra, 'https://a.test/big.css': css(' '.repeat(3_000_001)) }),
     });
     expect(result).toEqual({ ok: false, reason: 'too-large' });
+  });
+});
+
+describe('silent limits', () => {
+  const css = (body: string) => ({ body, type: 'text/css' });
+  const face = (family: string, extra = '') =>
+    `@font-face{font-family:${family};src:url(/f.woff2);${extra}}`;
+  const FONT_FILE = { body: FONT, type: 'font/woff2' };
+
+  it('flags a page with more stylesheet links than it reads', () => {
+    const links = Array.from({ length: 7 }, (_, i) => `<link rel=stylesheet href=/${i}.css>`);
+    const scan = scanPage(links.join(''), 'https://a.test/');
+    expect(scan.hrefs).toHaveLength(6);
+    expect(scan.skipped).toBe(true);
+    expect(scanPage(links.slice(0, 6).join(''), 'https://a.test/').skipped).toBe(false);
+  });
+
+  it('flags a page with more inline style blocks than it reads', () => {
+    const blocks = Array.from({ length: 21 }, () => '<style>a{}</style>');
+    expect(scanPage(blocks.join(''), 'https://a.test/')).toMatchObject({ skipped: true });
+    expect(scanPage(blocks.slice(0, 20).join(''), 'https://a.test/').skipped).toBe(false);
+  });
+
+  it('flags rules left out of the audit list', () => {
+    const many = Array.from({ length: 257 }, (_, i) => face(`F${i}`)).join('');
+    expect(scanCss(many, 'https://a.test/').rulesCut).toBe(true);
+    const range = `U+${'0'.repeat(1600)}`;
+    expect(scanCss(face('A', `unicode-range:${range}`), 'https://a.test/')).toMatchObject({
+      rulesCut: true,
+      rules: [],
+    });
+    expect(scanCss(face('A'), 'https://a.test/').rulesCut).toBe(false);
+  });
+
+  it('reports the faces beyond the limit', () => {
+    const parts = scanCss(
+      Array.from({ length: 70 }, (_, i) => `@font-face{font-family:F${i};src:url(/f.woff2)}`).join(
+        '',
+      ),
+      'https://a.test/',
+    ).faces;
+    expect(mergeAll(parts)).toMatchObject({ dropped: true });
+    expect(mergeAll(parts.slice(0, 64)).dropped).toBe(false);
+  });
+
+  it('marks the import when a stylesheet fails while others succeed', async () => {
+    const result = await directImport('https://a.test/', {
+      fetcher: site({
+        'https://a.test/': {
+          body: '<link rel=stylesheet href=/a.css><link rel=stylesheet href=/missing.css>',
+        },
+        'https://a.test/a.css': css(face('A')),
+        'https://a.test/f.woff2': FONT_FILE,
+      }),
+    });
+    expect(result.ok && result.value.limits).toEqual(['sheets']);
+  });
+
+  it('marks the import when the page has more stylesheets than it reads', async () => {
+    const links = Array.from({ length: 7 }, (_, i) => `<link rel=stylesheet href=/${i}.css>`);
+    const sheets = Object.fromEntries(
+      links.map((_, i) => [`https://a.test/${i}.css`, css(i === 0 ? face('A') : 'a{}')]),
+    );
+    const result = await directImport('https://a.test/', {
+      fetcher: site({
+        'https://a.test/': { body: links.join('') },
+        ...sheets,
+        'https://a.test/f.woff2': FONT_FILE,
+      }),
+    });
+    expect(result.ok && result.value.limits).toEqual(['sheets']);
+  });
+
+  it('marks the import when the faces exceed the limit', async () => {
+    const many = Array.from({ length: 70 }, (_, i) => face(`F${i}`)).join('');
+    const result = await directImport('https://a.test/', {
+      fetcher: site({
+        'https://a.test/': { body: '<link rel=stylesheet href=/a.css>' },
+        'https://a.test/a.css': css(many),
+        'https://a.test/f.woff2': FONT_FILE,
+      }),
+    });
+    expect(result.ok && result.value.limits).toEqual(['faces']);
+  });
+
+  it('reads a quoted @import url with a parenthesis', () => {
+    expect(scanCss('@import url("b(2).css");', 'https://a.test/').imports).toEqual([
+      'https://a.test/b(2).css',
+    ]);
   });
 });

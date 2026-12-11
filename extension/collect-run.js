@@ -99,13 +99,15 @@ async function fontstayCollect(win, doc, options = {}) {
   };
   const ascii = [...Array(95).keys()].map((code) => code + 32);
 
+  const lim = new Set();
   const parts = new Map();
   const faceRules = [];
   const pending = [];
   const queued = new Set();
   const defer = (href, base) => {
     const url = secure(href, base);
-    if (!url || url.length > 2e3 || queued.has(url) || queued.size >= MAX_SHEETS) return;
+    if (!url || queued.has(url)) return;
+    if (url.length > 2e3 || queued.size >= MAX_SHEETS) return lim.add('sheets');
     queued.add(url);
     pending.push(url);
   };
@@ -118,7 +120,7 @@ async function fontstayCollect(win, doc, options = {}) {
     const kept = parts.get(id);
     if (kept ? (score ? score > kept.score : base > kept.base) : parts.size < MAX_PARTS) {
       parts.set(id, { face, key, base, score });
-    }
+    } else if (!kept) lim.add('faces');
   };
   const mergeParts = () => {
     const all = [...parts.values()];
@@ -132,7 +134,10 @@ async function fontstayCollect(win, doc, options = {}) {
         main.set(part.key, part);
       }
     }
-    const faces = (map) => [...map.values()].slice(0, MAX_FACES).map((part) => part.face);
+    const faces = (map) => {
+      if (map.size > MAX_FACES) lim.add('faces');
+      return [...map.values()].slice(0, MAX_FACES).map((part) => part.face);
+    };
     return [faces(main), faces(extra)];
   };
   const walk = (rules, base) => {
@@ -143,7 +148,8 @@ async function fontstayCollect(win, doc, options = {}) {
         if (!family) continue;
         const url = bestUrl(rule.style.getPropertyValue('src'), base);
         const range = rule.style.getPropertyValue('unicode-range');
-        if (faceRules.length < MAX_RULES && range.length <= MAX_RANGE) {
+        if (faceRules.length >= MAX_RULES || range.length > MAX_RANGE) lim.add('rules');
+        else {
           faceRules.push({
             family,
             weight: rule.style.getPropertyValue('font-weight').slice(0, 20),
@@ -224,13 +230,17 @@ async function fontstayCollect(win, doc, options = {}) {
     );
     texts.forEach((result, position) => {
       cut ||= result.reason instanceof RangeError;
-      if (result.status !== 'fulfilled') return;
+      if (result.status !== 'fulfilled') {
+        if (!(result.reason instanceof RangeError)) lim.add('sheets');
+        return;
+      }
       const { rules, imports } = textRules(result.value);
       walk(rules, batch[position]);
       for (const href of imports) defer(href, batch[position]);
     });
   }
 
+  if (pending.length > 0) lim.add('sheets');
   const used = [];
   const roles = [
     ['body', 'body'],
@@ -310,6 +320,7 @@ async function fontstayCollect(win, doc, options = {}) {
         Number(families.has(b.family.toLowerCase())) - Number(families.has(a.family.toLowerCase())),
     );
   const ordered = [...byUse(faces), ...byUse(extra)];
+  if (ordered.length > MAX_FACES) lim.add('faces');
   const urls = [...new Set(ordered.map((face) => face.url).filter(Boolean))].slice(0, MAX_FILES);
   const budget = { left: MAX_TOTAL };
   const results = await Promise.allSettled(
@@ -349,6 +360,7 @@ async function fontstayCollect(win, doc, options = {}) {
     viewport: win.innerWidth,
     files,
     truncated: cut,
+    limits: [...lim],
   };
 }
 

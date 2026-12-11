@@ -1,5 +1,6 @@
-import { countCovered, latinCoverage } from '@/common/lib';
+import { countCovered, latinCoverage, stripCssComments } from '@/common/lib';
 export const MAX_SHEETS = 6;
+export const MAX_IMPORT_DEPTH = 2;
 export const MAX_FACES = 64;
 export const MAX_RULES = 256;
 export const MAX_RANGE = 1500;
@@ -86,6 +87,7 @@ function withoutComments(html: string): string {
 export interface PageScan {
   hrefs: string[];
   inline: string[];
+  skipped: boolean;
 }
 
 export function scanPage(source: string, base: string): PageScan {
@@ -93,9 +95,10 @@ export function scanPage(source: string, base: string): PageScan {
   const lower = asciiLower(html);
   const hrefs: string[] = [];
   const inline: string[] = [];
+  let skipped = false;
 
   let position = 0;
-  for (let count = 0; count < MAX_STARTS && hrefs.length < MAX_SHEETS; count++) {
+  for (let count = 0; count < MAX_STARTS; count++) {
     const start = lower.indexOf('<link', position);
     if (start < 0) break;
     position = start + 5;
@@ -107,11 +110,13 @@ export function scanPage(source: string, base: string): PageScan {
     const href = attrs.get('href');
     if (!href || !rel.includes('stylesheet') || rel.includes('alternate')) continue;
     const resolved = resolveHttps(href, base);
-    if (resolved && !hrefs.includes(resolved)) hrefs.push(resolved);
+    if (!resolved || hrefs.includes(resolved)) continue;
+    if (hrefs.length < MAX_SHEETS) hrefs.push(resolved);
+    else skipped = true;
   }
 
   position = 0;
-  for (let count = 0; count < MAX_STARTS && inline.length < MAX_INLINE; count++) {
+  for (let count = 0; count < MAX_STARTS; count++) {
     const start = lower.indexOf('<style', position);
     if (start < 0) break;
     position = start + 6;
@@ -120,10 +125,12 @@ export function scanPage(source: string, base: string): PageScan {
     if (open < 0) break;
     const close = lower.indexOf('</style', open);
     if (close < 0) break;
-    inline.push(html.slice(open + 1, Math.min(close, open + 1 + MAX_CSS)));
+    if (inline.length < MAX_INLINE)
+      inline.push(html.slice(open + 1, Math.min(close, open + 1 + MAX_CSS)));
+    else skipped = true;
     position = close;
   }
-  return { hrefs, inline };
+  return { hrefs, inline, skipped };
 }
 
 export interface ScannedFace {
@@ -152,6 +159,7 @@ export interface ScannedCss {
   imports: string[];
   truncated: boolean;
   skipped: boolean;
+  rulesCut: boolean;
 }
 
 const RANK: Record<string, number> = {
@@ -162,13 +170,6 @@ const RANK: Record<string, number> = {
   ttf: 2,
   otf: 3,
 };
-
-// strings and unquoted url() are matched first so a comment opener inside one is kept
-const stripComments = (css: string) =>
-  css.replace(
-    /(\\.|"(?:\\.|[^"\\\n]+)*"?|'(?:\\.|[^'\\\n]+)*'?|(?<![-_\\\p{L}\p{N}])url\(\s*(?!["'\s])(?:\\.|[^\\)]+)*\)?)|\/\*.*?(?:\*\/|$)/gisu,
-    '$1',
-  );
 
 function declarations(block: string): Map<string, string> {
   const result = new Map<string, string>();
@@ -270,12 +271,13 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
   const sliced = Array.isArray(scriptPoint);
   const points = scriptPoint === undefined ? [] : [scriptPoint].flat();
   const cut = source.length > MAX_CSS;
-  const css = stripComments(source.slice(0, MAX_CSS).replace(/\r\n?|\f/g, '\n'));
+  const css = stripCssComments(source.slice(0, MAX_CSS).replace(/\r\n?|\f/g, '\n'));
   const lower = asciiLower(css);
   const faces: ScannedCss['faces'] = [];
   const rules: ScannedRule[] = [];
   const imports: string[] = [];
   let skipped = false;
+  let rulesCut = false;
 
   let position = 0;
   for (let count = 0; count < MAX_STARTS && !skipped; count++) {
@@ -316,8 +318,9 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
     const range = fullRange.slice(0, MAX_RANGE);
     const weight = (values.get('font-weight') ?? '').slice(0, 20);
     const style = /italic|oblique/i.test(values.get('font-style') ?? '') ? 'italic' : 'normal';
-    if (rules.length < MAX_RULES)
+    if (rules.length < MAX_RULES && fullRange.length <= MAX_RANGE)
       rules.push({ family, weight, style, ...(range ? { unicodeRange: range } : {}) });
+    else rulesCut = true;
     const url = bestUrl(values.get('src') ?? '', base);
     const latin = latinCoverage(fullRange);
     // a slice may hold Latin letters too, next to the Latin file
@@ -330,10 +333,14 @@ export function scanCss(source: string, base: string, scriptPoint?: number | num
     });
   }
   const truncated = cut || lower.indexOf('@font-face', position) >= 0;
-  return { faces, rules, imports, truncated, skipped };
+  return { faces, rules, imports, truncated, skipped, rulesCut };
 }
 
 export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {
+  return mergeAll(parts).faces;
+}
+
+export function mergeAll(parts: ScannedCss['faces']): { faces: ScannedFace[]; dropped: boolean } {
   const slots = new Map<string, number>();
   const result: ScannedPart[] = [];
   const extra = new Map<string, ScannedFace>();
@@ -341,6 +348,7 @@ export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {
     `${face.family.toLowerCase()}|${face.weight}|${face.style}`;
   const based = new Set(parts.filter((part) => !part.script).map(keyOf));
   const best = new Map<string, ScannedPart>();
+  let dropped = false;
   for (const part of parts) {
     if (part.script && part.script > (best.get(keyOf(part))?.script ?? 0))
       best.set(keyOf(part), part);
@@ -350,11 +358,15 @@ export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {
     if (part.script && best.get(key) !== part) continue;
     if (part.script && based.has(key)) {
       if (!extra.has(key) && extra.size < MAX_FACES) extra.set(key, part.face);
+      else if (!extra.has(key)) dropped = true;
       continue;
     }
     const slot = slots.get(key);
     if (slot === undefined) {
-      if (result.length >= MAX_FACES) continue;
+      if (result.length >= MAX_FACES) {
+        dropped = true;
+        continue;
+      }
       slots.set(key, result.length);
       result.push(part);
     } else if (part.latin > (result[slot]?.latin ?? 0)) {
@@ -362,5 +374,6 @@ export function mergeFaces(parts: ScannedCss['faces']): ScannedFace[] {
     }
   }
   // script faces come last so they never displace the others from a cap
-  return [...result.map((part) => part.face), ...extra.values()].slice(0, MAX_FACES);
+  const all = [...result.map((part) => part.face), ...extra.values()];
+  return { faces: all.slice(0, MAX_FACES), dropped: dropped || all.length > MAX_FACES };
 }

@@ -526,3 +526,39 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
     expect(result.truncated).toBe(true);
   });
 });
+
+describe('fontstayCollect limits', () => {
+  it('reports the rules and faces it leaves out', async () => {
+    const rules = Array.from({ length: 300 }, (_, index) =>
+      faceRule({ family: `F${index}`, src: `url(/f${index}.woff2)` }),
+    );
+    const { result } = await collect(rules);
+    expect(result.limits).toEqual(expect.arrayContaining(['rules', 'faces']));
+  });
+
+  it('reports a rule with a unicode-range over 1500 characters', async () => {
+    const range = Array.from({ length: 400 }, (_, i) => `U+${(i + 4096).toString(16)}`).join(', ');
+    const { result } = await collect([faceRule({ family: 'Cjk', src: 'url(/c.woff2)', range })]);
+    expect(result.limits).toEqual(['rules']);
+  });
+
+  it('reports a stylesheet that fails to load', async () => {
+    const rules = [{ type: 3, href: '/gone.css', styleSheet: null }];
+    const { result } = await collect(rules, async () => {
+      throw new TypeError('blocked');
+    });
+    expect(result.limits).toEqual(['sheets']);
+  });
+
+  it('reports a cross-origin stylesheet whose address is over 2000 characters', async () => {
+    const rules = [{ type: 3, href: `/${'a'.repeat(2100)}.css`, styleSheet: null }];
+    const { result, fetch } = await collect(rules);
+    expect(result.limits).toEqual(['sheets']);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('reports nothing when no limit is hit', async () => {
+    const { result } = await collect([faceRule({ family: 'A', src: 'url(/a.woff2)' })]);
+    expect(result.limits).toEqual([]);
+  });
+});

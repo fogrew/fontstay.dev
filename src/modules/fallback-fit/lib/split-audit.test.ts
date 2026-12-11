@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { auditSplitFaces, type FaceRule } from './split-audit';
+import { auditSplit, auditSplitFaces, type FaceRule, MAX_AUDIT_RULES } from './split-audit';
 import { SUBSETS } from './unicode-range';
 
 const rule = (
@@ -159,5 +159,30 @@ describe('auditSplitFaces', () => {
     const huge = 'U+1,'.repeat(5000);
     expect(auditSplitFaces([rule(huge), rule(huge)])).toEqual([]);
     expect(auditSplitFaces([rule('U+0-FF'), { family: '', weight: '', style: '' }])).toEqual([]);
+  });
+});
+
+describe('auditSplit', () => {
+  it('counts the rules it cannot read or does not reach', () => {
+    const rules = [
+      rule('U+0-7F'),
+      rule('U+80-FF'),
+      rule('not a range'),
+      rule(`U+${'0'.repeat(5000)}`),
+    ];
+    expect(auditSplit(rules).skipped).toBe(2);
+    expect(auditSplit(rules.slice(0, 2)).skipped).toBe(0);
+  });
+
+  it('counts the rules beyond the audit limit', () => {
+    const rules = Array.from({ length: MAX_AUDIT_RULES + 5 }, (_, i) =>
+      rule(`U+${i.toString(16)}`, `F${i}`),
+    );
+    expect(auditSplit(rules).skipped).toBe(5);
+  });
+
+  it('counts the rules of a family beyond the overlap scan', () => {
+    const rules = Array.from({ length: 130 }, (_, i) => rule(`U+${i.toString(16)}`));
+    expect(auditSplit(rules).skipped).toBe(2);
   });
 });

@@ -1,9 +1,15 @@
-import { type ImportedFile, type SiteImport, sanitizeImport } from '@/modules/import-receiver';
+import {
+  type ImportedFile,
+  type LimitCode,
+  type SiteImport,
+  sanitizeImport,
+} from '@/modules/import-receiver';
 import {
   isPrivateHost,
   MAX_CSS,
+  MAX_IMPORT_DEPTH,
   MAX_SHEETS,
-  mergeFaces,
+  mergeAll,
   parsePublicUrl,
   type ScannedCss,
   type ScannedRule,
@@ -16,7 +22,6 @@ const MAX_FILES = 8;
 const MAX_FILE = 10 * 1024 * 1024;
 const MAX_TOTAL = 30 * 1024 * 1024;
 const TIMEOUT_MS = 8000;
-const IMPORT_DEPTH = 2;
 const MAX_REDIRECTS = 5;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 
@@ -187,12 +192,14 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
   let failed = 0;
   let truncated = false;
   let skipped = false;
+  let rulesCut = false;
 
   const take = (css: ScannedCss) => {
     parts.push(...css.faces);
     rules.push(...css.rules);
     truncated ||= css.truncated;
     skipped ||= css.skipped;
+    rulesCut ||= css.rulesCut;
     return css.imports;
   };
   const enqueue = (urls: string[]) => {
@@ -213,6 +220,7 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
   } else {
     if (page.bytes.byteLength > MAX_HTML) throw new Failure('unreachable');
     const scan = scanPage(decode(page.bytes), page.url);
+    skipped ||= scan.skipped;
     const inlineImports = scan.inline.flatMap((text) =>
       take(scanCss(text, page.url, options.scriptPoint)),
     );
@@ -220,7 +228,7 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
     enqueue(inlineImports);
   }
 
-  for (let depth = 0; depth < IMPORT_DEPTH && queue.length > 0; depth++) {
+  for (let depth = 0; depth < MAX_IMPORT_DEPTH && queue.length > 0; depth++) {
     const batch = queue;
     queue = [];
     const results = await Promise.allSettled(batch.map((url) => load(url, MAX_CSS, options)));
@@ -232,12 +240,13 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
       }
       const base = result.value.url;
       const imports = take(scanCss(decode(result.value.bytes), base, options.scriptPoint));
-      if (depth + 1 < IMPORT_DEPTH) enqueue(imports);
+      if (depth + 1 < MAX_IMPORT_DEPTH) enqueue(imports);
       else skipped ||= imports.some((url) => !seen.has(url));
     });
   }
 
-  const faces = mergeFaces(parts);
+  const merged = mergeAll(parts);
+  const faces = merged.faces;
   const urls = [...new Set(faces.map((face) => face.url).filter((url): url is string => !!url))];
   const budget = { left: MAX_TOTAL };
   const downloads = await Promise.allSettled(
@@ -253,8 +262,12 @@ async function collect(startUrl: string, options: DirectOptions): Promise<SiteIm
     files.push({ name, bytes: result.value.bytes });
   }
 
+  const limits: LimitCode[] = [];
+  if (skipped || failed > 0) limits.push('sheets');
+  if (merged.dropped) limits.push('faces');
+  if (rulesCut) limits.push('rules');
   const value = sanitizeImport(
-    { v: 1, title: '', faces, rules, used: [], files, truncated: truncated || skipped },
+    { v: 1, title: '', faces, rules, used: [], files, truncated, limits },
     new URL(page.url).origin,
     true,
   );

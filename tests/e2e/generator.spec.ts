@@ -1781,6 +1781,36 @@ test('pasted CSS with a badly split web font shows informational warnings, Googl
   await expect(heading).toHaveCount(0);
 });
 
+test('pasted CSS and imports say what was left out', async ({ page }) => {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await openStep(page, 'inputs');
+  const upload = page.locator('input[type="file"][accept*="woff2"]');
+  const rule = '@font-face{font-family:A;src:url(https://example.com/a.woff2)}';
+  await upload.setInputFiles({
+    name: 'many.css',
+    mimeType: 'text/css',
+    buffer: Buffer.from(rule.repeat(4100)),
+  });
+  await expect(
+    page.getByText('Only the first 4096 @font-face rules were read; the rest were left out.'),
+  ).toBeVisible();
+
+  const input = page.locator('#ff-input-text');
+  const faces = Array.from({ length: 70 }, (_, index) => ({
+    family: `F${index}`,
+    weight: 400,
+    style: 'normal',
+  }));
+  await input.fill(
+    JSON.stringify({ v: 1, origin: 'https://example.com', faces, limits: ['sheets'] }),
+  );
+  await expect(
+    page.getByText('More than 64 font faces were found; the rest were left out.'),
+  ).toBeVisible();
+  await expect(page.getByText(/Some stylesheets were not read: at most 6 are read/)).toBeVisible();
+});
+
 test('a Google Fonts family can be searched and downloaded through the two allowed origins', async ({
   page,
 }) => {
@@ -2716,7 +2746,7 @@ test('the bookmarklet hands only the fonts of a page to the generator after a co
   const link = page.getByRole('link', { name: 'Send to fontstay' });
   const href = (await link.getAttribute('href')) ?? '';
   expect(href).toMatch(/^javascript:/);
-  expect(href.length).toBeLessThan(16000);
+  expect(href.length).toBeLessThan(17000);
 
   const site = await context.newPage();
   await site.goto('https://site.test/');

@@ -10,11 +10,13 @@ import { displayName } from '../lib/compute';
 import {
   type ImportedFace,
   MAX_CSS_CHARS,
+  MAX_FACES,
+  MAX_RULES,
   type Pick,
   parseFaceRules,
-  parseFontFaces,
   parseGoogleFontsLinks,
   pickSource,
+  readFontFaces,
 } from '../lib/css-import';
 
 const LINK_TOKENS = /(\{google\}|\{fontsource\})/;
@@ -97,8 +99,16 @@ export function FontInput({
   const css = useMemo(() => {
     if (kind !== 'css') return undefined;
     if (oversized || text.length > MAX_CSS_CHARS)
-      return { entries: [], google: [], rules: [], tooLarge: true };
-    const entries = parseFontFaces(text, localeScriptPoint(locale)).map((face) => ({
+      return {
+        entries: [],
+        google: [],
+        rules: [],
+        tooLarge: true,
+        droppedRules: 0,
+        droppedFaces: 0,
+      };
+    const reading = readFontFaces(text, localeScriptPoint(locale));
+    const entries = reading.faces.map((face) => ({
       face,
       pick: pickSource(face),
     }));
@@ -107,6 +117,8 @@ export function FontInput({
       google: parseGoogleFontsLinks(text),
       rules: parseFaceRules(text),
       tooLarge: false,
+      droppedRules: reading.droppedRules,
+      droppedFaces: reading.droppedFaces,
     };
   }, [kind, text, oversized, locale]);
 
@@ -238,6 +250,12 @@ export function FontInput({
         {importError && <p class="ff-drop__paragraph ff-error">{t.import_paste_error()}</p>}
         {css?.tooLarge && <p class="ff-drop__paragraph ff-error">{t.cssimport_too_large()}</p>}
         {empty && <p class="ff-drop__paragraph ff-error">{t.cssimport_none()}</p>}
+        {css && css.droppedRules > 0 && (
+          <p class="ff-drop__paragraph ff-muted">{t.limit_css_rules({ limit: MAX_RULES })}</p>
+        )}
+        {css && css.droppedFaces > 0 && (
+          <p class="ff-drop__paragraph ff-muted">{t.limit_faces({ limit: MAX_FACES })}</p>
+        )}
       </div>
       {css &&
         Array.isArray(localeScriptPoint(locale)) &&
