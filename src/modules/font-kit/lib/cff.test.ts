@@ -73,7 +73,7 @@ function plain(): Uint8Array {
   );
 }
 
-function cid(): Uint8Array {
+function cid(fdFirst = false): Uint8Array {
   const header = Uint8Array.of(1, 0, 4, 1);
   const name = index([ascii('TestFont-Regular')]);
   const strings = index(STRINGS);
@@ -92,7 +92,7 @@ function cid(): Uint8Array {
     index(
       offsets.map((offset) =>
         concat([
-          PRIVATE.length + 139,
+          offset === 0 ? 139 : PRIVATE.length + 139,
           offset >= 108 ? 28 : 139,
           ...(offset >= 108 ? [offset >> 8, offset & 0xff] : []),
           18,
@@ -100,22 +100,23 @@ function cid(): Uint8Array {
       ),
     );
   const base = header.length + name.length + top(0, 0, 0, 0).length + strings.length + gsubr.length;
-  const charset = base;
-  const select = charset + CHARSET.length;
+  const fdSize = fdArray([300, 300, 0]).length;
+  const body = fdFirst
+    ? { fd: base, charset: base + fdSize }
+    : { charset: base, fd: base + CHARSET.length + fdSelect.length + CHAR_STRINGS.length };
+  const select = body.charset + CHARSET.length;
   const charStrings = select + fdSelect.length;
-  const fd = charStrings + CHAR_STRINGS.length;
-  const privateAt = fd + fdArray([300, 300]).length;
+  const privateAt = fdFirst ? charStrings + CHAR_STRINGS.length : body.fd + fdSize;
   const privateBlock = concat(PRIVATE, SUBRS);
+  const fd = fdArray([privateAt, privateAt + privateBlock.length, 0]);
+  const data = concat(CHARSET, fdSelect, CHAR_STRINGS);
   return concat(
     header,
     name,
-    top(charset, charStrings, fd, select),
+    top(body.charset, charStrings, body.fd, select),
     strings,
     gsubr,
-    CHARSET,
-    fdSelect,
-    CHAR_STRINGS,
-    fdArray([privateAt, privateAt + privateBlock.length]),
+    ...(fdFirst ? [fd, data] : [data, fd]),
     privateBlock,
     privateBlock,
   );
@@ -125,7 +126,8 @@ const textOf = (table: Uint8Array) => new TextDecoder('latin1').decode(table);
 
 describe.each([
   ['name-keyed', plain],
-  ['CID-keyed', cid],
+  ['CID-keyed', () => cid()],
+  ['CID-keyed with the FDArray first', () => cid(true)],
 ])('renameCff (%s)', (_name, build) => {
   it.each([
     ['a longer name', rename],
@@ -198,6 +200,13 @@ describe('renameCff hostile input', () => {
     const source = plain();
     for (const fontName of ['', 'A B', 'A(B)', `A${'x'.repeat(130)}`])
       expect(() => renameCff(source, { ...rename, fontName: () => fontName })).toThrow(KitError);
+  });
+
+  it('refuses an oversized name with a KitError instead of a RangeError', () => {
+    const source = plain();
+    expect(() => renameCff(source, { ...rename, fontName: () => 'A'.repeat(200000) })).toThrow(
+      KitError,
+    );
   });
 
   it('detects a layout whose blocks moved', () => {

@@ -35,7 +35,16 @@ const FONT_NAME_PATTERN = /^[\x21-\x7e]{1,127}$/;
 const FONT_NAME_DELIMITERS = /[[\]{}()<>/%]/;
 
 const unsupported = () => new KitError('rename-unsupported');
-const latin1 = (bytes: Uint8Array) => String.fromCharCode(...bytes);
+const MAX_DICT_BYTES = 0xffff;
+const MAX_DICT_OPERANDS = 48;
+const MAX_FONT_DICTS = 256;
+
+function latin1(bytes: Uint8Array): string {
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 4096)
+    text += String.fromCharCode(...bytes.subarray(i, i + 4096));
+  return text;
+}
 
 function toLatin1(text: string): Uint8Array {
   const out = new Uint8Array(text.length);
@@ -99,12 +108,14 @@ function writeIndex(items: readonly Uint8Array[]): Uint8Array {
 }
 
 function readDict(data: Uint8Array): DictEntry[] {
+  if (data.length > MAX_DICT_BYTES) throw unsupported();
   const entries: DictEntry[] = [];
   let start = 0;
   let ints: number[] = [];
   let i = 0;
   while (i < data.length) {
     const b = data[i] ?? 0;
+    if (ints.length > MAX_DICT_OPERANDS) throw unsupported();
     if (b <= 21) {
       const operandsEnd = i;
       let op = b;
@@ -164,14 +175,18 @@ function fixedInt(value: number): number[] {
 }
 
 function writeDict(entries: readonly DictEntry[], patch: (entry: DictEntry) => number[] | null) {
-  const parts: number[] = [];
+  const parts: Uint8Array[] = [];
   for (const entry of entries) {
     const patched = patch(entry);
-    if (patched) parts.push(...patched);
-    else parts.push(...entry.raw);
-    parts.push(...operator(entry.op));
+    parts.push(patched ? Uint8Array.from(patched) : entry.raw, Uint8Array.from(operator(entry.op)));
   }
-  return Uint8Array.from(parts);
+  const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
+  let at = 0;
+  for (const part of parts) {
+    out.set(part, at);
+    at += part.length;
+  }
+  return out;
 }
 
 interface Cff {
@@ -229,6 +244,19 @@ function sidIndex(entry: DictEntry | undefined, strings: number): number | null 
 }
 
 export function renameCff(table: Uint8Array, rewrite: CffRewrite): Uint8Array {
+  return guarded(() => renameCffUnguarded(table, rewrite));
+}
+
+function guarded<T>(run: () => T): T {
+  try {
+    return run();
+  } catch (error) {
+    if (error instanceof KitError) throw error;
+    throw unsupported();
+  }
+}
+
+function renameCffUnguarded(table: Uint8Array, rewrite: CffRewrite): Uint8Array {
   const cff = parseCff(table);
   const { top, gsubrEnd } = cff;
   const fontName = rewrite.fontName(latin1(cff.name));
@@ -248,6 +276,7 @@ export function renameCff(table: Uint8Array, rewrite: CffRewrite): Uint8Array {
   const fdArray = fdOffset === undefined ? null : readIndex(table, fdOffset, true);
   if (fdOffset !== undefined && (fdOffset < gsubrEnd || !fdArray)) throw unsupported();
   const fdEnd = fdArray?.end ?? 0;
+  if (fdArray && fdArray.count > MAX_FONT_DICTS) throw unsupported();
   const fdDicts = fdArray?.items.map(readDict) ?? [];
 
   const nameIndex = writeIndex([toLatin1(fontName)]);
@@ -267,7 +296,7 @@ export function renameCff(table: Uint8Array, rewrite: CffRewrite): Uint8Array {
         if (entry.op === OP_FD_ARRAY) return fixedInt(map(ints(entry, 1)?.[0] ?? 0, true));
         if (entry.op === OP_PRIVATE) {
           const [size = 0, offset = 0] = ints(entry, 2) ?? [];
-          return [...fixedInt(size), ...fixedInt(map(offset))];
+          return size === 0 ? null : [...fixedInt(size), ...fixedInt(map(offset))];
         }
         return null;
       }),
@@ -278,7 +307,7 @@ export function renameCff(table: Uint8Array, rewrite: CffRewrite): Uint8Array {
         writeDict(dict, (entry) => {
           if (entry.op !== OP_PRIVATE) return null;
           const [size = 0, offset = 0] = ints(entry, 2) ?? [];
-          return [...fixedInt(size), ...fixedInt(map(offset))];
+          return size === 0 ? null : [...fixedInt(size), ...fixedInt(map(offset))];
         }),
       ),
     );
@@ -325,6 +354,10 @@ export interface CffDescription {
 }
 
 export function describeCff(table: Uint8Array): CffDescription {
+  return guarded(() => describeCffUnguarded(table));
+}
+
+function describeCffUnguarded(table: Uint8Array): CffDescription {
   const cff = parseCff(table);
   const protectedStrings = new Set<number>();
   for (const op of [OP_NOTICE, OP_COPYRIGHT]) {
@@ -335,7 +368,7 @@ export function describeCff(table: Uint8Array): CffDescription {
     .filter((_, index) => !protectedStrings.has(index))
     .map((item) => latin1(item));
 
-  const blocks: Uint8Array[] = [];
+  const blocks: Uint8Array[] = [table.subarray(cff.stringEnd, cff.gsubrEnd)];
   const block = (offset: number, length: number) => {
     if (offset < cff.gsubrEnd || length < 0 || offset + length > table.length) throw unsupported();
     blocks.push(table.subarray(offset, offset + length));
@@ -378,10 +411,13 @@ export function describeCff(table: Uint8Array): CffDescription {
     if (format !== 3) throw unsupported();
     return 5 + 3 * wordAt(offset + 1);
   };
+  const seenPrivates = new Set<string>();
   const privateBlock = (entry: DictEntry | undefined) => {
     const pair = ints(entry, 2);
     if (!pair) return;
     const [size = 0, offset = 0] = pair;
+    if (size === 0 || seenPrivates.has(`${offset}:${size}`)) return;
+    seenPrivates.add(`${offset}:${size}`);
     block(offset, size);
     const subrs = find(readDict(table.subarray(offset, offset + size)), OP_SUBRS);
     const relative = ints(subrs, 1)?.[0];
@@ -402,6 +438,7 @@ export function describeCff(table: Uint8Array): CffDescription {
   const fdArray = ints(find(cff.top, OP_FD_ARRAY), 1)?.[0];
   if (fdArray !== undefined) {
     const { items } = readIndex(table, fdArray, true);
+    if (items.length > MAX_FONT_DICTS) throw unsupported();
     blocks.push(Uint8Array.of(items.length >> 8, items.length & 0xff));
     for (const item of items) privateBlock(find(readDict(item), OP_PRIVATE));
   }
