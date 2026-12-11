@@ -3,6 +3,7 @@ import { readSfnt, writeSfnt } from '../../src/modules/font-kit/lib/sfnt';
 interface StaticFamily {
   family: string;
   style: string;
+  legacyFamily?: string;
   localized?: { family: string; language: number } | undefined;
 }
 
@@ -24,7 +25,7 @@ const utf16 = (text: string) => {
 };
 
 export function withStaticFamily(bytes: Uint8Array, names: StaticFamily): Uint8Array {
-  const { family, style, localized } = names;
+  const { family, style, legacyFamily, localized } = names;
   const sfnt = readSfnt(bytes);
   const table = sfnt.tables.find((entry) => entry.tag === 'name');
   if (!table) throw new Error('fixture has no name table');
@@ -52,7 +53,7 @@ export function withStaticFamily(bytes: Uint8Array, names: StaticFamily): Uint8A
   }
   const add = (language: number, family: string, postscript: string) => {
     const texts: [number, string][] = [
-      [1, `${family} ${style}`],
+      [1, `${legacyFamily ?? family} ${style}`],
       [2, 'Regular'],
       [3, `1.0;${postscript}`],
       [4, `${family} ${style}`],

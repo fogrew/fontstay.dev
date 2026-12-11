@@ -185,9 +185,9 @@ interface ReservedPlan {
 const isPrimaryLanguage = ({ platform, language }: NameRecord) =>
   platform === 0 || (platform === 1 && language === 0) || (platform === 3 && language === 0x409);
 
-const holdsReserved = (text: string, reserved: readonly string[]) => {
+const holdsReserved = (text: string, keys: readonly string[]) => {
   const key = normalize(text);
-  return reserved.some((name) => normalize(name) && key.includes(normalize(name)));
+  return keys.some((name) => key.includes(name));
 };
 
 function reservedPlan(
@@ -203,14 +203,13 @@ function reservedPlan(
     if (text && normalize(text)) families.add(text);
   }
   if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
-  const brands = [...families]
-    .map((name) => name.split(/[\s\-_]+/)[0] ?? '')
-    .filter((word) => normalize(word).length >= MIN_BRAND_LENGTH);
-  return {
-    reserved: [...new Set([...families, ...brands])],
-    replaced: [oldFamily],
-    fallback: true,
-  };
+  const brandOf = (name: string) => name.split(/[\s\-_]+/)[0] ?? '';
+  const isBrand = (word: string) => normalize(word).length >= MIN_BRAND_LENGTH;
+  const brands = [...families].map(brandOf).filter(isBrand);
+  const oldBrand = brandOf(oldFamily);
+  const replaced =
+    isBrand(oldBrand) && oldBrand !== oldFamily ? [oldFamily, oldBrand] : [oldFamily];
+  return { reserved: [...new Set([...families, ...brands])], replaced, fallback: true };
 }
 
 function validatedFamily(request: RenameRequest, oldFamily: string): string {
@@ -281,6 +280,7 @@ export async function renameFont(
   if (!request.reservedNames.some((name) => normalize(name))) throw new KitError('rename-invalid');
   const family = validatedFamily(request, oldFamily);
 
+  const reservedKeys = plan.reserved.map(normalize).filter(Boolean);
   const records: NameRecord[] = [];
   let written = 0;
   for (const record of names.records) {
@@ -291,7 +291,8 @@ export async function renameFont(
     const text = decode(record);
     if (text === null) continue;
     const next = rewrite(text, record.nameId, plan.replaced, family);
-    if (plan.fallback && !isPrimaryLanguage(record) && holdsReserved(next, plan.reserved)) continue;
+    if (next.length * 2 > MAX_NAME_STORAGE_BYTES) throw new KitError('rename-unverified');
+    if (plan.fallback && !isPrimaryLanguage(record) && holdsReserved(next, reservedKeys)) continue;
     const bytes = encode(record, next);
     if (!bytes) continue;
     written += bytes.length;

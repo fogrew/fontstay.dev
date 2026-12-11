@@ -318,10 +318,25 @@ describe('renameFont fallback on static families', () => {
     expect(fullNames.size).toBe(weights.length);
   });
 
-  it('drops localized family records it cannot rewrite', async () => {
-    const source = staticLight({ family: 'フー', language: 0x411 });
+  it('keeps the style when the legacy family abbreviates the preferred family', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Condensed',
+      legacyFamily: 'Foo Cond',
+      style: 'Light',
+    });
     const parsed = await fallback(source);
     expect(parsed.names.fullName).toBe('Zeta Sans Light');
+  });
+
+  it('drops localized family records it cannot rewrite', async () => {
+    const source = staticLight({ family: 'フー', language: 0x411 });
+    const { font } = await gateFace('convert', source);
+    const output = await renameFont(source, { reservedNames: [], newFamily: 'Zeta Sans' }, font);
+    const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    const name = readSfnt(output).tables.find((table) => table.tag === 'name');
+    const text = new TextDecoder('latin1').decode(name?.data);
+    expect(text).not.toContain('\x30\xd5\x30\xfc');
   });
 
   it('renames a CFF font that declares no reserved names', async () => {
