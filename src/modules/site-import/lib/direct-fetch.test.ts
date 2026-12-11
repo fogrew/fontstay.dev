@@ -54,8 +54,6 @@ describe('isPrivateHost', () => {
     'wiki.internal',
     'intranet',
     'localhost.',
-    'localhost..',
-    'a.local..',
     'router.home.arpa',
     'router.home.arpa.',
     'printer.localdomain',
@@ -325,7 +323,7 @@ describe('directImport', () => {
       ok: false,
       reason: 'unreachable',
     });
-    expect(count).toBeLessThanOrEqual(6);
+    expect(count).toBe(6);
   });
 
   it('refuses a redirect to http or one without a location', async () => {

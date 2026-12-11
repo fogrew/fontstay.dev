@@ -2782,8 +2782,9 @@ test('the direct import refuses special-use and dotted hosts without a request',
     await expect(
       page.getByText(/Local, private and IP-address hosts are not fetched/),
     ).toBeVisible();
+    expect(requests).toEqual([]);
+    await page.getByLabel('Page or stylesheet address').fill('');
   }
-  expect(requests).toEqual([]);
 });
 
 test('the import says when a stylesheet was too large to read', async ({ page }) => {
