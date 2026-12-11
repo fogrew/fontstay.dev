@@ -171,3 +171,55 @@ describe('font-face descriptors of bold and italic fonts', () => {
     expect(weighted).toHaveLength(faces.length);
   });
 });
+
+describe('weights of a family', () => {
+  const parsed = () =>
+    parseFontBuffer(Uint8Array.from(fixture('fonts/FiraSans-Regular.ttf')).buffer);
+  const withWeight = (fileName: string, weight: number) => {
+    const metrics = parsed();
+    return { fileName, metrics: { ...metrics, style: { ...metrics.style, weight } } };
+  };
+
+  it('keeps the real weight of every file and gives fallback faces of other weights their own font-weight', async () => {
+    const result = await fitFonts({
+      fonts: [withWeight('Regular.ttf', 400), withWeight('Medium.ttf', 500)],
+      audience: 'defaults',
+      systems: ['windows'],
+      scripts: false,
+      optimize: false,
+    });
+    expect(result.input.families[0]?.fonts.map((font) => font.weight)).toEqual([400, 500]);
+    const faces = result.input.fontFaces.split('\n\n');
+    expect(faces.filter((face) => face.includes('font-weight: 500')).length).toBeGreaterThan(0);
+    expect(faces.some((face) => face.includes('font-weight: 400'))).toBe(false);
+    expect(new Set(faces).size).toBe(faces.length);
+  });
+
+  it('hands the unicode-range of split files to the export input', async () => {
+    const subset = (name: string, keep: (point: number) => boolean) => {
+      const metrics = parsed();
+      return {
+        fileName: `${name}.ttf`,
+        metrics: {
+          ...metrics,
+          codePoints: metrics.codePoints.filter(keep),
+          advances: metrics.advances.filter((_, index) => keep(metrics.codePoints[index] ?? 0)),
+        },
+      };
+    };
+    const result = await fitFonts({
+      fonts: [
+        subset('latin', (point) => point < 0x250),
+        subset('cyrillic', (point) => point >= 0x400 && point < 0x530),
+      ],
+      audience: 'defaults',
+      systems: ['windows'],
+      locale: 'ru',
+      optimize: false,
+    });
+    const [latin, cyrillic] = result.input.families[0]?.fonts ?? [];
+    expect(latin?.unicodeRange).toMatch(/^U\+/);
+    expect(cyrillic?.unicodeRange).toContain('U+4');
+    expect(latin?.unicodeRange).not.toBe(cyrillic?.unicodeRange);
+  });
+});

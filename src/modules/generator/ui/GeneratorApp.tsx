@@ -133,11 +133,13 @@ import {
   type Candidate,
   consolidate,
   type FontStyleKey,
+  faceWeight,
   type Language,
   planStack,
   type Ranking,
   rankFor,
   styleKeyOf,
+  styleWeight,
   systemsWithFonts,
 } from '../lib/per-os';
 import {
@@ -636,8 +638,8 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
 
   const selected = fonts.find((font) => font.id === selectedId) ?? fonts[0];
   const allMode = fonts.length > 1 && (selectedId === undefined || selectedId === 'all');
-  const descriptorsOf = (style: FontStyleKey) => ({
-    fontWeight: style === 'bold' || style === 'bold-italic' ? 700 : undefined,
+  const descriptorsOf = (style: FontStyleKey, weight: number) => ({
+    fontWeight: faceWeight(style, weight),
     fontStyle: style === 'italic' || style === 'bold-italic' ? ('italic' as const) : undefined,
   });
   const language: Language = fitLanguage(selected?.metrics, locale);
@@ -921,7 +923,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                 : rangeOn
                   ? coverageRange
                   : undefined,
-              ...descriptorsOf(candidate.style),
+              ...descriptorsOf(candidate.style, selected.metrics.style.weight),
             },
           ]
         : [];
@@ -1032,7 +1034,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
               adjustment: adjust(candidate),
               scripts: scriptsOf(font, candidate, adjust(candidate)),
               unicodeRange: range,
-              ...descriptorsOf(candidate.style),
+              ...descriptorsOf(candidate.style, font.metrics.style.weight),
             },
           ]
         : [];
@@ -1104,8 +1106,9 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     systemFonts: [...entry.systemFonts, ...emojiNames],
     strategy: entry.strategy,
     fileName: exportFontName(entry.font),
-    weight: styleOf(entry.font).includes('bold') ? 700 : 400,
+    weight: styleWeight(styleOf(entry.font), entry.font.metrics.style.weight),
     style: styleOf(entry.font).includes('italic') ? 'italic' : 'normal',
+    unicodeRange: isSplit(entry.font) ? entry.range : undefined,
   }));
   const exportFamilies = groupFonts(exportOutputs);
   const archiveEntries = [
@@ -1985,7 +1988,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
             adjustment: entry.adjustment,
             unicodeRange: entry.range,
             scripts: entry.scripts,
-            ...descriptorsOf(entry.fallback.style),
+            ...descriptorsOf(entry.fallback.style, entry.font.metrics.style.weight),
           },
         ]
       : [],

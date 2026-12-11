@@ -1,7 +1,15 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadVariantMetrics } from '@/modules/os-fonts';
 import { font } from './font.test-util';
-import { consolidate, planStack, rankFor, styleKeyOf, systemsWithFonts } from './per-os';
+import {
+  consolidate,
+  faceWeight,
+  planStack,
+  rankFor,
+  styleKeyOf,
+  styleWeight,
+  systemsWithFonts,
+} from './per-os';
 
 const ascii = Array.from({ length: 95 }, (_, index) => 0x20 + index);
 const cyrillic = Array.from({ length: 64 }, (_, index) => 0x410 + index);
@@ -209,5 +217,27 @@ describe('Candidate.shift', () => {
     expect(measured.find((item) => item.id === 'arial')?.shift).toBeGreaterThanOrEqual(0);
     const apple = rankFor(font(ascii, 520), 'macos', 'en').candidates;
     expect(apple.find((item) => item.id === 'helvetica')?.shift).toBeNull();
+  });
+});
+
+describe('styleWeight and faceWeight', () => {
+  it('keep the real weight inside the bucket of the chosen style', () => {
+    expect(styleWeight('regular', 500)).toBe(500);
+    expect(styleWeight('italic', 300)).toBe(300);
+    expect(styleWeight('bold', 600)).toBe(600);
+    expect(styleWeight('bold-italic', 800)).toBe(800);
+  });
+
+  it('snap to 400 or 700 when the style choice overrides the font weight', () => {
+    expect(styleWeight('bold', 400)).toBe(700);
+    expect(styleWeight('regular', 700)).toBe(400);
+  });
+
+  it('leave the regular weight out of the fallback descriptors', () => {
+    expect(faceWeight('regular', 400)).toBeUndefined();
+    expect(faceWeight('regular', 500)).toBe(500);
+    expect(faceWeight('regular', 700)).toBeUndefined();
+    expect(faceWeight('bold', 700)).toBe(700);
+    expect(faceWeight('bold', 600)).toBe(600);
   });
 });
