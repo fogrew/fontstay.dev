@@ -4,6 +4,7 @@ import type { runWorkerTask } from '../../src/common/lib';
 import type { KitRunner } from '../../src/modules/font-kit';
 import type { FontParser } from '../../src/modules/font-metrics';
 import { hostileLookupFont } from '../support/hostile-font';
+import { withStaticFamily } from '../support/static-family';
 import { withUnquotedReservedName } from '../support/unquoted-rfn';
 
 declare global {
@@ -213,6 +214,37 @@ test.describe('font kit worker', () => {
     });
     expect(subset.ok).toBe(true);
     expect(subset.family).toContain('Zeta Sans');
+  });
+
+  test('keeps the style when a static family with no declared names is renamed', async ({
+    page,
+  }) => {
+    await page.route('**/fonts/Foo-Light.otf', (route) =>
+      route.fulfill({
+        contentType: 'font/otf',
+        body: Buffer.from(
+          withStaticFamily(readFileSync('tests/fixtures/fonts/SourceSansPro-Regular.otf'), {
+            family: 'Foo',
+            style: 'Light',
+          }),
+        ),
+      }),
+    );
+    const renamed = await page.evaluate(async () => {
+      const bytes = new Uint8Array(await (await fetch('/fonts/Foo-Light.otf')).arrayBuffer());
+      const kit = await window.createKit();
+      const result = await kit.run({
+        fileName: 'a',
+        bytes,
+        operation: 'convert',
+        format: 'woff2',
+        newFamily: 'Zeta Sans',
+      } as never);
+      if (!result.ok) return { ok: false, fullName: null };
+      const parsed = await window.fontParser.parse(result.result.bytes.slice().buffer);
+      return { ok: true, fullName: parsed.ok ? parsed.font.names.fullName : null };
+    });
+    expect(renamed).toEqual({ ok: true, fullName: 'Zeta Sans Light' });
   });
 
   test('reports typed errors for hostile input and recovers', async ({ page }) => {

@@ -179,7 +179,16 @@ const MAX_FALLBACK_FAMILIES = 16;
 interface ReservedPlan {
   reserved: string[];
   replaced: string[];
+  fallback: boolean;
 }
+
+const isPrimaryLanguage = ({ platform, language }: NameRecord) =>
+  platform === 0 || (platform === 1 && language === 0) || (platform === 3 && language === 0x409);
+
+const holdsReserved = (text: string, keys: readonly string[]) => {
+  const key = normalize(text);
+  return keys.some((name) => key.includes(name));
+};
 
 function reservedPlan(
   request: RenameRequest,
@@ -187,19 +196,22 @@ function reservedPlan(
   oldFamily: string,
 ): ReservedPlan {
   if (request.reservedNames.length > 0)
-    return { reserved: [...request.reservedNames], replaced: [oldFamily] };
+    return { reserved: [...request.reservedNames], replaced: [oldFamily], fallback: false };
   const families = new Set<string>([oldFamily]);
   for (const record of records) {
     const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
     if (text && normalize(text)) families.add(text);
   }
   if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
-  // Longest first so a family that contains another is replaced whole.
-  const replaced = [...families].sort((a, b) => b.length - a.length);
-  const brands = replaced
-    .map((name) => name.split(/\s+/)[0] ?? '')
-    .filter((word) => normalize(word).length >= MIN_BRAND_LENGTH);
-  return { reserved: [...new Set([...replaced, ...brands])], replaced };
+  const brandOf = (name: string) => name.split(/[\s\-_]+/)[0] ?? '';
+  const isBrand = (word: string) => normalize(word).length >= MIN_BRAND_LENGTH;
+  const brands = [...families].map(brandOf).filter(isBrand);
+  const oldBrand = brandOf(oldFamily);
+  const replaced =
+    isBrand(oldBrand) && compact(oldBrand).length >= MIN_BRAND_LENGTH && oldBrand !== oldFamily
+      ? [oldFamily, oldBrand]
+      : [oldFamily];
+  return { reserved: [...new Set([...families, ...brands])], replaced, fallback: true };
 }
 
 function validatedFamily(request: RenameRequest, oldFamily: string): string {
@@ -270,6 +282,7 @@ export async function renameFont(
   if (!request.reservedNames.some((name) => normalize(name))) throw new KitError('rename-invalid');
   const family = validatedFamily(request, oldFamily);
 
+  const reservedKeys = plan.reserved.map(normalize).filter(Boolean);
   const records: NameRecord[] = [];
   let written = 0;
   for (const record of names.records) {
@@ -279,7 +292,10 @@ export async function renameFont(
     }
     const text = decode(record);
     if (text === null) continue;
-    const bytes = encode(record, rewrite(text, record.nameId, plan.replaced, family));
+    const next = rewrite(text, record.nameId, plan.replaced, family);
+    if (next.length * 2 > MAX_NAME_STORAGE_BYTES) throw new KitError('rename-unverified');
+    if (plan.fallback && !isPrimaryLanguage(record) && holdsReserved(next, reservedKeys)) continue;
+    const bytes = encode(record, next);
     if (!bytes) continue;
     written += bytes.length;
     if (written > MAX_NAME_STORAGE_BYTES) throw new KitError('rename-unverified');
@@ -307,7 +323,7 @@ export async function renameFont(
       return table;
     });
   const output = writeSfnt({ version: sfnt.version, tables }, 'rename-unsupported');
-  await verifyRename(source, output, request, family, before);
+  await verifyRename(source, output, request, family, before, oldFamily);
   return output;
 }
 
@@ -317,6 +333,7 @@ async function verifyRename(
   request: RenameRequest,
   family: string,
   before: FontMetrics,
+  oldFamily: string,
 ): Promise<void> {
   let after: FontMetrics;
   try {
@@ -355,12 +372,24 @@ async function verifyRename(
     !normalize(afterFamily).includes(key) ||
     !fullName ||
     !normalize(fullName).includes(key) ||
+    !keepsStyle(input.names.fullName, fullName, oldFamily) ||
     !postscript ||
     !normalize(postscript).includes(normalize(compact(family))) ||
     !sameCoverage ||
     !preserved
   )
     throw new KitError('rename-unverified');
+}
+
+function keepsStyle(
+  sourceFull: string | null | undefined,
+  outputFull: string,
+  oldFamily: string,
+): boolean {
+  const old = normalize(oldFamily);
+  const source = sourceFull ? normalize(sourceFull) : '';
+  if (!old || !source.includes(old)) return true;
+  return normalize(outputFull).includes(source.replace(old, ''));
 }
 
 function verifyCff(source: Uint8Array, output: Uint8Array, request: RenameRequest): void {
