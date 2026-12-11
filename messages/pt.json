@@ -712,7 +712,7 @@
   "details_notice_restricted": "O arquivo da fonte restringe a incorporação. Não é permitido convertê-la nem criar um subconjunto.",
   "details_notice_bitmap_only": "O arquivo da fonte permite apenas a incorporação de bitmaps. Não é permitido convertê-la nem criar um subconjunto.",
   "details_notice_no_subsetting": "O arquivo da fonte proíbe a criação de subconjuntos. Não é permitido criar um subconjunto.",
-  "details_notice_reserved_name": "A licença declara um nome de fonte reservado ({names}). Uma fonte modificada (subconjunto) deve ser renomeada antes de publicá-la.",
+  "details_notice_reserved_name": "A licença declara um nome de fonte reservado ({names}). Uma fonte modificada (convertida ou subconjunto) deve ser renomeada antes de publicá-la.",
   "details_notice_unknown": "A licença não foi reconhecida ou está ausente. Verifique você mesmo os termos: você é responsável por como converte e publica esta fonte.",
   "details_field_description": "Descrição",
   "details_field_copyright": "Direitos autorais",

@@ -712,7 +712,7 @@
   "details_notice_restricted": "The font file sets restricted embedding. Converting or subsetting it is not allowed.",
   "details_notice_bitmap_only": "The font file allows only bitmap embedding. Converting or subsetting it is not allowed.",
   "details_notice_no_subsetting": "The font file forbids subsetting. Subsetting it is not allowed.",
-  "details_notice_reserved_name": "The license declares a Reserved Font Name ({names}). A modified (subset) font must be renamed before you publish it.",
+  "details_notice_reserved_name": "The license declares a Reserved Font Name ({names}). A modified (converted or subset) font must be renamed before you publish it.",
   "details_notice_unknown": "The license is not recognised or missing. Check its terms yourself: you are responsible for how you convert and publish this font.",
   "details_field_description": "Description",
   "details_field_copyright": "Copyright",

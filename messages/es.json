@@ -712,7 +712,7 @@
   "details_notice_restricted": "El archivo de la fuente restringe la incrustación. No se permite convertirla ni crear un subconjunto.",
   "details_notice_bitmap_only": "El archivo de la fuente solo permite incrustar mapas de bits. No se permite convertirla ni crear un subconjunto.",
   "details_notice_no_subsetting": "El archivo de la fuente prohíbe crear subconjuntos. No se permite crear un subconjunto.",
-  "details_notice_reserved_name": "La licencia declara un nombre de fuente reservado ({names}). Una fuente modificada (subconjunto) debe renombrarse antes de publicarla.",
+  "details_notice_reserved_name": "La licencia declara un nombre de fuente reservado ({names}). Una fuente modificada (convertida o subconjunto) debe renombrarse antes de publicarla.",
   "details_notice_unknown": "La licencia no se reconoce o falta. Revisa tú mismo sus términos: eres responsable de cómo conviertes y publicas esta fuente.",
   "details_field_description": "Descripción",
   "details_field_copyright": "Derechos de autor",

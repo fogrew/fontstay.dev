@@ -712,7 +712,7 @@
   "details_notice_restricted": "Tệp phông chữ đặt quyền nhúng hạn chế. Không được phép chuyển đổi hay tạo tập con của nó.",
   "details_notice_bitmap_only": "Tệp phông chữ chỉ cho phép nhúng dạng bitmap. Không được phép chuyển đổi hay tạo tập con của nó.",
   "details_notice_no_subsetting": "Tệp phông chữ cấm tạo tập con. Không được phép tạo tập con của nó.",
-  "details_notice_reserved_name": "Giấy phép khai báo Reserved Font Name ({names}). Phông chữ đã sửa đổi (tập con) phải được đổi tên trước khi bạn xuất bản.",
+  "details_notice_reserved_name": "Giấy phép khai báo Reserved Font Name ({names}). Phông chữ đã sửa đổi (đã chuyển đổi hoặc tập con) phải được đổi tên trước khi bạn xuất bản.",
   "details_notice_unknown": "Giấy phép không được nhận diện hoặc bị thiếu. Hãy tự kiểm tra điều khoản của nó: bạn chịu trách nhiệm về cách chuyển đổi và xuất bản phông chữ này.",
   "details_field_description": "Mô tả",
   "details_field_copyright": "Bản quyền",

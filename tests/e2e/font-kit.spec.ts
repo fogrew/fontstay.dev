@@ -92,15 +92,21 @@ test('a reserved font name asks for a new family name before a plain conversion'
   await openExport(page);
   const kit = page.getByRole('region', { name: 'Web font kit' });
   await kit.getByRole('button', { name: 'Web font kit' }).click();
+  const family = kit.getByLabel('New family name');
+  await expect(family).toBeVisible();
   await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
   await expect(kit.getByRole('alert')).toContainText('Enter a new family name');
-  const family = kit.getByLabel('New family name');
   await expect(family).toHaveAttribute('aria-invalid', 'true');
   await family.fill('Zeta Sans');
   const download = page.waitForEvent('download');
   await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
   const names = await zipNames((await (await download).path()) as string);
   expect(names.some((name) => name.endsWith('.woff2'))).toBe(true);
+});
+
+test('a font without a reserved name shows no family field', async ({ page }) => {
+  const kit = await load(page);
+  await expect(kit.getByLabel('New family name')).toHaveCount(0);
 });
 
 test('the open kit panel has no axe violations in subset mode', async ({ page }) => {

@@ -77,7 +77,7 @@ describe('processFace', () => {
     expect(font.names.family).toContain('Zeta Sans');
   });
 
-  it('renames a conversion when only the no-subsetting bit is also set', async () => {
+  it('still requires a rename on conversion when the no-subsetting bit is also set', async () => {
     const bytes = withFsType(mada, 0x0100);
     await expect(
       processFace('convert', bytes, { fileName: 'a.ttf', transform: identity }),

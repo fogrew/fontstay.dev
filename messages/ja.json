@@ -712,7 +712,7 @@
   "details_notice_restricted": "このフォントファイルは、埋め込みを制限しています。変換やサブセット化は認められていません。",
   "details_notice_bitmap_only": "このフォントファイルは、ビットマップでの埋め込みのみを許可しています。変換やサブセット化は認められていません。",
   "details_notice_no_subsetting": "このフォントファイルは、サブセット化を禁止しています。サブセット化は認められていません。",
-  "details_notice_reserved_name": "このライセンスは予約フォント名（{names}）を定めています。改変した（サブセット化した）フォントは、公開する前に名前を変更する必要があります。",
+  "details_notice_reserved_name": "このライセンスは予約フォント名（{names}）を定めています。改変した（変換またはサブセット化した）フォントは、公開する前に名前を変更する必要があります。",
   "details_notice_unknown": "ライセンスが認識できないか、記載がありません。条件はご自身で確認してください。このフォントをどう変換し公開するかの責任は、利用者にあります。",
   "details_field_description": "説明",
   "details_field_copyright": "著作権",

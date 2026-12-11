@@ -107,6 +107,20 @@ describe('conversion', () => {
     expect(out.meta.renamedFrom).toContain('Mada');
   });
 
+  it('refuses to rename a CFF Reserved Font Name font until the rewrite exists', async () => {
+    expect(
+      await code(() =>
+        run({
+          fileName: 'a',
+          bytes: fixture('SourceSansPro-Regular.otf'),
+          operation: 'convert',
+          format: 'woff2',
+          newFamily: 'Zeta Sans',
+        }),
+      ),
+    ).toBe('rename-unsupported');
+  });
+
   it('requires a new family to convert a Reserved Font Name font', async () => {
     for (const format of ['woff', 'woff2'] as const)
       expect(

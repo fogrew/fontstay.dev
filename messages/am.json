@@ -712,7 +712,7 @@
   "details_notice_restricted": "የቅርጸ-ቁምፊ ፋይል ማካተት የተገደበ ያዘጋጃል. መለወጥ ወይም መተካት አይፈቀድም።",
   "details_notice_bitmap_only": "የቅርጸ-ቁምፊ ፋይሉ ቢትማፕ መጨመርን ብቻ ይፈቅዳል። መለወጥ ወይም መተካት አይፈቀድም።",
   "details_notice_no_subsetting": "ፋይሉ እንዳይጠፋ ይከለክላል። መተቸት አይፈቀድም።",
-  "details_notice_reserved_name": "ፈቃዱ የተያዘ የቅርጸ-ቁምፊ ስም ({names}) ያወጣል ።  የተቀየረ (ንዑስ) ቅርጸ-ቁምፊ ከማተምዎ በፊት መሰየም አለበት ።",
+  "details_notice_reserved_name": "ፈቃዱ የተያዘ የቅርጸ-ቁምፊ ስም ({names}) ያወጣል ።  የተቀየረ (የተለወጠ ወይም ንዑስ) ቅርጸ-ቁምፊ ከማተምዎ በፊት መሰየም አለበት ።",
   "details_notice_unknown": "ፈቃዱ አይታወቅም ወይም አይጠፋም። ውሎቹን እራስዎ ይፈትሹ-ይህንን ቅርጸ-ቁምፊ እንዴት እንደሚቀይሩ እና እንደሚያትሙ እርስዎ ሃላፊነት ነዎት።",
   "details_field_description": "መግለጫ",
   "details_field_copyright": "የቅጂ መብት",

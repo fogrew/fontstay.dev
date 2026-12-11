@@ -2340,7 +2340,18 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                 {fonts.length > 0 && (
                   <FontKitPanel
                     locale={locale}
-                    sources={fonts.map(({ id, fileName, bytes }) => ({ id, fileName, bytes }))}
+                    sources={fonts.map(({ id, fileName, bytes, metrics }) => ({
+                      id,
+                      fileName,
+                      bytes,
+                      license: {
+                        copyright: metrics.details.names.copyright,
+                        trademark: metrics.details.names.trademark,
+                        license: metrics.details.names.license,
+                        licenseUrl: metrics.details.names.licenseUrl,
+                        fsType: metrics.details.fsType,
+                      },
+                    }))}
                   />
                 )}
               </>
