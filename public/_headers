@@ -21,6 +21,15 @@
 /appearance-init.*
   Cache-Control: public, max-age=31536000, immutable
 
+/layout-restore.*
+  Cache-Control: public, max-age=31536000, immutable
+
+/dock-restore.*
+  Cache-Control: public, max-age=31536000, immutable
+
+/specimens/fonts.*
+  Cache-Control: public, max-age=31536000, immutable
+
 /version.json
   Cache-Control: no-cache
 

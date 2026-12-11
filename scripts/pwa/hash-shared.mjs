@@ -43,6 +43,8 @@ export function hashShared(dist, files = SHARED_FILES) {
       page[1] = parts.join(`"/${hashed}"`);
     }
     if (references === 0) throw new Error(`no page references the shared file: ${path}`);
+    if (pages.some(([, html]) => html.includes(`/${path}`)))
+      throw new Error(`unrewritten reference to the shared file: ${path}`);
     renameSync(source, join(dirname(source), hashed.slice(hashed.lastIndexOf('/') + 1)));
     renamed[path] = hashed;
   }

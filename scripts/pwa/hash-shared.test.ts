@@ -43,6 +43,15 @@ describe('hashShared', () => {
     expect(second['init.js']).toBe(first['init.js']);
   });
 
+  it('fails when a reference is in a form the rewrite does not match', () => {
+    const root = dist('a{}');
+    writeFileSync(
+      join(root, 'en', 'index.html'),
+      '<script src="/init.js"></script>' + "<link href='/init.js'>",
+    );
+    expect(() => hashShared(root, files)).toThrow(/unrewritten/);
+  });
+
   it('fails when a page does not reference the file', () => {
     const root = dist('a{}');
     writeFileSync(join(root, 'en', 'index.html'), '<html></html>');
