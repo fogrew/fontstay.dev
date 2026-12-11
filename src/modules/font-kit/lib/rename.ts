@@ -174,6 +174,7 @@ export const normalizeFamily = (value: string) => value.normalize('NFC').trim();
 
 const FAMILY_IDS = new Set([1, 16]);
 const MIN_BRAND_LENGTH = 3;
+const MAX_FALLBACK_FAMILIES = 16;
 
 interface ReservedPlan {
   reserved: string[];
@@ -192,6 +193,8 @@ function reservedPlan(
     const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
     if (text && normalize(text)) families.add(text);
   }
+  if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
+  // Longest first so a family that contains another is replaced whole.
   const replaced = [...families].sort((a, b) => b.length - a.length);
   const brands = replaced
     .map((name) => name.split(/\s+/)[0] ?? '')

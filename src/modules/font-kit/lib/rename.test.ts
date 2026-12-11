@@ -228,22 +228,54 @@ describe('renameFont without declared reserved names', () => {
     ).toBe('rename-unsupported');
   });
 
-  it.each([['Mada Pro', 'a name containing the family']])(
-    'rejects the brand word of a multi-word family',
-    async () => {
-      const renamedFamily = await rename('Foo Sans');
-      const source = withUnquotedReservedName(renamedFamily);
-      const { font } = await gateFace('convert', source);
-      expect(
-        await codeOf(() => renameFont(source, { reservedNames: [], newFamily: 'Foo Bar' }, font)),
-      ).toBe('rename-invalid');
-    },
-  );
+  it('rejects a new family that reuses the brand word of a multi-word family', async () => {
+    const source = withUnquotedReservedName(await rename('Foo Sans'));
+    const { font } = await gateFace('convert', source);
+    expect(
+      await codeOf(() => renameFont(source, { reservedNames: [], newFamily: 'Foo Bar' }, font)),
+    ).toBe('rename-invalid');
+  });
 
-  it('keeps localized family records clean', async () => {
+  it('rewrites the full name together with the family', async () => {
     const { font } = await gateFace('convert', unquoted);
     const output = await renameFont(unquoted, { reservedNames: [], newFamily: 'Zeta Sans' }, font);
     const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(parsed.names.fullName).toContain('Zeta Sans');
     expect(parsed.names.fullName).not.toContain('Mada');
+  });
+
+  it('refuses a font that carries an excessive number of distinct family names', async () => {
+    const sfnt = readSfnt(unquoted);
+    const name = sfnt.tables.find((table) => table.tag === 'name');
+    if (!name) throw new Error('fixture has no name table');
+    const count = 40;
+    const strings = Array.from({ length: count }, (_, index) => `Family ${index}`);
+    const size = strings.reduce((sum, text) => sum + text.length * 2, 0);
+    const header = 6 + count * 12;
+    const data = new Uint8Array(header + size);
+    const view = new DataView(data.buffer);
+    view.setUint16(2, count);
+    view.setUint16(4, header);
+    let at = header;
+    for (const [index, text] of strings.entries()) {
+      const record = 6 + index * 12;
+      view.setUint16(record, 3);
+      view.setUint16(record + 2, 1);
+      view.setUint16(record + 4, 0x400 + index);
+      view.setUint16(record + 6, 1);
+      view.setUint16(record + 8, text.length * 2);
+      view.setUint16(record + 10, at - header);
+      for (const char of text) {
+        view.setUint16(at, char.charCodeAt(0));
+        at += 2;
+      }
+    }
+    name.data = data;
+    const { font } = await gateFace('convert', unquoted);
+    expect(
+      await codeOf(() =>
+        renameFont(writeSfnt(sfnt), { reservedNames: [], newFamily: 'Zeta Sans' }, font),
+      ),
+    ).toBe('rename-unsupported');
   });
 });
