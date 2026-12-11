@@ -1969,6 +1969,7 @@ test('weights 200-600 in Cyrillic and Latin are added together by dragging acros
   await page.getByRole('button', { name: 'cyrillic', exact: true }).click();
   await page.getByRole('button', { name: 'Add to the fonts (10)' }).click();
   await expect(page.getByText('Downloaded Montserrat.')).toBeVisible();
+  await expect(page.getByText('Font added: 10', { exact: true })).toBeAttached({ timeout: 30_000 });
   await openStep(page, 'tuning');
   await expect(page.getByRole('button', { name: /^Remove: Montserrat-/ })).toHaveCount(10);
 });
