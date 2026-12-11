@@ -54,14 +54,38 @@ describe('isPrivateHost', () => {
     'wiki.internal',
     'intranet',
     'localhost.',
+    'localhost..',
+    'a.local..',
+    'router.home.arpa',
+    'router.home.arpa.',
+    'printer.localdomain',
+    'host.private',
+    '4.3.2.1.in-addr.arpa',
+    'x.onion',
+    '0x7f.1',
+    '0177.0.0.1',
+    '1.2.3.4.',
+    'LOCALHOST',
+    'a.LOCAL',
   ])('blocks %s', (host) => {
     const url = parsePublicUrl(`https://${host}`);
     expect(url === null || isPrivateHost(url.hostname)).toBe(true);
+    expect(isPrivateHost(host)).toBe(true);
   });
 
-  it.each(['example.com', 'cdn.example.co.uk', 'site.test'])('allows %s', (host) => {
-    expect(isPrivateHost(host)).toBe(false);
-  });
+  it.each(['localhost..', 'a.local..', 'x.home.arpa...', '[::ffff:7f00:1]', '[2001:db8::1]'])(
+    'blocks the raw form %s',
+    (host) => {
+      expect(isPrivateHost(host)).toBe(true);
+    },
+  );
+
+  it.each(['example.com', 'example.com.', 'cdn.example.co.uk', 'site.test', 'locale.example.com'])(
+    'allows %s',
+    (host) => {
+      expect(isPrivateHost(host)).toBe(false);
+    },
+  );
 });
 
 describe('scanPage', () => {
@@ -231,6 +255,114 @@ describe('directImport', () => {
       ok: false,
       reason: 'blocked',
     });
+  });
+
+  it('follows redirects by hand and refuses a hop to a private host', async () => {
+    const requested: string[] = [];
+    const fetcher = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requested.push(String(input));
+      expect(init?.redirect).toBe('manual');
+      const url = String(input);
+      if (url === 'https://example.com/') {
+        return new Response(null, {
+          status: 302,
+          headers: { location: 'https://router.home.arpa/' },
+        });
+      }
+      throw new Error('a private hop must not be requested');
+    }) as typeof fetch;
+    expect(await directImport('https://example.com/', { fetcher })).toEqual({
+      ok: false,
+      reason: 'blocked',
+    });
+    expect(requested).toEqual(['https://example.com/']);
+  });
+
+  it('refuses a private host reached through a public middle hop', async () => {
+    const requested: string[] = [];
+    const redirect = (to: string) => new Response(null, { status: 301, headers: { location: to } });
+    const fetcher = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      requested.push(url);
+      if (url === 'https://example.com/') return redirect('https://cdn.example.org/a');
+      if (url === 'https://cdn.example.org/a') return redirect('https://localhost../final');
+      throw new Error('unreachable');
+    }) as typeof fetch;
+    expect(await directImport('https://example.com/', { fetcher })).toEqual({
+      ok: false,
+      reason: 'blocked',
+    });
+    expect(requested).toEqual(['https://example.com/', 'https://cdn.example.org/a']);
+  });
+
+  it('follows public redirects up to the hop cap and resolves relative locations', async () => {
+    const files = {
+      'https://example.com/final': {
+        body: '<style>@font-face{font-family:A;src:url(/f.woff2)}</style>',
+      },
+      'https://example.com/f.woff2': { body: FONT, type: 'font/woff2' },
+    };
+    const inner = site(files);
+    const fetcher = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === 'https://example.com/') {
+        return new Response(null, { status: 302, headers: { location: '/hop' } });
+      }
+      if (url === 'https://example.com/hop') {
+        return new Response(null, { status: 307, headers: { location: 'final' } });
+      }
+      return inner(input, init);
+    }) as typeof fetch;
+    const result = await directImport('https://example.com/', { fetcher });
+    expect(result.ok).toBe(true);
+
+    let count = 0;
+    const endless = (async () => {
+      count++;
+      return new Response(null, { status: 302, headers: { location: `/n${count}` } });
+    }) as typeof fetch;
+    expect(await directImport('https://example.com/', { fetcher: endless })).toEqual({
+      ok: false,
+      reason: 'unreachable',
+    });
+    expect(count).toBeLessThanOrEqual(6);
+  });
+
+  it('refuses a redirect to http or one without a location', async () => {
+    const toHttp = (async () =>
+      new Response(null, {
+        status: 302,
+        headers: { location: 'http://example.com/' },
+      })) as typeof fetch;
+    expect(await directImport('https://example.com/', { fetcher: toHttp })).toEqual({
+      ok: false,
+      reason: 'blocked',
+    });
+    const bare = (async () => new Response(null, { status: 302 })) as typeof fetch;
+    expect(await directImport('https://example.com/', { fetcher: bare })).toEqual({
+      ok: false,
+      reason: 'status',
+    });
+  });
+
+  it('falls back to a followed request when the browser hides the redirect', async () => {
+    const modes: (string | undefined)[] = [];
+    const fetcher = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+      modes.push(init?.redirect);
+      if (init?.redirect === 'manual') {
+        const response = new Response(null);
+        Object.defineProperty(response, 'type', { value: 'opaqueredirect' });
+        return response;
+      }
+      const response = new Response('<link rel="stylesheet" href="/a.css">');
+      Object.defineProperty(response, 'url', { value: 'https://router.home.arpa/' });
+      return response;
+    }) as typeof fetch;
+    expect(await directImport('https://example.com/', { fetcher })).toEqual({
+      ok: false,
+      reason: 'blocked',
+    });
+    expect(modes).toEqual(['manual', 'follow']);
   });
 
   it('never sends credentials or a referrer and skips oversized bodies', async () => {
