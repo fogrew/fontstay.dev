@@ -182,7 +182,7 @@ function stripStyle(family: string, suffix: string): string {
     const start = words[words.length - count]?.index ?? 0;
     if (family.length - start > MAX_STYLE_LENGTH) continue;
     const key = normalize(family.slice(start));
-    if (!key || !suffix.startsWith(key)) continue;
+    if (key.length < 2 || !suffix.startsWith(key)) continue;
     let end = start;
     while (end > 0 && /[\s\-_]/.test(family.charAt(end - 1))) end--;
     return family.slice(0, end);
@@ -237,8 +237,7 @@ function reservedPlan(
     if (record.nameId === 16) stems.add(text);
     else {
       const stem = stripStyle(text, suffix);
-      if (stem !== text) stems.add(stem);
-      else if (!normalize(text).includes(oldKey)) stems.add(brandOf(text));
+      if (!normalize(text).includes(oldKey)) stems.add(stem === text ? brandOf(text) : stem);
     }
   }
   const isBrand = (word: string) => normalize(word).length >= MIN_BRAND_LENGTH;

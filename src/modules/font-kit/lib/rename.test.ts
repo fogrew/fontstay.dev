@@ -404,6 +404,16 @@ describe('renameFont fallback on static families', () => {
     expect(performance.now() - started).toBeLessThan(1000);
   });
 
+  it('keeps the width word of a legacy name when the PostScript name omits it', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      legacyFamily: 'Foo Condensed',
+      style: 'Light',
+      postscript: 'Foo-Light',
+    });
+    expect((await fallback(source)).names.family).toBe('Zeta Sans Condensed Light');
+  });
+
   it('drops localized family records it cannot rewrite', async () => {
     const source = staticLight({ family: 'フー', language: 0x411 });
     const { font } = await gateFace('convert', source);
