@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { runWorkerTask } from '../../src/common/lib';
 import type { KitRunner } from '../../src/modules/font-kit';
 import type { FontParser } from '../../src/modules/font-metrics';
+import { hostileLookupFont } from '../support/hostile-font';
 
 declare global {
   interface Window {
@@ -198,6 +200,23 @@ test.describe('font kit worker', () => {
       'too-large',
       'ok',
     ]);
+  });
+
+  test('refuses a font with an excessive lookup workload before subsetting', async ({ page }) => {
+    const fira = readFileSync(new URL('../fixtures/fonts/FiraSans-Regular.ttf', import.meta.url));
+    const hostile = Array.from(hostileLookupFont(new Uint8Array(fira), 3500, 4800));
+    const result = await page.evaluate(async (bytes) => {
+      const kit = await window.createKit();
+      const outcome = await kit.run({
+        fileName: 'a',
+        bytes: new Uint8Array(bytes),
+        operation: 'subset',
+        format: 'woff2',
+        ranges: [[0x20, 0x7e]],
+      });
+      return { code: outcome.ok ? 'ok' : outcome.error.code };
+    }, hostile);
+    expect(result.code).toBe('too-complex');
   });
 
   test('cancels a running request, terminates its worker and works with a new runner', async ({

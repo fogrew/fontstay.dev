@@ -1,4 +1,5 @@
 import { type FontMetrics, loadFontParse } from '@/modules/font-metrics';
+import { assertSubsetComplexity } from './complexity';
 import { cssRanges } from './css-ranges';
 import type { KitFaceMeta } from './manifest';
 import {
@@ -92,6 +93,7 @@ export function createKitEngine(engine: KitEngine) {
     return subsetModule;
   };
   const subset = async (sfnt: Uint8Array, points: readonly number[]) => {
+    assertSubsetComplexity(sfnt);
     const hb = await subsetter();
     try {
       return subsetSfnt(hb, sfnt, points);
