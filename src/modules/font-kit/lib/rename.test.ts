@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadFontParse } from '@/modules/font-metrics';
+import { withStaticFamily } from '../../../../tests/support/static-family';
 import { withUnquotedReservedName } from '../../../../tests/support/unquoted-rfn';
 import { gateFace } from './gate';
 import { KitError } from './model';
@@ -286,5 +287,61 @@ describe('renameFont without declared reserved names', () => {
         renameFont(writeSfnt(sfnt), { reservedNames: [], newFamily: 'Zeta Sans' }, font),
       ),
     ).toBe('rename-unsupported');
+  });
+});
+
+describe('renameFont fallback on static families', () => {
+  const otf = fixture('SourceSansPro-Regular.otf');
+  const staticLight = (localized?: { family: string; language: number }) =>
+    withStaticFamily(otf, { family: 'Foo', style: 'Light', localized });
+
+  async function fallback(source: Uint8Array, newFamily = 'Zeta Sans') {
+    const { font } = await gateFace('convert', source);
+    const output = await renameFont(source, { reservedNames: [], newFamily }, font);
+    return (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+  }
+
+  it('keeps the style when the family and the legacy family differ', async () => {
+    const parsed = await fallback(staticLight());
+    expect(parsed.names.family).toBe('Zeta Sans Light');
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    expect(parsed.names.postscript).toBe('ZetaSans-Light');
+  });
+
+  it('gives distinct faces of one family distinct names', async () => {
+    const weights = ['Light', 'Medium', 'Bold'];
+    const fullNames = new Set<string | null | undefined>();
+    for (const style of weights) {
+      const source = withStaticFamily(otf, { family: 'Foo', style });
+      fullNames.add((await fallback(source)).names.fullName);
+    }
+    expect(fullNames.size).toBe(weights.length);
+  });
+
+  it('drops localized family records it cannot rewrite', async () => {
+    const source = staticLight({ family: 'フー', language: 0x411 });
+    const parsed = await fallback(source);
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+  });
+
+  it('renames a CFF font that declares no reserved names', async () => {
+    const source = withStaticFamily(otf, { family: 'Source Sans Pro', style: 'Regular' });
+    const { font } = await gateFace('convert', source);
+    const output = await renameFont(source, { reservedNames: [], newFamily: 'Zeta Sans' }, font);
+    const cff = readSfnt(output).tables.find((table) => table.tag === 'CFF ');
+    const text = new TextDecoder('latin1').decode(cff?.data);
+    expect(text).toContain('ZetaSans');
+    expect(text).not.toContain('SourceSans');
+  });
+
+  it.each([
+    ['Foo-Sans', 'Foo Bar'],
+    ['Foo_Sans', 'Foo Bar'],
+  ])('rejects %s brand reuse in %s', async (family, next) => {
+    const source = withStaticFamily(otf, { family, style: 'Light' });
+    const { font } = await gateFace('convert', source);
+    expect(
+      await codeOf(() => renameFont(source, { reservedNames: [], newFamily: next }, font)),
+    ).toBe('rename-invalid');
   });
 });

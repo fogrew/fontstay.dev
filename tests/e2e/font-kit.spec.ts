@@ -1,5 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
+import { kitFullNames } from '../support/kit-zip';
+import { withStaticFamily } from '../support/static-family';
 import { withUnquotedReservedName } from '../support/unquoted-rfn';
 import { choose, expect, openExport, test, waitForGenerator } from './fixtures';
 
@@ -124,6 +126,33 @@ test('a reserved font name without quoted names still converts under a new famil
   const names = await zipNames((await (await download).path()) as string);
   expect(names.some((name) => name.endsWith('.woff2'))).toBe(true);
   await expect(kit).toContainText('Kit downloaded');
+});
+
+test('the faces of a static family keep their styles under the new family name', async ({
+  page,
+}) => {
+  const otf = await readFile(`${fonts}SourceSansPro-Regular.otf`);
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page.locator('input[type="file"][accept*="woff2"]').setInputFiles(
+    ['Light', 'Medium', 'Bold'].map((style) => ({
+      name: `Foo-${style}.otf`,
+      mimeType: 'font/otf',
+      buffer: Buffer.from(withStaticFamily(otf, { family: 'Foo', style })),
+    })),
+  );
+  await openExport(page);
+  const kit = page.getByRole('region', { name: 'Web font kit' });
+  await kit.getByRole('button', { name: 'Web font kit' }).click();
+  await kit.getByLabel('New family name').fill('Zeta Sans');
+  const download = page.waitForEvent('download');
+  await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
+  const zip = await readFile((await (await download).path()) as string);
+  expect((await kitFullNames(zip)).sort()).toEqual([
+    'Zeta Sans Bold',
+    'Zeta Sans Light',
+    'Zeta Sans Medium',
+  ]);
 });
 
 test('a font without a reserved name shows no family field', async ({ page }) => {
