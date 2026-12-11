@@ -87,3 +87,25 @@ test('font names cannot inject CSS rules or terminate an HTML style element', as
   expect(result.family).toContain('invalid.example');
   expect(requests).toEqual([]);
 });
+
+test('a weight range from a variable font survives the browser CSSOM', async ({ page }) => {
+  const output = generateFallbackCss({
+    targetFamily: 'Inter',
+    fallbacks: [
+      {
+        family: 'Inter Fallback: Arial',
+        localNames: ['Arial'],
+        adjustment,
+        fontWeight: 100,
+        fontWeightMax: 900,
+      },
+    ],
+    genericFamily: 'sans-serif',
+  });
+  const weight = await page.evaluate((fontFaces) => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(fontFaces);
+    return (sheet.cssRules[0] as CSSFontFaceRule).style.getPropertyValue('font-weight');
+  }, output.fontFaces);
+  expect(weight).toBe('100 900');
+});

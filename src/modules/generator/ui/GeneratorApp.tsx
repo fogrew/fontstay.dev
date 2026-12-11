@@ -132,15 +132,17 @@ import { ownOs } from '../lib/own-os';
 import {
   type Candidate,
   consolidate,
+  exportWeights,
   type FontStyleKey,
   faceWeight,
+  faceWeights,
   type Language,
   planStack,
   type Ranking,
   rankFor,
   styleKeyOf,
-  styleWeight,
   systemsWithFonts,
+  weightRangeOf,
 } from '../lib/per-os';
 import {
   STRATEGY_LINE_HEIGHT,
@@ -642,6 +644,10 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     fontWeight: faceWeight(style, weight),
     fontStyle: style === 'italic' || style === 'bold-italic' ? ('italic' as const) : undefined,
   });
+  const cssDescriptorsOf = (style: FontStyleKey, metrics: FontMetrics) => ({
+    ...faceWeights(style, metrics),
+    fontStyle: style === 'italic' || style === 'bold-italic' ? ('italic' as const) : undefined,
+  });
   const language: Language = fitLanguage(selected?.metrics, locale);
   const script = localeScript(locale);
   const scriptShare = script && isSlicedSubset(script.subset) ? SLICE_COVERAGE : undefined;
@@ -923,7 +929,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                 : rangeOn
                   ? coverageRange
                   : undefined,
-              ...descriptorsOf(candidate.style, selected.metrics.style.weight),
+              ...cssDescriptorsOf(candidate.style, selected.metrics),
             },
           ]
         : [];
@@ -1034,7 +1040,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
               adjustment: adjust(candidate),
               scripts: scriptsOf(font, candidate, adjust(candidate)),
               unicodeRange: range,
-              ...descriptorsOf(candidate.style, font.metrics.style.weight),
+              ...cssDescriptorsOf(candidate.style, font.metrics),
             },
           ]
         : [];
@@ -1106,7 +1112,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     systemFonts: [...entry.systemFonts, ...emojiNames],
     strategy: entry.strategy,
     fileName: exportFontName(entry.font),
-    weight: styleWeight(styleOf(entry.font), entry.font.metrics.style.weight),
+    ...exportWeights(styleOf(entry.font), entry.font.metrics),
     style: styleOf(entry.font).includes('italic') ? 'italic' : 'normal',
     unicodeRange: isSplit(entry.font) ? entry.range : undefined,
   }));
@@ -1121,6 +1127,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       origin: entry.font.origin,
       bold: styleOf(entry.font).includes('bold'),
       italic: styleOf(entry.font).includes('italic'),
+      weightRange: weightRangeOf(entry.font.metrics),
     }),
     font: entry.font,
   }));

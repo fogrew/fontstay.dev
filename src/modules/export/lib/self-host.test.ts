@@ -242,3 +242,21 @@ describe('buildSelfHostArchive duplicates', () => {
     ).toThrow();
   });
 });
+
+describe('selfHostFontFaces weight range', () => {
+  it('emits the range of a variable font', () => {
+    expect(
+      selfHostFontFaces([
+        { family: 'Inter', fileName: 'Inter.woff2', weight: 100, weightMax: 900, style: 'normal' },
+      ]),
+    ).toContain('font-weight: 100 900;');
+  });
+
+  it('rejects an inverted range', () => {
+    expect(() =>
+      selfHostFontFaces([
+        { family: 'Inter', fileName: 'Inter.woff2', weight: 900, weightMax: 100, style: 'normal' },
+      ]),
+    ).toThrow('invalid-weight');
+  });
+});

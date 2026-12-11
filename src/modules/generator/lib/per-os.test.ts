@@ -3,12 +3,15 @@ import { loadVariantMetrics } from '@/modules/os-fonts';
 import { font } from './font.test-util';
 import {
   consolidate,
+  exportWeights,
   faceWeight,
+  faceWeights,
   planStack,
   rankFor,
   styleKeyOf,
   styleWeight,
   systemsWithFonts,
+  weightRangeOf,
 } from './per-os';
 
 const ascii = Array.from({ length: 95 }, (_, index) => 0x20 + index);
@@ -239,5 +242,32 @@ describe('styleWeight and faceWeight', () => {
     expect(faceWeight('regular', 700)).toBeUndefined();
     expect(faceWeight('bold', 700)).toBe(700);
     expect(faceWeight('bold', 600)).toBe(600);
+  });
+});
+
+describe('weight ranges of variable fonts', () => {
+  const axes = (min: number, max: number) => ({
+    details: { axes: [{ tag: 'wght', name: 'Weight', min, default: 400, max }] },
+    style: { weight: 400 },
+  });
+
+  it('reads the wght axis range', () => {
+    expect(weightRangeOf(axes(100, 900) as never)).toEqual({ min: 100, max: 900 });
+    expect(weightRangeOf(axes(400, 400) as never)).toBeUndefined();
+    expect(weightRangeOf({ details: { axes: [] } } as never)).toBeUndefined();
+  });
+
+  it('exports the range regardless of the chosen style', () => {
+    expect(exportWeights('bold', axes(100, 900) as never)).toEqual({ weight: 100, weightMax: 900 });
+    expect(faceWeights('regular', axes(100, 900) as never)).toEqual({
+      fontWeight: 100,
+      fontWeightMax: 900,
+    });
+  });
+
+  it('keeps single weights for static fonts', () => {
+    expect(
+      exportWeights('regular', { details: { axes: [] }, style: { weight: 500 } } as never),
+    ).toEqual({ weight: 500 });
   });
 });

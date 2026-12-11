@@ -49,6 +49,36 @@ export function styleWeight(style: FontStyleKey, weight: number): number {
   return value < 600 ? value : 400;
 }
 
+export function weightRangeOf(
+  metrics: Pick<FontMetrics, 'details'>,
+): { min: number; max: number } | undefined {
+  const axis = metrics.details.axes.find((candidate) => candidate.tag === 'wght');
+  if (!axis) return undefined;
+  const min = Math.min(1000, Math.max(1, Math.round(axis.min)));
+  const max = Math.min(1000, Math.max(1, Math.round(axis.max)));
+  return min < max ? { min, max } : undefined;
+}
+
+export function exportWeights(
+  style: FontStyleKey,
+  metrics: Pick<FontMetrics, 'details' | 'style'>,
+): { weight: number; weightMax?: number } {
+  const range = weightRangeOf(metrics);
+  return range
+    ? { weight: range.min, weightMax: range.max }
+    : { weight: styleWeight(style, metrics.style.weight) };
+}
+
+export function faceWeights(
+  style: FontStyleKey,
+  metrics: Pick<FontMetrics, 'details' | 'style'>,
+): { fontWeight?: number; fontWeightMax?: number } {
+  const range = weightRangeOf(metrics);
+  if (range) return { fontWeight: range.min, fontWeightMax: range.max };
+  const weight = faceWeight(style, metrics.style.weight);
+  return weight === undefined ? {} : { fontWeight: weight };
+}
+
 export function faceWeight(style: FontStyleKey, weight: number): number | undefined {
   const value = styleWeight(style, weight);
   return value === 400 ? undefined : value;

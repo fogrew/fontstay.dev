@@ -1,10 +1,11 @@
-import { quoteName, unicodeRange } from './css';
+import { quoteName, unicodeRange, weightValue } from './css';
 import { CssExportError } from './model';
 
 export interface SelfHostFont {
   family: string;
   fileName: string;
   weight: number;
+  weightMax?: number | undefined;
   style: 'normal' | 'italic';
   unicodeRange?: string | undefined;
 }
@@ -48,8 +49,7 @@ export function selfHostFontFaces(
   if (!/^[\w./~-]*$/.test(base)) throw new CssExportError('invalid-name');
   const rules = new Set<string>();
   for (const font of fonts) {
-    if (!Number.isInteger(font.weight) || font.weight < 1 || font.weight > 1000)
-      throw new CssExportError('invalid-weight');
+    const weight = weightValue(font.weight, font.weightMax);
     if (!font.fileName?.isWellFormed() || [...font.fileName].some(isControl))
       throw new CssExportError('invalid-name');
     const format = FORMATS[font.fileName.split('.').pop()?.toLowerCase() ?? ''];
@@ -59,7 +59,7 @@ export function selfHostFontFaces(
         '@font-face {',
         `  font-family: ${quoteName(font.family)};`,
         `  font-style: ${font.style};`,
-        `  font-weight: ${font.weight};`,
+        `  font-weight: ${weight};`,
         '  font-display: swap;',
         `  src: url("${url}")${format ? ` format("${format}")` : ''};`,
         ...unicodeRange(font.unicodeRange),

@@ -30,3 +30,12 @@ describe('selfHostFace', () => {
     });
   });
 });
+
+describe('selfHostFace weight range', () => {
+  it('uses the wght axis range of a variable font instead of the origin weight', () => {
+    expect(selfHostFace({ ...base, weightRange: { min: 100, max: 900 } })).toMatchObject({
+      weight: 100,
+      weightMax: 900,
+    });
+  });
+});

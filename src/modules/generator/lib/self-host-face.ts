@@ -6,6 +6,7 @@ interface SelfHostFaceInput {
   fileName: string;
   origin?: { family: string; style: string } | undefined;
   bold: boolean;
+  weightRange?: { min: number; max: number } | undefined;
   italic: boolean;
 }
 
@@ -14,7 +15,8 @@ export function selfHostFace(input: SelfHostFaceInput): SelfHostFont {
   return {
     family: input.family,
     fileName: input.fileName,
-    weight: originStyle?.weight ?? (input.bold ? 700 : 400),
+    weight: input.weightRange?.min ?? originStyle?.weight ?? (input.bold ? 700 : 400),
+    ...(input.weightRange ? { weightMax: input.weightRange.max } : {}),
     style: (originStyle?.italic ?? input.italic) ? 'italic' : 'normal',
   };
 }

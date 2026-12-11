@@ -12,6 +12,7 @@ export interface FontOutput {
   strategy: string;
   fileName: string;
   weight: number;
+  weightMax?: number | undefined;
   style: 'normal' | 'italic';
   unicodeRange?: string | undefined;
 }
@@ -60,6 +61,7 @@ export function groupFonts(outputs: readonly FontOutput[]): ExportFamily[] {
     group.fonts.push({
       fileName: output.fileName,
       weight: output.weight,
+      ...(output.weightMax === undefined ? {} : { weightMax: output.weightMax }),
       style: output.style,
       ...(output.unicodeRange ? { unicodeRange: output.unicodeRange } : {}),
     });

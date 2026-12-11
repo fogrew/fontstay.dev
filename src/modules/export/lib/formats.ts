@@ -1,6 +1,7 @@
 export interface ExportFont {
   fileName: string;
   weight: number;
+  weightMax?: number | undefined;
   style: 'normal' | 'italic';
   unicodeRange?: string | undefined;
 }
@@ -103,6 +104,12 @@ function themeName(generic: string): string {
   return generic === 'monospace' ? '--font-mono' : '--font-sans';
 }
 
+const weightOf = (font: ExportFont) =>
+  font.weightMax === undefined ? String(font.weight) : `${font.weight} ${font.weightMax}`;
+
+const weightLiteral = (font: ExportFont) =>
+  font.weightMax === undefined ? String(font.weight) : quoted(weightOf(font));
+
 const fileOf = (font: ExportFont) => font.fileName || 'font.woff2';
 
 const variableOf = (input: ExportInput, family: ExportFamily) =>
@@ -121,7 +128,7 @@ const rangesOf = (range: string) => range.split(', ');
 
 const rangedFonts = (family: ExportFamily) => {
   const ranged = fontsOf(family).filter((font) => font.unicodeRange);
-  const key = (font: ExportFont) => `${font.weight}/${font.style}`;
+  const key = (font: ExportFont) => `${weightOf(font)}/${font.style}`;
   return ranged.filter((font) => ranged.filter((other) => key(other) === key(font)).length > 1);
 };
 
@@ -155,7 +162,7 @@ function nextBlock(input: ExportInput, family: ExportFamily): string {
           '  src: [',
           ...fonts.map(
             (font) =>
-              `    { path: ${quoted(`./fonts/${fileOf(font)}`)}, weight: '${font.weight}', style: ${quoted(font.style)} },`,
+              `    { path: ${quoted(`./fonts/${fileOf(font)}`)}, weight: '${weightOf(font)}', style: ${quoted(font.style)} },`,
           ),
           '  ],',
         ].join('\n');
@@ -180,7 +187,7 @@ function nuxtBlock(family: ExportFamily): string {
           '        src: [',
           ...fonts.map(
             (font) =>
-              `          { src: ${quoted(`/fonts/${fileOf(font)}`)}, weight: ${font.weight}, style: ${quoted(font.style)} },`,
+              `          { src: ${quoted(`/fonts/${fileOf(font)}`)}, weight: ${weightLiteral(font)}, style: ${quoted(font.style)} },`,
           ),
           '        ],',
         ].join('\n');
@@ -196,7 +203,7 @@ function nuxtBlock(family: ExportFamily): string {
 function astroBlock(input: ExportInput, family: ExportFamily): string {
   const variants = fontsOf(family).map(
     (font) =>
-      `{ weight: ${font.weight}, style: ${quoted(font.style)}, src: [${quoted(`./src/assets/fonts/${fileOf(font)}`)}]${
+      `{ weight: ${weightLiteral(font)}, style: ${quoted(font.style)}, src: [${quoted(`./src/assets/fonts/${fileOf(font)}`)}]${
         rangeOf(family, font)
           ? `, unicodeRange: [${rangesOf(rangeOf(family, font) ?? '')
               .map(quoted)
@@ -233,7 +240,7 @@ function wordpressFamily(family: ExportFamily, slug: string) {
     fontFamily: stackOf(family),
     fontFace: fontsOf(family).map((font) => ({
       fontFamily: family.targetFamily,
-      fontWeight: String(font.weight),
+      fontWeight: weightOf(font),
       fontStyle: font.style,
       src: [`file:./assets/fonts/${encodeURIComponent(fileOf(font))}`],
       ...(rangeOf(family, font) ? { unicodeRange: rangeOf(family, font) } : {}),

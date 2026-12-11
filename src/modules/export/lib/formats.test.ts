@@ -286,3 +286,27 @@ describe('a lone ranged file', () => {
     },
   );
 });
+
+describe('buildExport with a variable font weight range', () => {
+  const variable: ExportInput = {
+    ...input,
+    families: [
+      {
+        ...inter,
+        fonts: [
+          { fileName: 'Inter.woff2', weight: 100, weightMax: 900, style: 'normal' },
+          { fileName: 'Inter-Italic.woff2', weight: 100, weightMax: 900, style: 'italic' },
+        ],
+      },
+    ],
+  };
+
+  it.each([
+    ['next', "weight: '100 900'"],
+    ['nuxt', "weight: '100 900'"],
+    ['astro', "weight: '100 900'"],
+    ['wordpress', '"fontWeight": "100 900"'],
+  ] as const)('writes the range into the %s export', (format, expected) => {
+    expect(buildExport(format, variable).text).toContain(expected);
+  });
+});
