@@ -538,7 +538,7 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
   });
 
   it('reads @import url( followed by many spaces without backtracking', async () => {
-    const { elapsed } = await run(`${'@import url(' + ' '.repeat(100)}`.repeat(4_000));
+    const { elapsed } = await run(`@import url(${' '.repeat(100)}`.repeat(4_000));
     expect(elapsed).toBeLessThan(3000);
   });
 
