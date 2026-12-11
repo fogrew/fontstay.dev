@@ -228,6 +228,15 @@ describe('renameFont without declared reserved names', () => {
     ).toBe('rename-unsupported');
   });
 
+  it('refuses to rename when no reserved name survives normalization', async () => {
+    const { font } = await gateFace('convert', mada);
+    expect(
+      await codeOf(() =>
+        renameFont(mada, { reservedNames: ['-', '.'], newFamily: 'Zeta Sans' }, font),
+      ),
+    ).toBe('rename-invalid');
+  });
+
   it('rejects a new family that reuses the brand word of a multi-word family', async () => {
     const source = withUnquotedReservedName(await rename('Foo Sans'));
     const { font } = await gateFace('convert', source);

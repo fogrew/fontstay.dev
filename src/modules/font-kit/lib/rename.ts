@@ -267,7 +267,7 @@ export async function renameFont(
   if (!oldFamily) throw new KitError('rename-unsupported');
   const plan = reservedPlan(declared, names.records, oldFamily);
   const request = { ...declared, reservedNames: plan.reserved };
-  if (request.reservedNames.length === 0) throw new KitError('rename-invalid');
+  if (!request.reservedNames.some((name) => normalize(name))) throw new KitError('rename-invalid');
   const family = validatedFamily(request, oldFamily);
 
   const records: NameRecord[] = [];
