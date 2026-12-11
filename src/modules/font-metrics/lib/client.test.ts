@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { WORKER_READY_MESSAGE } from '@/common/lib';
 import { createFontParser } from './client';
-import { FONT_PARSE_TIMEOUT_MS } from './model';
+import { FONT_PARSE_TIMEOUT_MS, WORKER_STARTUP_TIMEOUT_MS } from './model';
 
 const bytes = readFileSync(
   new URL('../../../../tests/fixtures/fonts/FiraSans-Regular.ttf', import.meta.url),
@@ -18,8 +19,17 @@ class TestWorker {
   constructor() {
     TestWorker.instances.push(this);
   }
-  reply(data: unknown) {
+  started = false;
+  signal(data: unknown) {
     this.onmessage?.call(this as unknown as Worker, new MessageEvent('message', { data }));
+  }
+  ready() {
+    this.started = true;
+    this.signal(WORKER_READY_MESSAGE);
+  }
+  reply(data: unknown) {
+    if (!this.started) this.ready();
+    this.signal(data);
   }
 }
 
@@ -85,6 +95,7 @@ describe('font parser client', () => {
     vi.stubGlobal('Worker', TestWorker);
     const parser = createFontParser();
     const timedOut = parser.parse(input());
+    TestWorker.instances[0]?.ready();
     await vi.advanceTimersByTimeAsync(FONT_PARSE_TIMEOUT_MS);
     await expect(timedOut).resolves.toEqual({ ok: false, error: { code: 'timeout' } });
     const retry = parser.parse(input());
@@ -95,6 +106,49 @@ describe('font parser client', () => {
     await next;
     expect(TestWorker.instances).toHaveLength(3);
     for (const worker of TestWorker.instances) expect(worker.terminate).toHaveBeenCalledOnce();
+  });
+
+  it('does not count worker startup against the parse timeout', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('Worker', TestWorker);
+    const pending = createFontParser().parse(input());
+    const worker = TestWorker.instances[0];
+    await vi.advanceTimersByTimeAsync(FONT_PARSE_TIMEOUT_MS * 3);
+    expect(worker?.postMessage).not.toHaveBeenCalled();
+    worker?.ready();
+    expect(worker?.postMessage).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(FONT_PARSE_TIMEOUT_MS - 1);
+    worker?.reply({ ok: false, error: { code: 'invalid-font' } });
+    await expect(pending).resolves.toEqual({ ok: false, error: { code: 'invalid-font' } });
+  });
+
+  it('still times out a parse that runs too long after the worker is ready', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('Worker', TestWorker);
+    const pending = createFontParser().parse(input());
+    await vi.advanceTimersByTimeAsync(FONT_PARSE_TIMEOUT_MS * 3);
+    TestWorker.instances[0]?.ready();
+    await vi.advanceTimersByTimeAsync(FONT_PARSE_TIMEOUT_MS);
+    await expect(pending).resolves.toEqual({ ok: false, error: { code: 'timeout' } });
+    expect(TestWorker.instances[0]?.terminate).toHaveBeenCalledOnce();
+  });
+
+  it('gives up on a worker that never starts', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('Worker', TestWorker);
+    const pending = createFontParser().parse(input());
+    await vi.advanceTimersByTimeAsync(WORKER_STARTUP_TIMEOUT_MS);
+    await expect(pending).resolves.toEqual({ ok: false, error: { code: 'timeout' } });
+    expect(TestWorker.instances[0]?.postMessage).not.toHaveBeenCalled();
+    expect(TestWorker.instances[0]?.terminate).toHaveBeenCalledOnce();
+  });
+
+  it('rejects a first message that is not the ready signal', async () => {
+    vi.stubGlobal('Worker', TestWorker);
+    const pending = createFontParser().parse(input());
+    TestWorker.instances[0]?.signal({ ok: true });
+    await expect(pending).resolves.toEqual({ ok: false, error: { code: 'worker-error' } });
+    expect(TestWorker.instances[0]?.postMessage).not.toHaveBeenCalled();
   });
 
   it('disposes active work and rejects subsequent requests', async () => {

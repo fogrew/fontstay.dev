@@ -105,6 +105,7 @@ export const MAX_PALETTES = 64;
 export const MAX_PALETTE_ENTRIES = 512;
 export const MAX_NAME_LENGTH = 2000;
 export const FONT_PARSE_TIMEOUT_MS = 5000;
+export const WORKER_STARTUP_TIMEOUT_MS = 30_000;
 
 export class FontParseError extends Error {
   constructor(public readonly code: FontParseErrorCode) {

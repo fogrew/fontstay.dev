@@ -3,6 +3,8 @@ export type TaskWorker = Pick<
   'onmessage' | 'onerror' | 'onmessageerror' | 'postMessage' | 'terminate'
 >;
 
+export const WORKER_READY_MESSAGE = 'worker-ready';
+
 export class WorkerTaskError extends Error {
   constructor(public readonly code: 'timeout' | 'worker-error' | 'aborted') {
     super(code);
@@ -17,6 +19,7 @@ export function runWorkerTask<Request, Response>(
     timeoutMs: number;
     transfer?: Transferable[];
     signal?: AbortSignal;
+    startupTimeoutMs?: number;
     isResponse?: (data: unknown) => data is Response;
   },
 ): Promise<Response> {
@@ -42,9 +45,24 @@ export function runWorkerTask<Request, Response>(
       reject(new WorkerTaskError(code));
     };
     const abort = () => fail('aborted');
+    const send = () => {
+      timer = setTimeout(() => fail('timeout'), options.timeoutMs);
+      worker?.postMessage(request, options.transfer ?? []);
+    };
     try {
       worker = createWorker();
+      let started = options.startupTimeoutMs === undefined;
       worker.onmessage = (event: MessageEvent<Response>) => {
+        if (!started) {
+          if (event.data !== WORKER_READY_MESSAGE) {
+            fail('worker-error');
+            return;
+          }
+          started = true;
+          clearTimeout(timer);
+          send();
+          return;
+        }
         if (options.isResponse && !options.isResponse(event.data)) {
           fail('worker-error');
           return;
@@ -57,9 +75,9 @@ export function runWorkerTask<Request, Response>(
         fail('worker-error');
       };
       worker.onmessageerror = () => fail('worker-error');
-      timer = setTimeout(() => fail('timeout'), options.timeoutMs);
       options.signal?.addEventListener('abort', abort, { once: true });
-      worker.postMessage(request, options.transfer ?? []);
+      if (started) send();
+      else timer = setTimeout(() => fail('timeout'), options.startupTimeoutMs);
     } catch {
       fail('worker-error');
     }

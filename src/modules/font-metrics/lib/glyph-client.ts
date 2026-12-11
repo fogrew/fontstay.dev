@@ -5,6 +5,7 @@ import {
   type GlyphResponse,
   type GlyphTable,
 } from './glyph-model';
+import { WORKER_STARTUP_TIMEOUT_MS } from './model';
 import { validateFontBuffer } from './validate';
 
 function isGlyphResponse(data: unknown): data is GlyphResponse {
@@ -41,6 +42,7 @@ function request(message: GlyphRequest, signal?: AbortSignal): Promise<GlyphResp
     message,
     {
       timeoutMs: GLYPH_TIMEOUT_MS,
+      startupTimeoutMs: WORKER_STARTUP_TIMEOUT_MS,
       transfer: [message.buffer],
       ...(signal ? { signal } : {}),
       isResponse: isGlyphResponse,

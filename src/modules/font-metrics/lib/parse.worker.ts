@@ -1,3 +1,4 @@
+import { WORKER_READY_MESSAGE } from '@/common/lib';
 import type { GlyphRequest, GlyphResponse } from './glyph-model';
 import { readGlyphOutline, readGlyphTable } from './glyphs';
 import { FontParseError, type FontParseResult } from './model';
@@ -5,7 +6,10 @@ import { parseFontBuffer } from './parse';
 
 const scope = self as unknown as {
   onmessage: ((event: MessageEvent<ArrayBuffer | GlyphRequest>) => void) | null;
-  postMessage: (message: FontParseResult | GlyphResponse, transfer?: Transferable[]) => void;
+  postMessage: (
+    message: FontParseResult | GlyphResponse | string,
+    transfer?: Transferable[],
+  ) => void;
 };
 
 function answerGlyphRequest(data: GlyphRequest) {
@@ -43,3 +47,5 @@ scope.onmessage = ({ data }) => {
     });
   }
 };
+
+scope.postMessage(WORKER_READY_MESSAGE);
