@@ -550,6 +550,13 @@ describe('fontstayCollect limits', () => {
     expect(result.limits).toEqual(['sheets']);
   });
 
+  it('reports a cross-origin stylesheet whose address is over 2000 characters', async () => {
+    const rules = [{ type: 3, href: `/${'a'.repeat(2100)}.css`, styleSheet: null }];
+    const { result, fetch } = await collect(rules);
+    expect(result.limits).toEqual(['sheets']);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it('reports nothing when no limit is hit', async () => {
     const { result } = await collect([faceRule({ family: 'A', src: 'url(/a.woff2)' })]);
     expect(result.limits).toEqual([]);

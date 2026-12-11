@@ -94,6 +94,15 @@ const weightKey = (weight: string) => {
 };
 const styleKey = (style: string) => (/italic|oblique/i.test(style) ? 'italic' : 'normal');
 
+// the comment regex can overflow the regex stack on a hostile sheet
+function stripOrEmpty(css: string): string {
+  try {
+    return stripCssComments(css);
+  } catch {
+    return '';
+  }
+}
+
 export interface FaceRuleText {
   family: string;
   weight: string;
@@ -103,7 +112,7 @@ export interface FaceRuleText {
 
 export function parseFaceRules(css: string): FaceRuleText[] {
   if (css.length > MAX_CSS_CHARS) return [];
-  const clean = stripCssComments(css);
+  const clean = stripOrEmpty(css);
   const lower = clean.toLowerCase();
   const rules: FaceRuleText[] = [];
   let position = 0;
@@ -159,7 +168,7 @@ export function readFontFaces(css: string, scriptPoint?: number | number[]): Fon
   const points = scriptPoint === undefined ? [] : [scriptPoint].flat();
   const scores = new Map<string, number>();
   if (css.length > MAX_CSS_CHARS) return { faces: [], droppedRules: 0, droppedFaces: 0 };
-  const clean = stripCssComments(css);
+  const clean = stripOrEmpty(css);
   const lower = clean.toLowerCase();
   const faces: ImportedFace[] = [];
   const slots = new Map<string, number>();

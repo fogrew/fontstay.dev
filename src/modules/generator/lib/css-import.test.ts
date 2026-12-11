@@ -349,3 +349,11 @@ describe('limits of pasted CSS', () => {
     expect(parseFaceRules(css).map((rule) => rule.family)).toEqual(['a/*b', 'B']);
   });
 });
+
+describe('a sheet that overflows the comment regex', () => {
+  it('reads as empty instead of throwing', () => {
+    const css = `@font-face{font-family:"${'a\\a'.repeat(3_500_000)}`;
+    expect(() => parseFontFaces(css)).not.toThrow();
+    expect(() => parseFaceRules(css)).not.toThrow();
+  });
+});
