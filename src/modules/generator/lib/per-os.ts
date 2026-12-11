@@ -45,8 +45,8 @@ export function styleKeyOf(style: { weight: number; italic: boolean }): FontStyl
 
 export function styleWeight(style: FontStyleKey, weight: number): number {
   const value = Math.min(1000, Math.max(1, Math.round(weight)));
-  if (style === 'bold' || style === 'bold-italic') return value >= 600 ? value : 700;
-  return value < 600 ? value : 400;
+  if (style === 'bold' || style === 'bold-italic') return Math.max(value, 600);
+  return Math.min(value, 500);
 }
 
 export function weightRangeOf(

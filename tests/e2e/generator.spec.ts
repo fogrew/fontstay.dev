@@ -4674,6 +4674,27 @@ test('two weights of one family export distinct fonts and fallback faces', async
   ).toContainText('font-weight: 500;');
 });
 
+test('a manual bold switch exports the nearest bold weight of a light font', async ({ page }) => {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page
+    .locator('input[type="file"][accept*="woff2"]')
+    .setInputFiles([forgedUpload('Light.ttf', forgedFont([[0x20, 0x7e, 1]], 300))]);
+  await choose(page.getByLabel('Font style'), 'bold');
+  await openExport(page);
+  await choose(page.getByLabel('Format'), { label: 'Astro fonts config' });
+  const astro = page.getByRole('region', { name: 'astro.config.mjs' });
+  await expect(astro).toContainText("weight: 600, style: 'normal'");
+  await choose(page.getByLabel('Format'), { label: 'WordPress (theme.json)' });
+  await expect(page.getByRole('region', { name: 'theme.json' })).toContainText(
+    '"fontWeight": "600"',
+  );
+  await choose(page.getByLabel('Format'), { label: /^CSS$/ });
+  await expect(
+    page.getByRole('region', { name: 'Generated CSS', includeHidden: true }),
+  ).toContainText('font-weight: 600;');
+});
+
 test('subset files of one weight and style export their own unicode-range', async ({ page }) => {
   await page.goto('/en/');
   await waitForGenerator(page);
