@@ -2,7 +2,7 @@
 
 `createFontParser()` exposes an asynchronous, browser-only parser. Construct it lazily in client code, call `parse(buffer)`, and call `dispose()` when the owner unmounts. Expected failures are returned as `{ ok: false, error: { code } }`; the UI must translate the code through i18n. No font bytes or metadata are sent over the network.
 
-Accepted formats: single-face TTF, OTF, WOFF and WOFF2. Font collections are rejected. The input limit is 10 MiB, decoded size is capped at 64 MiB, at most 256 tables and 100,000 cmap entries per face are accepted, and the main thread terminates parsing after 5 seconds. The watchdog starts when the worker is created, so it also covers worker start-up.
+Accepted formats: single-face TTF, OTF, WOFF and WOFF2. Font collections are rejected. The input limit is 10 MiB, decoded size is capped at 64 MiB, at most 256 tables and 100,000 cmap entries per face are accepted, and the main thread terminates parsing after 5 seconds. The worker posts a ready message once its module has loaded, the font is transferred only after that, and the watchdog starts then; worker start-up has its own separate 30-second cap, so a slow start does not drop a font while a hostile font stays bounded to 5 seconds.
 
 Untrusted-input defences, applied before and inside the third-party decoder:
 
@@ -26,4 +26,4 @@ Unit tests read OFL fixtures locally. `pnpm test:e2e` additionally builds a sepa
 
 ## Glyph inspection
 
-`inspectGlyphs` and `glyphOutline` run in the same worker module as the parser (`parse.worker.ts`, one fresh worker per request), used only when the user opens the unencoded-ID or alternate-glyph view of the coverage section, with the same 5-second watchdog. The table lists at most 65,535 glyphs (advance, control-box bounds, encoded flag) and stops reading after 3.5 seconds, reporting `truncated`. Substituted glyphs come from GSUB single, alternate and ligature lookups (extension lookups included), read with a bounds-checked reader that caps total reads and results (20,000). Outline paths are returned as SVG path data only for the selected glyph, capped at 100,000 characters.
+`inspectGlyphs` and `glyphOutline` run in the same worker module as the parser (`parse.worker.ts`, one fresh worker per request), used only when the user opens the unencoded-ID or alternate-glyph view of the coverage section, with the same ready handshake and 5-second watchdog. The table lists at most 65,535 glyphs (advance, control-box bounds, encoded flag) and stops reading after 3.5 seconds, reporting `truncated`. Substituted glyphs come from GSUB single, alternate and ligature lookups (extension lookups included), read with a bounds-checked reader that caps total reads and results (20,000). Outline paths are returned as SVG path data only for the selected glyph, capped at 100,000 characters.

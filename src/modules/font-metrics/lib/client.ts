@@ -4,6 +4,7 @@ import {
   FONT_PARSE_TIMEOUT_MS,
   FontParseError,
   type FontParseResult,
+  WORKER_STARTUP_TIMEOUT_MS,
 } from './model';
 import { validateFontBuffer } from './validate';
 
@@ -72,6 +73,7 @@ export function createFontParser(): FontParser {
           buffer,
           {
             timeoutMs: FONT_PARSE_TIMEOUT_MS,
+            startupTimeoutMs: WORKER_STARTUP_TIMEOUT_MS,
             transfer: [buffer],
             signal: active.signal,
             isResponse: isFontParseResult,
