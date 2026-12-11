@@ -122,6 +122,7 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
       case 'rename-invalid':
         return t.kit_error_rename_invalid();
       case 'too-large':
+      case 'too-complex':
         return t.kit_error_too_large();
       case 'invalid-ranges':
         return t.kit_error_ranges();

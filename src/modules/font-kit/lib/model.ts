@@ -15,7 +15,8 @@ export type KitErrorCode =
   | 'unsupported-format'
   | 'unsupported-runtime'
   | 'invalid-ranges'
-  | 'empty-subset';
+  | 'empty-subset'
+  | 'too-complex';
 
 export class KitError extends Error {
   constructor(
@@ -35,6 +36,8 @@ export const MAX_KIT_RANGES = 64;
 export const KIT_TIMEOUT_MS = 60_000;
 export const MAX_FAMILY_NAME_LENGTH = 64;
 export const MAX_KIT_DECODED_BYTES = 64 * 1024 * 1024;
+export const MAX_SUBSET_TABLES = 128;
+export const MAX_SUBSET_LOOKUP_WORK = 16_000_000;
 
 export const KIT_ERROR_CODES: readonly KitErrorCode[] = [
   'invalid-request',
@@ -50,6 +53,7 @@ export const KIT_ERROR_CODES: readonly KitErrorCode[] = [
   'unsupported-runtime',
   'invalid-ranges',
   'empty-subset',
+  'too-complex',
 ];
 
 export const CSS_WEIGHT_PATTERN = /^\d{1,4}( \d{1,4})?$/;

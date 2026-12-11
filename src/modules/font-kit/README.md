@@ -15,6 +15,8 @@ Limits (`MAX_KIT_*`, `KIT_TIMEOUT_MS`) are shared by the worker and the UI. The 
 
 Table checksums of the input are not trusted: every output recomputes them (directory checksums, `head.checkSumAdjustment`, WOFF `origChecksum`). A wasm out-of-memory is reported as `too-large` and the instance is discarded.
 
+Before the subset wasm is even loaded, `assertSubsetComplexity` reads the sfnt table directory and refuses (`too-complex`) a font whose GSUB and GPOS lookup count times its glyph count exceeds `MAX_SUBSET_LOOKUP_WORK` (16 million), or whose directory is malformed or has more than `MAX_SUBSET_TABLES` tables. Measured on the subsetter: chained lookups cost about 70 ns per lookup and glyph, so a 126 KB GSUB with 3500 lookups over 4000 glyphs takes about 1 s; realistic fonts stay far below the limit (the large CJK variable fonts that fit the 10 MiB face limit have lookup work under 1 million), and the limit keeps one subset call to about a second instead of waiting for the `KIT_TIMEOUT_MS` deadline.
+
 ## Worker and client
 
 `loadKitRunner()` lazily loads the client (`createKitRunner`), which runs each request in a fresh module worker (`kit.worker.ts`) with the `KIT_TIMEOUT_MS` deadline, `AbortSignal`-style cancel through `dispose()`, a copy of the input bytes (the caller's buffer is never transferred) and response validation. The worker fetches `harfbuzz-subset.wasm` same-origin and runs `createKitEngine`; every failure comes back as a typed code (`KitClientErrorCode`). The module root exports only types, limits, error codes and the manifest builders, so importing it does not pull a codec into the initial bundle.
