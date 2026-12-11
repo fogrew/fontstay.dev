@@ -556,28 +556,28 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
         headers: { get: () => null },
         arrayBuffer: async () => encode(sheets[url] ?? ''),
       }));
-      return (await fontstayCollect(win, doc)).truncated;
+      return (await fontstayCollect(win, doc)).limits;
     };
     const imports = (count: number) =>
       Array.from({ length: count }, (_, index) => `@import "s${index}.css";`).join('');
 
-    it('marks the result when the sheet count cap drops an @import', async () => {
-      expect(await follow({ 'https://cdn.test/x.css': imports(7) })).toBe(true);
+    it('reports the sheet limit when the count cap drops an @import', async () => {
+      expect(await follow({ 'https://cdn.test/x.css': imports(7) })).toEqual(['sheets']);
     });
 
-    it('marks the result when the depth cap drops an @import', async () => {
+    it('reports the sheet limit when the depth cap drops an @import', async () => {
       expect(
         await follow({
           'https://cdn.test/x.css': '@import "a.css";',
           'https://cdn.test/a.css': '@import "b.css";',
           'https://cdn.test/b.css': '@import "c.css";',
         }),
-      ).toBe(true);
+      ).toEqual(['sheets']);
     });
 
-    it('does not mark the result for repeated, insecure or exactly-capped imports', async () => {
+    it('reports nothing for repeated, insecure or exactly-capped imports', async () => {
       const repeated = `${imports(5)}${imports(5)}@import "http://cdn.test/p.css";@import "data:,x";`;
-      expect(await follow({ 'https://cdn.test/x.css': repeated })).toBe(false);
+      expect(await follow({ 'https://cdn.test/x.css': repeated })).toEqual([]);
     });
   });
 
