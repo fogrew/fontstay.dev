@@ -16,6 +16,7 @@ export interface CssFace {
   scripts?: readonly { unicodeRange: string; adjustment: Overrides }[] | undefined;
   unicodeRange?: string | undefined;
   fontWeight?: number | undefined;
+  fontWeightMax?: number | undefined;
   fontStyle?: 'italic' | undefined;
 }
 
@@ -53,6 +54,7 @@ export function buildCss(targetFamily: string, faces: readonly CssFace[], generi
       scripts: face.scripts,
       unicodeRange: face.unicodeRange,
       fontWeight: face.fontWeight,
+      fontWeightMax: face.fontWeightMax,
       fontStyle: face.fontStyle,
     })),
     genericFamily: generic,

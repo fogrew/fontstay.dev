@@ -32,6 +32,7 @@ export interface FallbackFace {
   scripts?: readonly ScriptFace[] | undefined;
   unicodeRange?: string | undefined;
   fontWeight?: number | undefined;
+  fontWeightMax?: number | undefined;
   fontStyle?: 'italic' | undefined;
 }
 

@@ -194,3 +194,22 @@ describe('fallback CSS export', () => {
     ).toThrowError();
   });
 });
+
+describe('fallback CSS weight range', () => {
+  const css = (extra: Partial<FallbackFace>) =>
+    generateFallbackCss({
+      targetFamily: 'Inter',
+      fallbacks: [{ ...face, ...extra }],
+      genericFamily: 'sans-serif',
+    }).fontFaces;
+
+  it('emits a weight range for a variable font', () => {
+    expect(css({ fontWeight: 100, fontWeightMax: 900 })).toContain('font-weight: 100 900;');
+  });
+
+  it('rejects an empty or inverted range', () => {
+    expect(() => css({ fontWeight: 400, fontWeightMax: 400 })).toThrow('invalid-weight');
+    expect(() => css({ fontWeight: 900, fontWeightMax: 100 })).toThrow('invalid-weight');
+    expect(() => css({ fontWeightMax: 900 })).toThrow('invalid-weight');
+  });
+});

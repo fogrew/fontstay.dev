@@ -222,4 +222,9 @@ describe('weights of a family', () => {
     expect(cyrillic?.unicodeRange).toContain('U+4');
     expect(latin?.unicodeRange).not.toBe(cyrillic?.unicodeRange);
   });
+
+  it('writes the wght axis range of a variable font into the fallback rules', async () => {
+    const result = await fit({ fonts: [load('Mada-VF.ttf')], audience: 'defaults' });
+    expect(result.css).toMatch(/font-weight: \d+ \d+;/);
+  });
 });

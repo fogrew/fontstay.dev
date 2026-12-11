@@ -53,12 +53,21 @@ export function unicodeRange(value: string | undefined): string[] {
   return [`  unicode-range: ${value};`];
 }
 
-function fontWeight(value: number | undefined): string[] {
-  if (value === undefined) return [];
-  if (!Number.isInteger(value) || value < 1 || value > 1000) {
+const validWeight = (value: number) => Number.isInteger(value) && value >= 1 && value <= 1000;
+
+export function weightValue(min: number, max?: number): string {
+  if (!validWeight(min) || (max !== undefined && (!validWeight(max) || max <= min))) {
     throw new CssExportError('invalid-weight');
   }
-  return [`  font-weight: ${value};`];
+  return max === undefined ? String(min) : `${min} ${max}`;
+}
+
+function fontWeight(min: number | undefined, max: number | undefined): string[] {
+  if (min === undefined) {
+    if (max !== undefined) throw new CssExportError('invalid-weight');
+    return [];
+  }
+  return [`  font-weight: ${weightValue(min, max)};`];
 }
 
 function percentage(ratio: number, positive = false): string {
@@ -93,7 +102,7 @@ export function generateFallbackCss(input: FallbackCssInput): FallbackCss {
         `  ascent-override: ${percentage(adjustment.ascentOverride)};`,
         `  descent-override: ${percentage(adjustment.descentOverride)};`,
         `  line-gap-override: ${percentage(adjustment.lineGapOverride)};`,
-        ...fontWeight(face.fontWeight),
+        ...fontWeight(face.fontWeight, face.fontWeightMax),
         ...(face.fontStyle === 'italic' ? ['  font-style: italic;'] : []),
         ...unicodeRange(range),
         '}',
