@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { locales, messagesFor } from '@/common/i18n';
 import { bookmarkletHref, bookmarkletSource } from './bookmarklet';
 
 const options = {
@@ -29,8 +30,21 @@ describe('bookmarklet', () => {
     const href = bookmarkletHref(options);
     expect(new URL(href).protocol).toBe('javascript:');
     expect(decodeURIComponent(href.slice('javascript:'.length))).toBe(bookmarkletSource(options));
-    expect(href.length).toBeLessThan(17000);
+    expect(href.length).toBeLessThan(16000);
     expect(href).not.toContain('#');
+  });
+
+  it('stays under the length limit in every locale', () => {
+    for (const locale of locales) {
+      const t = messagesFor(locale);
+      const href = bookmarkletHref({
+        origin: 'https://fontstay.dev',
+        locale,
+        copied: t.import_bookmarklet_alert_copied(),
+        failed: t.import_bookmarklet_alert_failed(),
+      });
+      expect(href.length, locale).toBeLessThan(16000);
+    }
   });
 
   it('addresses the message to the exact generator origin and waits for the handshake', () => {

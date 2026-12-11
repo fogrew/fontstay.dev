@@ -1,6 +1,6 @@
 import { localeScriptPoint } from '@/common/i18n';
 import { DATA_TYPE, importPath, PROTOCOL_VERSION, READY_TYPE } from '@/modules/import-receiver';
-import collector from '../collector/collect.js?raw';
+import collector from '../collector/collect.js?minified-expression';
 
 const compact = (source: string) =>
   source
@@ -14,7 +14,7 @@ const WRAPPER = `
   const target = __TARGET__;
   const token = Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) => 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[byte % 62]).join('');
   const child = window.open(target + __PATH__ + '#t=' + token, '_blank');
-  const data = fontstayCollect(window, document, { scriptPoint: __SCRIPT__ });
+  const data = (__COLLECT__)(window, document, { scriptPoint: __SCRIPT__ });
   if (!child) {
     (async () => {
       const json = data.then((payload) => new Blob([JSON.stringify({ ...payload, files: [], blocks: [] })], { type: 'text/plain' }));
@@ -49,8 +49,7 @@ export function bookmarkletSource(options: BookmarkletOptions): string {
     .replaceAll('__SCRIPT__', () => JSON.stringify(localeScriptPoint(options.locale) ?? 0))
     .replaceAll('__COPIED__', () => JSON.stringify(options.copied))
     .replaceAll('__FAILED__', () => JSON.stringify(options.failed));
-  const body = collector.replace(/^export /m, '');
-  return compact(`(() => { ${body}\n${wrapper} })();`);
+  return compact(wrapper.replaceAll('__COLLECT__', () => collector));
 }
 
 export function bookmarkletHref(options: BookmarkletOptions): string {
