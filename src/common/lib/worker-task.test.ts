@@ -138,4 +138,15 @@ describe('worker task lifecycle', () => {
     await expect(result).rejects.toMatchObject({ code: 'worker-error' });
     expect(worker.postMessage).not.toHaveBeenCalled();
   });
+
+  it('reports a failed postMessage after ready as a worker error', async () => {
+    const worker = new TestWorker();
+    worker.postMessage.mockImplementation(() => {
+      throw new Error('detached');
+    });
+    const result = runWorkerTask(() => worker, 42, { timeoutMs: 10, startupTimeoutMs: 1000 });
+    worker.reply(WORKER_READY_MESSAGE);
+    await expect(result).rejects.toMatchObject({ code: 'worker-error' });
+    expect(worker.terminate).toHaveBeenCalledOnce();
+  });
 });

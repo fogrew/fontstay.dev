@@ -47,11 +47,17 @@ export function runWorkerTask<Request, Response>(
     const abort = () => fail('aborted');
     const send = () => {
       timer = setTimeout(() => fail('timeout'), options.timeoutMs);
-      worker?.postMessage(request, options.transfer ?? []);
+      try {
+        worker?.postMessage(request, options.transfer ?? []);
+      } catch {
+        fail('worker-error');
+      }
     };
+    const handshake = options.startupTimeoutMs !== undefined;
     try {
+      let started = !handshake;
+      if (handshake) timer = setTimeout(() => fail('timeout'), options.startupTimeoutMs);
       worker = createWorker();
-      let started = options.startupTimeoutMs === undefined;
       worker.onmessage = (event: MessageEvent<Response>) => {
         if (!started) {
           if (event.data !== WORKER_READY_MESSAGE) {
@@ -76,8 +82,7 @@ export function runWorkerTask<Request, Response>(
       };
       worker.onmessageerror = () => fail('worker-error');
       options.signal?.addEventListener('abort', abort, { once: true });
-      if (started) send();
-      else timer = setTimeout(() => fail('timeout'), options.startupTimeoutMs);
+      if (!handshake) send();
     } catch {
       fail('worker-error');
     }
