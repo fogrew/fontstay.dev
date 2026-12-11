@@ -144,31 +144,24 @@ export async function fontstayCollect(win, doc, options = {}) {
     for (let index = 0; index < rules.length; index++) {
       const rule = rules[index];
       if (rule.type === 5) {
-        const family = unquote(rule.style.getPropertyValue('font-family'));
+        const get = (name) => rule.style.getPropertyValue(name);
+        const family = unquote(get('font-family'));
         if (!family) continue;
-        const url = bestUrl(rule.style.getPropertyValue('src'), base);
-        const range = rule.style.getPropertyValue('unicode-range');
+        const url = bestUrl(get('src'), base);
+        const range = get('unicode-range');
+        const style = /italic|oblique/i.test(get('font-style')) ? 'italic' : 'normal';
         if (faceRules.length >= MAX_RULES || range.length > MAX_RANGE) lim.add('rules');
         else {
           faceRules.push({
             family,
-            weight: rule.style.getPropertyValue('font-weight').slice(0, 20),
-            style: /italic|oblique/i.test(rule.style.getPropertyValue('font-style'))
-              ? 'italic'
-              : 'normal',
+            weight: get('font-weight').slice(0, 20),
+            style,
             unicodeRange: range,
           });
         }
         addFace(
-          {
-            family,
-            weight: weightOf(rule.style.getPropertyValue('font-weight')),
-            style: /italic|oblique/i.test(rule.style.getPropertyValue('font-style'))
-              ? 'italic'
-              : 'normal',
-            ...(url ? { url } : {}),
-          },
-          rule.style.getPropertyValue('unicode-range'),
+          { family, weight: weightOf(get('font-weight')), style, ...(url ? { url } : {}) },
+          range,
         );
       } else if (rule.type === 3) {
         let inner;
@@ -183,10 +176,12 @@ export async function fontstayCollect(win, doc, options = {}) {
     }
   };
   const textRules = (text) => {
-    const css = text.replace(
-      /(\\.|"(\\.|[^"\\\n]+)*"?|'(\\.|[^'\\\n]+)*'?)|\/\*.*?(\*\/|$)/gs,
-      '$1',
-    );
+    const css = text
+      .replace(/\r\n?|\f/g, '\n')
+      .replace(
+        /(\\.|"(\\.|[^"\\\n]+)*"?|'(\\.|[^'\\\n]+)*'?|(?<![-_\\\p{L}\p{N}])url\(\s*(?!["'\s])(?:\\.|[^\\)]+)*\)?)|\/\*.*?(\*\/|$)/gisu,
+        '$1',
+      );
     const imports = [];
     for (const match of css.matchAll(
       /@import\s*(?:url\(\s*|(?=["']))("[^"\n]*|'[^'\n]*|[^"'()\s]+)/gi,
@@ -194,7 +189,7 @@ export async function fontstayCollect(win, doc, options = {}) {
       imports.push(unquote(match[1]));
     }
     const rules = [];
-    for (const block of css.matchAll(/@font-face\s*\{([^{}]*)\}/gi)) {
+    for (const block of css.matchAll(/@font-face\s*\{([^{}]*)(?:\}|$)/gi)) {
       const props = new Map();
       for (const declaration of block[1].match(/(?:[^;(]+|\([^)]*\)?)+/g) || []) {
         const colon = declaration.indexOf(':');
@@ -239,7 +234,6 @@ export async function fontstayCollect(win, doc, options = {}) {
       for (const href of imports) defer(href, batch[position]);
     });
   }
-
   if (pending.length > 0) lim.add('sheets');
   const used = [];
   const roles = [

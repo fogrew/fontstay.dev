@@ -512,6 +512,75 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
     },
   );
 
+  it.each([
+    ['CR', '\r'],
+    ['FF', '\f'],
+    ['CRLF', '\r\n'],
+  ])('ends an unterminated string at a %s', async (_name, newline) => {
+    const { result } = await run(
+      `a[x="y${newline}/* @font-face{font-family:Fake} */@font-face{font-family:A;src:url(a.woff2)}`,
+    );
+    expect(result.faces.map((face: { family: string }) => face.family)).toEqual(['A']);
+  });
+
+  it('does not read /* inside an unquoted url() as a comment', async () => {
+    const { result } = await run(
+      '@font-face{font-family:A;src:url(/*.woff2)}@font-face{font-family:B;src:url(b.woff2)}',
+    );
+    expect(result.faces.map((face: { family: string }) => face.family)).toEqual(['A', 'B']);
+  });
+
+  it('reads an unterminated final @font-face', async () => {
+    const { result } = await run(
+      '@font-face{font-family:A;src:url(a.woff2)}@font-face{font-family:B;src:url(b.woff2)',
+    );
+    expect(result.faces.map((face: { family: string }) => face.family)).toEqual(['A', 'B']);
+  });
+
+  it('reads @import url( followed by many spaces without backtracking', async () => {
+    const { elapsed } = await run(`${'@import url(' + ' '.repeat(100)}`.repeat(4_000));
+    expect(elapsed).toBeLessThan(3000);
+  });
+
+  describe('imports it cannot follow', () => {
+    const follow = async (sheets: Record<string, string>) => {
+      const { win, doc } = page([]);
+      doc.styleSheets.push({
+        href: 'https://cdn.test/x.css',
+        get cssRules(): never {
+          throw new Error('cross-origin');
+        },
+      } as never);
+      win.fetch.mockImplementation(async (url: string) => ({
+        ok: true,
+        headers: { get: () => null },
+        arrayBuffer: async () => encode(sheets[url] ?? ''),
+      }));
+      return (await fontstayCollect(win, doc)).truncated;
+    };
+    const imports = (count: number) =>
+      Array.from({ length: count }, (_, index) => `@import "s${index}.css";`).join('');
+
+    it('marks the result when the sheet count cap drops an @import', async () => {
+      expect(await follow({ 'https://cdn.test/x.css': imports(7) })).toBe(true);
+    });
+
+    it('marks the result when the depth cap drops an @import', async () => {
+      expect(
+        await follow({
+          'https://cdn.test/x.css': '@import "a.css";',
+          'https://cdn.test/a.css': '@import "b.css";',
+          'https://cdn.test/b.css': '@import "c.css";',
+        }),
+      ).toBe(true);
+    });
+
+    it('does not mark the result for repeated, insecure or exactly-capped imports', async () => {
+      const repeated = `${imports(5)}${imports(5)}@import "http://cdn.test/p.css";@import "data:,x";`;
+      expect(await follow({ 'https://cdn.test/x.css': repeated })).toBe(false);
+    });
+  });
+
   it('reads a sheet over 500,000 characters to its end', async () => {
     const filler = `@font-face{font-family:A;unicode-range:U+4E00;src:url(a.woff2)}\n`.repeat(
       20_000,
