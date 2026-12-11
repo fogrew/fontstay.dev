@@ -219,3 +219,22 @@ test('the changelog page can show only the changes since a version', async ({ pa
   await page.getByRole('button', { name: 'Show all versions' }).click();
   await expect(page.getByText('Showing the changes since version 0.0.0.')).toHaveCount(0);
 });
+
+test('shared scripts and styles have content-hashed names the worker precaches', async ({
+  page,
+}) => {
+  await page.goto('/en/');
+  const refs = await page.evaluate(() =>
+    [...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')].map(
+      (node) => node.getAttribute('src') ?? node.getAttribute('href'),
+    ),
+  );
+  for (const name of ['appearance-init', 'layout-restore', 'dock-restore']) {
+    expect(refs.some((ref) => new RegExp(`^/${name}\\.[0-9a-f]{10}\\.js$`).test(ref ?? ''))).toBe(
+      true,
+    );
+  }
+  const worker = readFileSync(join(dist, 'sw.js'), 'utf8');
+  expect(worker).not.toMatch(/"\/(appearance-init|layout-restore|dock-restore)\.js"/);
+  expect(worker).not.toContain('"/specimens/fonts.css"');
+});
