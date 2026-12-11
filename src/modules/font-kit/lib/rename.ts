@@ -159,15 +159,39 @@ function encode(record: NameRecord, text: string): Uint8Array | null {
   return out;
 }
 
-function sourceFamily(records: readonly NameRecord[]): string | null {
-  for (const id of [16, 1]) {
-    const pool = records.filter((record) => record.nameId === id);
-    const preferred =
-      pool.find((record) => record.platform === 3 && record.language === 0x409) ?? pool[0];
-    const text = preferred ? decode(preferred) : null;
-    if (text) return text;
+const MAX_STYLE_WORDS = 6;
+const MAX_STYLE_LENGTH = 128;
+
+function primaryText(records: readonly NameRecord[], id: number): string | null {
+  const pool = records.filter((record) => record.nameId === id);
+  const preferred =
+    pool.find((record) => record.platform === 3 && record.language === 0x409) ?? pool[0];
+  return preferred ? decode(preferred) : null;
+}
+
+function styleSuffix(records: readonly NameRecord[]): string {
+  const text = primaryText(records, 6);
+  const dash = text ? text.lastIndexOf('-') : -1;
+  return text && dash >= 0 ? normalize(text.slice(dash + 1)) : '';
+}
+
+function stripStyle(family: string, suffix: string): string {
+  if (!suffix) return family;
+  const words = [...family.matchAll(/[^\s\-_]+/g)];
+  for (let count = Math.min(MAX_STYLE_WORDS, words.length - 1); count >= 1; count--) {
+    const start = words[words.length - count]?.index ?? 0;
+    if (family.length - start > MAX_STYLE_LENGTH) continue;
+    const key = normalize(family.slice(start));
+    if (key && suffix.startsWith(key)) return family.slice(0, start).replace(/[\s\-_]+$/, '');
   }
-  return null;
+  return family;
+}
+
+function sourceFamily(records: readonly NameRecord[]): string | null {
+  const preferred = primaryText(records, 16);
+  if (preferred) return preferred;
+  const legacy = primaryText(records, 1);
+  return legacy ? stripStyle(legacy.trim(), styleSuffix(records)) || legacy : null;
 }
 
 export const normalizeFamily = (value: string) => value.normalize('NFC').trim();
@@ -198,19 +222,28 @@ function reservedPlan(
   if (request.reservedNames.length > 0)
     return { reserved: [...request.reservedNames], replaced: [oldFamily], fallback: false };
   const families = new Set<string>([oldFamily]);
+  const stems = new Set<string>();
+  const suffix = styleSuffix(records);
   for (const record of records) {
     const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
-    if (text && normalize(text)) families.add(text);
+    if (!text || !normalize(text)) continue;
+    families.add(text);
+    stems.add(record.nameId === 1 ? stripStyle(text, suffix) : text);
   }
   if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
   const brandOf = (name: string) => name.split(/[\s\-_]+/)[0] ?? '';
   const isBrand = (word: string) => normalize(word).length >= MIN_BRAND_LENGTH;
   const brands = [...families].map(brandOf).filter(isBrand);
   const oldBrand = brandOf(oldFamily);
-  const replaced =
-    isBrand(oldBrand) && compact(oldBrand).length >= MIN_BRAND_LENGTH && oldBrand !== oldFamily
-      ? [oldFamily, oldBrand]
-      : [oldFamily];
+  const legacy = [...stems].filter(
+    (stem) => stem !== oldFamily && compact(stem).length >= MIN_BRAND_LENGTH,
+  );
+  const replaced = [
+    ...new Set([
+      ...[oldFamily, ...legacy].sort((a, b) => b.length - a.length),
+      ...(isBrand(oldBrand) && compact(oldBrand).length >= MIN_BRAND_LENGTH ? [oldBrand] : []),
+    ]),
+  ];
   return { reserved: [...new Set([...families, ...brands])], replaced, fallback: true };
 }
 
