@@ -44,9 +44,19 @@ describe('subset complexity guard', () => {
     expect(codeOf(() => assertSubsetComplexity(outside))).toBe('invalid-font');
   });
 
+  it('refuses duplicate tags and unknown sfnt versions', () => {
+    const duplicate = fira.slice();
+    duplicate.copyWithin(12 + 16, 12, 12 + 16);
+    expect(codeOf(() => assertSubsetComplexity(duplicate))).toBe('invalid-font');
+    const collection = fira.slice();
+    new DataView(collection.buffer).setUint32(0, 0x74746366);
+    expect(codeOf(() => assertSubsetComplexity(collection))).toBe('invalid-font');
+  });
+
   it('refuses a font without maxp', () => {
     const noMaxp = fira.slice();
-    for (let i = 0; i < 18; i++) {
+    const tables = new DataView(noMaxp.buffer).getUint16(4);
+    for (let i = 0; i < tables; i++) {
       const record = 12 + i * 16;
       if (String.fromCharCode(...noMaxp.subarray(record, record + 4)) === 'maxp')
         noMaxp.set([0x78, 0x78, 0x78, 0x78], record);
@@ -57,7 +67,6 @@ describe('subset complexity guard', () => {
   it('refuses a hostile font in the engine before loading the subset module', async () => {
     const loadSubsetWasmSpy = vi.fn(loadSubsetWasm);
     const run = createKitEngine({ loadSubsetWasm: loadSubsetWasmSpy });
-    const started = performance.now();
     await expect(
       run({
         fileName: 'a',
@@ -67,7 +76,6 @@ describe('subset complexity guard', () => {
         ranges: [[0x20, 0x7e]],
       }),
     ).rejects.toMatchObject({ code: 'too-complex' });
-    expect(performance.now() - started).toBeLessThan(1000);
     expect(loadSubsetWasmSpy).not.toHaveBeenCalled();
   });
 

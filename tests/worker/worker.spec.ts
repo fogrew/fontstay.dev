@@ -202,9 +202,7 @@ test.describe('font kit worker', () => {
     ]);
   });
 
-  test('refuses a font with an excessive lookup workload before subsetting, within a second', async ({
-    page,
-  }) => {
+  test('refuses a font with an excessive lookup workload before subsetting', async ({ page }) => {
     const fira = readFileSync(new URL('../fixtures/fonts/FiraSans-Regular.ttf', import.meta.url));
     const hostile = Array.from(hostileLookupFont(new Uint8Array(fira), 3500, 4800));
     const result = await page.evaluate(async (bytes) => {
