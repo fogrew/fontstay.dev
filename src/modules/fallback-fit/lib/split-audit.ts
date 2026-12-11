@@ -19,7 +19,7 @@ export interface SplitIssue {
   count: number;
 }
 
-const MAX_RULES = 1024;
+export const MAX_AUDIT_RULES = 1024;
 const MAX_TOKENS = 1024;
 const MAX_OVERLAP_RULES = 128;
 const MAX_ISSUES = 50;
@@ -104,13 +104,26 @@ function describeRanges(ranges: readonly CodePointRange[]) {
   return { characters: formatUnicodeRange(ranges), count: countCodePoints(ranges) };
 }
 
+export interface SplitAudit {
+  issues: SplitIssue[];
+  skipped: number;
+}
+
 export function auditSplitFaces(rules: readonly FaceRule[]): SplitIssue[] {
+  return auditSplit(rules).issues;
+}
+
+export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
+  let skipped = Math.max(0, rules.length - MAX_AUDIT_RULES);
   const groups = new Map<string, { rule: FaceRule; members: Parsed[]; seen: Set<string> }>();
-  rules.slice(0, MAX_RULES).forEach((rule, index) => {
+  rules.slice(0, MAX_AUDIT_RULES).forEach((rule, index) => {
     const family = cleanFamily(rule.family).toLowerCase();
     if (!family) return;
     const ranges = parseRange(rule.unicodeRange);
-    if (!ranges) return;
+    if (!ranges) {
+      skipped++;
+      return;
+    }
     const key = `${family}|${weightKey(rule.weight)}|${styleKey(rule.style)}`;
     let group = groups.get(key);
     if (!group) {
@@ -151,6 +164,7 @@ export function auditSplitFaces(rules: readonly FaceRule[]): SplitIssue[] {
     }
 
     const scan = members.slice(0, MAX_OVERLAP_RULES);
+    skipped += members.length - scan.length;
     for (let later = 1; later < scan.length; later++) {
       for (let earlier = 0; earlier < later; earlier++) {
         if (late.length + overlap.length >= MAX_ISSUES) break;
@@ -171,5 +185,5 @@ export function auditSplitFaces(rules: readonly FaceRule[]): SplitIssue[] {
       }
     }
   }
-  return [...split, ...late, ...overlap].slice(0, MAX_ISSUES);
+  return { issues: [...split, ...late, ...overlap].slice(0, MAX_ISSUES), skipped };
 }

@@ -1,8 +1,8 @@
-import { countCovered, latinCoverage } from '@/common/lib';
+import { countCovered, latinCoverage, stripCssComments } from '@/common/lib';
 
 export const MAX_CSS_CHARS = 14_000_000;
 export const MAX_FACES = 64;
-const MAX_RULES = 1024;
+export const MAX_RULES = 4096;
 export const MAX_DATA_URL_BYTES = 10 * 1024 * 1024;
 
 export interface ImportedSource {
@@ -17,19 +17,6 @@ export interface ImportedFace {
   sources: ImportedSource[];
   skipped: number;
   script?: boolean;
-}
-
-function stripComments(css: string): string {
-  let result = '';
-  let position = 0;
-  for (;;) {
-    const start = css.indexOf('/*', position);
-    if (start < 0) return result + css.slice(position);
-    result += css.slice(position, start);
-    const end = css.indexOf('*/', start + 2);
-    if (end < 0) return result;
-    position = end + 2;
-  }
 }
 
 function declarations(block: string): Map<string, string> {
@@ -116,7 +103,7 @@ export interface FaceRuleText {
 
 export function parseFaceRules(css: string): FaceRuleText[] {
   if (css.length > MAX_CSS_CHARS) return [];
-  const clean = stripComments(css);
+  const clean = stripCssComments(css);
   const lower = clean.toLowerCase();
   const rules: FaceRuleText[] = [];
   let position = 0;
@@ -146,12 +133,33 @@ export function parseFaceRules(css: string): FaceRuleText[] {
   return rules;
 }
 
+export interface FontFaceReading {
+  faces: ImportedFace[];
+  droppedRules: number;
+  droppedFaces: number;
+}
+
+function countRulesFrom(lower: string, from: number): number {
+  let count = 0;
+  for (
+    let at = lower.indexOf('@font-face', from);
+    at >= 0;
+    at = lower.indexOf('@font-face', at + 10)
+  )
+    count++;
+  return count;
+}
+
 export function parseFontFaces(css: string, scriptPoint?: number | number[]): ImportedFace[] {
+  return readFontFaces(css, scriptPoint).faces;
+}
+
+export function readFontFaces(css: string, scriptPoint?: number | number[]): FontFaceReading {
   const sliced = Array.isArray(scriptPoint);
   const points = scriptPoint === undefined ? [] : [scriptPoint].flat();
   const scores = new Map<string, number>();
-  if (css.length > MAX_CSS_CHARS) return [];
-  const clean = stripComments(css);
+  if (css.length > MAX_CSS_CHARS) return { faces: [], droppedRules: 0, droppedFaces: 0 };
+  const clean = stripCssComments(css);
   const lower = clean.toLowerCase();
   const faces: ImportedFace[] = [];
   const slots = new Map<string, number>();
@@ -159,6 +167,7 @@ export function parseFontFaces(css: string, scriptPoint?: number | number[]): Im
   const extra = new Map<string, ImportedFace>();
   const after = new Map<string, number>();
   let rules = 0;
+  let droppedFaces = 0;
   let position = 0;
   while (rules < MAX_RULES) {
     const keyword = lower.indexOf('@font-face', position);
@@ -198,12 +207,15 @@ export function parseFontFaces(css: string, scriptPoint?: number | number[]): Im
         else after.set(key, faces.length);
         extra.set(key, face);
         scores.set(key, score);
-      }
+      } else droppedFaces++;
       continue;
     }
     const slot = slots.get(key);
     if (slot === undefined) {
-      if (faces.length >= MAX_FACES) continue;
+      if (faces.length >= MAX_FACES) {
+        droppedFaces++;
+        continue;
+      }
       slots.set(key, faces.length);
       faces.push(face);
       latin.set(face, base);
@@ -223,7 +235,12 @@ export function parseFontFaces(css: string, scriptPoint?: number | number[]): Im
     if (slots.has(key)) paired.unshift(face);
     else ordered.splice(after.get(key) ?? 0, 0, face);
   }
-  return [...ordered, ...paired].slice(0, MAX_FACES);
+  const all = [...ordered, ...paired];
+  return {
+    faces: all.slice(0, MAX_FACES),
+    droppedRules: rules >= MAX_RULES ? countRulesFrom(lower, position) : 0,
+    droppedFaces: droppedFaces + Math.max(0, all.length - MAX_FACES),
+  };
 }
 
 const DATA_URL =

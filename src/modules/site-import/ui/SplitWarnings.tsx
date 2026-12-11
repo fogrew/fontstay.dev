@@ -1,6 +1,6 @@
 import { useMemo } from 'preact/hooks';
 import { type Locale, messagesFor } from '@/common/i18n';
-import { auditSplitFaces, type FaceRule } from '@/modules/fallback-fit';
+import { auditSplit, type FaceRule, MAX_AUDIT_RULES } from '@/modules/fallback-fit';
 
 const MAX_CHARACTERS = 120;
 const list = (rules: readonly number[]) => rules.map((index) => index + 1).join(', ');
@@ -9,12 +9,16 @@ const clip = (text: string) =>
 
 export function SplitWarnings({ locale, rules }: { locale: Locale; rules: readonly FaceRule[] }) {
   const t = messagesFor(locale);
-  const issues = useMemo(() => auditSplitFaces(rules), [rules]);
-  if (issues.length === 0) return null;
+  const { issues, skipped } = useMemo(() => auditSplit(rules), [rules]);
+  if (issues.length === 0 && skipped === 0) return null;
   return (
     <div>
-      <h3 class="ff-heading">{t.split_title()}</h3>
-      <p class="ff-muted">{t.split_note()}</p>
+      {issues.length > 0 && (
+        <>
+          <h3 class="ff-heading">{t.split_title()}</h3>
+          <p class="ff-muted">{t.split_note()}</p>
+        </>
+      )}
       <ul class="ff-generator__list">
         {issues.map((issue) => {
           const base = {
@@ -39,6 +43,9 @@ export function SplitWarnings({ locale, rules }: { locale: Locale; rules: readon
           );
         })}
       </ul>
+      {skipped > 0 && (
+        <p class="ff-muted">{t.limit_audit({ count: skipped, limit: MAX_AUDIT_RULES })}</p>
+      )}
     </div>
   );
 }

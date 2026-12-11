@@ -11,8 +11,11 @@ export {
   type MetricsSource,
 } from './lib/model';
 export {
+  auditSplit,
   auditSplitFaces,
   type FaceRule,
+  MAX_AUDIT_RULES,
+  type SplitAudit,
   type SplitIssue,
   type SplitIssueKind,
 } from './lib/split-audit';

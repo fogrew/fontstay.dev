@@ -3,10 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
   decodeDataUrl,
   MAX_FACES,
+  MAX_RULES,
   parseFaceRules,
   parseFontFaces,
   parseGoogleFontsLinks,
   pickSource,
+  readFontFaces,
   safeHttpsUrl,
 } from './css-import';
 
@@ -227,7 +229,7 @@ describe('parseFaceRules', () => {
 
   it('is bounded', () => {
     const css = '@font-face{font-family:A;src:url(a.woff2)}'.repeat(5000);
-    expect(parseFaceRules(css).length).toBeLessThanOrEqual(1024);
+    expect(parseFaceRules(css.repeat(2)).length).toBeLessThanOrEqual(MAX_RULES);
   });
 });
 
@@ -305,5 +307,45 @@ describe('a slice with some Latin letters ahead of the Latin rule', () => {
   it('does not take the slice for the Latin file', () => {
     expect(urls([0x3042, 0x3044])).toEqual(['latin.woff2', 'kana.woff2']);
     expect(urls()).toEqual(['latin.woff2']);
+  });
+});
+
+describe('limits of pasted CSS', () => {
+  const rule = (weight: number, slice: number, file: string, range: string) =>
+    `@font-face{font-family:Noto;font-weight:${weight};src:url(https://a.test/${file}-${weight}-${slice}.woff2);unicode-range:${range}}`;
+
+  it('keeps the Latin rule of the last weight of a nine-weight, 124-slice family', () => {
+    const css = [100, 200, 300, 400, 500, 600, 700, 800, 900]
+      .flatMap((weight) => [
+        ...Array.from({ length: 123 }, (_, slice) =>
+          rule(weight, slice, 'cjk', `U+${(0x4e00 + slice).toString(16)}`),
+        ),
+        rule(weight, 123, 'latin', 'U+0000-00FF'),
+      ])
+      .join('');
+    const reading = readFontFaces(css);
+    expect(reading.faces).toHaveLength(9);
+    expect(reading.faces.every((face) => face.sources[0]?.url.includes('latin'))).toBe(true);
+    expect(reading.droppedRules).toBe(0);
+  });
+
+  it('counts the rules beyond the limit', () => {
+    const css = '@font-face{font-family:A;src:url(a.woff2)}'.repeat(MAX_RULES + 3);
+    expect(readFontFaces(css).droppedRules).toBe(3);
+  });
+
+  it('counts the faces beyond the limit', () => {
+    const many = Array.from(
+      { length: MAX_FACES + 10 },
+      (_, weight) => `@font-face{font-family:A;font-weight:${weight};src:url(a.woff2)}`,
+    ).join('');
+    expect(readFontFaces(many)).toMatchObject({ droppedFaces: 10, droppedRules: 0 });
+  });
+
+  it('keeps the rules after a comment opener inside a string', () => {
+    const css =
+      '@font-face{font-family:"a/*b";src:url(a.woff2)}@font-face{font-family:B;src:url(b.woff2)}';
+    expect(parseFontFaces(css).map((face) => face.family)).toEqual(['a/*b', 'B']);
+    expect(parseFaceRules(css).map((rule) => rule.family)).toEqual(['a/*b', 'B']);
   });
 });

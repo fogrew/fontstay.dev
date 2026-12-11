@@ -1,8 +1,14 @@
 import { type Locale, localeScriptName, localeScriptPoint, messagesFor } from '@/common/i18n';
 import { hasSlices } from '@/common/lib';
 import { Button } from '@/common/ui';
-import type { SiteImport } from '@/modules/import-receiver';
-import { includesScript } from '../lib/scan';
+import {
+  MAX_FACES,
+  MAX_FILES,
+  MAX_RANGE,
+  MAX_RULES,
+  type SiteImport,
+} from '@/modules/import-receiver';
+import { includesScript, MAX_IMPORT_DEPTH, MAX_SHEETS } from '../lib/scan';
 import { SplitWarnings } from './SplitWarnings';
 
 const hostOf = (url: string | undefined) => {
@@ -28,6 +34,9 @@ export function ImportConfirm({
   const title = t.import_confirm_title({ origin: value.origin });
   const point = localeScriptPoint(locale);
   const missing = value.faces.filter((face) => face.url).slice(0, 12);
+  const urls = new Set(value.faces.flatMap((face) => face.url ?? []));
+  const notDownloaded = value.files.length > 0 ? urls.size - value.files.length : 0;
+  const limits = value.limits ?? [];
   return (
     <section class="ff-site-import__confirm" aria-label={title}>
       <h3 class="ff-heading ff-site-import__line">{title}</h3>
@@ -39,6 +48,24 @@ export function ImportConfirm({
       </p>
       {value.truncated && (
         <p class="ff-muted ff-site-import__line">{t.import_stylesheet_incomplete()}</p>
+      )}
+      {notDownloaded > 0 && (
+        <p class="ff-muted ff-site-import__line">
+          {t.limit_files({ missing: notDownloaded, total: urls.size, limit: MAX_FILES })}
+        </p>
+      )}
+      {limits.includes('sheets') && (
+        <p class="ff-muted ff-site-import__line">
+          {t.import_limit_sheets({ sheets: MAX_SHEETS, depth: MAX_IMPORT_DEPTH })}
+        </p>
+      )}
+      {limits.includes('faces') && (
+        <p class="ff-muted ff-site-import__line">{t.limit_faces({ limit: MAX_FACES })}</p>
+      )}
+      {limits.includes('rules') && (
+        <p class="ff-muted ff-site-import__line">
+          {t.import_limit_rules({ limit: MAX_RULES, chars: MAX_RANGE })}
+        </p>
       )}
       {value.blocks.length > 0 && (
         <p class="ff-muted ff-site-import__line">

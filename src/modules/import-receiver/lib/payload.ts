@@ -11,6 +11,9 @@ export const MAX_BLOCK_TEXT = 400;
 export const MAX_URL = 2000;
 export const MAX_METADATA_BYTES = 500_000;
 
+export const LIMIT_CODES = ['sheets', 'faces', 'rules'] as const;
+export type LimitCode = (typeof LIMIT_CODES)[number];
+
 export const ROLES = ['body', 'h1', 'h2', 'h3', 'button'] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -69,6 +72,7 @@ export interface SiteImport {
   viewport: number;
   files: ImportedFile[];
   truncated?: boolean;
+  limits?: LimitCode[];
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -128,6 +132,16 @@ export function cleanOrigin(value: unknown): string {
   }
 }
 
+function limitCodes(raw: unknown, extra: readonly LimitCode[]): LimitCode[] {
+  const found = new Set<LimitCode>(extra);
+  if (Array.isArray(raw)) {
+    for (const code of raw.slice(0, 16)) {
+      if (LIMIT_CODES.includes(code as LimitCode)) found.add(code as LimitCode);
+    }
+  }
+  return LIMIT_CODES.filter((code) => found.has(code));
+}
+
 function faces(raw: unknown): ImportedFace[] {
   if (!Array.isArray(raw)) return [];
   const result: ImportedFace[] = [];
@@ -149,14 +163,16 @@ function faces(raw: unknown): ImportedFace[] {
 const RANGE = /^[Uu+0-9a-fA-F?,\s-]+$/;
 const WEIGHT = /^(?:normal|bold|[1-9]\d{0,3}(?:\s+[1-9]\d{0,3})?)$/;
 
-function rules(raw: unknown): ImportedRule[] {
-  if (!Array.isArray(raw)) return [];
+function rules(raw: unknown): { list: ImportedRule[]; cut: boolean } {
+  if (!Array.isArray(raw)) return { list: [], cut: false };
   const result: ImportedRule[] = [];
+  let cut = raw.length > MAX_RULES;
   for (const item of raw.slice(0, MAX_RULES)) {
     if (!isRecord(item)) continue;
     const family = cleanText(item.family, 200);
     if (!family) continue;
     const range = typeof item.unicodeRange === 'string' ? item.unicodeRange.trim() : '';
+    if (range.length > MAX_RANGE) cut = true;
     if (range.length > MAX_RANGE || (range.length > 0 && !RANGE.test(range))) continue;
     const weight = typeof item.weight === 'string' ? item.weight.trim().toLowerCase() : '';
     result.push({
@@ -166,7 +182,7 @@ function rules(raw: unknown): ImportedRule[] {
       ...(range.length > 0 ? { unicodeRange: range } : {}),
     });
   }
-  return result;
+  return { list: result, cut };
 }
 
 function used(raw: unknown): ImportedUse[] {
@@ -233,18 +249,24 @@ export function sanitizeImport(raw: unknown, origin: string, verified: boolean):
   if (!isRecord(raw) || raw.v !== PAYLOAD_VERSION) return null;
   const trusted = cleanOrigin(origin);
   if (!trusted) return null;
+  const ruleList = rules(raw.rules);
+  const dropped: LimitCode[] = [];
+  if (Array.isArray(raw.faces) && raw.faces.length > MAX_FACES) dropped.push('faces');
+  if (ruleList.cut) dropped.push('rules');
+  const limits = limitCodes(raw.limits, dropped);
   const result: SiteImport = {
     v: PAYLOAD_VERSION,
     origin: trusted,
     verified,
     title: cleanText(raw.title, 200),
     faces: faces(raw.faces),
-    rules: rules(raw.rules),
+    rules: ruleList.list,
     used: used(raw.used),
     blocks: blocks(raw.blocks),
     viewport: number(raw.viewport, 200, 10_000) ?? 0,
     files: files(raw.files),
     ...(raw.truncated === true ? { truncated: true } : {}),
+    ...(limits.length > 0 ? { limits } : {}),
   };
   const empty = result.faces.length + result.used.length + result.files.length === 0;
   return empty ? null : result;

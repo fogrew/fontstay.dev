@@ -286,3 +286,39 @@ describe('sanitizeImport rules', () => {
     expect(sanitizeImport({ ...base, rules: 'x' }, ORIGIN, true)?.rules).toEqual([]);
   });
 });
+
+describe('sanitizeImport limits', () => {
+  const face = (index: number) => ({ family: `F${index}`, weight: 400, style: 'normal' });
+  const base = { v: 1, faces: [face(0)], files: [] };
+
+  it('reports nothing when no limit is hit', () => {
+    expect(sanitizeImport({ ...base, limits: [] }, ORIGIN, true)?.limits).toBeUndefined();
+  });
+
+  it('keeps the known limit codes the collector reports and drops the rest', () => {
+    const value = sanitizeImport(
+      { ...base, limits: ['rules', 'sheets', 'bogus', 7] },
+      ORIGIN,
+      true,
+    );
+    expect(value?.limits).toEqual(['sheets', 'rules']);
+  });
+
+  it('flags faces beyond the limit', () => {
+    const faces = Array.from({ length: 70 }, (_, index) => face(index));
+    expect(sanitizeImport({ ...base, faces }, ORIGIN, true)?.limits).toEqual(['faces']);
+  });
+
+  it('flags rules beyond the limit and rules with a long unicode-range', () => {
+    const rule = { family: 'A', weight: '400', style: 'normal' };
+    const many = Array.from({ length: 257 }, () => rule);
+    expect(sanitizeImport({ ...base, rules: many }, ORIGIN, true)?.limits).toEqual(['rules']);
+    const long = [{ ...rule, unicodeRange: `U+${'0'.repeat(1600)}` }];
+    expect(sanitizeImport({ ...base, rules: long }, ORIGIN, true)?.limits).toEqual(['rules']);
+  });
+
+  it('takes the limit codes from a clipboard import', () => {
+    const text = JSON.stringify({ ...base, origin: ORIGIN, limits: ['faces'] });
+    expect(parseClipboardImport(text)?.limits).toEqual(['faces']);
+  });
+});
