@@ -1,7 +1,7 @@
-import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildId } from './build-id.mjs';
 
 const dist = fileURLToPath(new URL('../../dist/', import.meta.url));
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
@@ -28,12 +28,7 @@ const entries = walk(dist)
   .filter((path) => !EXCLUDED.has(path) && !path.endsWith('.map'))
   .sort();
 
-const hash = createHash('sha256');
-for (const path of entries) {
-  hash.update(path);
-  hash.update(readFileSync(join(dist, path)));
-}
-const build = hash.digest('hex').slice(0, 16);
+const build = buildId(dist, entries);
 
 const toUrl = (path) => {
   if (path === 'index.html') return '/';
