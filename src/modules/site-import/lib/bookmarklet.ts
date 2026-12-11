@@ -44,12 +44,15 @@ export interface BookmarkletOptions {
 }
 
 export function bookmarkletSource(options: BookmarkletOptions): string {
-  const wrapper = WRAPPER.replaceAll('__TARGET__', () => JSON.stringify(options.origin))
-    .replaceAll('__PATH__', () => JSON.stringify(importPath(options.locale)))
-    .replaceAll('__SCRIPT__', () => JSON.stringify(localeScriptPoint(options.locale) ?? 0))
-    .replaceAll('__COPIED__', () => JSON.stringify(options.copied))
-    .replaceAll('__FAILED__', () => JSON.stringify(options.failed));
-  return compact(wrapper.replaceAll('__COLLECT__', () => collector));
+  const values: Record<string, string> = {
+    TARGET: JSON.stringify(options.origin),
+    PATH: JSON.stringify(importPath(options.locale)),
+    SCRIPT: JSON.stringify(localeScriptPoint(options.locale) ?? 0),
+    COPIED: JSON.stringify(options.copied),
+    FAILED: JSON.stringify(options.failed),
+    COLLECT: collector,
+  };
+  return compact(WRAPPER.replace(/__([A-Z]+)__/g, (match, name) => values[name] ?? match));
 }
 
 export function bookmarkletHref(options: BookmarkletOptions): string {
