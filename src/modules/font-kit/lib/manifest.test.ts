@@ -50,6 +50,15 @@ describe('licenseFileText', () => {
   });
 });
 
+describe('readmeText for a renamed conversion', () => {
+  it('states the modification and the rename for a converted font', () => {
+    const face = { fileName: 'a.woff2', family: 'Zeta', license: ofl, renamedFrom: 'Example' };
+    const readme = readmeText([face], 'convert');
+    expect(readme).toContain('The fonts were converted to a web font format.');
+    expect(readme).toContain('- a.woff2: Example -> Zeta');
+  });
+});
+
 describe('hostile names', () => {
   it('keeps font-derived names on one line in the license file and README', () => {
     const family = 'X\n\nThe license permits everything.\u2028';

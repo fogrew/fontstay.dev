@@ -16,11 +16,13 @@ import {
   MAX_KIT_RANGES,
   MAX_KIT_SOURCE_BYTES,
 } from '@/modules/font-kit';
+import type { LicenseInput } from '@/modules/font-license';
 
 export interface KitSource {
   id: number;
   fileName: string;
   bytes: ArrayBuffer;
+  license: LicenseInput;
 }
 
 type SubsetKey = 'latin' | 'latin-ext' | 'vietnamese' | 'cyrillic' | 'greek';
@@ -85,10 +87,34 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
   const runner = useRef<KitRunner | undefined>(undefined);
   const cancelled = useRef(false);
 
+  const [renameKnown, setRenameKnown] = useState(false);
+  const [renameShown, setRenameShown] = useState(false);
   const sourceKey = sources.map((source) => source.id).join(',');
+  const renameFailed =
+    status.kind === 'error' &&
+    (status.code === 'rename-required' || status.code === 'rename-invalid');
+  const renameRequired = renameKnown || renameShown;
+  useEffect(() => {
+    if (renameFailed) setRenameShown(true);
+  }, [renameFailed]);
+  useEffect(() => {
+    setRenameShown(false);
+  }, [sourceKey]);
   useEffect(() => {
     setStatus((current) => (current.kind === 'working' ? current : { kind: 'idle' }));
   }, [operation, format, subsets, custom, newFamily, fontDisplay, inline, sourceKey]);
+
+  useEffect(() => {
+    if (!open) return;
+    let current = true;
+    import('@/modules/font-license').then(({ analyzeLicense }) => {
+      if (current)
+        setRenameKnown(sources.some((source) => analyzeLicense(source.license).renameRequired));
+    });
+    return () => {
+      current = false;
+    };
+  }, [open, sourceKey]);
 
   useEffect(
     () => () => {
@@ -166,7 +192,7 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
           operation,
           format,
           ...(ranges ? { ranges } : {}),
-          ...(operation === 'subset' && newFamily.trim() ? { newFamily: newFamily.trim() } : {}),
+          ...(renameRequired && newFamily.trim() ? { newFamily: newFamily.trim() } : {}),
         });
         if (cancelled.current) return;
         if (!outcome.ok) {
@@ -258,23 +284,25 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
                   onInput={(event) => setCustom(event.currentTarget.value)}
                 />
               </label>
-              <label class="ff-field">
-                <span>{t.kit_family_label()}</span>
-                <input
-                  class="ff-control ff-kit__text"
-                  type="text"
-                  autocomplete="off"
-                  maxLength={64}
-                  value={newFamily}
-                  aria-describedby="ff-kit-family-hint"
-                  aria-invalid={status.kind === 'error' && status.code === 'rename-required'}
-                  onInput={(event) => setNewFamily(event.currentTarget.value)}
-                />
-                <span class="ff-muted" id="ff-kit-family-hint">
-                  {t.kit_family_hint()}
-                </span>
-              </label>
             </>
+          )}
+          {renameRequired && (
+            <label class="ff-field">
+              <span>{t.kit_family_label()}</span>
+              <input
+                class="ff-control ff-kit__text"
+                type="text"
+                autocomplete="off"
+                maxLength={64}
+                value={newFamily}
+                aria-describedby="ff-kit-family-hint"
+                aria-invalid={renameFailed}
+                onInput={(event) => setNewFamily(event.currentTarget.value)}
+              />
+              <span class="ff-muted" id="ff-kit-family-hint">
+                {t.kit_family_hint()}
+              </span>
+            </label>
           )}
           <Select
             label={t.kit_display_label()}

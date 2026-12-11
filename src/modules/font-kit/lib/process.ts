@@ -28,7 +28,7 @@ export async function processFace(
   options: ProcessOptions,
 ): Promise<ProcessedFace> {
   const { info, font, input } = await gateFace(operation, source);
-  const renaming = operation === 'subset' && info.renameRequired;
+  const renaming = info.renameRequired;
   if (renaming && !options.newFamily) throw new KitError('rename-required');
   let bytes = await options.transform({ source, font, info });
   if (bytes.byteLength > MAX_KIT_OUTPUT_BYTES) throw new KitError('too-large');

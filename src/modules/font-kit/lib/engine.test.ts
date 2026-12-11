@@ -60,12 +60,13 @@ describe('conversion', () => {
   });
 
   it('accepts WOFF and WOFF2 input', async () => {
-    for (const name of ['SourceSansPro-Regular.woff', 'SourceSansPro-Regular.woff2']) {
+    for (const name of ['Mada-VF.woff', 'Mada-VF.woff2']) {
       const out = await run({
         fileName: 'a',
         bytes: fixture(name),
         operation: 'convert',
         format: 'woff2',
+        newFamily: 'Zeta Sans',
       });
       expect(isWoff2(out.bytes)).toBe(true);
     }
@@ -93,8 +94,38 @@ describe('conversion', () => {
   });
 
   it('converts a variable font keeping its axes', async () => {
-    const out = await run({ fileName: 'a', bytes: mada, operation: 'convert', format: 'woff2' });
-    expect((await parse(out.bytes)).isVariable).toBe(true);
+    const out = await run({
+      fileName: 'a',
+      bytes: mada,
+      operation: 'convert',
+      format: 'woff2',
+      newFamily: 'Zeta Sans',
+    });
+    const converted = await parse(out.bytes);
+    expect(converted.isVariable).toBe(true);
+    expect(converted.names.family).toContain('Zeta Sans');
+    expect(out.meta.renamedFrom).toContain('Mada');
+  });
+
+  it('refuses to rename a CFF Reserved Font Name font until the rewrite exists', async () => {
+    expect(
+      await code(() =>
+        run({
+          fileName: 'a',
+          bytes: fixture('SourceSansPro-Regular.otf'),
+          operation: 'convert',
+          format: 'woff2',
+          newFamily: 'Zeta Sans',
+        }),
+      ),
+    ).toBe('rename-unsupported');
+  });
+
+  it('requires a new family to convert a Reserved Font Name font', async () => {
+    for (const format of ['woff', 'woff2'] as const)
+      expect(
+        await code(() => run({ fileName: 'a', bytes: mada, operation: 'convert', format })),
+      ).toBe('rename-required');
   });
 
   it('blocks conversion of restricted fonts before any codec runs', async () => {

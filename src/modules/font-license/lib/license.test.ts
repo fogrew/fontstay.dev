@@ -126,6 +126,20 @@ describe('analyzeLicense', () => {
     expect(info.notices).toEqual(['reserved-name']);
   });
 
+  it('still requires a rename when the no-subsetting bit blocks only subsetting', () => {
+    const rfn = {
+      ...base,
+      copyright: 'Copyright 2010, with Reserved Font Name "Source".',
+      license: 'SIL Open Font License',
+    };
+    expect(analyzeLicense({ ...rfn, fsType: 0x0100 })).toMatchObject({
+      renameRequired: true,
+      subsettingBlocked: true,
+      conversionBlocked: false,
+    });
+    expect(analyzeLicense({ ...rfn, fsType: 0x0002 }).renameRequired).toBe(false);
+  });
+
   it('ignores a Reserved Font Name outside OFL', () => {
     const info = analyzeLicense({
       ...base,
