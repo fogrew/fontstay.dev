@@ -225,6 +225,25 @@ describe('renameFont without declared reserved names', () => {
       await codeOf(() =>
         renameFont(writeSfnt(stripped), { reservedNames: [], newFamily: 'Zeta Sans' }, font),
       ),
-    ).not.toBeNull();
+    ).toBe('rename-unsupported');
+  });
+
+  it.each([['Mada Pro', 'a name containing the family']])(
+    'rejects the brand word of a multi-word family',
+    async () => {
+      const renamedFamily = await rename('Foo Sans');
+      const source = withUnquotedReservedName(renamedFamily);
+      const { font } = await gateFace('convert', source);
+      expect(
+        await codeOf(() => renameFont(source, { reservedNames: [], newFamily: 'Foo Bar' }, font)),
+      ).toBe('rename-invalid');
+    },
+  );
+
+  it('keeps localized family records clean', async () => {
+    const { font } = await gateFace('convert', unquoted);
+    const output = await renameFont(unquoted, { reservedNames: [], newFamily: 'Zeta Sans' }, font);
+    const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(parsed.names.fullName).not.toContain('Mada');
   });
 });
