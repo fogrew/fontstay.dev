@@ -208,7 +208,9 @@ function reservedPlan(
   const brands = [...families].map(brandOf).filter(isBrand);
   const oldBrand = brandOf(oldFamily);
   const replaced =
-    isBrand(oldBrand) && oldBrand !== oldFamily ? [oldFamily, oldBrand] : [oldFamily];
+    isBrand(oldBrand) && compact(oldBrand).length >= MIN_BRAND_LENGTH && oldBrand !== oldFamily
+      ? [oldFamily, oldBrand]
+      : [oldFamily];
   return { reserved: [...new Set([...families, ...brands])], replaced, fallback: true };
 }
 
