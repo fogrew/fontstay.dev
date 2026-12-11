@@ -17,6 +17,8 @@ const MAX_FILE = 10 * 1024 * 1024;
 const MAX_TOTAL = 30 * 1024 * 1024;
 const TIMEOUT_MS = 8000;
 const IMPORT_DEPTH = 2;
+const MAX_REDIRECTS = 5;
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 
 export type DirectFailure =
   | 'invalid'
@@ -84,36 +86,69 @@ async function readBounded(response: Response, limit: number, budget?: { left: n
   return bytes.buffer;
 }
 
+const discard = (response: Response) => response.body?.cancel().catch(() => undefined);
+
+async function fetchChecked(
+  url: string,
+  options: DirectOptions,
+  timeout: AbortSignal,
+): Promise<{ response: Response; url: string }> {
+  const fetcher = options.fetcher ?? fetch;
+  const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
+  const request = (target: string, redirect: RequestRedirect) =>
+    fetcher(target, {
+      mode: 'cors',
+      credentials: 'omit',
+      redirect,
+      referrerPolicy: 'no-referrer',
+      signal,
+    });
+  let current = url;
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const target = parsePublicUrl(current);
+    if (!target || isPrivateHost(target.hostname)) throw new Failure('blocked');
+    let response: Response;
+    try {
+      response = await request(current, 'manual');
+      if (response.type === 'opaqueredirect') {
+        await discard(response);
+        response = await request(current, 'follow');
+      }
+    } catch {
+      throw new Failure('unreachable');
+    }
+    if (!REDIRECT_STATUSES.has(response.status)) return { response, url: current };
+    await discard(response);
+    const location = response.headers.get('location');
+    if (!location) throw new Failure('status');
+    try {
+      current = new URL(location, current).href;
+    } catch {
+      throw new Failure('blocked');
+    }
+  }
+  throw new Failure('unreachable');
+}
+
 async function load(
   url: string,
   limit: number,
   options: DirectOptions,
   budget?: { left: number },
 ): Promise<Loaded> {
-  const target = parsePublicUrl(url);
-  if (!target || isPrivateHost(target.hostname)) throw new Failure('blocked');
-  const fetcher = options.fetcher ?? fetch;
-  const timeout = AbortSignal.timeout(TIMEOUT_MS);
-  let response: Response;
-  try {
-    response = await fetcher(url, {
-      mode: 'cors',
-      credentials: 'omit',
-      redirect: 'follow',
-      referrerPolicy: 'no-referrer',
-      signal: options.signal ? AbortSignal.any([options.signal, timeout]) : timeout,
-    });
-  } catch {
-    throw new Failure('unreachable');
-  }
-  const finalUrl = response.url || url;
+  const { response, url: requested } = await fetchChecked(
+    url,
+    options,
+    AbortSignal.timeout(TIMEOUT_MS),
+  );
+  const finalUrl = response.url || requested;
   const parsed = parsePublicUrl(finalUrl);
   if (!parsed || isPrivateHost(parsed.hostname)) {
-    await response.body?.cancel().catch(() => undefined);
+    await discard(response);
     throw new Failure('blocked');
   }
   if (!response.ok) {
-    await response.body?.cancel().catch(() => undefined);
+    await discard(response);
     throw new Failure('status');
   }
   const type = response.headers.get('content-type') ?? '';

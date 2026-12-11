@@ -2764,6 +2764,29 @@ test('the generator reads a site directly when it sends CORS headers', async ({ 
   await expect(page.getByRole('button', { name: /^Remove: font\.woff2/ })).toBeVisible();
 });
 
+test('the direct import refuses special-use and dotted hosts without a request', async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  await page.route(/^https:\/\/(?!localhost:)/, (route) => {
+    requests.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await openStep(page, 'inputs');
+  await page.getByRole('button', { name: 'import from a website…' }).click();
+  for (const host of ['router.home.arpa', 'router.home.arpa.', 'localhost..', 'a.local..']) {
+    await page.getByLabel('Page or stylesheet address').fill(`https://${host}/`);
+    await page.getByRole('button', { name: 'Fetch fonts' }).click();
+    await expect(
+      page.getByText(/Local, private and IP-address hosts are not fetched/),
+    ).toBeVisible();
+    expect(requests).toEqual([]);
+    await page.getByLabel('Page or stylesheet address').fill('');
+  }
+});
+
 test('the import says when a stylesheet was too large to read', async ({ page }) => {
   await page.route('https://large.test/**', (route) => {
     const { pathname } = new URL(route.request().url());

@@ -13,11 +13,15 @@ const MAX_INLINE = 20;
 const PRIVATE_SUFFIXES = [
   '.localhost',
   '.local',
+  '.localdomain',
   '.internal',
   '.lan',
   '.home',
   '.corp',
   '.intranet',
+  '.private',
+  '.arpa',
+  '.onion',
 ];
 
 export function parsePublicUrl(raw: string): URL | null {
@@ -33,9 +37,10 @@ export function parsePublicUrl(raw: string): URL | null {
 }
 
 export function isPrivateHost(hostname: string): boolean {
-  const host = hostname.toLowerCase().replace(/\.$/, '');
+  const host = hostname.toLowerCase().replace(/\.+$/, '');
   if (host.includes(':') || host.startsWith('[')) return true;
-  if (/^[\d.]+$/.test(host) || !host.includes('.') || host === 'localhost') return true;
+  if (/^[\d.]+$/.test(host) || /\.(?:\d+|0x[\da-f]*)$/.test(host)) return true;
+  if (!host.includes('.') || host === 'localhost') return true;
   return PRIVATE_SUFFIXES.some((suffix) => host.endsWith(suffix));
 }
 
