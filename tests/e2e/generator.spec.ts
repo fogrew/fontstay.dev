@@ -2768,6 +2768,45 @@ test('the bookmarklet hands only the fonts of a page to the generator after a co
   expect(generator.url()).not.toContain('#');
 });
 
+test('the bookmarklet reads a cross-origin stylesheet with CRLF, /* in a url() and a cut-off last rule', async ({
+  page,
+  context,
+}) => {
+  const sheet =
+    '@font-face{font-family:Demo Sans;src:url(/*.woff2)}\r\n@font-face{font-family:Last;src:url(https://site.test/font.woff2)';
+  await context.route(/^https:\/\/(site|cdn)\.test\//, (route) => {
+    const { pathname } = new URL(route.request().url());
+    return route.fulfill({
+      status: 200,
+      headers: {
+        'content-type': pathname === '/sheet.css' ? 'text/css' : 'text/html',
+        'access-control-allow-origin': '*',
+      },
+      body:
+        pathname === '/sheet.css'
+          ? sheet
+          : pathname === '/font.woff2'
+            ? readFileSync(sourceSans)
+            : '<!doctype html><title>Demo site</title><link rel="stylesheet" href="https://cdn.test/sheet.css"><h1>Hello</h1>',
+    });
+  });
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await openStep(page, 'inputs');
+  await page.getByRole('button', { name: 'import from a website…' }).click();
+  const href =
+    (await page.getByRole('link', { name: 'Send to fontstay' }).getAttribute('href')) ?? '';
+  const site = await context.newPage();
+  await site.goto('https://site.test/');
+  const popup = site.waitForEvent('popup');
+  await site.evaluate(decodeURIComponent(href.slice('javascript:'.length)));
+  const generator = await popup;
+  const confirm = generator.getByRole('region', { name: 'Import from https://site.test?' });
+  await expect(confirm).toBeVisible();
+  await expect(confirm).toContainText('2 font declarations');
+  await expect(confirm).not.toContainText('Not all stylesheets were read in full');
+});
+
 test('the generator reads a site directly when it sends CORS headers', async ({ page }) => {
   await page.route('https://open.test/**', (route) => {
     const font = new URL(route.request().url()).pathname === '/font.woff2';
