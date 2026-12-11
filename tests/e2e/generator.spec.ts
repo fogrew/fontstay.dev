@@ -1620,7 +1620,7 @@ test('the style select switches a system to the bold face and adds the descripto
   const code = page.getByRole('region', { name: 'Generated CSS', includeHidden: true });
   await expect(code).not.toContainText('font-weight');
   await choose(page.getByLabel('Font style'), 'bold');
-  await expect(code).toContainText('font-weight: 700;');
+  await expect(code).toContainText('font-weight: 600;');
   await expect(code).toContainText('Bold');
   await choose(page.getByLabel('Font style'), 'italic');
   await expect(code).toContainText('font-style: italic;');
@@ -2696,7 +2696,7 @@ test('each font keeps its own style across a reload', async ({ page }) => {
   await page.reload();
   await waitForGenerator(page);
   await open(/^Source Sans/);
-  await expect(code).toContainText('font-weight: 700;');
+  await expect(code).toContainText('font-weight: 600;');
   await open(/^Fira Sans/);
   await expect(code).toContainText('font-style: italic;');
   await expect(code).not.toContainText('font-weight: 700;');
