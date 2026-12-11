@@ -71,6 +71,7 @@ import {
   type FontParser,
   isFontCollection,
   MAX_FONT_BYTES,
+  weightRangeOf,
 } from '@/modules/font-metrics';
 import {
   downloadOrigin,
@@ -134,7 +135,6 @@ import {
   consolidate,
   exportWeights,
   type FontStyleKey,
-  faceWeight,
   faceWeights,
   type Language,
   planStack,
@@ -143,7 +143,6 @@ import {
   styleKeyOf,
   styleWeight,
   systemsWithFonts,
-  weightRangeOf,
 } from '../lib/per-os';
 import {
   STRATEGY_LINE_HEIGHT,
@@ -641,10 +640,6 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
 
   const selected = fonts.find((font) => font.id === selectedId) ?? fonts[0];
   const allMode = fonts.length > 1 && (selectedId === undefined || selectedId === 'all');
-  const descriptorsOf = (style: FontStyleKey, weight: number) => ({
-    fontWeight: faceWeight(style, weight),
-    fontStyle: style === 'italic' || style === 'bold-italic' ? ('italic' as const) : undefined,
-  });
   const cssDescriptorsOf = (style: FontStyleKey, metrics: FontMetrics) => ({
     ...faceWeights(style, metrics),
     fontStyle: style === 'italic' || style === 'bold-italic' ? ('italic' as const) : undefined,
@@ -1997,7 +1992,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
             adjustment: entry.adjustment,
             unicodeRange: entry.range,
             scripts: entry.scripts,
-            ...descriptorsOf(entry.fallback.style, entry.font.metrics.style.weight),
+            ...cssDescriptorsOf(entry.fallback.style, entry.font.metrics),
           },
         ]
       : [],

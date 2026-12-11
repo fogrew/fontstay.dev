@@ -1,4 +1,4 @@
-import { type FontMetrics, loadFontParse } from '@/modules/font-metrics';
+import { cssWeightOf, type FontMetrics, loadFontParse } from '@/modules/font-metrics';
 import { assertSubsetComplexity } from './complexity';
 import { cssRanges } from './css-ranges';
 import type { KitFaceMeta } from './manifest';
@@ -43,13 +43,6 @@ export interface KitEngine {
 }
 
 const MAX_CODE_POINT = 0x10ffff;
-function cssWeightOf(font: FontMetrics): string {
-  const axis = font.details.axes.find((item) => item.tag === 'wght');
-  if (axis && axis.min < axis.max)
-    return `${Math.round(Math.max(1, axis.min))} ${Math.round(Math.min(1000, axis.max))}`;
-  return String(Math.min(1000, Math.max(1, Math.round(font.style.weight))));
-}
-
 async function toSfnt(bytes: Uint8Array): Promise<Uint8Array> {
   if (isWoff2(bytes)) return decodeWoff2(bytes);
   if (isWoff(bytes)) return decodeWoff(bytes);
