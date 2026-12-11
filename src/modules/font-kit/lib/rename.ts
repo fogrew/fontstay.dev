@@ -1,4 +1,5 @@
 import { type FontMetrics, loadFontParse } from '@/modules/font-metrics';
+import { describeCff, renameCff, sameCffBlocks } from './cff';
 import { KitError, MAX_FAMILY_NAME_LENGTH } from './model';
 import { readSfnt, type SfntTable, writeSfnt } from './sfnt';
 
@@ -225,7 +226,7 @@ export async function renameFont(
 ): Promise<Uint8Array> {
   if (request.reservedNames.length === 0) throw new KitError('rename-invalid');
   const sfnt = readSfnt(source, 'rename-unsupported');
-  if (sfnt.tables.some((table) => table.tag === 'CFF ')) throw new KitError('rename-unsupported');
+  if (sfnt.tables.some((table) => table.tag === 'CFF2')) throw new KitError('rename-unsupported');
   const nameTable = sfnt.tables.find((table) => table.tag === 'name');
   if (!nameTable) throw new KitError('rename-unsupported');
   const names = readNameTable(nameTable.data);
@@ -257,9 +258,18 @@ export async function renameFont(
 
   const tables: SfntTable[] = sfnt.tables
     .filter((table) => table.tag !== 'DSIG')
-    .map((table) =>
-      table.tag === 'name' ? { tag: 'name', data: writeNameTable(renamed) } : table,
-    );
+    .map((table) => {
+      if (table.tag === 'name') return { tag: 'name', data: writeNameTable(renamed) };
+      if (table.tag === 'CFF ')
+        return {
+          tag: table.tag,
+          data: renameCff(table.data, {
+            fontName: (old) => rewrite(old, 6, oldFamily, family),
+            display: (old) => rewrite(old, 4, oldFamily, family),
+          }),
+        };
+      return table;
+    });
   const output = writeSfnt({ version: sfnt.version, tables }, 'rename-unsupported');
   await verifyRename(source, output, request, family, before);
   return output;
@@ -288,6 +298,7 @@ async function verifyRename(
     [afterFamily, fullName, postscript].filter((v): v is string => !!v),
     request.reservedNames,
   );
+  verifyCff(source, output, request);
   const key = normalize(family);
   let input: FontMetrics;
   try {
@@ -314,4 +325,19 @@ async function verifyRename(
     !preserved
   )
     throw new KitError('rename-unverified');
+}
+
+function verifyCff(source: Uint8Array, output: Uint8Array, request: RenameRequest): void {
+  const before = readSfnt(source, 'rename-unverified').tables.find((table) => table.tag === 'CFF ');
+  const after = readSfnt(output, 'rename-unverified').tables.find((table) => table.tag === 'CFF ');
+  if (!before && !after) return;
+  if (!before || !after) throw new KitError('rename-unverified');
+  try {
+    const next = describeCff(after.data);
+    if (!sameCffBlocks(describeCff(before.data), next)) throw new KitError('rename-unverified');
+    assertClean([next.fontName, ...next.texts], request.reservedNames);
+  } catch (error) {
+    if (error instanceof KitError && error.code === 'rename-unverified') throw error;
+    throw new KitError('rename-unverified');
+  }
 }

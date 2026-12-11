@@ -109,6 +109,23 @@ test('a font without a reserved name shows no family field', async ({ page }) =>
   await expect(kit.getByLabel('New family name')).toHaveCount(0);
 });
 
+test('a CFF font with a reserved name converts under a new family name', async ({ page }) => {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page
+    .locator('input[type="file"][accept*="woff2"]')
+    .setInputFiles(`${fonts}SourceSansPro-Regular.otf`);
+  await openExport(page);
+  const kit = page.getByRole('region', { name: 'Web font kit' });
+  await kit.getByRole('button', { name: 'Web font kit' }).click();
+  await kit.getByLabel('New family name').fill('Zeta Sans');
+  const download = page.waitForEvent('download');
+  await kit.getByRole('button', { name: 'Build kit (ZIP)' }).click();
+  const names = await zipNames((await (await download).path()) as string);
+  expect(names.some((name) => name.endsWith('.woff2'))).toBe(true);
+  await expect(kit).toContainText('Kit downloaded');
+});
+
 test('the open kit panel has no axe violations in subset mode', async ({ page }) => {
   const kit = await load(page);
   await choose(kit.getByRole('combobox', { name: 'Operation' }), 'subset');

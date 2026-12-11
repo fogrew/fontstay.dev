@@ -147,18 +147,31 @@ describe('renameFont', () => {
     ).toBe('rename-invalid');
   });
 
-  it('refuses CFF fonts instead of emitting an unverified rename', async () => {
+  it('renames a CFF font and keeps its outlines', async () => {
     const otf = fixture('SourceSansPro-Regular.otf');
     const source = await gateFace('subset', otf);
-    expect(
-      await codeOf(() =>
-        renameFont(
-          otf,
-          { reservedNames: source.info.reservedFontNames, newFamily: 'Zeta' },
-          source.font,
-        ),
-      ),
-    ).toBe('rename-unsupported');
+    const output = await renameFont(
+      otf,
+      { reservedNames: source.info.reservedFontNames, newFamily: 'Zeta Sans' },
+      source.font,
+    );
+    const font = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(font.names.family).toContain('Zeta Sans');
+    expect(font.names.postscript).toContain('ZetaSans');
+    expect(Array.from(font.codePoints)).toEqual(Array.from(source.font.codePoints));
+    const cff = (bytes: Uint8Array) => readSfnt(bytes).tables.find((table) => table.tag === 'CFF ');
+    expect(cff(output)?.data.length).not.toBe(cff(otf)?.data.length);
+    const text = new TextDecoder('latin1').decode(cff(output)?.data);
+    expect(text).toContain('ZetaSans');
+    expect(text).not.toContain('SourceSans');
+  });
+
+  it('refuses CFF2 fonts', async () => {
+    const sfnt = readSfnt(mada);
+    const tables = [...sfnt.tables, { tag: 'CFF2', data: new Uint8Array(8) }];
+    expect(await codeOf(() => rename('Zeta', writeSfnt({ version: sfnt.version, tables })))).toBe(
+      'rename-unsupported',
+    );
   });
 
   it('refuses non-sfnt and truncated input', async () => {
