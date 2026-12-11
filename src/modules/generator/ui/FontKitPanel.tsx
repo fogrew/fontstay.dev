@@ -88,11 +88,18 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
   const cancelled = useRef(false);
 
   const [renameKnown, setRenameKnown] = useState(false);
+  const [renameShown, setRenameShown] = useState(false);
   const sourceKey = sources.map((source) => source.id).join(',');
   const renameFailed =
     status.kind === 'error' &&
     (status.code === 'rename-required' || status.code === 'rename-invalid');
-  const renameRequired = renameKnown || renameFailed;
+  const renameRequired = renameKnown || renameShown;
+  useEffect(() => {
+    if (renameFailed) setRenameShown(true);
+  }, [renameFailed]);
+  useEffect(() => {
+    setRenameShown(false);
+  }, [sourceKey]);
   useEffect(() => {
     setStatus((current) => (current.kind === 'working' ? current : { kind: 'idle' }));
   }, [operation, format, subsets, custom, newFamily, fontDisplay, inline, sourceKey]);
