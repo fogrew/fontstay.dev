@@ -172,6 +172,18 @@ function sourceFamily(records: readonly NameRecord[]): string | null {
 
 export const normalizeFamily = (value: string) => value.normalize('NFC').trim();
 
+const FAMILY_IDS = new Set([1, 16]);
+
+function reservedSet(request: RenameRequest, records: readonly NameRecord[]): string[] {
+  if (request.reservedNames.length > 0) return [...request.reservedNames];
+  const families = new Set<string>();
+  for (const record of records) {
+    const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
+    if (text && normalize(text)) families.add(text);
+  }
+  return [...families];
+}
+
 function validatedFamily(request: RenameRequest, oldFamily: string): string {
   const family = normalizeFamily(request.newFamily);
   if (
@@ -221,10 +233,9 @@ function assertClean(texts: readonly string[], reservedNames: readonly string[])
 
 export async function renameFont(
   source: Uint8Array,
-  request: RenameRequest,
+  declared: RenameRequest,
   before: FontMetrics,
 ): Promise<Uint8Array> {
-  if (request.reservedNames.length === 0) throw new KitError('rename-invalid');
   const sfnt = readSfnt(source, 'rename-unsupported');
   if (sfnt.tables.some((table) => table.tag === 'CFF2')) throw new KitError('rename-unsupported');
   const nameTable = sfnt.tables.find((table) => table.tag === 'name');
@@ -232,6 +243,8 @@ export async function renameFont(
   const names = readNameTable(nameTable.data);
   const oldFamily = sourceFamily(names.records);
   if (!oldFamily) throw new KitError('rename-unsupported');
+  const request = { ...declared, reservedNames: reservedSet(declared, names.records) };
+  if (request.reservedNames.length === 0) throw new KitError('rename-invalid');
   const family = validatedFamily(request, oldFamily);
 
   const records: NameRecord[] = [];

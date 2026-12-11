@@ -71,6 +71,15 @@ describe('reservedFontNames', () => {
   });
 });
 
+describe('reservedFontNames limits', () => {
+  it('keeps every quoted name instead of truncating the list', () => {
+    const quoted = Array.from({ length: 12 }, (_, index) => `"Name${index}"`).join(', ');
+    const { names } = reservedFontNames([`with Reserved Font Names ${quoted}.`]);
+    expect(names).toHaveLength(12);
+    expect(names).toContain('Name11');
+  });
+});
+
 describe('analyzeLicense', () => {
   it('allows everything for an installable OFL font without a reserved name', () => {
     const info = analyzeLicense({ ...base, license: 'SIL Open Font License' });
