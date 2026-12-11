@@ -4562,6 +4562,78 @@ test('unchecking an item leaves it out of the link and updates the length live',
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await field.inputValue());
 });
 
+function forgedFont(groups: [number, number, number][], weight: number) {
+  const bytes = Buffer.from(buildFont(groups, 30));
+  const tables = bytes.readUInt16BE(4);
+  for (let index = 0; index < tables; index++) {
+    const record = 12 + index * 16;
+    if (bytes.toString('latin1', record, record + 4) === 'OS/2') {
+      bytes.writeUInt16BE(weight, bytes.readUInt32BE(record + 8) + 4);
+    }
+  }
+  return bytes;
+}
+
+const forgedUpload = (name: string, buffer: Buffer) => ({
+  name,
+  mimeType: 'font/ttf',
+  buffer,
+});
+
+test('two weights of one family export distinct fonts and fallback faces', async ({ page }) => {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  const latin: [number, number, number][] = [[0x20, 0x7e, 1]];
+  await page
+    .locator('input[type="file"][accept*="woff2"]')
+    .setInputFiles([
+      forgedUpload('Regular.ttf', forgedFont(latin, 400)),
+      forgedUpload('Medium.ttf', forgedFont(latin, 500)),
+    ]);
+  await openExport(page);
+  await choose(page.getByLabel('Format'), { label: 'Astro fonts config' });
+  const astro = page.getByRole('region', { name: 'astro.config.mjs' });
+  await expect(astro).toContainText("weight: 400, style: 'normal'");
+  await expect(astro).toContainText("weight: 500, style: 'normal'");
+  await choose(page.getByLabel('Format'), { label: 'WordPress (theme.json)' });
+  const theme = page.getByRole('region', { name: 'theme.json' });
+  await expect(theme).toContainText('"fontWeight": "500"');
+  await choose(page.getByLabel('Format'), { label: /^CSS$/ });
+  await expect(
+    page.getByRole('region', { name: 'Generated CSS', includeHidden: true }),
+  ).toContainText('font-weight: 500;');
+});
+
+test('subset files of one weight and style export their own unicode-range', async ({ page }) => {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page.locator('input[type="file"][accept*="woff2"]').setInputFiles([
+    forgedUpload('Latin.ttf', forgedFont([[0x20, 0x7e, 1]], 400)),
+    forgedUpload(
+      'Cyrillic.ttf',
+      forgedFont(
+        [
+          [0x20, 0x7e, 1],
+          [0x410, 0x44f, 2],
+        ],
+        400,
+      ),
+    ),
+  ]);
+  await openExport(page);
+  await choose(page.getByLabel('Format'), { label: 'Astro fonts config' });
+  const astro = page.getByRole('region', { name: 'astro.config.mjs' });
+  await expect(astro).toContainText("unicodeRange: ['U+20-7E']");
+  await expect(astro).toContainText("unicodeRange: ['U+20-7E', 'U+410-44F']");
+  await choose(page.getByLabel('Format'), { label: 'WordPress (theme.json)' });
+  const theme = page.getByRole('region', { name: 'theme.json' });
+  await expect(theme).toContainText('"unicodeRange": "U+20-7E, U+410-44F"');
+  await choose(page.getByLabel('Format'), { label: 'Next.js (next/font/local)' });
+  await expect(page.getByRole('region', { name: 'font.ts' })).toContainText(
+    'cannot set unicode-range per file',
+  );
+});
+
 async function pressedLayout(page: Page) {
   await page.getByRole('button', { name: 'Top and bottom', exact: true }).first().click();
 }

@@ -21,11 +21,13 @@ import {
   type Candidate,
   consolidate,
   type FontStyleKey,
+  faceWeight,
   type Language,
   planStack,
   type Ranking,
   rankFor,
   styleKeyOf,
+  styleWeight,
   systemsWithFonts,
 } from './per-os';
 import { STRATEGY_LINE_HEIGHT } from './predict-input';
@@ -210,7 +212,7 @@ async function fitFont(
             }))
           : undefined,
         unicodeRange: range,
-        fontWeight: faceStyle === 'bold' || faceStyle === 'bold-italic' ? 700 : undefined,
+        fontWeight: faceWeight(faceStyle, metrics.style.weight),
         fontStyle:
           faceStyle === 'italic' || faceStyle === 'bold-italic' ? ('italic' as const) : undefined,
       },
@@ -237,7 +239,8 @@ async function fitFont(
       systemFonts: faces.map((face) => face.family),
       strategy: strategy && aspect !== null ? safariStrategyCss(aspect, STRATEGY_LINE_HEIGHT) : '',
       fileName: font.fileName,
-      weight: style.includes('bold') ? 700 : 400,
+      weight: styleWeight(style, metrics.style.weight),
+      unicodeRange: splitRange,
       style: style.includes('italic') ? 'italic' : 'normal',
     },
     report: {

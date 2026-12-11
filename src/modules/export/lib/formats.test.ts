@@ -210,3 +210,56 @@ describe('hostile family names', () => {
     }
   });
 });
+
+describe('per-file unicode-range', () => {
+  const split: ExportInput = {
+    ...input,
+    families: [
+      {
+        ...inter,
+        fonts: [
+          {
+            fileName: 'Inter-Latin.woff2',
+            weight: 400,
+            style: 'normal',
+            unicodeRange: 'U+0000-00FF, U+0131',
+          },
+          {
+            fileName: 'Inter-Cyrillic.woff2',
+            weight: 400,
+            style: 'normal',
+            unicodeRange: 'U+0400-045F',
+          },
+        ],
+      },
+    ],
+  };
+
+  it('is emitted per variant by the Astro export', () => {
+    const { text } = buildExport('astro', split);
+    expect(text).toContain("unicodeRange: ['U+0000-00FF', 'U+0131'] }");
+    expect(text).toContain("unicodeRange: ['U+0400-045F'] }");
+  });
+
+  it('is emitted per font face by the WordPress export', () => {
+    const faces = JSON.parse(buildExport('wordpress', split).text).settings.typography
+      .fontFamilies[0].fontFace;
+    expect(faces.map((face: { unicodeRange: string }) => face.unicodeRange)).toEqual([
+      'U+0000-00FF, U+0131',
+      'U+0400-045F',
+    ]);
+  });
+
+  it.each(['next', 'nuxt'] as const)('is flagged as unsupported by the %s export', (format) => {
+    const { text } = buildExport(format, split);
+    expect(text).toContain(
+      'cannot set unicode-range per file: Inter-Latin.woff2, Inter-Cyrillic.woff2',
+    );
+    expect(buildExport(format, input).text).not.toContain('unicode-range');
+  });
+
+  it('adds nothing for files without a range', () => {
+    expect(buildExport('astro', input).text).not.toContain('unicodeRange');
+    expect(buildExport('wordpress', input).text).not.toContain('unicodeRange');
+  });
+});

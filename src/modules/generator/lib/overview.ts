@@ -13,6 +13,7 @@ export interface FontOutput {
   fileName: string;
   weight: number;
   style: 'normal' | 'italic';
+  unicodeRange?: string | undefined;
 }
 
 export function slugOf(family: string): string {
@@ -56,7 +57,12 @@ export function groupFonts(outputs: readonly FontOutput[]): ExportFamily[] {
     for (const name of output.systemFonts) {
       if (!group.systemFonts.includes(name)) group.systemFonts.push(name);
     }
-    group.fonts.push({ fileName: output.fileName, weight: output.weight, style: output.style });
+    group.fonts.push({
+      fileName: output.fileName,
+      weight: output.weight,
+      style: output.style,
+      ...(output.unicodeRange ? { unicodeRange: output.unicodeRange } : {}),
+    });
     groups.set(output.targetFamily, group);
   }
   return [...groups.entries()].map(([targetFamily, group]) => ({ targetFamily, ...group }));

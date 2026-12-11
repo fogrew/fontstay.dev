@@ -43,6 +43,17 @@ export function styleKeyOf(style: { weight: number; italic: boolean }): FontStyl
   return style.italic ? 'italic' : 'regular';
 }
 
+export function styleWeight(style: FontStyleKey, weight: number): number {
+  const value = Math.min(1000, Math.max(1, Math.round(weight)));
+  if (style === 'bold' || style === 'bold-italic') return value >= 600 ? value : 700;
+  return value < 600 ? value : 400;
+}
+
+export function faceWeight(style: FontStyleKey, weight: number): number | undefined {
+  const value = styleWeight(style, weight);
+  return value === 400 ? undefined : value;
+}
+
 interface FaceInfo {
   localNames: readonly string[];
   fit: FitFont | null;
