@@ -87,8 +87,12 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
   const runner = useRef<KitRunner | undefined>(undefined);
   const cancelled = useRef(false);
 
-  const [renameRequired, setRenameRequired] = useState(false);
+  const [renameKnown, setRenameKnown] = useState(false);
   const sourceKey = sources.map((source) => source.id).join(',');
+  const renameFailed =
+    status.kind === 'error' &&
+    (status.code === 'rename-required' || status.code === 'rename-invalid');
+  const renameRequired = renameKnown || renameFailed;
   useEffect(() => {
     setStatus((current) => (current.kind === 'working' ? current : { kind: 'idle' }));
   }, [operation, format, subsets, custom, newFamily, fontDisplay, inline, sourceKey]);
@@ -98,12 +102,12 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
     let current = true;
     import('@/modules/font-license').then(({ analyzeLicense }) => {
       if (current)
-        setRenameRequired(sources.some((source) => analyzeLicense(source.license).renameRequired));
+        setRenameKnown(sources.some((source) => analyzeLicense(source.license).renameRequired));
     });
     return () => {
       current = false;
     };
-  }, [open, sources]);
+  }, [open, sourceKey]);
 
   useEffect(
     () => () => {
@@ -181,7 +185,7 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
           operation,
           format,
           ...(ranges ? { ranges } : {}),
-          ...(newFamily.trim() ? { newFamily: newFamily.trim() } : {}),
+          ...(renameRequired && newFamily.trim() ? { newFamily: newFamily.trim() } : {}),
         });
         if (cancelled.current) return;
         if (!outcome.ok) {
@@ -285,10 +289,7 @@ export function FontKitPanel({ locale, sources }: { locale: Locale; sources: Kit
                 maxLength={64}
                 value={newFamily}
                 aria-describedby="ff-kit-family-hint"
-                aria-invalid={
-                  status.kind === 'error' &&
-                  (status.code === 'rename-required' || status.code === 'rename-invalid')
-                }
+                aria-invalid={renameFailed}
                 onInput={(event) => setNewFamily(event.currentTarget.value)}
               />
               <span class="ff-muted" id="ff-kit-family-hint">
