@@ -165,6 +165,21 @@ test.describe('font kit worker', () => {
     });
     expect(convertedRfn.ok).toBe(true);
     expect(convertedRfn.family).toContain('Zeta Sans');
+    const cffSubset = await run(page, 'SourceSansPro-Regular.otf', {
+      operation: 'subset',
+      format: 'woff2',
+      ranges: [[0x20, 0x7e]],
+      newFamily: 'Zeta Sans',
+    });
+    expect(cffSubset).toMatchObject({ ok: true, codePoints: 95 });
+    expect(cffSubset.family).toContain('Zeta Sans');
+    const cffConvert = await run(page, 'SourceSansPro-Regular.otf', {
+      operation: 'convert',
+      format: 'woff',
+      newFamily: 'Zeta Sans',
+    });
+    expect(cffConvert.ok).toBe(true);
+    expect(cffConvert.family).toContain('Zeta Sans');
     expect(errors).toEqual([]);
   });
 

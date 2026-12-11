@@ -107,18 +107,16 @@ describe('conversion', () => {
     expect(out.meta.renamedFrom).toContain('Mada');
   });
 
-  it('refuses to rename a CFF Reserved Font Name font until the rewrite exists', async () => {
-    expect(
-      await code(() =>
-        run({
-          fileName: 'a',
-          bytes: fixture('SourceSansPro-Regular.otf'),
-          operation: 'convert',
-          format: 'woff2',
-          newFamily: 'Zeta Sans',
-        }),
-      ),
-    ).toBe('rename-unsupported');
+  it('renames a CFF Reserved Font Name font on conversion', async () => {
+    const out = await run({
+      fileName: 'a',
+      bytes: fixture('SourceSansPro-Regular.otf'),
+      operation: 'convert',
+      format: 'woff2',
+      newFamily: 'Zeta Sans',
+    });
+    expect((await parse(out.bytes)).names.family).toContain('Zeta Sans');
+    expect(out.meta.renamedFrom).toContain('Source');
   });
 
   it('requires a new family to convert a Reserved Font Name font', async () => {
@@ -162,6 +160,22 @@ describe('subsetting', () => {
     expect(subset.details.names.license).toBe(source.details.names.license);
     expect(subset.details.names.licenseUrl).toBe(source.details.names.licenseUrl);
     expect(subset.details.fsType).toBe(source.details.fsType);
+  });
+
+  it('subsets a CFF Reserved Font Name font under a new family', async () => {
+    const run = createKitEngine({ loadSubsetWasm });
+    const out = await run({
+      fileName: 'a',
+      bytes: fixture('SourceSansPro-Regular.otf'),
+      operation: 'subset',
+      format: 'woff2',
+      ranges: latin,
+      newFamily: 'Zeta Sans',
+    });
+    const subset = await parse(out.bytes);
+    expect(subset.names.family).toContain('Zeta Sans');
+    expect(subset.names.postscript).toContain('ZetaSans');
+    expect(out.codePoints).toBeGreaterThan(90);
   });
 
   it('keeps the layout features and variation ranges of the source', async () => {
