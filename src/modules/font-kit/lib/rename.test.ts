@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadFontParse } from '@/modules/font-metrics';
+import { withUnquotedReservedName } from '../../../../tests/support/unquoted-rfn';
 import { gateFace } from './gate';
 import { KitError } from './model';
 import { renameFont } from './rename';
@@ -141,12 +142,6 @@ describe('renameFont', () => {
     expect(await codeOf(() => rename('Zeta', hostile))).toBe('rename-unverified');
   });
 
-  it('refuses a font without a reserved name', async () => {
-    expect(
-      await codeOf(() => renameFont(mada, { reservedNames: [], newFamily: 'Zeta' }, gate.font)),
-    ).toBe('rename-invalid');
-  });
-
   it('renames a CFF font and keeps its outlines', async () => {
     const otf = fixture('SourceSansPro-Regular.otf');
     const source = await gateFace('subset', otf);
@@ -189,5 +184,107 @@ describe('renameFont', () => {
         ),
       ),
     ).toBe('rename-unverified');
+  });
+});
+
+describe('renameFont without declared reserved names', () => {
+  const unquoted = withUnquotedReservedName(mada);
+
+  it('declares no names but still requires a rename', async () => {
+    const { info } = await gateFace('convert', unquoted);
+    expect(info).toMatchObject({ renameRequired: true, reservedFontNames: [] });
+  });
+
+  it('falls back to the font family names as the reserved set', async () => {
+    const { font } = await gateFace('convert', unquoted);
+    const output = await renameFont(unquoted, { reservedNames: [], newFamily: 'Zeta Sans' }, font);
+    const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(parsed.names.family).toContain('Zeta Sans');
+    expect(parsed.names.family).not.toContain('Mada');
+  });
+
+  it.each([
+    ['Mada', 'the original family'],
+    ['Mada Pro', 'a name containing the family'],
+    ['MADA', 'the family in other case'],
+  ])('rejects %s (%s) as the new family', async (family) => {
+    const { font } = await gateFace('convert', unquoted);
+    expect(
+      await codeOf(() => renameFont(unquoted, { reservedNames: [], newFamily: family }, font)),
+    ).toBe('rename-invalid');
+  });
+
+  it('refuses a font with no family name to fall back on', async () => {
+    const stripped = readSfnt(unquoted);
+    const name = stripped.tables.find((table) => table.tag === 'name');
+    if (!name) throw new Error('fixture has no name table');
+    name.data = name.data.slice(0, 6);
+    new DataView(name.data.buffer).setUint16(2, 0);
+    const { font } = await gateFace('convert', unquoted);
+    expect(
+      await codeOf(() =>
+        renameFont(writeSfnt(stripped), { reservedNames: [], newFamily: 'Zeta Sans' }, font),
+      ),
+    ).toBe('rename-unsupported');
+  });
+
+  it('refuses to rename when no reserved name survives normalization', async () => {
+    const { font } = await gateFace('convert', mada);
+    expect(
+      await codeOf(() =>
+        renameFont(mada, { reservedNames: ['-', '.'], newFamily: 'Zeta Sans' }, font),
+      ),
+    ).toBe('rename-invalid');
+  });
+
+  it('rejects a new family that reuses the brand word of a multi-word family', async () => {
+    const source = withUnquotedReservedName(await rename('Foo Sans'));
+    const { font } = await gateFace('convert', source);
+    expect(
+      await codeOf(() => renameFont(source, { reservedNames: [], newFamily: 'Foo Bar' }, font)),
+    ).toBe('rename-invalid');
+  });
+
+  it('rewrites the full name together with the family', async () => {
+    const { font } = await gateFace('convert', unquoted);
+    const output = await renameFont(unquoted, { reservedNames: [], newFamily: 'Zeta Sans' }, font);
+    const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(parsed.names.fullName).toContain('Zeta Sans');
+    expect(parsed.names.fullName).not.toContain('Mada');
+  });
+
+  it('refuses a font that carries an excessive number of distinct family names', async () => {
+    const sfnt = readSfnt(unquoted);
+    const name = sfnt.tables.find((table) => table.tag === 'name');
+    if (!name) throw new Error('fixture has no name table');
+    const count = 40;
+    const strings = Array.from({ length: count }, (_, index) => `Family ${index}`);
+    const size = strings.reduce((sum, text) => sum + text.length * 2, 0);
+    const header = 6 + count * 12;
+    const data = new Uint8Array(header + size);
+    const view = new DataView(data.buffer);
+    view.setUint16(2, count);
+    view.setUint16(4, header);
+    let at = header;
+    for (const [index, text] of strings.entries()) {
+      const record = 6 + index * 12;
+      view.setUint16(record, 3);
+      view.setUint16(record + 2, 1);
+      view.setUint16(record + 4, 0x400 + index);
+      view.setUint16(record + 6, 1);
+      view.setUint16(record + 8, text.length * 2);
+      view.setUint16(record + 10, at - header);
+      for (const char of text) {
+        view.setUint16(at, char.charCodeAt(0));
+        at += 2;
+      }
+    }
+    name.data = data;
+    const { font } = await gateFace('convert', unquoted);
+    expect(
+      await codeOf(() =>
+        renameFont(writeSfnt(sfnt), { reservedNames: [], newFamily: 'Zeta Sans' }, font),
+      ),
+    ).toBe('rename-unsupported');
   });
 });

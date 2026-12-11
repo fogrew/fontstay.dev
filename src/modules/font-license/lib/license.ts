@@ -142,7 +142,7 @@ export function reservedFontNames(texts: readonly (string | null)[]): {
       }
     }
   }
-  return { present, names: [...names].slice(0, 8) };
+  return { present, names: [...names] };
 }
 
 const NO_EMBEDDING = 0x0002;

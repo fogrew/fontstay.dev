@@ -172,6 +172,36 @@ function sourceFamily(records: readonly NameRecord[]): string | null {
 
 export const normalizeFamily = (value: string) => value.normalize('NFC').trim();
 
+const FAMILY_IDS = new Set([1, 16]);
+const MIN_BRAND_LENGTH = 3;
+const MAX_FALLBACK_FAMILIES = 16;
+
+interface ReservedPlan {
+  reserved: string[];
+  replaced: string[];
+}
+
+function reservedPlan(
+  request: RenameRequest,
+  records: readonly NameRecord[],
+  oldFamily: string,
+): ReservedPlan {
+  if (request.reservedNames.length > 0)
+    return { reserved: [...request.reservedNames], replaced: [oldFamily] };
+  const families = new Set<string>([oldFamily]);
+  for (const record of records) {
+    const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
+    if (text && normalize(text)) families.add(text);
+  }
+  if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
+  // Longest first so a family that contains another is replaced whole.
+  const replaced = [...families].sort((a, b) => b.length - a.length);
+  const brands = replaced
+    .map((name) => name.split(/\s+/)[0] ?? '')
+    .filter((word) => normalize(word).length >= MIN_BRAND_LENGTH);
+  return { reserved: [...new Set([...replaced, ...brands])], replaced };
+}
+
 function validatedFamily(request: RenameRequest, oldFamily: string): string {
   const family = normalizeFamily(request.newFamily);
   if (
@@ -194,9 +224,13 @@ function replaceAll(text: string, from: string, to: string): string {
   return from ? text.split(from).join(to) : text;
 }
 
-function rewrite(text: string, id: number, old: string, next: string): string {
+function rewrite(text: string, id: number, olds: readonly string[], next: string): string {
   const postscript = POSTSCRIPT_IDS.has(id) || (id >= 256 && !/\s/.test(text));
-  return postscript ? replaceAll(text, compact(old), compact(next)) : replaceAll(text, old, next);
+  return olds.reduce(
+    (out, old) =>
+      postscript ? replaceAll(out, compact(old), compact(next)) : replaceAll(out, old, next),
+    text,
+  );
 }
 
 function scopedTexts(table: NameTable): string[] {
@@ -221,10 +255,9 @@ function assertClean(texts: readonly string[], reservedNames: readonly string[])
 
 export async function renameFont(
   source: Uint8Array,
-  request: RenameRequest,
+  declared: RenameRequest,
   before: FontMetrics,
 ): Promise<Uint8Array> {
-  if (request.reservedNames.length === 0) throw new KitError('rename-invalid');
   const sfnt = readSfnt(source, 'rename-unsupported');
   if (sfnt.tables.some((table) => table.tag === 'CFF2')) throw new KitError('rename-unsupported');
   const nameTable = sfnt.tables.find((table) => table.tag === 'name');
@@ -232,6 +265,9 @@ export async function renameFont(
   const names = readNameTable(nameTable.data);
   const oldFamily = sourceFamily(names.records);
   if (!oldFamily) throw new KitError('rename-unsupported');
+  const plan = reservedPlan(declared, names.records, oldFamily);
+  const request = { ...declared, reservedNames: plan.reserved };
+  if (!request.reservedNames.some((name) => normalize(name))) throw new KitError('rename-invalid');
   const family = validatedFamily(request, oldFamily);
 
   const records: NameRecord[] = [];
@@ -243,7 +279,7 @@ export async function renameFont(
     }
     const text = decode(record);
     if (text === null) continue;
-    const bytes = encode(record, rewrite(text, record.nameId, oldFamily, family));
+    const bytes = encode(record, rewrite(text, record.nameId, plan.replaced, family));
     if (!bytes) continue;
     written += bytes.length;
     if (written > MAX_NAME_STORAGE_BYTES) throw new KitError('rename-unverified');
@@ -264,8 +300,8 @@ export async function renameFont(
         return {
           tag: table.tag,
           data: renameCff(table.data, {
-            fontName: (old) => rewrite(old, 6, oldFamily, family),
-            display: (old) => rewrite(old, 4, oldFamily, family),
+            fontName: (old) => rewrite(old, 6, plan.replaced, family),
+            display: (old) => rewrite(old, 4, plan.replaced, family),
           }),
         };
       return table;

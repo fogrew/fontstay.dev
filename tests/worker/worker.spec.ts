@@ -4,6 +4,7 @@ import type { runWorkerTask } from '../../src/common/lib';
 import type { KitRunner } from '../../src/modules/font-kit';
 import type { FontParser } from '../../src/modules/font-metrics';
 import { hostileLookupFont } from '../support/hostile-font';
+import { withUnquotedReservedName } from '../support/unquoted-rfn';
 
 declare global {
   interface Window {
@@ -181,6 +182,37 @@ test.describe('font kit worker', () => {
     expect(cffConvert.ok).toBe(true);
     expect(cffConvert.family).toContain('Zeta Sans');
     expect(errors).toEqual([]);
+  });
+
+  test('renames a font whose Reserved Font Name notice has no quoted names', async ({ page }) => {
+    await page.route('**/fonts/Mada-unquoted.ttf', (route) =>
+      route.fulfill({
+        contentType: 'font/ttf',
+        body: Buffer.from(
+          withUnquotedReservedName(readFileSync('tests/fixtures/fonts/Mada-VF.ttf')),
+        ),
+      }),
+    );
+    const needsName = await run(page, 'Mada-unquoted.ttf', {
+      operation: 'convert',
+      format: 'woff2',
+    });
+    expect(needsName).toMatchObject({ ok: false, code: 'rename-required' });
+    const converted = await run(page, 'Mada-unquoted.ttf', {
+      operation: 'convert',
+      format: 'woff2',
+      newFamily: 'Zeta Sans',
+    });
+    expect(converted.ok).toBe(true);
+    expect(converted.family).toContain('Zeta Sans');
+    const subset = await run(page, 'Mada-unquoted.ttf', {
+      operation: 'subset',
+      format: 'woff',
+      ranges: [[0x20, 0x7e]],
+      newFamily: 'Zeta Sans',
+    });
+    expect(subset.ok).toBe(true);
+    expect(subset.family).toContain('Zeta Sans');
   });
 
   test('reports typed errors for hostile input and recovers', async ({ page }) => {

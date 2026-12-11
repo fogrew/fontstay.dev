@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { loadFontParse } from '@/modules/font-metrics';
+import { withUnquotedReservedName } from '../../../../tests/support/unquoted-rfn';
 import { KitError } from './model';
 import { processFace } from './process';
 import { fixture, withFsType } from './test-util';
@@ -88,5 +89,21 @@ describe('processFace', () => {
     const out = await processFace('convert', fira, { fileName: 'a.ttf', transform: identity });
     expect(out.bytes).toEqual(fira);
     expect(out.meta.renamedFrom).toBeUndefined();
+  });
+
+  it('renames a Reserved Font Name font whose notice names no quoted name', async () => {
+    const unquoted = withUnquotedReservedName(mada);
+    await expect(
+      processFace('convert', unquoted, { fileName: 'a.ttf', transform: identity }),
+    ).rejects.toMatchObject({ code: 'rename-required' });
+    const out = await processFace('subset', unquoted, {
+      fileName: 'a.ttf',
+      newFamily: 'Zeta Sans',
+      transform: identity,
+    });
+    expect(out.meta.family).toBe('Zeta Sans');
+    expect(out.meta.renamedFrom).toContain('Mada');
+    const font = (await loadFontParse()).parseFontBuffer(out.bytes.slice().buffer);
+    expect(font.names.family).toContain('Zeta Sans');
   });
 });
