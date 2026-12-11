@@ -236,6 +236,8 @@ describe('styleWeight and faceWeight', () => {
     expect(styleWeight('bold-italic', 300)).toBe(600);
     expect(styleWeight('regular', 700)).toBe(500);
     expect(styleWeight('italic', 900)).toBe(500);
+    expect(styleWeight('bold', 1)).toBe(600);
+    expect(styleWeight('regular', 1000)).toBe(500);
   });
 
   it('leave the regular weight out of the fallback descriptors', () => {
