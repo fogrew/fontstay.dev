@@ -1,7 +1,6 @@
 import { KitError, MAX_SUBSET_LOOKUP_WORK, MAX_SUBSET_TABLES } from './model';
 
 const LAYOUT_TAGS = new Set(['GSUB', 'GPOS']);
-const MAX_GLYPHS = 0xffff;
 const SFNT_VERSIONS = new Set([0x00010000, 0x4f54544f, 0x74727565]);
 
 export function assertSubsetComplexity(sfnt: Uint8Array): void {
@@ -26,7 +25,7 @@ export function assertSubsetComplexity(sfnt: Uint8Array): void {
     if (tag === 'maxp' && length >= 6) glyphs = view.getUint16(offset + 4);
     if (LAYOUT_TAGS.has(tag)) lookups += lookupCount(view, offset, length);
   }
-  if (glyphs < 0 || glyphs > MAX_GLYPHS) throw new KitError('invalid-font');
+  if (glyphs < 0) throw new KitError('invalid-font');
   if (lookups * glyphs > MAX_SUBSET_LOOKUP_WORK) throw new KitError('too-complex');
 }
 

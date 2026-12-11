@@ -53,9 +53,11 @@ export function hostileLookupFont(source: Uint8Array, lookups: number, glyphs: n
   const loca = table('loca');
   const hmtx = table('hmtx');
   if (!maxp || !loca || !hmtx) throw new Error('fixture lacks maxp, loca or hmtx');
-  const real = new DataView(maxp.data.buffer).getUint16(4);
+  const real = new DataView(maxp.data.buffer, maxp.data.byteOffset, maxp.data.byteLength).getUint16(
+    4,
+  );
   if (glyphs < real) throw new Error('fewer glyphs than the source font');
-  new DataView(maxp.data.buffer).setUint16(4, glyphs);
+  new DataView(maxp.data.buffer, maxp.data.byteOffset, maxp.data.byteLength).setUint16(4, glyphs);
   const lastLoca = loca.data.slice(loca.data.length - 4);
   const padded = new Uint8Array(loca.data.length + (glyphs - real) * 4);
   padded.set(loca.data);

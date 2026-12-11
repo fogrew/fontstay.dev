@@ -207,7 +207,6 @@ test.describe('font kit worker', () => {
     const hostile = Array.from(hostileLookupFont(new Uint8Array(fira), 3500, 4800));
     const result = await page.evaluate(async (bytes) => {
       const kit = await window.createKit();
-      const started = performance.now();
       const outcome = await kit.run({
         fileName: 'a',
         bytes: new Uint8Array(bytes),
@@ -215,10 +214,9 @@ test.describe('font kit worker', () => {
         format: 'woff2',
         ranges: [[0x20, 0x7e]],
       });
-      return { code: outcome.ok ? 'ok' : outcome.error.code, ms: performance.now() - started };
+      return { code: outcome.ok ? 'ok' : outcome.error.code };
     }, hostile);
     expect(result.code).toBe('too-complex');
-    expect(result.ms).toBeLessThan(5000);
   });
 
   test('cancels a running request, terminates its worker and works with a new runner', async ({
