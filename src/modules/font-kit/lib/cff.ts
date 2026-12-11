@@ -369,8 +369,14 @@ function describeCffUnguarded(table: Uint8Array): CffDescription {
     .map((item) => latin1(item));
 
   const blocks: Uint8Array[] = [table.subarray(cff.stringEnd, cff.gsubrEnd)];
+  const seenBlocks = new Set<string>();
+  let blockBytes = 0;
   const block = (offset: number, length: number) => {
     if (offset < cff.gsubrEnd || length < 0 || offset + length > table.length) throw unsupported();
+    if (seenBlocks.has(`${offset}:${length}`)) return;
+    seenBlocks.add(`${offset}:${length}`);
+    blockBytes += length;
+    if (blockBytes > 4 * table.length) throw unsupported();
     blocks.push(table.subarray(offset, offset + length));
   };
   const indexBlock = (offset: number) =>
