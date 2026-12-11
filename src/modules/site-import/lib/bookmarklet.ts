@@ -1,6 +1,6 @@
 import { localeScriptPoint } from '@/common/i18n';
 import { DATA_TYPE, importPath, PROTOCOL_VERSION, READY_TYPE } from '@/modules/import-receiver';
-import collector from '../collector/collect.js?raw';
+import collector from '../collector/collect.js?minified-expression';
 
 const compact = (source: string) =>
   source
@@ -14,7 +14,7 @@ const WRAPPER = `
   const target = __TARGET__;
   const token = Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) => 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[byte % 62]).join('');
   const child = window.open(target + __PATH__ + '#t=' + token, '_blank');
-  const data = fontstayCollect(window, document, { scriptPoint: __SCRIPT__ });
+  const data = (__COLLECT__)(window, document, { scriptPoint: __SCRIPT__ });
   if (!child) {
     (async () => {
       const json = data.then((payload) => new Blob([JSON.stringify({ ...payload, files: [], blocks: [] })], { type: 'text/plain' }));
@@ -44,13 +44,15 @@ export interface BookmarkletOptions {
 }
 
 export function bookmarkletSource(options: BookmarkletOptions): string {
-  const wrapper = WRAPPER.replaceAll('__TARGET__', () => JSON.stringify(options.origin))
-    .replaceAll('__PATH__', () => JSON.stringify(importPath(options.locale)))
-    .replaceAll('__SCRIPT__', () => JSON.stringify(localeScriptPoint(options.locale) ?? 0))
-    .replaceAll('__COPIED__', () => JSON.stringify(options.copied))
-    .replaceAll('__FAILED__', () => JSON.stringify(options.failed));
-  const body = collector.replace(/^export /m, '');
-  return compact(`(() => { ${body}\n${wrapper} })();`);
+  const values: Record<string, string> = {
+    TARGET: JSON.stringify(options.origin),
+    PATH: JSON.stringify(importPath(options.locale)),
+    SCRIPT: JSON.stringify(localeScriptPoint(options.locale) ?? 0),
+    COPIED: JSON.stringify(options.copied),
+    FAILED: JSON.stringify(options.failed),
+    COLLECT: collector,
+  };
+  return compact(WRAPPER.replace(/__([A-Z]+)__/g, (match, name) => values[name] ?? match));
 }
 
 export function bookmarkletHref(options: BookmarkletOptions): string {
