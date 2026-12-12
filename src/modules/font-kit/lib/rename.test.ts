@@ -295,9 +295,13 @@ describe('renameFont fallback on static families', () => {
   const staticLight = (localized?: { family: string; language: number }) =>
     withStaticFamily(otf, { family: 'Foo', style: 'Light', localized });
 
-  async function fallback(source: Uint8Array, newFamily = 'Zeta Sans') {
+  async function renamed(source: Uint8Array, newFamily = 'Zeta Sans') {
     const { font } = await gateFace('convert', source);
-    const output = await renameFont(source, { reservedNames: [], newFamily }, font);
+    return renameFont(source, { reservedNames: [], newFamily }, font);
+  }
+
+  async function fallback(source: Uint8Array, newFamily = 'Zeta Sans') {
+    const output = await renamed(source, newFamily);
     return (await loadFontParse()).parseFontBuffer(output.slice().buffer);
   }
 
@@ -326,6 +330,88 @@ describe('renameFont fallback on static families', () => {
     });
     const parsed = await fallback(source);
     expect(parsed.names.fullName).toBe('Zeta Sans Light');
+  });
+
+  it('keeps the style when the family has no preferred name', async () => {
+    const parsed = await fallback(
+      withStaticFamily(otf, { family: 'Foo', style: 'Light', legacyOnly: true }),
+    );
+    expect(parsed.names.family).toBe('Zeta Sans Light');
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    expect(parsed.names.postscript).toBe('ZetaSans-Light');
+  });
+
+  it('keeps a multi-word family intact when stripping the style from the legacy name', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo Sans', style: 'Light', legacyOnly: true });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans Light');
+  });
+
+  it('gives distinct faces distinct names without a preferred name', async () => {
+    const fullNames = new Set<string | null | undefined>();
+    for (const style of ['Light', 'Medium', 'Bold']) {
+      const source = withStaticFamily(otf, { family: 'Foo', style, legacyOnly: true });
+      fullNames.add((await fallback(source)).names.fullName);
+    }
+    expect(fullNames.size).toBe(3);
+  });
+
+  it('keeps the style without a preferred name when reserved names are declared', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo', style: 'Light', legacyOnly: true });
+    const { font } = await gateFace('convert', source);
+    const output = await renameFont(
+      source,
+      { reservedNames: ['Foo'], newFamily: 'Zeta Sans' },
+      font,
+    );
+    const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+  });
+
+  it('renames a font whose legacy family shares no word with the preferred family', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo', legacyFamily: 'Qux', style: 'Light' });
+    const parsed = await fallback(source);
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    const name = readSfnt(await renamed(source)).tables.find((table) => table.tag === 'name');
+    expect(new TextDecoder('latin1').decode(name?.data)).not.toContain('Q\0u\0x');
+  });
+
+  it('keeps the style of a legacy name when the PostScript name has no style suffix', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      style: 'Medium',
+      postscript: 'FooMedium',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans Medium');
+  });
+
+  it('renames a font whose legacy family starts with a non-Latin word', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo', legacyFamily: 'Фууу', style: 'Light' });
+    const parsed = await fallback(source);
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    const name = readSfnt(await renamed(source)).tables.find((table) => table.tag === 'name');
+    expect(new TextDecoder('latin1').decode(name?.data)).not.toContain('\x04\x24');
+  });
+
+  it('strips the style from a long separator run in linear time', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      legacyFamily: `a${' '.repeat(30000)}b`,
+      style: 'y',
+      postscript: 'Foo-y',
+    });
+    const started = performance.now();
+    await codeOf(() => renamed(source));
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
+  it('keeps the width word of a legacy name when the PostScript name omits it', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      legacyFamily: 'Foo Condensed',
+      style: 'Light',
+      postscript: 'Foo-Light',
+    });
+    expect((await fallback(source)).names.family).toBe('Zeta Sans Condensed Light');
   });
 
   it('drops localized family records it cannot rewrite', async () => {

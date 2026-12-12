@@ -4,6 +4,8 @@ interface StaticFamily {
   family: string;
   style: string;
   legacyFamily?: string;
+  legacyOnly?: boolean;
+  postscript?: string;
   localized?: { family: string; language: number } | undefined;
 }
 
@@ -25,7 +27,7 @@ const utf16 = (text: string) => {
 };
 
 export function withStaticFamily(bytes: Uint8Array, names: StaticFamily): Uint8Array {
-  const { family, style, legacyFamily, localized } = names;
+  const { family, style, legacyFamily, legacyOnly, postscript, localized } = names;
   const sfnt = readSfnt(bytes);
   const table = sfnt.tables.find((entry) => entry.tag === 'name');
   if (!table) throw new Error('fixture has no name table');
@@ -62,9 +64,10 @@ export function withStaticFamily(bytes: Uint8Array, names: StaticFamily): Uint8A
       [17, style],
     ];
     for (const [nameId, text] of texts)
-      entries.push({ platform: 3, encoding: 1, language, nameId, bytes: utf16(text) });
+      if (!legacyOnly || (nameId !== 16 && nameId !== 17))
+        entries.push({ platform: 3, encoding: 1, language, nameId, bytes: utf16(text) });
   };
-  add(0x409, family, `${family.replace(/\W/g, '')}-${style}`);
+  add(0x409, family, postscript ?? `${family.replace(/\W/g, '')}-${style}`);
   if (localized) add(localized.language, localized.family, `${family.replace(/\W/g, '')}-${style}`);
   entries.sort(
     (a, b) =>
