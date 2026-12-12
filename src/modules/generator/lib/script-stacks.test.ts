@@ -168,7 +168,9 @@ describe('script coverage dataset', () => {
   });
 
   it('leaves fonts without a dataset entry in the stack', () => {
-    expect(fontCoversScript('Geeza Pro', 'arabic')).toBeUndefined();
+    expect(fontCoversScript('Unmeasured Font', 'arabic')).toBeUndefined();
+    expect(fontCoversScript('Geeza Pro', 'arabic')).toBe(true);
+    expect(fontCoversScript('Thonburi', 'thai')).toBe(true);
     expect(scriptStackFonts('arabic', ['macos'])).toEqual(['Geeza Pro']);
   });
 
@@ -202,6 +204,10 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
     }
   });
 
+  it.each([0x1c90, 0x2d00])('counts the Georgian letter U+%s', (codePoint) => {
+    expect(uncoveredScripts(repeat(codePoint, 30))).not.toContain('georgian');
+  });
+
   it('keeps a Windows and a Noto font for each script and drops fonts that lack it', () => {
     for (const script of Object.keys(blocks) as (keyof typeof blocks)[]) {
       expect(scriptStackFonts(script, ['windows']).length).toBeGreaterThan(0);
@@ -216,6 +222,9 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
     expect(fontCoversScript('Segoe UI', 'georgian')).toBe(true);
     expect(fontCoversScript('Tahoma', 'georgian')).toBe(false);
     expect(fontCoversScript('Arial', 'armenian')).toBe(true);
+    expect(fontCoversScript('Mshtakan', 'armenian')).toBe(true);
+    expect(fontCoversScript('Arial Unicode MS', 'georgian')).toBe(true);
+    expect(fontCoversScript('Helvetica Neue', 'georgian')).toBe(false);
     expect(fontCoversScript('Nirmala UI', 'khmer')).toBe(false);
   });
 
@@ -224,7 +233,12 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
       ':lang(km) {\n  font-family: "Leelawadee UI", "Khmer Sangam MN", sans-serif;\n}',
     );
     expect(scriptStackRules(['georgian'], ['windows', 'macos'], 'serif')).toBe(
-      ':lang(ka) {\n  font-family: "Segoe UI", "Sylfaen", serif;\n}',
+      ':lang(ka) {\n  font-family: "Segoe UI", "Sylfaen", "Arial Unicode MS", serif;\n}',
     );
+    expect(scriptStackRules(['armenian'], ['macos'], 'sans-serif')).toBe(
+      ':lang(hy) {\n  font-family: "Mshtakan", "Arial Unicode MS", sans-serif;\n}',
+    );
+    expect(scriptStackFonts('georgian', ['macos'])).not.toContain('Helvetica');
+    expect(scriptStackFonts('georgian', ['ios'])).toEqual([]);
   });
 });

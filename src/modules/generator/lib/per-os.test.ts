@@ -74,12 +74,11 @@ describe('rankFor', () => {
     );
   });
 
-  it('offers the Latin-only Helvetica on Apple systems for English only', () => {
+  it('fits the measured Helvetica on Apple systems', () => {
     const english = rankFor(font(ascii, 520), 'macos', 'en').candidates;
     const helvetica = english.find((item) => item.id === 'helvetica');
-    expect(helvetica?.latinOnly).toBe(true);
-    const russian = rankFor(font([...ascii, ...cyrillic], 520), 'macos', 'ru').candidates;
-    expect(russian.some((item) => item.id === 'helvetica')).toBe(false);
+    expect(helvetica?.latinOnly).toBe(false);
+    expect(helvetica?.fit).not.toBeNull();
   });
 
   it('measures Cyrillic coverage from real advances', () => {
@@ -107,6 +106,26 @@ describe('rankFor', () => {
       expect(english.some((item) => item.id === id)).toBe(false);
       const windows = rankFor(font([...ascii, ...letters], 520), 'windows', language).candidates;
       expect(windows.some((item) => item.id === id)).toBe(false);
+    },
+  );
+
+  it.each([
+    ['macos', 'ar', arabic, 'geeza-pro'],
+    ['ios', 'ar', arabic, 'geeza-pro'],
+    ['macos', 'th', thai, 'thonburi'],
+    ['ios', 'th', thai, 'thonburi'],
+  ] as const)(
+    'offers the system %s %s face, also for a script-only font',
+    (os, language, letters, id) => {
+      for (const codePoints of [[...ascii, ...letters], letters]) {
+        const match = rankFor(font(codePoints, 520), os, language).candidates.find(
+          (item) => item.id === id,
+        );
+        expect(match?.language, id).toBe(language);
+        expect(match?.coverage, id).toBeGreaterThan(0.95);
+      }
+      const english = rankFor(font(ascii, 520), os, 'en').candidates;
+      expect(english.some((item) => item.id === id)).toBe(false);
     },
   );
 
@@ -236,11 +255,11 @@ describe('rankFor with a style', () => {
 });
 
 describe('Candidate.shift', () => {
-  it('is the worst predicted shift for measured fonts and null for latin-only ones', () => {
+  it('is the worst predicted shift for measured fonts', () => {
     const measured = rankFor(font(ascii, 520), 'windows', 'en').candidates;
     expect(measured.find((item) => item.id === 'arial')?.shift).toBeGreaterThanOrEqual(0);
     const apple = rankFor(font(ascii, 520), 'macos', 'en').candidates;
-    expect(apple.find((item) => item.id === 'helvetica')?.shift).toBeNull();
+    expect(apple.find((item) => item.id === 'helvetica')?.shift).toBeGreaterThanOrEqual(0);
   });
 });
 

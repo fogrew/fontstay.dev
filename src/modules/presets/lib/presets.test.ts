@@ -67,7 +67,8 @@ describe('presets', () => {
   it('reports a stack font without metrics as unfitted even when a system ships it', () => {
     const neo = PRESETS.find((item) => item.id === 'neo-grotesque');
     if (!neo) throw new Error('missing preset');
-    const fits = (id: string) => osFontMetrics().some((item) => item.id === id);
+    const fits = (id: string) =>
+      id !== 'helvetica-neue' && osFontMetrics().some((item) => item.id === id);
     expect(presetCoverage(neo, osFontsDataset, ['macos'], fits).unfitted).toContain(
       'Helvetica Neue',
     );

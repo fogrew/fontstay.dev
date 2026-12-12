@@ -1,0 +1,80 @@
+name: Measure OS fonts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: os-fonts-measure-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LEFTHOOK: "0"
+
+jobs:
+  measure:
+    name: measure (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Windows font capabilities
+        timeout-minutes: 45
+        continue-on-error: true
+        if: ${{ runner.os == 'Windows' }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force os-fonts-results | Out-Null
+          Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Select-Object Name, State | ConvertTo-Json | Set-Content os-fonts-results/capabilities-before.json
+          foreach ($capability in Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Where-Object { $_.Name -match 'Jpan|Hant' }) {
+            Write-Host "Installing $($capability.Name)"
+            Add-WindowsCapability -Online -Name $capability.Name
+          }
+          Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Select-Object Name, State | ConvertTo-Json | Set-Content os-fonts-results/capabilities-after.json
+      - name: Download macOS on-demand fonts
+        if: ${{ runner.os == 'macOS' }}
+        continue-on-error: true
+        run: |
+          mkdir -p os-fonts-results
+          swift scripts/os-fonts/download-apple-fonts.swift "PingFang SC" "PingFang TC" "PingFang HK" 2>&1 | tee os-fonts-results/apple-download.log
+          sudo find /System /Library -iname '*pingfang*' 2>/dev/null | head -20 | tee -a os-fonts-results/apple-download.log
+      - name: List installed fonts
+        shell: bash
+        run: node scripts/os-fonts/list-installed.mjs os-fonts-results/installed-fonts.json
+      - name: Measure metrics
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: pnpm os-fonts:metrics 2>&1 | tee os-fonts-results/metrics.log
+      - name: Measure script coverage
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: pnpm os-fonts:scripts 2>&1 | tee os-fonts-results/scripts.log
+      - name: Import availability lists
+        if: ${{ !cancelled() }}
+        run: pnpm os-fonts:import
+      - name: Collect results
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          cp src/modules/os-fonts/data/*.json os-fonts-results/
+          echo "{\"os\":\"$ImageOS\",\"image\":\"$ImageVersion\",\"runner\":\"$RUNNER_OS $RUNNER_ARCH\"}" > os-fonts-results/runner.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: os-fonts-${{ matrix.os }}
+          path: os-fonts-results/
+          retention-days: 30

@@ -19,6 +19,7 @@ const fontDirs = [
       ? [
           '/System/Library/Fonts',
           '/System/Library/Fonts/Supplemental',
+          '/System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved',
           '/Library/Fonts',
           join(homedir(), 'Library/Fonts'),
         ]
@@ -39,7 +40,7 @@ try {
     '/src/modules/generator/lib/script-stacks.ts',
   );
   const { SCRIPT_SOURCES } = await server.ssrLoadModule('/scripts/os-fonts/script-sources.ts');
-  const { collectionMember, isCollection } = await server.ssrLoadModule(
+  const { collectionMember, isCollection, preferredMember } = await server.ssrLoadModule(
     '/scripts/os-fonts/sfnt.ts',
   );
 
@@ -59,9 +60,9 @@ try {
       } catch {
         continue;
       }
-      const entries = new Map(listing.map((name) => [name.toLowerCase(), name]));
+      const entries = new Map(listing.map((name) => [name.normalize('NFC').toLowerCase(), name]));
       for (const wanted of names) {
-        const found = entries.get(wanted.toLowerCase());
+        const found = entries.get(wanted.normalize('NFC').toLowerCase());
         if (found) return { bytes: readFileSync(join(dir, found)), file: found };
       }
     }
@@ -88,52 +89,68 @@ try {
   }
 
   let missing = 0;
+  let failed = 0;
   for (const spec of SCRIPT_SOURCES) {
-    let found = spec.files.length > 0 ? findLocal(spec.files) : null;
-    let source = found ? { kind: 'local', file: found.file } : null;
-    if (!found && spec.download) {
-      found = await download(spec.download);
-      source = {
-        kind: 'download',
-        file: found.file,
-        url: spec.download.url,
-        license: spec.download.license,
-      };
-    }
-    if (!found || !source) {
-      if (!byId.has(spec.id)) missing++;
-      console.log(
-        `skipped ${spec.id}: font file not found${byId.has(spec.id) ? ' (kept previous entry)' : ''}`,
-      );
-      continue;
-    }
-    const bytes = isCollection(found.bytes) ? collectionMember(found.bytes, 0) : found.bytes;
-    const covered = new Set(create(new Uint8Array(bytes)).characterSet);
-    const scripts = {};
-    for (const [script, spans] of Object.entries(SCRIPT_CORE_SPANS)) {
-      let count = 0;
-      for (const [from, to] of spans) {
-        for (let cp = from; cp <= to; cp++) {
-          if (covered.has(cp) && letter.test(String.fromCodePoint(cp))) count++;
-        }
+    try {
+      let found = spec.files.length > 0 ? findLocal(spec.files) : null;
+      let source = found ? { kind: 'local', file: found.file } : null;
+      if (!found && spec.download) {
+        found = await download(spec.download);
+        source = {
+          kind: 'download',
+          file: found.file,
+          url: spec.download.url,
+          license: spec.download.license,
+        };
       }
-      if (count > 0) scripts[script] = count;
+      if (!found || !source) {
+        if (!byId.has(spec.id)) missing++;
+        console.log(
+          `skipped ${spec.id}: font file not found${byId.has(spec.id) ? ' (kept previous entry)' : ''}`,
+        );
+        continue;
+      }
+      const index = isCollection(found.bytes)
+        ? preferredMember(
+            create(new Uint8Array(found.bytes)).fonts.map((font) => ({
+              family: font.familyName,
+              subfamily: font.subfamilyName,
+            })),
+            spec.member,
+          )
+        : 0;
+      const bytes = isCollection(found.bytes) ? collectionMember(found.bytes, index) : found.bytes;
+      const covered = new Set(create(new Uint8Array(bytes)).characterSet);
+      const scripts = {};
+      for (const [script, spans] of Object.entries(SCRIPT_CORE_SPANS)) {
+        let count = 0;
+        for (const [from, to] of spans) {
+          for (let cp = from; cp <= to; cp++) {
+            if (covered.has(cp) && letter.test(String.fromCodePoint(cp))) count++;
+          }
+        }
+        if (count > 0) scripts[script] = count;
+      }
+      byId.set(spec.id, {
+        id: spec.id,
+        family: spec.family,
+        aliases: [...(spec.aliases ?? [])],
+        scripts,
+      });
+      sources[spec.id] = { ...source, sha256: createHash('sha256').update(bytes).digest('hex') };
+      console.log(
+        `${spec.id}: ${Object.entries(scripts)
+          .map(([script, share]) => `${script} ${share}/${totals[script]}`)
+          .join(', ')}`,
+      );
+    } catch (error) {
+      failed++;
+      console.log(`failed ${spec.id}: ${error instanceof Error ? error.message : error}`);
     }
-    byId.set(spec.id, {
-      id: spec.id,
-      family: spec.family,
-      aliases: [...(spec.aliases ?? [])],
-      scripts,
-    });
-    sources[spec.id] = { ...source, sha256: createHash('sha256').update(bytes).digest('hex') };
-    console.log(
-      `${spec.id}: ${Object.entries(scripts)
-        .map(([script, share]) => `${script} ${share}/${totals[script]}`)
-        .join(', ')}`,
-    );
   }
+  if (failed > 0) process.exitCode = 1;
 
-  if (missing > 0) process.exitCode = 1;
+  if (missing > 0 && process.argv.includes('--strict')) process.exitCode = 1;
   const fonts = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
   writeFileSync(output, `${JSON.stringify({ schema: 1, totals, fonts })}\n`);
   const sortedSources = Object.fromEntries(

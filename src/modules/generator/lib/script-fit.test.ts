@@ -149,19 +149,6 @@ describe('scriptFaces shaped Arabic correction', () => {
   });
 });
 
-describe('width-only system fonts on a script profile', () => {
-  const codePoints = [
-    ...Array.from({ length: 95 }, (_, index) => 0x20 + index),
-    ...Array.from({ length: 52 }, (_, index) => 0x621 + index),
-  ];
-
-  it('stay on offer, fitted on Latin', () => {
-    const web = font(codePoints, 500);
-    const mac = rankFor(web, 'macos', 'ar').candidates;
-    expect(mac.find((item) => item.latinOnly)?.language).toBe('en');
-  });
-});
-
 describe('cjkOnlyPoints', () => {
   const web = (text: string) => ({
     codePoints: Uint32Array.from([...text], (char) => char.codePointAt(0) ?? 0),
@@ -334,8 +321,29 @@ describe('Japanese and Chinese', () => {
     expect(chinese).toContain('microsoft-yahei');
   });
 
+  it.each([
+    ['macos', 'ja', ['hiragino-mincho-pron']],
+    ['macos', 'zh', ['songti-sc']],
+    ['macos', 'zh-Hant', ['songti-tc']],
+    ['windows', 'ja', ['ms-gothic']],
+  ] as const)('offers the measured CJK system fonts on %s for %s', (os, language, ids) => {
+    const candidates = rankFor(slice(language), os, language).candidates.map((item) => item.id);
+    expect(candidates).toEqual(expect.arrayContaining([...ids]));
+  });
+
   it('keeps the CJK system fonts out of fits of other languages', () => {
     const cjk = [
+      'hiragino-sans',
+      'hiragino-mincho-pron',
+      'pingfang-sc',
+      'pingfang-tc',
+      'songti-sc',
+      'songti-tc',
+      'ms-gothic',
+      'ms-mincho',
+      'meiryo',
+      'yu-mincho',
+      'pmingliu',
       'yu-gothic',
       'microsoft-yahei',
       'simsun',
@@ -345,7 +353,7 @@ describe('Japanese and Chinese', () => {
       'noto-sans-cjk-tc',
       'noto-serif-cjk-tc',
     ];
-    for (const os of ['windows', 'android', 'linux'] as const) {
+    for (const os of ['windows', 'macos', 'android', 'linux'] as const) {
       const english = rankFor(font(latin, 500), os, 'en').candidates.map((item) => item.id);
       expect(english.filter((id) => cjk.includes(id))).toEqual([]);
     }

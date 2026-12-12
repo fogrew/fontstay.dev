@@ -26,6 +26,8 @@ export interface MetricsSource {
   id: string;
   family: string;
   files: readonly string[];
+  // family name of the collection member to measure (the first member by default)
+  member?: string;
   localNames?: readonly string[];
   // written to the lazily loaded CJK metrics
   cjk?: boolean;
@@ -232,6 +234,59 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
       license: 'OFL-1.1',
     },
   },
+  { id: 'ms-gothic', family: 'MS Gothic', files: ['msgothic.ttc'], cjk: true },
+  { id: 'ms-mincho', family: 'MS Mincho', files: ['msmincho.ttc'], cjk: true },
+  { id: 'meiryo', family: 'Meiryo', files: ['meiryo.ttc'], cjk: true },
+  { id: 'yu-mincho', family: 'Yu Mincho', files: ['yumin.ttf'], cjk: true },
+  {
+    id: 'pmingliu',
+    family: 'PMingLiU',
+    files: ['mingliu.ttc'],
+    member: 'PMingLiU',
+    cjk: true,
+  },
+  {
+    id: 'hiragino-sans',
+    family: 'Hiragino Sans',
+    files: ['ヒラギノ角ゴシック W3.ttc'],
+    member: 'Hiragino Sans W3',
+    cjk: true,
+  },
+  {
+    id: 'hiragino-mincho-pron',
+    family: 'Hiragino Mincho ProN',
+    files: ['ヒラギノ明朝 ProN.ttc'],
+    member: 'Hiragino Mincho ProN W3',
+    cjk: true,
+  },
+  {
+    id: 'pingfang-sc',
+    family: 'PingFang SC',
+    files: ['PingFangUI.ttc'],
+    member: 'PingFang SC',
+    cjk: true,
+  },
+  {
+    id: 'pingfang-tc',
+    family: 'PingFang TC',
+    files: ['PingFangUI.ttc'],
+    member: 'PingFang TC',
+    cjk: true,
+  },
+  { id: 'songti-sc', family: 'Songti SC', files: ['Songti.ttc'], member: 'Songti SC', cjk: true },
+  { id: 'songti-tc', family: 'Songti TC', files: ['Songti.ttc'], member: 'Songti TC', cjk: true },
+  { id: 'geeza-pro', family: 'Geeza Pro', files: ['GeezaPro.ttc'], script: 'ar' },
+  { id: 'thonburi', family: 'Thonburi', files: ['Thonburi.ttc'], script: 'th' },
+  { id: 'apple-chancery', family: 'Apple Chancery', files: ['Apple Chancery.ttf'] },
+  { id: 'snell-roundhand', family: 'Snell Roundhand', files: ['SnellRoundhand.ttc'] },
+  {
+    id: 'bradley-hand',
+    family: 'Bradley Hand',
+    files: ['Bradley Hand Bold.ttf'],
+    localNames: ['Bradley Hand Bold', 'BradleyHandITCTT-Bold'],
+  },
+  { id: 'marker-felt', family: 'Marker Felt', files: ['MarkerFelt.ttc'] },
+  { id: 'brush-script-mt', family: 'Brush Script MT', files: ['Brush Script.ttf'] },
   { id: 'microsoft-jhenghei', family: 'Microsoft JhengHei', files: ['msjh.ttc'], cjk: true },
   {
     id: 'noto-sans-cjk-tc',

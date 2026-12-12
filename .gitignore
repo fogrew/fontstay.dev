@@ -20,3 +20,4 @@ src/common/i18n/paraglide/
 .claude/*
 !.claude/settings.json
 cross-os-results/
+os-fonts-results/
