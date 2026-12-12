@@ -2,6 +2,8 @@ name: Measure OS fonts
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/740-os-fonts-runner-measure]
 
 permissions:
   contents: read
