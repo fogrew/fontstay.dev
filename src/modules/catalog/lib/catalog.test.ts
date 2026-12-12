@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { osFontsDataset } from '@/modules/os-fonts';
-import { audienceCoverage, CATALOG_SYSTEMS, catalogRows, groupRows, sortRows } from './catalog';
+import {
+  audienceCoverage,
+  CATALOG_SYSTEMS,
+  type CatalogCell,
+  type CatalogRow,
+  catalogRows,
+  groupRows,
+  sortRows,
+} from './catalog';
 
 describe('catalogRows', () => {
   const rows = catalogRows(osFontsDataset);
@@ -97,10 +105,14 @@ describe('groupRows', () => {
   it('collects fonts that ship nowhere into the last group and drops empty groups', () => {
     const groups = groupRows(rows.slice(0, 0), 'os');
     expect(groups).toEqual([]);
-    const lonely = rows.find((row) =>
-      CATALOG_SYSTEMS.every((os) => !['preinstalled', 'partial'].includes(row.cells[os].level)),
-    );
-    if (lonely) expect(groupRows([lonely], 'os')).toEqual([{ key: 'other', rows: [lonely] }]);
+    const cell: CatalogCell = { level: 'on-demand', present: [], missing: [] };
+    const lonely: CatalogRow = {
+      id: 'lonely',
+      family: 'Lonely',
+      category: 'serif',
+      cells: { windows: cell, macos: cell, linux: cell, chromeos: cell, android: cell, ios: cell },
+    };
+    expect(groupRows([lonely], 'os')).toEqual([{ key: 'other', rows: [lonely] }]);
   });
 
   it('counts only the rows it is given', () => {
