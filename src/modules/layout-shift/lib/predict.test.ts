@@ -28,6 +28,26 @@ describe('wrapLines', () => {
     expect(wrapLines([200], 10, 100)).toBe(1);
     expect(wrapLines([], 10, 100)).toBe(1);
   });
+
+  it('adds no space before glued words', () => {
+    expect(wrapLines([30, 30], 10, 60, [false, true])).toBe(1);
+    expect(wrapLines([30, 30], 10, 60)).toBe(2);
+  });
+});
+
+describe('Thai text', () => {
+  const thai = 'ฉันรักภาษาไทยมากเพราะเป็นภาษาที่สวยงาม';
+  const thaiPoints = [...chars, ...[...thai].map((c) => c.codePointAt(0) ?? 0)];
+  const thaiFont = font(500, { codePoints: thaiPoints, advances: thaiPoints.map(() => 500) });
+
+  it('wraps inside a whitespace-free run at word boundaries', () => {
+    const layout = layoutDocument(thaiFont, [{ tag: 'p', text: thai }], 232);
+    expect(layout.lines[0]).toBeGreaterThan(1);
+  });
+
+  it('keeps the natural width of the run', () => {
+    expect(textWidth(thaiFont, thai, 16)).toBeCloseTo([...thai].length * 8, 5);
+  });
 });
 
 describe('layoutDocument', () => {
