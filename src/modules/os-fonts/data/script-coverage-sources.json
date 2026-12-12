@@ -44,6 +44,16 @@
     "file": "Gurmukhi Sangam MN.ttc",
     "sha256": "6159a8959aea698a18acda225529eac5654ce3a5b7342d48115b9986bedc46ab"
   },
+  "helvetica": {
+    "kind": "local",
+    "file": "Helvetica.ttc",
+    "sha256": "28c381be8f6f3c294c4b9985255d0c14b7fe61f2e130e90192c6654d3cc84358"
+  },
+  "helvetica-neue": {
+    "kind": "local",
+    "file": "HelveticaNeue.ttc",
+    "sha256": "ffd450c1319aef7bea9f1b13e1a2fdf911243d66f61cc5585300b30d124267b6"
+  },
   "hiragino-sans": {
     "kind": "local",
     "file": "ヒラギノ角ゴシック W3.ttc",

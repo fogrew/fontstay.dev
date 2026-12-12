@@ -87,6 +87,13 @@
       "aliases": [],
       "scripts": { "gurmukhi": 51 }
     },
+    { "id": "helvetica", "family": "Helvetica", "aliases": [], "scripts": { "georgian": 47 } },
+    {
+      "id": "helvetica-neue",
+      "family": "Helvetica Neue",
+      "aliases": [],
+      "scripts": { "georgian": 47 }
+    },
     {
       "id": "hiragino-sans",
       "family": "Hiragino Sans",

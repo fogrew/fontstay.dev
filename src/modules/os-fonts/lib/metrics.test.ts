@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { languageWeights, systemFonts } from '@/modules/fallback-fit';
 import { osFontsDataset } from './dataset';
-import { decodeMetrics, osFontMetrics } from './metrics';
+import { decodeMetrics, loadCjkMetrics, osFontMetrics } from './metrics';
 
 const byId = (id: string) => {
   const font = osFontMetrics().find((item) => item.id === id);
@@ -46,6 +46,22 @@ describe('bundled metrics', () => {
     expect(byId('noto-naskh-arabic').ratios?.th).toBeUndefined();
     expect(byId('noto-sans-thai').ratios?.th).toBeGreaterThan(0.5);
     expect(byId('noto-sans-thai').ratios?.ar).toBeUndefined();
+  });
+
+  it('measures the Apple Arabic and Thai faces and the cursive fonts', () => {
+    expect(byId('geeza-pro').ratios?.ar).toBeGreaterThan(0.5);
+    expect(byId('thonburi').ratios?.th).toBeGreaterThan(0.5);
+    for (const id of ['apple-chancery', 'snell-roundhand', 'bradley-hand', 'marker-felt'])
+      expect(byId(id).ratios?.en, id).toBeGreaterThan(0.5);
+  });
+
+  it('carries the runner-measured CJK fonts with their own scripts', async () => {
+    await loadCjkMetrics();
+    for (const id of ['hiragino-sans', 'hiragino-mincho-pron', 'ms-gothic', 'ms-mincho', 'meiryo'])
+      expect(byId(id).ratios?.ja, id).toBeGreaterThan(0.5);
+    for (const id of ['pingfang-sc', 'songti-sc'])
+      expect(byId(id).ratios?.zh, id).toBeGreaterThan(0.5);
+    expect(byId('pmingliu').ratios?.['zh-Hant']).toBeGreaterThan(0.5);
   });
 
   it('keeps sorted code points and positive units per em', () => {

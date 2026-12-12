@@ -44,7 +44,7 @@ The Unified Ideographs block is shared by both variants, so `chinese_hans` is me
 `src/modules/os-fonts/data/script-coverage.json` holds, per font, how many letters of each script's main block the font draws (with the per-script `totals` stored once), and `script-coverage-sources.json` beside it holds the source file, its SHA-256 and, for downloads, the URL and license of each font (kept out of the bundle). It is regenerated with `pnpm os-fonts:scripts [extra font dirs...]` (reads the `cmap` of the font files; Windows fonts come from `%WINDIR%Fonts`, Noto fonts from a pinned google/fonts commit; entries for fonts it cannot find are kept).
 
 - Verified: Segoe UI, Tahoma, Arial, Nirmala UI, Leelawadee UI, Myanmar Text, Sylfaen, Yu Gothic, MS Gothic, Malgun Gothic, Microsoft YaHei, SimSun, Microsoft JhengHei (Windows 11 files) and Noto Sans / Naskh for each script (Noto Sans CJK names alias the Noto Sans JP/KR/SC/TC files).
-- Not verified: the macOS and iOS fonts (Geeza Pro, Arial Hebrew, the Sangam MN family including the Gujarati, Gurmukhi, Telugu, Kannada, Malayalam, Sinhala, Lao, Khmer and Myanmar faces, Thonburi, Hiragino Sans, Apple SD Gothic Neo, PingFang) have no dataset entry because the files are not available off macOS; run `pnpm os-fonts:scripts` and `pnpm os-fonts:metrics` on a Mac to fill them in, after adding them to `scripts/os-fonts/script-sources.ts`.
+- macOS fonts (Geeza Pro, Arial Hebrew, the Sangam MN family, Thonburi, Hiragino Sans, Apple SD Gothic Neo, PingFang, Mshtakan, Arial Unicode MS) are measured on the macOS runner; see `src/modules/os-fonts/README.md`. iOS lists reuse the macOS measurement of the same family and only where the stack already names it. The macOS Georgian font is Arial Unicode MS and the Armenian ones Mshtakan and Arial Unicode MS; Helvetica and Helvetica Neue draw only the Mkhedruli letters and fall under the coverage threshold.
 - Chinese simplified and traditional share one Unicode block, so the dataset cannot tell a Simplified-only font from a Traditional-only one; the two stacks differ by their curated candidates. Follow-up: #563.
 - Which system ships a font is still curated, as before.
 
@@ -63,7 +63,7 @@ Arabic is about twice as fast with a system Arabic font first, in line with the 
 
 ## Not covered yet
 
-macOS and iOS coverage data. These are tracked as follow-up issues.
+Fonts that no runner has (see the follow-up issues).
 
 ## Japanese and Chinese fit
 

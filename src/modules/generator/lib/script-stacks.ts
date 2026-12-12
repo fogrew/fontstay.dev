@@ -274,8 +274,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     minShare: 0.8,
     fonts: {
       windows: ['Segoe UI', 'Sylfaen'],
-      macos: ['Helvetica Neue', 'Helvetica'],
-      ios: ['Helvetica Neue', 'Helvetica'],
+      macos: ['Arial Unicode MS'],
       android: NOTO('Georgian'),
       linux: NOTO('Georgian'),
       chromeos: NOTO('Georgian'),
@@ -288,7 +287,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     minShare: 0.8,
     fonts: {
       windows: ['Segoe UI', 'Sylfaen'],
-      macos: ['Mshtakan'],
+      macos: ['Mshtakan', 'Arial Unicode MS'],
       android: NOTO('Armenian'),
       linux: NOTO('Armenian'),
       chromeos: NOTO('Armenian'),
