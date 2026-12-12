@@ -379,14 +379,14 @@ test('a catalog fallback targets the first of multiple saved web fonts', async (
   );
 });
 
-test('a catalog font without measured metrics explains why it cannot be preselected', async ({
+test('a catalog font that no system preinstalls explains why it cannot be preselected', async ({
   page,
 }) => {
-  await page.goto('/en/fonts/helvetica/');
+  await page.goto('/en/fonts/pingfang-sc/');
   await expect(
     page.getByText('This font cannot be preselected yet:', { exact: false }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Use Helvetica as a fallback', exact: true }),
+    page.getByRole('link', { name: 'Use PingFang SC as a fallback', exact: true }),
   ).toHaveCount(0);
 });
