@@ -220,7 +220,8 @@ function stripStyleByHead(family: string, head: string, suffix: string): string 
     if (key !== head) continue;
     const next = words[count]?.index ?? family.length;
     if (words.length - count > MAX_STYLE_WORDS || family.length - next > MAX_STYLE_LENGTH) break;
-    if (!abbreviates(suffix, normalize(family.slice(next)))) break;
+    const rest = normalize(family.slice(next));
+    if (rest[0] !== suffix[0] || !abbreviates(suffix, rest)) break;
     return family.slice(0, (word?.index ?? 0) + (word?.[0].length ?? 0));
   }
   return family;
@@ -234,29 +235,31 @@ interface LegacyStem {
 interface StyleContext {
   suffix: string;
   head: string;
-  subfamily: string;
+  consistent: boolean;
 }
 
-const styleContext = (records: readonly NameRecord[]): StyleContext => ({
-  suffix: styleSuffix(records),
-  head: styleHead(records),
-  subfamily: normalize(primaryText(records, 2) ?? ''),
-});
+function styleContext(records: readonly NameRecord[]): StyleContext {
+  const suffix = styleSuffix(records);
+  const subfamily = normalize(primaryText(records, 2) ?? '');
+  return {
+    suffix,
+    head: styleHead(records),
+    consistent:
+      suffix === '' ||
+      suffix.startsWith(subfamily) ||
+      REGULAR_SUFFIXES.has(suffix) ||
+      abbreviates(suffix, subfamily),
+  };
+}
 
 function legacyStem(context: StyleContext, family: string): LegacyStem {
-  const { suffix, head, subfamily } = context;
+  const { suffix, head, consistent } = context;
   const bySuffix = stripStyle(family, suffix);
   if (bySuffix !== family) return { stem: bySuffix, unresolved: false };
   const byHead = stripStyleByHead(family, head, suffix);
   if (byHead !== family) return { stem: byHead, unresolved: false };
   const key = normalize(family);
-  const unresolved =
-    suffix !== '' &&
-    !suffix.startsWith(subfamily) &&
-    !abbreviates(suffix, subfamily) &&
-    !REGULAR_SUFFIXES.has(suffix) &&
-    !head.startsWith(key) &&
-    /[\s\-_]/.test(family.trim());
+  const unresolved = !consistent && !head.startsWith(key) && /[\s\-_]/.test(family.trim());
   return { stem: family, unresolved };
 }
 

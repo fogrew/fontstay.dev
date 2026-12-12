@@ -481,6 +481,19 @@ describe('renameFont fallback on static families', () => {
     ).toBe('rename-invalid');
   });
 
+  it('refuses instead of treating a family word as style for an abbreviated suffix', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Light',
+      legacyOnly: true,
+      postscript: 'Foo-Lt',
+    });
+    const { font } = await gateFace('convert', source);
+    expect(
+      await codeOf(() => renameFont(source, { reservedNames: [], newFamily: 'Zeta Sans' }, font)),
+    ).toBe('rename-unsupported');
+  });
+
   it('keeps a trailing family word that the PostScript name omits', async () => {
     const source = withStaticFamily(otf, {
       family: 'Foo Sans',
