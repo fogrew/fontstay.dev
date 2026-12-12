@@ -21,7 +21,7 @@ Japanese, Korean and Chinese come in about a hundred numbered slices per style. 
 taken: the one whose `unicode-range` covers most of the probe characters of the script
 (`slicedPoints`). The picker also requires it to cover at least half of them. On those locales the
 picker offers the subset of the
-locale; the other CJK subsets cannot be picked. No CJK fallback metrics are fitted: a slice without
+locale; the other CJK subsets cannot be picked. A slice without
 Latin letters gets fallback faces limited to its CJK characters, so they never take over the Latin
 text.
 
