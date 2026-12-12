@@ -163,7 +163,14 @@ import {
   scriptStackRules,
   uncoveredScripts,
 } from '../lib/script-stacks';
-import { detectScripts, type ScriptId, scriptFaces } from '../lib/scripts';
+import {
+  detectScripts,
+  type ScriptId,
+  type ShapedRatios,
+  scriptFaces,
+  shapedLanguage,
+  shapedScripts,
+} from '../lib/scripts';
 import { selfHostFace } from '../lib/self-host-face';
 import {
   DEFAULT_PANEL,
@@ -661,7 +668,11 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   useEffect(() => {
     for (const font of fonts) {
       // system fonts without the script are fitted on Latin
-      for (const used of new Set<Language>([fitLanguage(font.metrics, locale), 'en'])) {
+      const primary = fitLanguage(font.metrics, locale);
+      const shaped = shapedScripts(font.metrics.codePoints, primary).flatMap(
+        (script) => shapedLanguage(script) ?? [],
+      );
+      for (const used of new Set<Language>([primary, 'en', ...shaped])) {
         const key = calibrationKey(font.id, used);
         if (webK[key] !== undefined) continue;
         void measureWebRatio(font.bytes, font.metrics, used).then(({ ratio, failed }) => {
@@ -880,6 +891,18 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   const isSplit = ({ id, origin }: LoadedFont) =>
     splitIds.has(id) ||
     fonts.some((other) => origin && other.origin && isSubsetSibling(origin, other.origin));
+  const shapedOf = (font: LoadedFont): ShapedRatios => {
+    const found: ShapedRatios = {};
+    for (const script of shapedScripts(
+      font.metrics.codePoints,
+      fitLanguage(font.metrics, locale),
+    )) {
+      const used = shapedLanguage(script);
+      const key = used && calibrationKey(font.id, used);
+      if (key && webK[key] !== undefined && !webKFailed[key]) found[script] = webK[key];
+    }
+    return found;
+  };
   const scriptsOf = (font: LoadedFont, candidate: Candidate, applied: Overrides) =>
     perScript
       ? scriptFaces(
@@ -889,6 +912,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
           candidate.adjustment,
           applied,
           rangeOn || isSplit(font),
+          shapedOf(font),
         ).map(({ unicodeRange, adjustment }) => ({ unicodeRange, adjustment }))
       : undefined;
   const detectedScripts = useMemo(

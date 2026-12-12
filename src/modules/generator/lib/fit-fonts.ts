@@ -12,6 +12,7 @@ import { CssExportError, type ExportInput, quoteName } from '@/modules/export';
 import { compactRanges, formatUnicodeRange, StackResolveError } from '@/modules/fallback-fit';
 import type { FontMetrics } from '@/modules/font-metrics';
 import { type Category, loadVariantMetrics, type OsId } from '@/modules/os-fonts';
+import { measureShapedScripts } from './calibration';
 import { cjkOnlyPoints, fitLanguage, isNoCoverage, profileCoverage } from './compute';
 import { adjustmentOf, buildCss, fallbackFamilyName, type Overrides } from './css';
 import { loadingCss, loadingScript } from './loading';
@@ -188,6 +189,8 @@ async function fitFont(
         : undefined
       : splitRange;
   const perScript = options.scripts ?? true;
+  const webShaped =
+    perScript && font.bytes ? await measureShapedScripts(font.bytes, metrics, language) : undefined;
   const faces = plan.order.flatMap((id) => {
     const candidate = chosen.find((item) => item.faceId === id)?.candidate;
     if (!candidate) return [];
@@ -206,6 +209,7 @@ async function fitFont(
               candidate.adjustment,
               adjustment,
               options.unicodeRange || splitRange !== undefined,
+              webShaped,
             ).map(({ unicodeRange, adjustment: scriptAdjustment }) => ({
               unicodeRange,
               adjustment: scriptAdjustment,
