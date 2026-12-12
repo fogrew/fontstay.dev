@@ -141,7 +141,7 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
   const late: SplitIssue[] = [];
   const overlap: SplitIssue[] = [];
   let capped = false;
-  scan: for (const { rule, members } of groups.values()) {
+  for (const { rule, members } of groups.values()) {
     if (members.length < 2) continue;
     const label = {
       family: cleanFamily(rule.family),
@@ -167,7 +167,7 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
 
     const scan = members.slice(0, MAX_OVERLAP_RULES);
     skipped += members.length - scan.length;
-    for (let later = 1; later < scan.length; later++) {
+    pairs: for (let later = 1; !capped && later < scan.length; later++) {
       for (let earlier = 0; earlier < later; earlier++) {
         const first = scan[earlier] as Parsed;
         const second = scan[later] as Parsed;
@@ -175,6 +175,10 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
         const sharedCount = countCodePoints(shared);
         if (sharedCount < MIN_OVERLAP || sharedCount * 4 < Math.min(first.size, second.size))
           continue;
+        if (late.length + overlap.length >= MAX_ISSUES) {
+          capped = true;
+          break pairs;
+        }
         const issue: SplitIssue = {
           kind: first.size > second.size ? 'late-real-face' : 'overlap',
           ...label,
@@ -182,10 +186,6 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
           characters: formatUnicodeRange(shared),
           count: sharedCount,
         };
-        if (late.length + overlap.length >= MAX_ISSUES) {
-          capped = true;
-          break scan;
-        }
         (issue.kind === 'late-real-face' ? late : overlap).push(issue);
       }
     }
