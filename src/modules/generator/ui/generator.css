@@ -1842,7 +1842,7 @@ html:not([data-sidebar-right="open"]) .ff-article-view__settings {
   gap: var(--ff-space-2);
   align-items: flex-end;
   box-sizing: border-box;
-  max-block-size: calc(100dvh - 1rem);
+  max-block-size: calc(100dvh - 1rem - 2px);
   padding: var(--ff-space-2);
   overflow: auto;
 }
