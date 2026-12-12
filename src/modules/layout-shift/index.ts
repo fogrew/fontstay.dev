@@ -5,4 +5,5 @@ export { type PredictFont, predictViewport, textWidth } from './lib/predict';
 export { type SampleLanguage, samples } from './lib/samples';
 export { type Box, layoutShiftScore, type ShiftScore, type ViewportResult } from './lib/score';
 export { DEFAULT_VIEWPORTS, type Rating, ratingOf, simulateLayoutShift } from './lib/simulate';
-export { LayoutShiftPanel, type PanelInput } from './ui/LayoutShiftPanel';
+export type { PanelInput } from './ui/LayoutShiftPanel';
+export { LazyLayoutShiftPanel } from './ui/LazyLayoutShiftPanel';

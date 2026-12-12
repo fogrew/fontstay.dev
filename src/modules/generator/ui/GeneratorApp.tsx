@@ -81,7 +81,12 @@ import {
   sameOrigin,
 } from '@/modules/font-sources';
 import type { SiteImport } from '@/modules/import-receiver';
-import { LayoutShiftPanel, type PanelInput, ratingOf, worstShift } from '@/modules/layout-shift';
+import {
+  LazyLayoutShiftPanel,
+  type PanelInput,
+  ratingOf,
+  worstShift,
+} from '@/modules/layout-shift';
 import {
   CATEGORIES,
   type Category,
@@ -102,7 +107,7 @@ import {
 import {
   clearPendingStore,
   discardPending,
-  ImportConfirm,
+  LazyImportConfirm,
   PENDING_HASH,
   takePending,
 } from '@/modules/site-import';
@@ -202,10 +207,9 @@ import {
 } from '../lib/storage';
 import type { ViewDiff } from '../lib/view-state';
 import { ArticleView } from './ArticleView';
-import { CoverageMap } from './CoverageMap';
-import { type ExportChoice, ExportPanel, effectiveFormat, exportFileFor } from './ExportPanel';
+import { type ExportChoice, effectiveFormat, exportFileFor } from './ExportPanel';
 import { FontInput } from './FontInput';
-import { FontKitPanel } from './FontKitPanel';
+import { LazyCoverageMap, LazyExportPanel, LazyFontKitPanel } from './LazyPanels';
 import { ShareDialog } from './ShareDialog';
 import { ToolIcon } from './ToolIcons';
 import './generator.css';
@@ -2233,7 +2237,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                   onImport={setIncoming}
                 />
                 {incoming && (
-                  <ImportConfirm
+                  <LazyImportConfirm
                     locale={locale}
                     value={incoming}
                     onAccept={acceptImport}
@@ -2379,7 +2383,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
             ),
             content: exportFile ? (
               <>
-                <ExportPanel
+                <LazyExportPanel
                   locale={locale}
                   chosen={exportChoice}
                   onFormat={setExportChoice}
@@ -2398,7 +2402,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                   }
                 />
                 {fonts.length > 0 && (
-                  <FontKitPanel
+                  <LazyFontKitPanel
                     locale={locale}
                     sources={fonts.map(({ id, fileName, bytes, metrics }) => ({
                       id,
@@ -2482,7 +2486,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                   <p class="ff-muted">{t.results_pick_font()}</p>
                 ) : (
                   selected && (
-                    <CoverageMap
+                    <LazyCoverageMap
                       locale={locale}
                       metrics={selected.metrics}
                       bytes={selected.bytes}
@@ -2500,7 +2504,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
                   <>
                     <SupportMatrix locale={locale} groups={matrixGroups} rating={ratingText} />
                     {simulation && output && (
-                      <LayoutShiftPanel
+                      <LazyLayoutShiftPanel
                         locale={locale}
                         verify={simulation}
                         signature={`${importedLayout?.key ?? ''}|${output.fontFaces}`}
