@@ -12,6 +12,7 @@ export { focusToggle, neighbourAfterRemoval } from './lib/focus-after-remove';
 export type { CodeLanguage } from './lib/highlight';
 export { Icon, type IconName } from './lib/Icon';
 export { LiveRegion } from './lib/LiveRegion';
+export { lazyPanel } from './lib/lazy-panel';
 export { Popover, type PopoverProps } from './lib/Popover';
 export { clearLayouts } from './lib/persist';
 export { PageShadow, ScrollShadow, type ScrollShadowProps } from './lib/ScrollShadow';

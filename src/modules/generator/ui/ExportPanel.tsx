@@ -1,28 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { type Locale, localizeHref, messagesFor } from '@/common/i18n';
-import { CodeBlock, type CodeLanguage, Icon, type IconName, Select, transition } from '@/common/ui';
-import { buildExport, EXPORT_FORMATS, type ExportFormat, type ExportInput } from '@/modules/export';
-
-export type ExportChoice = ExportFormat | 'report';
-export interface ExportFile {
-  text: string;
-  fileName: string;
-  language: CodeLanguage;
-}
-
-export function effectiveFormat(chosen: ExportChoice, multi: boolean): ExportChoice {
-  return multi && chosen === 'report' ? 'css' : chosen;
-}
-
-export function exportFileFor(
-  format: ExportChoice,
-  input: ExportInput,
-  report: () => string,
-): ExportFile {
-  return format === 'report'
-    ? { text: report(), fileName: 'impact-report.md', language: 'markdown' }
-    : buildExport(format, input);
-}
+import { CodeBlock, Icon, type IconName, Select, transition } from '@/common/ui';
+import { EXPORT_FORMATS } from '@/modules/export';
+import { type ExportChoice, type ExportFile, effectiveFormat } from '../lib/export-file';
 
 export const FORMAT_ICONS: Record<ExportChoice, IconName> = {
   css: 'css',

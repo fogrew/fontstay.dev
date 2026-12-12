@@ -6,7 +6,7 @@
 
 | Page                                 | Measured | Budget |
 | ------------------------------------ | -------- | ------ |
-| `/en/` (generator)                   | 147.9 kB | 200 kB |
+| `/en/` (generator)                   | 180.7 kB | 200 kB |
 | `/en/fonts/` (catalog)               | 48.0 kB  | 52 kB  |
 | `/en/presets/`                       | 35.6 kB  | 38 kB  |
 | `/en/import/` (site import receiver) | 2.4 kB   | 4 kB   |
@@ -21,7 +21,7 @@ Raise a limit only with a justification in the PR. The limits were raised for th
 - **Syntax highlighting** (Shiki core, the JavaScript regex engine and one grammar per language): loaded when a code block first renders.
 - **Google Fonts catalog** (about 160 kB raw): imported when the picker is first opened.
 - **Language requirements** (`font-details/data/languages.json`, about 20 kB raw): imported when the font details panel mounts.
-- **Unicode blocks and coverage map**: part of the generator chunk, small.
+- **Generator panels** (`LazyPanels.tsx`, `LazyLayoutShiftPanel`, `LazyImportConfirm`): export, font kit, coverage map, layout shift and import confirmation load when first rendered.
 
 ## Hydration
 

@@ -1,5 +1,5 @@
 export { BookmarkletTool } from './ui/BookmarkletTool';
-export { ImportConfirm } from './ui/ImportConfirm';
+export { LazyImportConfirm } from './ui/LazyImportConfirm';
 export { SiteImportPanel } from './ui/SiteImportPanel';
 export { SplitWarnings } from './ui/SplitWarnings';
 
