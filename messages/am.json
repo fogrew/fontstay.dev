@@ -576,6 +576,8 @@
   "limit_files": "ከ{total} የፎንት ፋይሎች {missing} አልወረዱም፦ ቢበዛ {limit} ፋይሎች ይመጣሉ፣ እያንዳንዱ በመጠን ገደብ ውስጥ፣ እና አንዳንድ ውርዶች ሊሳኩ አልቻሉም ይሆናል። እነሱን የሚጠቀሙ ፊቶች ሊለኩ አይችሉም።",
   "limit_faces": "ከ{limit} በላይ የፎንት ፊቶች ተገኝተዋል፤ የቀሩት ተትተዋል።",
   "limit_audit": "የተከፋፈሉ ፎንቶች ፍተሻ {count} የ@font-face ደንቦችን ዘሏል፦ ቢበዛ {limit} ይፈተሻሉ፣ ማንበብ የማይቻል unicode-range ይዘለላል። ዝርዝሩ ያልተሟላ ሊሆን ይችላል።",
+  "limit_issues": "የተከፈሉ ቅርጸ-ቁምፊዎች ዝርዝር ቢበዛ {limit} ማስጠንቀቂያዎችን ያሳያል፤ ተጨማሪዎች ተገኝተው ተትተዋል።",
+  "limit_google": "ከ{limit} በላይ የGoogle Fonts ቤተሰቦች ተገኝተዋል፤ የተቀሩት ተትተዋል።",
   "limit_css_rules": "የመጀመሪያዎቹ {limit} የ@font-face ደንቦች ብቻ ተነበቡ፤ የቀሩት ተትተዋል።",
   "import_paste_error": "የተለጠፈው ጽሑፍ ትክክለኛ የማስመጣት ውሂብ አይደለም።",
   "import_confirm_title": "አስመጪ ከ {origin}?",

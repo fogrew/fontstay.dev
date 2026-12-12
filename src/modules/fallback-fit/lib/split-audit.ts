@@ -22,7 +22,7 @@ export interface SplitIssue {
 export const MAX_AUDIT_RULES = 1024;
 const MAX_TOKENS = 1024;
 const MAX_OVERLAP_RULES = 128;
-const MAX_ISSUES = 50;
+export const MAX_ISSUES = 50;
 const MIN_OVERLAP = 16;
 const MAX_TEXT = 4096;
 const MAX_CODE_POINT = 0x10ffff;
@@ -107,6 +107,7 @@ function describeRanges(ranges: readonly CodePointRange[]) {
 export interface SplitAudit {
   issues: SplitIssue[];
   skipped: number;
+  capped: boolean;
 }
 
 export function auditSplitFaces(rules: readonly FaceRule[]): SplitIssue[] {
@@ -139,7 +140,8 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
   const split: SplitIssue[] = [];
   const late: SplitIssue[] = [];
   const overlap: SplitIssue[] = [];
-  for (const { rule, members } of groups.values()) {
+  let capped = false;
+  scan: for (const { rule, members } of groups.values()) {
     if (members.length < 2) continue;
     const label = {
       family: cleanFamily(rule.family),
@@ -167,7 +169,6 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
     skipped += members.length - scan.length;
     for (let later = 1; later < scan.length; later++) {
       for (let earlier = 0; earlier < later; earlier++) {
-        if (late.length + overlap.length >= MAX_ISSUES) break;
         const first = scan[earlier] as Parsed;
         const second = scan[later] as Parsed;
         const shared = intersect(first.ranges, second.ranges);
@@ -181,9 +182,14 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
           characters: formatUnicodeRange(shared),
           count: sharedCount,
         };
+        if (late.length + overlap.length >= MAX_ISSUES) {
+          capped = true;
+          break scan;
+        }
         (issue.kind === 'late-real-face' ? late : overlap).push(issue);
       }
     }
   }
-  return { issues: [...split, ...late, ...overlap].slice(0, MAX_ISSUES), skipped };
+  const all = [...split, ...late, ...overlap];
+  return { issues: all.slice(0, MAX_ISSUES), skipped, capped: capped || all.length > MAX_ISSUES };
 }

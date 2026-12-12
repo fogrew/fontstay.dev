@@ -148,6 +148,20 @@ describe('auditSplitFaces', () => {
       rule(`U+0-${(0xff + index).toString(16)}`),
     );
     expect(auditSplitFaces(many)).toHaveLength(50);
+    expect(auditSplit(many).capped).toBe(true);
+  });
+
+  it('does not report a cap when the issues fit', () => {
+    expect(auditSplit([rule('U+20-5F'), rule('U+40-7F')]).capped).toBe(false);
+    const exact = Array.from({ length: 11 }, (_, index) =>
+      rule(`U+0-${(0xff + index).toString(16)}`),
+    );
+    const { issues, capped } = auditSplit(exact);
+    expect(issues).toHaveLength(50);
+    expect(capped).toBe(true);
+    const fits = auditSplit(exact.slice(0, 10));
+    expect(fits.issues).toHaveLength(45);
+    expect(fits.capped).toBe(false);
   });
 
   it('stays bounded on hostile input', () => {

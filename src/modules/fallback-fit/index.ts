@@ -15,6 +15,7 @@ export {
   auditSplitFaces,
   type FaceRule,
   MAX_AUDIT_RULES,
+  MAX_ISSUES,
   type SplitAudit,
   type SplitIssue,
   type SplitIssueKind,

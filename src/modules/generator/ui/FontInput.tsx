@@ -102,11 +102,13 @@ export function FontInput({
       return {
         entries: [],
         google: [],
+        googleTruncated: false,
         rules: [],
         tooLarge: true,
         droppedRules: 0,
         droppedFaces: 0,
       };
+    const links = parseGoogleFontsLinks(text);
     const reading = readFontFaces(text, localeScriptPoint(locale));
     const entries = reading.faces.map((face) => ({
       face,
@@ -114,7 +116,8 @@ export function FontInput({
     }));
     return {
       entries,
-      google: parseGoogleFontsLinks(text),
+      google: links.families,
+      googleTruncated: links.truncated,
       rules: parseFaceRules(text),
       tooLarge: false,
       droppedRules: reading.droppedRules,
@@ -255,6 +258,9 @@ export function FontInput({
         )}
         {css && css.droppedFaces > 0 && (
           <p class="ff-drop__paragraph ff-muted">{t.limit_faces({ limit: MAX_FACES })}</p>
+        )}
+        {css?.googleTruncated && (
+          <p class="ff-drop__paragraph ff-muted">{t.limit_google({ limit: MAX_FACES })}</p>
         )}
       </div>
       {css &&

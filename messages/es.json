@@ -576,6 +576,8 @@
   "limit_files": "{missing} de {total} archivos de fuente no se descargaron: se obtienen como máximo {limit} archivos, cada uno dentro de un límite de tamaño, y algunas descargas pueden haber fallado. Los estilos que los usan no se pueden medir.",
   "limit_faces": "Se encontraron más de {limit} estilos de fuente; el resto se descartó.",
   "limit_audit": "La comprobación de fuentes divididas omitió {count} reglas @font-face: se comprueban como máximo {limit} y se omite un unicode-range que no puede leer. Su lista puede estar incompleta.",
+  "limit_issues": "La lista de fuentes divididas muestra como máximo {limit} avisos; se encontraron más y se omitieron.",
+  "limit_google": "Se encontraron más de {limit} familias de Google Fonts; el resto se omitió.",
   "limit_css_rules": "Solo se leyeron las primeras {limit} reglas @font-face; el resto se descartó.",
   "import_paste_error": "El texto pegado no son datos de importación válidos.",
   "import_confirm_title": "¿Importar desde {origin}?",

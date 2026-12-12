@@ -1,6 +1,6 @@
 import { useMemo } from 'preact/hooks';
 import { type Locale, messagesFor } from '@/common/i18n';
-import { auditSplit, type FaceRule, MAX_AUDIT_RULES } from '@/modules/fallback-fit';
+import { auditSplit, type FaceRule, MAX_AUDIT_RULES, MAX_ISSUES } from '@/modules/fallback-fit';
 
 const MAX_CHARACTERS = 120;
 const list = (rules: readonly number[]) => rules.map((index) => index + 1).join(', ');
@@ -9,8 +9,8 @@ const clip = (text: string) =>
 
 export function SplitWarnings({ locale, rules }: { locale: Locale; rules: readonly FaceRule[] }) {
   const t = messagesFor(locale);
-  const { issues, skipped } = useMemo(() => auditSplit(rules), [rules]);
-  if (issues.length === 0 && skipped === 0) return null;
+  const { issues, skipped, capped } = useMemo(() => auditSplit(rules), [rules]);
+  if (issues.length === 0 && skipped === 0 && !capped) return null;
   return (
     <div>
       {issues.length > 0 && (
@@ -43,6 +43,7 @@ export function SplitWarnings({ locale, rules }: { locale: Locale; rules: readon
           );
         })}
       </ul>
+      {capped && <p class="ff-muted">{t.limit_issues({ limit: MAX_ISSUES })}</p>}
       {skipped > 0 && (
         <p class="ff-muted">{t.limit_audit({ count: skipped, limit: MAX_AUDIT_RULES })}</p>
       )}

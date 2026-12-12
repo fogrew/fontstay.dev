@@ -30,7 +30,7 @@ describe('bookmarklet', () => {
     const href = bookmarkletHref(options);
     expect(new URL(href).protocol).toBe('javascript:');
     expect(decodeURIComponent(href.slice('javascript:'.length))).toBe(bookmarkletSource(options));
-    expect(href.length).toBeLessThan(16000);
+    expect(href.length).toBeLessThan(15000);
     expect(href).not.toContain('#');
   });
 
@@ -43,7 +43,7 @@ describe('bookmarklet', () => {
         copied: t.import_bookmarklet_alert_copied(),
         failed: t.import_bookmarklet_alert_failed(),
       });
-      expect(href.length, locale).toBeLessThan(16000);
+      expect(href.length, locale).toBeLessThan(15000);
     }
   });
 
