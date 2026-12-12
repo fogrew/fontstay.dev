@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EXPORT_FORMATS } from '@/modules/export';
-import { effectiveFormat, exportFileFor, FORMAT_ICONS } from './ExportPanel';
+import { effectiveFormat, exportFileFor } from '../lib/export-file';
+import { FORMAT_ICONS } from './ExportPanel';
 
 describe('export format selection', () => {
   it('falls back to css when the report is chosen for several fonts', () => {

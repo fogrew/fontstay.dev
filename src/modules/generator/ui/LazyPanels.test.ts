@@ -12,10 +12,13 @@ function importedNames(path: string): string {
 }
 
 describe('generator initial chunk', () => {
+  it('does not import ./ExportPanel statically', () => {
+    expect(importedNames('./ExportPanel')).toBe('');
+  });
+
   it.each([
     ['CoverageMap', './CoverageMap'],
     ['FontKitPanel', './FontKitPanel'],
-    ['ExportPanel', './ExportPanel'],
     ['LayoutShiftPanel', '@/modules/layout-shift'],
     ['ImportConfirm', '@/modules/site-import'],
   ])('does not import %s statically', (name, path) => {

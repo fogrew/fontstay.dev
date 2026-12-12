@@ -125,6 +125,7 @@ import {
   uncoveredFamilies,
 } from '../lib/compute';
 import { adjustmentOf, buildCss, fallbackFamilyName, type Overrides } from '../lib/css';
+import { type ExportChoice, effectiveFormat, exportFileFor } from '../lib/export-file';
 import { faceLabel } from '../lib/face-label';
 import {
   clampFontLimit,
@@ -207,7 +208,6 @@ import {
 } from '../lib/storage';
 import type { ViewDiff } from '../lib/view-state';
 import { ArticleView } from './ArticleView';
-import { type ExportChoice, effectiveFormat, exportFileFor } from './ExportPanel';
 import { FontInput } from './FontInput';
 import { LazyCoverageMap, LazyExportPanel, LazyFontKitPanel } from './LazyPanels';
 import { ShareDialog } from './ShareDialog';
