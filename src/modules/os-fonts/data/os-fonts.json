@@ -1509,6 +1509,1211 @@
       ]
     },
     {
+      "id": "yu-gothic",
+      "family": "Yu Gothic",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "ms-gothic",
+      "family": "MS Gothic",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "ms-mincho",
+      "family": "MS Mincho",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "meiryo",
+      "family": "Meiryo",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "yu-mincho",
+      "family": "Yu Mincho",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "pmingliu",
+      "family": "PMingLiU",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "hiragino-sans",
+      "family": "Hiragino Sans",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "id": "hiragino-mincho-pron",
+      "family": "Hiragino Mincho ProN",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "pingfang-sc",
+      "family": "PingFang SC",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "pingfang-tc",
+      "family": "PingFang TC",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "songti-sc",
+      "family": "Songti SC",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "songti-tc",
+      "family": "Songti TC",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "geeza-pro",
+      "family": "Geeza Pro",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "thonburi",
+      "family": "Thonburi",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "apple-chancery",
+      "family": "Apple Chancery",
+      "category": "cursive",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "snell-roundhand",
+      "family": "Snell Roundhand",
+      "category": "cursive",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "bradley-hand",
+      "family": "Bradley Hand",
+      "category": "cursive",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "marker-felt",
+      "family": "Marker Felt",
+      "category": "cursive",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "brush-script-mt",
+      "family": "Brush Script MT",
+      "category": "cursive",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-yahei",
+      "family": "Microsoft YaHei",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "simsun",
+      "family": "SimSun",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-cjk",
+      "family": "Noto Sans CJK JP",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-20.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/20.04/ubuntu-20.04.6-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-22.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        }
+      ]
+    },
+    {
+      "id": "noto-serif-cjk",
+      "family": "Noto Serif CJK JP",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        }
+      ]
+    },
+    {
       "id": "noto-naskh-arabic",
       "family": "Noto Naskh Arabic",
       "category": "sans-serif",
@@ -2407,239 +3612,6 @@
           "versions": ["current"],
           "status": "preinstalled",
           "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
-        }
-      ]
-    },
-    {
-      "id": "yu-gothic",
-      "family": "Yu Gothic",
-      "category": "sans-serif",
-      "availability": [
-        {
-          "os": "windows",
-          "versions": ["8.1"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["10"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["11"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
-        }
-      ]
-    },
-    {
-      "id": "microsoft-yahei",
-      "family": "Microsoft YaHei",
-      "category": "sans-serif",
-      "availability": [
-        {
-          "os": "windows",
-          "versions": ["7"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["8.1"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["10"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["11"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
-        }
-      ]
-    },
-    {
-      "id": "simsun",
-      "family": "SimSun",
-      "category": "serif",
-      "availability": [
-        {
-          "os": "windows",
-          "versions": ["7"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["8.1"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["10"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
-        },
-        {
-          "os": "windows",
-          "versions": ["11"],
-          "status": "preinstalled",
-          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
-        }
-      ]
-    },
-    {
-      "id": "noto-sans-cjk",
-      "family": "Noto Sans CJK JP",
-      "category": "sans-serif",
-      "availability": [
-        {
-          "os": "android",
-          "versions": ["10"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["11"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["12"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["13"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["14"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["15"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["16"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "linux",
-          "versions": ["ubuntu-20.04"],
-          "status": "preinstalled",
-          "source": "https://releases.ubuntu.com/20.04/ubuntu-20.04.6-desktop-amd64.manifest"
-        },
-        {
-          "os": "linux",
-          "versions": ["ubuntu-22.04"],
-          "status": "preinstalled",
-          "source": "https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.manifest"
-        },
-        {
-          "os": "linux",
-          "versions": ["ubuntu-24.04"],
-          "status": "preinstalled",
-          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
-        },
-        {
-          "os": "linux",
-          "versions": ["ubuntu-26.04"],
-          "status": "preinstalled",
-          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
-        },
-        {
-          "os": "linux",
-          "versions": ["debian-12"],
-          "status": "preinstalled",
-          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
-        },
-        {
-          "os": "linux",
-          "versions": ["debian-13"],
-          "status": "preinstalled",
-          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
-        }
-      ]
-    },
-    {
-      "id": "noto-serif-cjk",
-      "family": "Noto Serif CJK JP",
-      "category": "serif",
-      "availability": [
-        {
-          "os": "android",
-          "versions": ["10"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["11"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["12"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["13"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["14"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["15"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "android",
-          "versions": ["16"],
-          "status": "preinstalled",
-          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
-        },
-        {
-          "os": "linux",
-          "versions": ["debian-12"],
-          "status": "preinstalled",
-          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
-        },
-        {
-          "os": "linux",
-          "versions": ["debian-13"],
-          "status": "preinstalled",
-          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
         }
       ]
     }

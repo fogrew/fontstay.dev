@@ -72,6 +72,13 @@ describe('Apple system fonts', () => {
     expect(appleStatus(faces, 'Helvetica Neue', 'macOS')).toBe('preinstalled');
     expect(appleStatus(faces, 'Helvetica Neue', 'iOS')).toBeNull();
     expect(appleStatus(faces, 'Arial', 'macOS')).toBeNull();
+    expect(
+      appleStatus(
+        [{ name: 'Hiragino Sans W3', platforms: { macOS: 'system' } }],
+        'Hiragino Sans',
+        'macOS',
+      ),
+    ).toBe('preinstalled');
     expect(appleStatus(faces, 'Academy Engraved LET', 'iOS')).toBeNull();
     expect(appleStatus(faces, 'Helvet', 'macOS')).toBeNull();
   });

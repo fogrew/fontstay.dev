@@ -168,7 +168,9 @@ describe('script coverage dataset', () => {
   });
 
   it('leaves fonts without a dataset entry in the stack', () => {
-    expect(fontCoversScript('Geeza Pro', 'arabic')).toBeUndefined();
+    expect(fontCoversScript('Unmeasured Font', 'arabic')).toBeUndefined();
+    expect(fontCoversScript('Geeza Pro', 'arabic')).toBe(true);
+    expect(fontCoversScript('Thonburi', 'thai')).toBe(true);
     expect(scriptStackFonts('arabic', ['macos'])).toEqual(['Geeza Pro']);
   });
 

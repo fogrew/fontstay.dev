@@ -1,18 +1,88 @@
 {
+  "apple-sd-gothic-neo": {
+    "kind": "local",
+    "file": "AppleSDGothicNeo.ttc",
+    "sha256": "a44a04beceb7795ddca97921f638be59e2a940c179d2d1f9800f091b859cd7a3"
+  },
   "arial": {
     "kind": "local",
     "file": "arial.ttf",
     "sha256": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404"
+  },
+  "arial-hebrew": {
+    "kind": "local",
+    "file": "ArialHB.ttc",
+    "sha256": "88a9b828897d4b3167d30d7e2f3eb230ba9a3d66a36750960dbc2820587044c7"
+  },
+  "arial-unicode-ms": {
+    "kind": "local",
+    "file": "Arial Unicode.ttf",
+    "sha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
+  },
+  "bangla-sangam-mn": {
+    "kind": "local",
+    "file": "Bangla Sangam MN.ttc",
+    "sha256": "6a9aeac655e1aa0b56b9ee1a052fad789e69295fd1981c00d2e4e5f3c76068ff"
+  },
+  "devanagari-sangam-mn": {
+    "kind": "local",
+    "file": "Devanagari Sangam MN.ttc",
+    "sha256": "1950b31597b2d2ee0ba861b2c6a58af94f0e0d61399f97e1221f923fe230d101"
+  },
+  "geeza-pro": {
+    "kind": "local",
+    "file": "GeezaPro.ttc",
+    "sha256": "e6467716961973ec2747fdbc203fc4d783a2a2d594140fd4d73d7928397ba467"
+  },
+  "gujarati-sangam-mn": {
+    "kind": "local",
+    "file": "Gujarati Sangam MN.ttc",
+    "sha256": "177a94433c9165fa310aa815b129c6b853b3da330c1a991b39c687c37118072d"
+  },
+  "gurmukhi-sangam-mn": {
+    "kind": "local",
+    "file": "Gurmukhi Sangam MN.ttc",
+    "sha256": "6159a8959aea698a18acda225529eac5654ce3a5b7342d48115b9986bedc46ab"
+  },
+  "hiragino-sans": {
+    "kind": "local",
+    "file": "ヒラギノ角ゴシック W3.ttc",
+    "sha256": "fef81c9b637fe522abace8cf07a776aabbcf03e894e05ad71ae253f156c8e48a"
+  },
+  "kannada-sangam-mn": {
+    "kind": "local",
+    "file": "Kannada Sangam MN.ttc",
+    "sha256": "e4af0997b7924435bba43bc21e26a806423023352ec8342025f6942e8a851b2e"
+  },
+  "khmer-sangam-mn": {
+    "kind": "local",
+    "file": "Khmer Sangam MN.ttf",
+    "sha256": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424"
+  },
+  "lao-sangam-mn": {
+    "kind": "local",
+    "file": "Lao Sangam MN.ttf",
+    "sha256": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356"
   },
   "leelawadee-ui": {
     "kind": "local",
     "file": "LeelawUI.ttf",
     "sha256": "ca9a670f12d0e47c20441012a22f78ab17c1b126818e0e887ef7db6ecf5e76b4"
   },
+  "malayalam-sangam-mn": {
+    "kind": "local",
+    "file": "Malayalam Sangam MN.ttc",
+    "sha256": "432983bd87aa08d6d7e74d84aedeb4aa1948b377773338ca844a9e5ebefcb035"
+  },
   "malgun-gothic": {
     "kind": "local",
     "file": "malgun.ttf",
     "sha256": "7a183cf1c6c56b9609fcc16eda8b5229fbc11758a21e669ec00343239b02192f"
+  },
+  "meiryo": {
+    "kind": "local",
+    "file": "meiryo.ttc",
+    "sha256": "8144d0336cb2abfc59cf2ed01ba4a5cb1d171d3eebf057a5afd9bfae75a8e691"
   },
   "microsoft-jhenghei": {
     "kind": "local",
@@ -28,6 +98,21 @@
     "kind": "local",
     "file": "msgothic.ttc",
     "sha256": "32a109fb2560188fe9d92ffa7458bbee0ae46f9a8a0fed6abece4c1a51c5f37d"
+  },
+  "ms-mincho": {
+    "kind": "local",
+    "file": "msmincho.ttc",
+    "sha256": "302de711b45cc7781fc8245d48437e203c3ef4161052f8a9ba27aba3f7ae7ffb"
+  },
+  "mshtakan": {
+    "kind": "local",
+    "file": "Mshtakan.ttc",
+    "sha256": "a21640d95f3a5fe65b2f44ab84a370e3974771ba46897b3c882b48d6ea50ee97"
+  },
+  "myanmar-sangam-mn": {
+    "kind": "local",
+    "file": "Myanmar Sangam MN.ttc",
+    "sha256": "41968646da9a9308c75f2abc8305f8d98a99fb2c7e0d3b580e0a9e1d72305f5a"
   },
   "myanmar-text": {
     "kind": "local",
@@ -193,6 +278,21 @@
     "license": "OFL-1.1",
     "sha256": "5a1c559bb539583c8a1fd99d1c5b9491e5e14478c9cd2bd0970d5c3096cc9ef8"
   },
+  "pingfang-sc": {
+    "kind": "local",
+    "file": "PingFangUI.ttc",
+    "sha256": "6a26acc0188e1574830ca341f4f1abdd79f0bf66f48ce3c36b83083e1e07bbbe"
+  },
+  "pingfang-tc": {
+    "kind": "local",
+    "file": "PingFangUI.ttc",
+    "sha256": "37a901079731d6daaf33abc2e42b07e7775318d83522d53bb7a9f1df2e7c483f"
+  },
+  "pmingliu": {
+    "kind": "local",
+    "file": "mingliu.ttc",
+    "sha256": "84afd5c5bbce28d99484e46297e1e0657d3c5175c8bd80424142d19ae4732763"
+  },
   "segoe-ui": {
     "kind": "local",
     "file": "segoeui.ttf",
@@ -202,6 +302,11 @@
     "kind": "local",
     "file": "simsun.ttc",
     "sha256": "a9530e6924270d4e258067d75d2436e698748930c83632c9237f597c04b4c361"
+  },
+  "sinhala-sangam-mn": {
+    "kind": "local",
+    "file": "Sinhala Sangam MN.ttc",
+    "sha256": "a465e37a505a063eeaa240771757477a29950e4c01417b2865b782c336cccabe"
   },
   "sylfaen": {
     "kind": "local",
@@ -213,9 +318,29 @@
     "file": "tahoma.ttf",
     "sha256": "9af03d4ad44a3b413d92f7de48b94aa7cc8a1471a75d498406eae837f62ee1d1"
   },
+  "tamil-sangam-mn": {
+    "kind": "local",
+    "file": "Tamil Sangam MN.ttc",
+    "sha256": "2bcde1105bbe4b04e4fd87aa7d2d622bd95b10f9fb70eea0e598248164dac18f"
+  },
+  "telugu-sangam-mn": {
+    "kind": "local",
+    "file": "Telugu Sangam MN.ttc",
+    "sha256": "df47edb5d5c110f71fc8754d670af506efea353e8e34fa64e9f2e24d2130ed56"
+  },
+  "thonburi": {
+    "kind": "local",
+    "file": "Thonburi.ttc",
+    "sha256": "a66a8ab67e4fcc96051378fe6943a2298dc7d11bfc3c0cd15d677cef0d07ddbc"
+  },
   "yu-gothic": {
     "kind": "local",
     "file": "YuGothR.ttc",
     "sha256": "ce3b5d0fa20721c6f70ff38917e6bf84832de8d33a6a84a3353e61a68ca720b9"
+  },
+  "yu-mincho": {
+    "kind": "local",
+    "file": "yumin.ttf",
+    "sha256": "6d16c4f4f33f42f2d427857c207f732c5cd56bad43e31ad435b18758dc4758d7"
   }
 }

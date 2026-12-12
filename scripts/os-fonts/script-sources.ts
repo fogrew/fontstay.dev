@@ -45,6 +45,8 @@ export const SCRIPT_SOURCES: readonly ScriptSource[] = [
   { id: 'apple-sd-gothic-neo', family: 'Apple SD Gothic Neo', files: ['AppleSDGothicNeo.ttc'] },
   { id: 'pingfang-sc', family: 'PingFang SC', files: ['PingFangUI.ttc'], member: 'PingFang SC' },
   { id: 'pingfang-tc', family: 'PingFang TC', files: ['PingFangUI.ttc'], member: 'PingFang TC' },
+  { id: 'helvetica', family: 'Helvetica', files: ['Helvetica.ttc'] },
+  { id: 'helvetica-neue', family: 'Helvetica Neue', files: ['HelveticaNeue.ttc'] },
   { id: 'mshtakan', family: 'Mshtakan', files: ['Mshtakan.ttc'] },
   { id: 'arial-unicode-ms', family: 'Arial Unicode MS', files: ['Arial Unicode.ttf'] },
   {

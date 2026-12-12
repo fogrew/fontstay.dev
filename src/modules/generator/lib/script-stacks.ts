@@ -265,11 +265,17 @@ const STACKS: Record<StackScript, ScriptStack> = {
   },
   georgian: {
     langs: ['ka'],
-    spans: [[0x10a0, 0x10ff]],
+    spans: [
+      [0x10a0, 0x10ff],
+      [0x1c90, 0x1cbf],
+      [0x2d00, 0x2d2f],
+    ],
     core: [[0x10a0, 0x10ff]],
     minShare: 0.8,
     fonts: {
       windows: ['Segoe UI', 'Sylfaen'],
+      macos: ['Helvetica Neue', 'Helvetica'],
+      ios: ['Helvetica Neue', 'Helvetica'],
       android: NOTO('Georgian'),
       linux: NOTO('Georgian'),
       chromeos: NOTO('Georgian'),
@@ -282,6 +288,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     minShare: 0.8,
     fonts: {
       windows: ['Segoe UI', 'Sylfaen'],
+      macos: ['Mshtakan'],
       android: NOTO('Armenian'),
       linux: NOTO('Armenian'),
       chromeos: NOTO('Armenian'),

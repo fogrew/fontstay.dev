@@ -129,7 +129,7 @@ export function appleStatus(
         name
           .slice(wanted.length + 1)
           .split(/\s+/)
-          .every((word) => STYLE_WORDS.has(word)));
+          .every((word) => STYLE_WORDS.has(word) || /^w\d$/.test(word)));
     if (!matches) continue;
     if (kind === 'system') return 'preinstalled';
     status = 'on-demand';

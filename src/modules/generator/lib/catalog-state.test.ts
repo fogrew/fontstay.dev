@@ -31,6 +31,5 @@ describe('catalog fallback links', () => {
 
   it('does not offer an unknown font', () => {
     expect(catalogFontState('unknown-font')).toBeNull();
-    expect(catalogFontState('helvetica')).toBeNull();
   });
 });
