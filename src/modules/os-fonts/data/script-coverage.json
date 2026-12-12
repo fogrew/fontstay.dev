@@ -9,8 +9,8 @@
     "thai": 57,
     "japanese": 183,
     "korean": 11172,
-    "chinese_hans": 20992,
-    "chinese_hant": 20992
+    "chinese_hans": 2380,
+    "chinese_hant": 8668
   },
   "fonts": [
     {
@@ -44,7 +44,7 @@
         "file": "malgun.ttf",
         "sha256": "7a183cf1c6c56b9609fcc16eda8b5229fbc11758a21e669ec00343239b02192f"
       },
-      "scripts": { "japanese": 169, "korean": 11172, "chinese_hans": 7476, "chinese_hant": 7476 }
+      "scripts": { "japanese": 169, "korean": 11172, "chinese_hans": 88, "chinese_hant": 3183 }
     },
     {
       "id": "microsoft-jhenghei",
@@ -55,7 +55,7 @@
         "file": "msjh.ttc",
         "sha256": "5948f236d25ca33844c1341e0b618f1dee9d6704d0944c8d1066e2088c6f9b1b"
       },
-      "scripts": { "japanese": 183, "chinese_hans": 20939, "chinese_hant": 20939 }
+      "scripts": { "japanese": 183, "chinese_hans": 2380, "chinese_hant": 8668 }
     },
     {
       "id": "microsoft-yahei",
@@ -66,7 +66,7 @@
         "file": "msyh.ttc",
         "sha256": "154a61e53a1227ea70365d31835d1bea6852d115c2fb16ad35f0ef94f7ed31da"
       },
-      "scripts": { "japanese": 183, "chinese_hans": 20992, "chinese_hant": 20992 }
+      "scripts": { "japanese": 183, "chinese_hans": 2380, "chinese_hant": 8668 }
     },
     {
       "id": "ms-gothic",
@@ -77,7 +77,7 @@
         "file": "msgothic.ttc",
         "sha256": "32a109fb2560188fe9d92ffa7458bbee0ae46f9a8a0fed6abece4c1a51c5f37d"
       },
-      "scripts": { "japanese": 183, "chinese_hans": 12584, "chinese_hant": 12584 }
+      "scripts": { "japanese": 183, "chinese_hans": 325, "chinese_hant": 5284 }
     },
     {
       "id": "nirmala-ui",
@@ -166,7 +166,7 @@
         "license": "OFL-1.1",
         "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
       },
-      "scripts": { "japanese": 183, "chinese_hans": 12747, "chinese_hant": 12747 }
+      "scripts": { "japanese": 183, "chinese_hans": 375, "chinese_hant": 5321 }
     },
     {
       "id": "noto-sans-kr",
@@ -179,7 +179,7 @@
         "license": "OFL-1.1",
         "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252"
       },
-      "scripts": { "japanese": 183, "korean": 11172, "chinese_hans": 8138, "chinese_hant": 8138 }
+      "scripts": { "japanese": 183, "korean": 11172, "chinese_hans": 188, "chinese_hant": 3465 }
     },
     {
       "id": "noto-sans-sc",
@@ -192,7 +192,7 @@
         "license": "OFL-1.1",
         "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
       },
-      "scripts": { "japanese": 183, "chinese_hans": 20976, "chinese_hant": 20976 }
+      "scripts": { "japanese": 183, "chinese_hans": 2380, "chinese_hant": 8668 }
     },
     {
       "id": "noto-sans-tamil",
@@ -218,7 +218,7 @@
         "license": "OFL-1.1",
         "sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f"
       },
-      "scripts": { "japanese": 183, "chinese_hans": 15383, "chinese_hant": 15383 }
+      "scripts": { "japanese": 183, "chinese_hans": 482, "chinese_hant": 8668 }
     },
     {
       "id": "noto-sans-thai",
@@ -253,7 +253,7 @@
         "file": "simsun.ttc",
         "sha256": "a9530e6924270d4e258067d75d2436e698748930c83632c9237f597c04b4c361"
       },
-      "scripts": { "japanese": 174, "chinese_hans": 20992, "chinese_hant": 20992 }
+      "scripts": { "japanese": 174, "chinese_hans": 2380, "chinese_hant": 8668 }
     },
     {
       "id": "tahoma",
@@ -275,7 +275,7 @@
         "file": "YuGothR.ttc",
         "sha256": "ce3b5d0fa20721c6f70ff38917e6bf84832de8d33a6a84a3353e61a68ca720b9"
       },
-      "scripts": { "japanese": 183, "chinese_hans": 12721, "chinese_hant": 12721 }
+      "scripts": { "japanese": 183, "chinese_hans": 353, "chinese_hant": 5320 }
     }
   ]
 }

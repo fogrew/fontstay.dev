@@ -16,7 +16,7 @@ For each script the web font cannot draw and the user ticks in the Tuning panel 
 
 - The font list is the union of the system fonts that carry the script on the systems currently enabled in the audience, in system order, followed by the page's generic family. The web font is left out on purpose, so spaces and letters come from the same font.
 - Scripts: Arabic, Hebrew, Devanagari, Bengali, Tamil, Thai, Japanese (kana), Korean (Hangul), Chinese simplified and Chinese traditional (selected by `zh-Hans`/`zh-CN`/`zh-SG` and `zh-Hant`/`zh-TW`/`zh-HK`/`zh-MO`; bare `zh` is left to the browser). A script is offered when the font has fewer than 20 letters of it.
-- Candidates per system are curated in `src/modules/generator/lib/script-stacks.ts`; each is checked against the per-font coverage dataset (below) and dropped when its font file does not cover the script's main block (80 % of its letters; 90 % for kana and Hangul; 50 % of the Unified Ideographs block for Chinese). A font without a dataset entry stays in the stack unverified.
+- Candidates per system are curated in `src/modules/generator/lib/script-stacks.ts`; each is checked against the per-font coverage dataset (below) and dropped when its font file does not cover the script's main block (80 % of its letters; 90 % for kana and Hangul; 50 % of the variant-only characters for Chinese). A font without a dataset entry stays in the stack unverified.
 - `:lang()` matches through the inherited `lang` attribute, so the rule applies to every element of a page declared in that language and overrides `font-family` there (including headings with a different family). Latin words inside those elements use the system font too.
 
 - Next, Nuxt, Astro and Fontaine configs cannot express a selector: their header comment points to the CSS export when a rule exists.
@@ -32,6 +32,12 @@ The option is kept in the share link (with the Tuning part). CLI: `--emoji`; lib
 ## Effect on CLS
 
 The rule removes the web font from the stack for that script, so no swap happens for such text: the system font is final, and the web font load cannot shift it. Latin text on the same page keeps the adjusted fallback.
+
+## Simplified and Traditional Chinese
+
+The Unified Ideographs block is shared by both variants, so `chinese_hans` is measured on the characters that are in GB 2312 but not in Big5 (2380) and `chinese_hant` on those in Big5 but not in GB 2312 (8668). `src/modules/generator/lib/zh-variants.json` holds both sets as delta-encoded ranges; `node scripts/os-fonts/gen-zh-variants.ts` regenerates it from the Node `TextDecoder` GB 2312 and Big5 tables (a test checks the file against them).
+
+`uncoveredScripts` counts those characters in the text: a stack is needed at 20 or more. When the text has 20 or more ideographs but neither variant reaches 20 (shared characters only), both stacks are kept. Text with 20 or more kana where kana are at least 20 % of kana plus ideographs is Japanese, and both Chinese stacks are skipped.
 
 ## Coverage dataset
 
