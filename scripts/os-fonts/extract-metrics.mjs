@@ -13,7 +13,7 @@ const variantsOutput = join(root, 'src/modules/os-fonts/data/variants.json');
 const cache = join(tmpdir(), 'fontstay-os-fonts-cache');
 mkdirSync(cache, { recursive: true });
 
-const OUTLINE_TABLES = new Set(['glyf', 'loca']);
+const OUTLINE_TABLES = new Set(['glyf', 'loca', 'CFF ', 'CFF2']);
 const extraDirs = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const fontDirs = [
   ...extraDirs,
@@ -182,65 +182,72 @@ try {
     };
   };
 
+  let failed = 0;
   for (const spec of METRICS_SOURCES) {
-    let found = spec.files.length > 0 ? findLocal(spec.files) : null;
-    let source = found ? { kind: 'local', file: found.file } : null;
-    if (!found && spec.download) {
-      found = await download(spec.download);
-      source = {
-        kind: 'download',
-        file: found.file,
-        url: spec.download.url,
-        license: spec.download.license,
-      };
-    }
-    if (!found || !source) {
-      console.log(
-        `skipped ${spec.id}: font file not found${byId.has(spec.id) ? ' (kept previous entry)' : ''}`,
-      );
-      continue;
-    }
-    const base = await measure(found, source, undefined, spec.localNames, spec.member);
-    const variants = {};
-    for (const style of STYLE_IDS) {
-      const variant = VARIANT_SOURCES[spec.id]?.[style];
-      if (!variant) continue;
-      let variantFound = variant.files?.length ? findLocal(variant.files) : null;
-      let variantSource = variantFound ? { kind: 'local', file: variantFound.file } : null;
-      if (!variantFound && variant.download) {
-        variantFound = await download(variant.download);
-        variantSource = {
+    try {
+      let found = spec.files.length > 0 ? findLocal(spec.files) : null;
+      let source = found ? { kind: 'local', file: found.file } : null;
+      if (!found && spec.download) {
+        found = await download(spec.download);
+        source = {
           kind: 'download',
-          file: variantFound.file,
-          url: variant.download.url,
-          license: variant.download.license,
+          file: found.file,
+          url: spec.download.url,
+          license: spec.download.license,
         };
       }
-      if (!variantFound || !variantSource) {
-        console.log(`skipped ${spec.id} ${style}: font file not found`);
+      if (!found || !source) {
+        console.log(
+          `skipped ${spec.id}: font file not found${byId.has(spec.id) ? ' (kept previous entry)' : ''}`,
+        );
         continue;
       }
-      const measured = await measure(
-        variantFound,
-        variantSource,
-        variant.variation,
-        variant.localNames,
+      const base = await measure(found, source, undefined, spec.localNames, spec.member);
+      const variants = {};
+      for (const style of STYLE_IDS) {
+        const variant = VARIANT_SOURCES[spec.id]?.[style];
+        if (!variant) continue;
+        let variantFound = variant.files?.length ? findLocal(variant.files) : null;
+        let variantSource = variantFound ? { kind: 'local', file: variantFound.file } : null;
+        if (!variantFound && variant.download) {
+          variantFound = await download(variant.download);
+          variantSource = {
+            kind: 'download',
+            file: variantFound.file,
+            url: variant.download.url,
+            license: variant.download.license,
+          };
+        }
+        if (!variantFound || !variantSource) {
+          console.log(`skipped ${spec.id} ${style}: font file not found`);
+          continue;
+        }
+        const measured = await measure(
+          variantFound,
+          variantSource,
+          variant.variation,
+          variant.localNames,
+        );
+        variants[style] = measured.entry;
+      }
+      const previous = byId.get(spec.id)?.variants ?? {};
+      byId.set(spec.id, {
+        id: spec.id,
+        family: spec.family,
+        ...(spec.script ? { script: spec.script } : {}),
+        ...base.entry,
+        isVariable: base.isVariable,
+        variants: { ...previous, ...variants },
+      });
+      console.log(
+        `${spec.id}: ${base.count} code points, variants: ${Object.keys(variants).join(', ') || 'none'}`,
       );
-      variants[style] = measured.entry;
+    } catch (error) {
+      failed++;
+      console.log(`failed ${spec.id}: ${error instanceof Error ? error.message : error}`);
     }
-    const previous = byId.get(spec.id)?.variants ?? {};
-    byId.set(spec.id, {
-      id: spec.id,
-      family: spec.family,
-      ...(spec.script ? { script: spec.script } : {}),
-      ...base.entry,
-      isVariable: base.isVariable,
-      variants: { ...previous, ...variants },
-    });
-    console.log(
-      `${spec.id}: ${base.count} code points, variants: ${Object.keys(variants).join(', ') || 'none'}`,
-    );
   }
+  if (failed > 0) process.exitCode = 1;
 
   const fonts = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
   const variantMap = {};

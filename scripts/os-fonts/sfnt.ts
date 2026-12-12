@@ -9,9 +9,10 @@ export function collectionMember(
   empty: ReadonlySet<string> = new Set(),
 ): Uint8Array {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const count = view.getUint32(8);
-  if (index < 0 || index >= count) throw new Error('Collection member out of range');
-  const start = view.getUint32(12 + index * 4);
+  const collection = isCollection(bytes);
+  if (collection && (index < 0 || index >= view.getUint32(8)))
+    throw new Error('Collection member out of range');
+  const start = collection ? view.getUint32(12 + index * 4) : 0;
   const tableCount = view.getUint16(start + 4);
   if (tableCount > 256) throw new Error('Too many tables');
   const headerSize = 12 + tableCount * 16;

@@ -141,7 +141,7 @@ try {
     );
   }
 
-  if (missing > 0) process.exitCode = 1;
+  if (missing > 0 && process.argv.includes('--strict')) process.exitCode = 1;
   const fonts = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
   writeFileSync(output, `${JSON.stringify({ schema: 1, totals, fonts })}\n`);
   const sortedSources = Object.fromEntries(
