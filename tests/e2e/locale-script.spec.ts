@@ -182,6 +182,42 @@ test('the Japanese page adds Latin and one numbered slice', async ({ page }) => 
     .toBe(true);
 });
 
+test('the Korean page adds Latin and one numbered slice', async ({ page }) => {
+  const requested: string[] = [];
+  const face = (file: string, range: string) =>
+    `@font-face { font-family: "Noto Sans KR"; src: url(https://fonts.gstatic.com/s/kr/${file}.woff2) format("woff2"); unicode-range: ${range}; }`;
+  await page.route('https://fonts.googleapis.com/**', (route) =>
+    route.fulfill({
+      status: 200,
+      headers: { ...cors, 'content-type': 'text/css' },
+      body: [
+        face('3', 'U+4E00-4EFF'),
+        face('7', 'U+AC00-D7A3'),
+        `/* latin */\n${face('latin', 'U+0000-00FF')}`,
+      ].join('\n'),
+    }),
+  );
+  await page.route('https://fonts.gstatic.com/**', (route) => {
+    requested.push(new URL(route.request().url()).pathname);
+    return route.fulfill({
+      status: 200,
+      headers: { ...cors, 'content-type': 'font/woff2' },
+      body: readFileSync(`${fonts}SourceSansPro-Regular.woff2`),
+    });
+  });
+  await open(page, 'ko');
+  await choose(page, 'Noto Sans KR');
+  await expect(subset(page, 'korean')).toHaveAttribute('aria-pressed', 'true');
+  await expect(subset(page, 'japanese')).toHaveCount(0);
+  await expect(page.locator('.ff-source__chosen [role="status"]').first()).toContainText(
+    '번호가 붙은 조각',
+  );
+  const results = await new AxeBuilder({ page }).include('.ff-source').analyze();
+  expect(results.violations).toEqual([]);
+  await page.locator('.ff-source__add button').click();
+  await expect.poll(() => requested.sort()).toEqual(['/s/kr/7.woff2', '/s/kr/latin.woff2']);
+});
+
 test('the English page offers no numbered slices', async ({ page }) => {
   await open(page, 'en');
   await choose(page, 'Noto Sans JP');

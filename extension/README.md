@@ -11,7 +11,7 @@ Content Security Policy blocks bookmarklets.
   `https://fontstay.dev/<locale>/import/#t=<token>&via=ext` and hands the result to the content script.
   `<locale>` follows the browser's UI language (English when the site does not have it), and the
   collector keeps that locale's script file next to the Latin one (not for `en`, `es`, `pt`, which
-  need none, or `ko`, #641; for `ja`, `zh` and `zh-Hant`, whose fonts come in numbered slices, it
+  need none; for `ja`, `ko`, `zh` and `zh-Hant`, whose fonts come in numbered slices, it
   keeps the one slice that covers the most common characters). A new site locale has to be added to
   `LOCALES` (a unit test fails until it is).
 - `relay.js`: content script of the import page. It posts the data to the page with the token.
