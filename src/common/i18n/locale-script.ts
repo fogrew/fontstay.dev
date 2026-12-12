@@ -17,6 +17,7 @@ const script = (
 // these subsets come in numbered slices; the probe picks one of them
 const SLICED_PROBES = {
   japanese: 'あいうえおアイウ',
+  korean: '이다는에의가을하고한',
   'chinese-simplified': '的一是在不了有和人这',
   'chinese-traditional': '的一是在不了有和人這',
 };
@@ -39,7 +40,7 @@ const SCRIPTS: Record<string, LocaleScript> = {
   hi: script('devanagari', 'Deva', 'अआइईउऊकखगघ', 'अक'),
   bn: script('bengali', 'Beng', 'অআইঈউঊকখগঘ', 'অক'),
   ta: script('tamil', 'Taml', 'அஆஇஈஉஊகஙசஞ', 'அக'),
-  ko: script('korean', 'Kore', '가나다라마바사', '가나'),
+  ko: script('korean', 'Kore', SLICED_PROBES.korean, '가나'),
   'zh-Hant': script('chinese-traditional', 'Hant', SLICED_PROBES['chinese-traditional'], '漢'),
   km: script('khmer', 'Khmr', 'កខគឃងចឆជ', 'កខ'),
   te: script('telugu', 'Telu', 'అఆఇఈఉఊకఖగఘ', 'అక'),
@@ -64,8 +65,7 @@ export const localeScript = (locale: string): LocaleScript | undefined => SCRIPT
 // an array means a sliced script: the rule covering most of the points stands for it
 export function localeScriptPoint(locale: string): number | number[] | undefined {
   const entry = SCRIPTS[locale];
-  // Korean is sliced too but has no probe yet
-  if (!entry || locale === 'ko') return undefined;
+  if (!entry) return undefined;
   return slicedPoints(entry.subset) ?? entry.probe.codePointAt(0);
 }
 

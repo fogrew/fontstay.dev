@@ -193,6 +193,24 @@ describe('numbered slices', () => {
     expect(file.name).toBe('Noto-Sans-JP-400-japanese.woff2');
   });
 
+  it('takes the Korean slice with the most common syllables', async () => {
+    const korean = [
+      slice('0', 'U+AC00-ACFF'),
+      slice('7', 'U+C774, U+B2E4, U+B294, U+C5D0, U+C758, U+AC00, U+C744'),
+      `/* latin */\n${slice('latin', 'U+0000-00FF')}`,
+    ].join('');
+    const file = await downloadFont(
+      'Noto Sans KR',
+      '400',
+      'korean',
+      fakeFetch({
+        [cssUrl('Noto Sans KR', '400')]: new Response(korean),
+        'https://fonts.gstatic.com/s/jp/7.woff2': new Response(new Uint8Array([1])),
+      }),
+    );
+    expect(file.name).toBe('Noto-Sans-KR-400-korean.woff2');
+  });
+
   it('takes nothing when no slice covers half of the probe', async () => {
     expect(pickSlice(slice('1', 'U+3042'), points)).toBeUndefined();
     await expect(download(slice('latin', 'U+0000-00FF'))).rejects.toMatchObject({
