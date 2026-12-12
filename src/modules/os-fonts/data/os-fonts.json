@@ -1509,6 +1509,104 @@
       ]
     },
     {
+      "id": "noto-naskh-arabic",
+      "family": "Noto Naskh Arabic",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-thai",
+      "family": "Noto Sans Thai",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        }
+      ]
+    },
+    {
       "id": "droid-sans-mono",
       "family": "Droid Sans Mono",
       "category": "monospace",

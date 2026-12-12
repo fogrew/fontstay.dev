@@ -28,6 +28,8 @@ The CJK fonts (Yu Gothic, Microsoft YaHei, SimSun, Noto Sans CJK, Noto Serif CJK
 
 `pnpm os-fonts:metrics [extra font dirs...]` regenerates the file with the production parser (`parseFontBuffer`), running it through a Vite server. It searches the system font directories (Windows `%WINDIR%\Fonts`, macOS `/System/Library/Fonts`, `/System/Library/Fonts/Supplemental`, `/Library/Fonts`, Linux `/usr/share/fonts`, plus the extra directories), downloads open-source fonts from pinned URLs (cached in the OS temp directory) and keeps previous entries for fonts it cannot find. Font collections use their first member. Helvetica, Helvetica Neue and Lucida Grande need a macOS run.
 
+Arabic and Thai system faces (#630): Android ships Noto Naskh Arabic and Noto Sans Thai (AOSP `fonts.xml`, Android 10 to 16), measured from the open Google Fonts variable files as a proxy for the AOSP static files. Geeza Pro and Thonburi (macOS, iOS) are proprietary, have no entry yet and need `pnpm os-fonts:metrics` on a Mac (tracked in #728).
+
 ## Script coverage
 
 `data/script-coverage.json` holds, per font file, how many letters of the main block of each script-stack script (Arabic, Hebrew, Devanagari, Bengali, Tamil, Thai, kana, Hangul, and the GB 2312-only and Big5-only ideographs for Simplified and Traditional Chinese) its `cmap` covers. `scriptCoverage(name)` looks a font up by family or alias. `pnpm os-fonts:scripts [extra font dirs...]` regenerates it from the sources in `scripts/os-fonts/script-sources.ts` (see `docs/script-stacks.md`).

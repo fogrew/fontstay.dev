@@ -85,6 +85,7 @@ interface PoolFont {
   family: string;
   localNames: readonly string[];
   category: Category;
+  script?: Language;
   fit: FitFont | null;
   latinWidthEm: number | null;
   native: Vertical;
@@ -152,6 +153,7 @@ function fonts(): PoolFont[] {
       family: dataset.family,
       localNames: metrics.localNames.length > 0 ? metrics.localNames : [dataset.family],
       category: dataset.category,
+      ...(metrics.script ? { script: metrics.script } : {}),
       fit: metrics,
       latinWidthEm: null,
       native: nativeOf(metrics),
@@ -323,6 +325,7 @@ export function rankFor(
   for (const base of fonts()) {
     if (!preinstalledOn(base.dataset, os)) continue;
     if (!cjkLanguage && base.cjk) continue;
+    if (base.script && base.script !== language) continue;
     const variant = style === 'regular' ? undefined : base.styles[style];
     const font = variant ? { ...base, ...variant } : base;
     try {
