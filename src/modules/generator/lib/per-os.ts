@@ -9,7 +9,7 @@ import {
   type StackResolution,
   systemFonts,
 } from '@/modules/fallback-fit';
-import type { FontMetrics } from '@/modules/font-metrics';
+import { type FontMetrics, weightRangeOf } from '@/modules/font-metrics';
 import {
   type Block,
   DEFAULT_VIEWPORTS,
@@ -47,16 +47,6 @@ export function styleWeight(style: FontStyleKey, weight: number): number {
   const value = Math.min(1000, Math.max(1, Math.round(weight)));
   if (style === 'bold' || style === 'bold-italic') return Math.max(value, 600);
   return Math.min(value, 500);
-}
-
-export function weightRangeOf(
-  metrics: Pick<FontMetrics, 'details'>,
-): { min: number; max: number } | undefined {
-  const axis = metrics.details.axes.find((candidate) => candidate.tag === 'wght');
-  if (!axis) return undefined;
-  const min = Math.min(1000, Math.max(1, Math.round(axis.min)));
-  const max = Math.min(1000, Math.max(1, Math.round(axis.max)));
-  return min < max ? { min, max } : undefined;
 }
 
 export function exportWeights(

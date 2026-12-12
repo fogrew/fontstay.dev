@@ -34,3 +34,4 @@ export {
   type VerticalMetrics,
 } from './lib/model';
 export const loadFontParse = () => import('./lib/parse');
+export { cssWeightOf, weightRangeOf } from './lib/weight';

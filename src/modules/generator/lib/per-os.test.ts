@@ -11,7 +11,6 @@ import {
   styleKeyOf,
   styleWeight,
   systemsWithFonts,
-  weightRangeOf,
 } from './per-os';
 
 const ascii = Array.from({ length: 95 }, (_, index) => 0x20 + index);
@@ -257,9 +256,11 @@ describe('weight ranges of variable fonts', () => {
   });
 
   it('reads the wght axis range', () => {
-    expect(weightRangeOf(axes(100, 900) as never)).toEqual({ min: 100, max: 900 });
-    expect(weightRangeOf(axes(400, 400) as never)).toBeUndefined();
-    expect(weightRangeOf({ details: { axes: [] } } as never)).toBeUndefined();
+    expect(exportWeights('regular', axes(100, 900) as never)).toEqual({
+      weight: 100,
+      weightMax: 900,
+    });
+    expect(exportWeights('regular', axes(400, 400) as never)).toEqual({ weight: 400 });
   });
 
   it('exports the range regardless of the chosen style', () => {

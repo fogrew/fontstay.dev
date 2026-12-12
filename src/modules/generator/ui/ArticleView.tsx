@@ -49,7 +49,7 @@ import {
 } from '../lib/layers';
 import { codePointLabel, textRuns } from '../lib/missing';
 import { slugOf } from '../lib/overview';
-import type { PreviewItem } from '../lib/preview-item';
+import { type PreviewItem, previewWeightOf } from '../lib/preview-item';
 import { levelsCss, setLevelStyle } from '../lib/text-levels';
 import {
   applyView,
@@ -606,7 +606,7 @@ export function ArticleView({
     const faces = items.map(
       (item) =>
         new FontFace(keyOf(item.family), item.bytes.slice(0), {
-          weight: String(item.fontWeight ?? 400),
+          weight: previewWeightOf(item),
           style: item.fontStyle ?? 'normal',
         }),
     );
@@ -639,6 +639,7 @@ export function ArticleView({
               scripts: item.scripts,
               unicodeRange: item.unicodeRange,
               fontWeight: item.fontWeight,
+              fontWeightMax: item.fontWeightMax,
               fontStyle: item.fontStyle,
             },
           ],
