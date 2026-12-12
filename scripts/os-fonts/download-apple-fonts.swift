@@ -28,3 +28,9 @@ while !finished && Date() < deadline {
   RunLoop.main.run(until: Date().addingTimeInterval(1))
 }
 print(finished ? "done" : "timed out")
+
+for name in ["PingFangSC-Regular", "PingFangTC-Regular", "PingFangHK-Regular"] {
+  let font = CTFontCreateWithName(name as CFString, 12, nil)
+  let url = CTFontCopyAttribute(font, kCTFontURLAttribute) as? URL
+  print("\(name): \(url?.path ?? "none")")
+}

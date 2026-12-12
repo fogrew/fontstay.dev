@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [macos-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +51,7 @@ jobs:
         run: |
           mkdir -p os-fonts-results
           swift scripts/os-fonts/download-apple-fonts.swift "PingFang SC" "PingFang TC" "PingFang HK" 2>&1 | tee os-fonts-results/apple-download.log
+          sudo find /System /Library -iname '*pingfang*' 2>/dev/null | head -20 | tee -a os-fonts-results/apple-download.log
       - name: List installed fonts
         shell: bash
         run: node scripts/os-fonts/list-installed.mjs os-fonts-results/installed-fonts.json
