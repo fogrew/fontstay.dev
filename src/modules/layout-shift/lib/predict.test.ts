@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { Block } from './document';
 import { widthMismatch } from './model';
-import { layoutDocument, type PredictFont, predictViewport, textWidth, wrapLines } from './predict';
+import {
+  layoutDocument,
+  type PredictFont,
+  predictViewport,
+  splitWord,
+  textWidth,
+  wrapLines,
+} from './predict';
 
 const chars = [...' abcdefghijklmnopqrstuvwxyz'].map((char) => char.codePointAt(0) ?? 0);
 
@@ -43,6 +50,17 @@ describe('Thai text', () => {
   it('wraps inside a whitespace-free run at word boundaries', () => {
     const layout = layoutDocument(thaiFont, [{ tag: 'p', text: thai }], 232);
     expect(layout.lines[0]).toBeGreaterThan(1);
+  });
+
+  it('keeps opening punctuation with the next word', () => {
+    const quoted = `${thai}“${thai}”`;
+    const points = [...thaiPoints, 0x201c, 0x201d];
+    const quotedFont = font(500, { codePoints: points, advances: points.map(() => 500) });
+    const parts = splitWord(quoted);
+    expect(parts.length).toBeGreaterThan(2);
+    expect(parts.some((part) => part.endsWith('“'))).toBe(false);
+    expect(parts.join('')).toBe(quoted);
+    expect(textWidth(quotedFont, quoted, 16)).toBeCloseTo([...quoted].length * 8, 5);
   });
 
   it('keeps the natural width of the run', () => {

@@ -95,8 +95,21 @@ class Metrics {
 const THAI = /\p{Script=Thai}/u;
 let thaiSegmenter: Intl.Segmenter | null | undefined;
 
-function splitWord(word: string): string[] {
+const OPENING = /^[\p{Ps}\p{Pi}]+$/u;
+const splitCache = new Map<string, string[]>();
+const SPLIT_CACHE_LIMIT = 5000;
+
+export function splitWord(word: string): string[] {
   if (!THAI.test(word)) return [word];
+  const cached = splitCache.get(word);
+  if (cached) return cached;
+  const parts = segmentWord(word);
+  if (splitCache.size >= SPLIT_CACHE_LIMIT) splitCache.clear();
+  splitCache.set(word, parts);
+  return parts;
+}
+
+function segmentWord(word: string): string[] {
   if (thaiSegmenter === undefined) {
     thaiSegmenter =
       typeof Intl.Segmenter === 'function'
@@ -105,9 +118,20 @@ function splitWord(word: string): string[] {
   }
   if (!thaiSegmenter) return [word];
   const parts: string[] = [];
+  let prefix = '';
   for (const { segment, isWordLike } of thaiSegmenter.segment(word)) {
-    if (isWordLike || parts.length === 0) parts.push(segment);
-    else parts[parts.length - 1] += segment;
+    if (isWordLike) {
+      parts.push(prefix + segment);
+      prefix = '';
+    } else if (OPENING.test(segment) || parts.length === 0) {
+      prefix += segment;
+    } else {
+      parts[parts.length - 1] += segment;
+    }
+  }
+  if (prefix) {
+    if (parts.length > 0) parts[parts.length - 1] += prefix;
+    else parts.push(prefix);
   }
   return parts;
 }
