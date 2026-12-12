@@ -111,17 +111,24 @@ try {
     return result;
   };
 
-  const memberIndex = (bytes, family) => {
+  const memberIndex = (bytes, family, subfamily) => {
     if (!isCollection(bytes)) return 0;
     const faces = create(new Uint8Array(bytes)).fonts.map((font) => ({
       family: font.familyName,
       subfamily: font.subfamilyName,
     }));
-    return preferredMember(faces, family);
+    return preferredMember(faces, family, subfamily);
   };
 
-  const measure = async (found, source, variation, localNamesOverride, memberFamily) => {
-    const index = memberIndex(found.bytes, memberFamily);
+  const measure = async (
+    found,
+    source,
+    variation,
+    localNamesOverride,
+    memberFamily,
+    memberSubfamily,
+  ) => {
+    const index = memberIndex(found.bytes, memberFamily, memberSubfamily);
     const member = isCollection(found.bytes) ? collectionMember(found.bytes, index) : found.bytes;
     // outlines do not count in the metrics; large CJK collections lose theirs to fit the parser's size limit
     const stripped = member.length > MAX_FONT_BYTES;
@@ -242,6 +249,8 @@ try {
           variantSource,
           variant.variation,
           variant.localNames,
+          variant.member,
+          variant.subfamily,
         );
         variants[style] = measured.entry;
       }
