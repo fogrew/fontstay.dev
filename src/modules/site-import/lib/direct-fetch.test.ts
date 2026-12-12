@@ -486,6 +486,16 @@ describe('mergeFaces with a locale script', () => {
     );
   });
 
+  it('does not claim the script files when a script-only family has no source', () => {
+    const other = `@font-face{font-family:B;src:local(B);unicode-range:U+0400-045F}`;
+    const scan = scanCss(`${css}${other}`, 'https://a.test/', 0x430);
+    const value = { faces: mergeFaces(scan.faces), rules: scan.rules, files: [{}, {}, {}] };
+    expect(includesScript(value, 0x430)).toBe(false);
+    expect(
+      includesScript({ ...value, faces: value.faces.filter((f) => f.family === 'A') }, 0x430),
+    ).toBe(true);
+  });
+
   it('keeps every Latin file ahead of the script files', () => {
     const many = Array.from({ length: 40 }, (_, index) =>
       css.replaceAll('font-family:A', `font-family:F${index}`),
