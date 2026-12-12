@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { languageWeights } from '@/modules/fallback-fit';
+import { type FitFont, languageWeights } from '@/modules/fallback-fit';
 import { cjkOnlyPoints, fitLanguage, localeShare, profileCoverage } from './compute';
 import { fitFonts } from './fit-fonts';
 import { font } from './font.test-util';
@@ -122,7 +122,8 @@ describe('scriptFaces shaped Arabic correction', () => {
   web.advances = Float64Array.from(web.codePoints, (codePoint) => (codePoint > 0x500 ? 800 : 500));
   const tahoma = rankFor(web, 'windows', 'en').candidates.find((item) => item.id === 'tahoma');
   if (!tahoma?.fit) throw new Error('no Tahoma');
-  const own = tahoma.fit.ratios?.ar;
+  const fit: FitFont = tahoma.fit;
+  const own = fit.ratios?.ar;
   const sizeOf = (webShaped?: Partial<Record<'arabic', number>>) =>
     scriptFaces(web, tahoma.fit, 'en', tahoma.adjustment, tahoma.adjustment, false, webShaped)[0]
       ?.adjustment.sizeAdjust ?? 0;
@@ -132,6 +133,14 @@ describe('scriptFaces shaped Arabic correction', () => {
     const plain = sizeOf();
     expect(sizeOf({ arabic: own * 0.8 })).toBeCloseTo(plain * 0.8, 6);
     expect(sizeOf({ arabic: own * 1.25 })).toBeCloseTo(plain * 1.25, 6);
+  });
+
+  it('keeps the isolated fit when the fallback has no Arabic ratio', () => {
+    const bare: FitFont = { ...fit, ratios: undefined };
+    const faces = scriptFaces(web, bare, 'en', tahoma.adjustment, tahoma.adjustment, false, {
+      arabic: 0.5,
+    });
+    expect(faces[0]?.adjustment.sizeAdjust).toBe(sizeOf());
   });
 
   it('keeps the isolated fit without a web font ratio', () => {
