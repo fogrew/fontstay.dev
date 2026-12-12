@@ -141,6 +141,7 @@ import {
   type Ranking,
   rankFor,
   styleKeyOf,
+  styleWeight,
   systemsWithFonts,
   weightRangeOf,
 } from '../lib/per-os';
@@ -1126,6 +1127,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       fileName: exportFontName(entry.font),
       origin: entry.font.origin,
       bold: styleOf(entry.font).includes('bold'),
+      weight: styleWeight(styleOf(entry.font), entry.font.metrics.style.weight),
       italic: styleOf(entry.font).includes('italic'),
       weightRange: weightRangeOf(entry.font.metrics),
     }),

@@ -1620,7 +1620,7 @@ test('the style select switches a system to the bold face and adds the descripto
   const code = page.getByRole('region', { name: 'Generated CSS', includeHidden: true });
   await expect(code).not.toContainText('font-weight');
   await choose(page.getByLabel('Font style'), 'bold');
-  await expect(code).toContainText('font-weight: 700;');
+  await expect(code).toContainText('font-weight: 600;');
   await expect(code).toContainText('Bold');
   await choose(page.getByLabel('Font style'), 'italic');
   await expect(code).toContainText('font-style: italic;');
@@ -2696,7 +2696,7 @@ test('each font keeps its own style across a reload', async ({ page }) => {
   await page.reload();
   await waitForGenerator(page);
   await open(/^Source Sans/);
-  await expect(code).toContainText('font-weight: 700;');
+  await expect(code).toContainText('font-weight: 600;');
   await open(/^Fira Sans/);
   await expect(code).toContainText('font-style: italic;');
   await expect(code).not.toContainText('font-weight: 700;');
@@ -4672,6 +4672,27 @@ test('two weights of one family export distinct fonts and fallback faces', async
   await expect(
     page.getByRole('region', { name: 'Generated CSS', includeHidden: true }),
   ).toContainText('font-weight: 500;');
+});
+
+test('a manual bold switch exports the nearest bold weight of a light font', async ({ page }) => {
+  await page.goto('/en/');
+  await waitForGenerator(page);
+  await page
+    .locator('input[type="file"][accept*="woff2"]')
+    .setInputFiles([forgedUpload('Light.ttf', forgedFont([[0x20, 0x7e, 1]], 300))]);
+  await choose(page.getByLabel('Font style'), 'bold');
+  await openExport(page);
+  await choose(page.getByLabel('Format'), { label: 'Astro fonts config' });
+  const astro = page.getByRole('region', { name: 'astro.config.mjs' });
+  await expect(astro).toContainText("weight: 600, style: 'normal'");
+  await choose(page.getByLabel('Format'), { label: 'WordPress (theme.json)' });
+  await expect(page.getByRole('region', { name: 'theme.json' })).toContainText(
+    '"fontWeight": "600"',
+  );
+  await choose(page.getByLabel('Format'), { label: /^CSS$/ });
+  await expect(
+    page.getByRole('region', { name: 'Generated CSS', includeHidden: true }),
+  ).toContainText('font-weight: 600;');
 });
 
 test('subset files of one weight and style export their own unicode-range', async ({ page }) => {

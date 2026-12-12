@@ -231,15 +231,20 @@ describe('styleWeight and faceWeight', () => {
     expect(styleWeight('bold-italic', 800)).toBe(800);
   });
 
-  it('snap to 400 or 700 when the style choice overrides the font weight', () => {
-    expect(styleWeight('bold', 400)).toBe(700);
-    expect(styleWeight('regular', 700)).toBe(400);
+  it('move to the nearest weight of the chosen style when it overrides the font weight', () => {
+    expect(styleWeight('bold', 400)).toBe(600);
+    expect(styleWeight('bold-italic', 300)).toBe(600);
+    expect(styleWeight('regular', 700)).toBe(500);
+    expect(styleWeight('italic', 900)).toBe(500);
+    expect(styleWeight('bold', 1)).toBe(600);
+    expect(styleWeight('regular', 1000)).toBe(500);
   });
 
   it('leave the regular weight out of the fallback descriptors', () => {
     expect(faceWeight('regular', 400)).toBeUndefined();
     expect(faceWeight('regular', 500)).toBe(500);
-    expect(faceWeight('regular', 700)).toBeUndefined();
+    expect(faceWeight('regular', 700)).toBe(500);
+    expect(faceWeight('bold', 400)).toBe(600);
     expect(faceWeight('bold', 700)).toBe(700);
     expect(faceWeight('bold', 600)).toBe(600);
   });
@@ -263,6 +268,16 @@ describe('weight ranges of variable fonts', () => {
       fontWeight: 100,
       fontWeightMax: 900,
     });
+  });
+
+  it('keeps the nearest real weight of a static font after a manual style switch', () => {
+    const light = { details: { axes: [] }, style: { weight: 300 } } as never;
+    expect(exportWeights('bold', light)).toEqual({ weight: 600 });
+    expect(exportWeights('italic', light)).toEqual({ weight: 300 });
+    expect(faceWeights('bold-italic', light)).toEqual({ fontWeight: 600 });
+    const black = { details: { axes: [] }, style: { weight: 900 } } as never;
+    expect(exportWeights('regular', black)).toEqual({ weight: 500 });
+    expect(exportWeights('bold', black)).toEqual({ weight: 900 });
   });
 
   it('keeps single weights for static fonts', () => {

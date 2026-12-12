@@ -23,6 +23,10 @@ describe('selfHostFace', () => {
     );
   });
 
+  it('uses the given weight without an origin', () => {
+    expect(selfHostFace({ ...base, origin: undefined, bold: true, weight: 600 }).weight).toBe(600);
+  });
+
   it('falls back to the font file style without an origin', () => {
     expect(selfHostFace({ ...base, origin: undefined, bold: true, italic: true })).toMatchObject({
       weight: 700,
