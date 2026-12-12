@@ -2,6 +2,8 @@ name: Measure OS fonts
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/740-os-fonts-runner-measure]
 
 permissions:
   contents: read
@@ -57,10 +59,12 @@ jobs:
         run: node scripts/os-fonts/list-installed.mjs os-fonts-results/installed-fonts.json
       - name: Measure metrics
         if: ${{ !cancelled() }}
-        run: pnpm os-fonts:metrics
+        shell: bash
+        run: pnpm os-fonts:metrics 2>&1 | tee os-fonts-results/metrics.log
       - name: Measure script coverage
         if: ${{ !cancelled() }}
-        run: pnpm os-fonts:scripts
+        shell: bash
+        run: pnpm os-fonts:scripts 2>&1 | tee os-fonts-results/scripts.log
       - name: Import availability lists
         if: ${{ !cancelled() }}
         run: pnpm os-fonts:import

@@ -5,7 +5,10 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const data = join(root, 'src/modules/os-fonts/data');
 const dirs = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
-if (dirs.length === 0) throw new Error('usage: merge-results.mjs <results dir>...');
+const replaceArg = process.argv.find((arg) => arg.startsWith('--replace='));
+const replace = new Set((replaceArg?.slice('--replace='.length) ?? '').split(',').filter(Boolean));
+if (dirs.length === 0)
+  throw new Error('usage: merge-results.mjs [--replace=id,id] <results dir>...');
 
 const read = (dir, name) => {
   const path = join(dir, name);
@@ -19,7 +22,10 @@ for (const name of ['metrics.json', 'cjk-metrics.json', 'script-coverage.json'])
   const ids = new Set(target.fonts.map((font) => font.id));
   for (const dir of dirs) {
     for (const font of read(dir, name)?.fonts ?? []) {
-      if (ids.has(font.id)) continue;
+      if (ids.has(font.id)) {
+        if (!replace.has(font.id)) continue;
+        target.fonts = target.fonts.filter((item) => item.id !== font.id);
+      }
       ids.add(font.id);
       target.fonts.push(font);
       added.push(`${name}:${font.id}`);
@@ -38,11 +44,11 @@ const metricIds = new Set(
 for (const dir of dirs) {
   const other = read(dir, 'variants.json')?.variants ?? {};
   for (const [id, entry] of Object.entries(other)) {
-    if (metricIds.has(id) && !(id in variants.variants) && added.some((a) => a.endsWith(`:${id}`)))
-      variants.variants[id] = entry;
+    const fresh = added.some((a) => a === `metrics.json:${id}` || a === `cjk-metrics.json:${id}`);
+    if (metricIds.has(id) && fresh) variants.variants[id] = entry;
   }
   for (const [id, entry] of Object.entries(read(dir, 'script-coverage-sources.json') ?? {})) {
-    if (!known.has(id) && added.includes(`script-coverage.json:${id}`)) {
+    if (added.includes(`script-coverage.json:${id}`) && (!known.has(id) || replace.has(id))) {
       known.add(id);
       sources[id] = entry;
     }

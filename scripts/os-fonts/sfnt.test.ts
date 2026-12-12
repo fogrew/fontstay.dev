@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectionMember, isCollection } from './sfnt';
+import { collectionMember, isCollection, preferredMember } from './sfnt';
 
 function collectionOf(content: string, tag = 'head'): Uint8Array {
   const bytes = new Uint8Array(12 + 4 + 12 + 16 + 8);
@@ -82,5 +82,28 @@ describe('collectionMember', () => {
     expect(found.get('hvgl')).toBe(0);
     expect(found.get('glyf')).toBe(0);
     expect(found.get('loca')).toBe(16);
+  });
+});
+
+describe('preferredMember', () => {
+  const members = [
+    { family: 'Songti SC', subfamily: 'Black' },
+    { family: 'Songti SC', subfamily: 'Regular' },
+    { family: 'Songti TC', subfamily: 'Bold' },
+    { family: 'Songti TC', subfamily: 'Regular' },
+  ];
+
+  it('prefers the Regular face of the family', () => {
+    expect(preferredMember(members, 'Songti SC')).toBe(1);
+    expect(preferredMember(members, 'Songti TC')).toBe(3);
+  });
+
+  it('falls back to the first member of the family', () => {
+    expect(preferredMember([{ family: 'A', subfamily: 'Thin' }], 'A')).toBe(0);
+    expect(preferredMember(members.slice(2, 3), 'Songti TC')).toBe(0);
+  });
+
+  it('rejects a missing family', () => {
+    expect(() => preferredMember(members, 'Other')).toThrow();
   });
 });

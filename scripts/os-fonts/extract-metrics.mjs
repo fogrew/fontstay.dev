@@ -48,7 +48,7 @@ try {
     '/scripts/os-fonts/metrics-sources.ts',
   );
   const { readTarGz, readZip } = await server.ssrLoadModule('/scripts/os-fonts/archive.ts');
-  const { collectionMember, isCollection } = await server.ssrLoadModule(
+  const { collectionMember, isCollection, preferredMember } = await server.ssrLoadModule(
     '/scripts/os-fonts/sfnt.ts',
   );
   const { MAX_FONT_BYTES } = await server.ssrLoadModule('/src/modules/font-metrics/lib/model.ts');
@@ -112,12 +112,12 @@ try {
   };
 
   const memberIndex = (bytes, family) => {
-    if (!family || !isCollection(bytes)) return 0;
-    const index = create(new Uint8Array(bytes)).fonts.findIndex(
-      (font) => font.familyName === family,
-    );
-    if (index < 0) throw new Error(`no collection member for ${family}`);
-    return index;
+    if (!isCollection(bytes)) return 0;
+    const faces = create(new Uint8Array(bytes)).fonts.map((font) => ({
+      family: font.familyName,
+      subfamily: font.subfamilyName,
+    }));
+    return preferredMember(faces, family);
   };
 
   const measure = async (found, source, variation, localNamesOverride, memberFamily) => {

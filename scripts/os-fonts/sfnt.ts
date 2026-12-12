@@ -61,3 +61,19 @@ export function collectionMember(
   });
   return result;
 }
+
+export interface MemberName {
+  family: string;
+  subfamily: string;
+}
+
+// the Regular face of the wanted family, else its first member
+export function preferredMember(members: readonly MemberName[], family?: string): number {
+  const matching = members
+    .map((member, index) => ({ member, index }))
+    .filter(({ member }) => !family || member.family === family);
+  const regular = matching.find(({ member }) => member.subfamily === 'Regular');
+  const found = regular ?? matching[0];
+  if (!found) throw new Error(`no collection member for ${family}`);
+  return found.index;
+}
