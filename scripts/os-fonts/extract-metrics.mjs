@@ -7,10 +7,12 @@ import { createViteServer } from 'vitest/node';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const output = join(root, 'src/modules/os-fonts/data/metrics.json');
+const cjkOutput = join(root, 'src/modules/os-fonts/data/cjk-metrics.json');
 const variantsOutput = join(root, 'src/modules/os-fonts/data/variants.json');
 const cache = join(tmpdir(), 'fontstay-os-fonts-cache');
 mkdirSync(cache, { recursive: true });
 
+const OUTLINE_TABLES = new Set(['glyf', 'loca']);
 const extraDirs = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const fontDirs = [
   ...extraDirs,
@@ -40,18 +42,22 @@ try {
   const { corpusOf, shapedRatio } = await server.ssrLoadModule(
     '/src/modules/generator/lib/calibration.ts',
   );
-  const { METRICS_SOURCES, SCRIPT_RANGES } = await server.ssrLoadModule(
+  const { METRICS_SOURCES, SCRIPT_RANGES, CJK_POINTS } = await server.ssrLoadModule(
     '/scripts/os-fonts/metrics-sources.ts',
   );
   const { readTarGz, readZip } = await server.ssrLoadModule('/scripts/os-fonts/archive.ts');
   const { collectionMember, isCollection } = await server.ssrLoadModule(
     '/scripts/os-fonts/sfnt.ts',
   );
+  const { MAX_FONT_BYTES } = await server.ssrLoadModule('/src/modules/font-metrics/lib/model.ts');
   const { VARIANT_SOURCES, STYLE_IDS } = await server.ssrLoadModule(
     '/scripts/os-fonts/variant-sources.ts',
   );
 
-  const existing = existsSync(output) ? JSON.parse(readFileSync(output, 'utf8')) : { fonts: [] };
+  const readFonts = (path) =>
+    existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).fonts : [];
+  const existing = { fonts: [...readFonts(output), ...readFonts(cjkOutput)] };
+  const cjkIds = new Set(METRICS_SOURCES.filter((spec) => spec.cjk).map((spec) => spec.id));
   const existingVariants = existsSync(variantsOutput)
     ? JSON.parse(readFileSync(variantsOutput, 'utf8')).variants
     : {};
@@ -102,7 +108,10 @@ try {
   };
 
   const measure = async (found, source, variation, localNamesOverride) => {
-    const bytes = isCollection(found.bytes) ? collectionMember(found.bytes, 0) : found.bytes;
+    const member = isCollection(found.bytes) ? collectionMember(found.bytes, 0) : found.bytes;
+    // outlines do not count in the metrics; large CJK collections lose theirs to fit the parser's size limit
+    const stripped = member.length > MAX_FONT_BYTES;
+    const bytes = stripped ? collectionMember(found.bytes, 0, OUTLINE_TABLES) : member;
     const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     const font = parseFontBuffer(buffer, variation ? { variation } : {});
     const wanted = [];
@@ -118,6 +127,13 @@ try {
         }
       }
     }
+    for (const cp of CJK_POINTS) {
+      const advance = covered.get(cp);
+      if (advance !== undefined) {
+        wanted.push(cp);
+        advances.push(variation ? Math.round(advance * 100) / 100 : advance);
+      }
+    }
     const localNames = localNamesOverride ?? [
       ...new Set([font.names.fullName, font.names.postscript].filter((name) => Boolean(name))),
     ];
@@ -127,7 +143,7 @@ try {
       const present = letters.filter((char) => covered.has(char.codePointAt(0)));
       return present.length >= letters.length * 0.9;
     };
-    for (const language of ['en', 'ru', 'el', 'ar', 'th', 'vi']) {
+    for (const language of ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh']) {
       if (language !== 'en' && language !== 'ru' && !drawn(language)) continue;
       const ratio = await shapedRatio(bytes, font, language, { variation });
       ratios[language] = Math.round(ratio * 1e6) / 1e6;
@@ -136,7 +152,12 @@ try {
       count: wanted.length,
       isVariable: font.isVariable,
       entry: {
-        source: { ...source, sha256: createHash('sha256').update(bytes).digest('hex') },
+        source: {
+          ...source,
+          sha256: createHash('sha256')
+            .update(stripped ? found.bytes : bytes)
+            .digest('hex'),
+        },
         localNames,
         unitsPerEm: font.unitsPerEm,
         hhea: font.hhea,
@@ -167,7 +188,7 @@ try {
       );
       continue;
     }
-    const base = await measure(found, source, undefined, undefined);
+    const base = await measure(found, source, undefined, spec.localNames);
     const variants = {};
     for (const style of STYLE_IDS) {
       const variant = VARIANT_SOURCES[spec.id]?.[style];
@@ -214,7 +235,16 @@ try {
     if (variants && Object.keys(variants).length > 0) variantMap[rest.id] = variants;
     return rest;
   });
-  writeFileSync(output, `${JSON.stringify({ schema: 1, fonts: baseFonts })}\n`);
+  const write = (path, list) =>
+    writeFileSync(path, `${JSON.stringify({ schema: 1, fonts: list })}\n`);
+  write(
+    output,
+    baseFonts.filter((font) => !cjkIds.has(font.id)),
+  );
+  write(
+    cjkOutput,
+    baseFonts.filter((font) => cjkIds.has(font.id)),
+  );
   writeFileSync(variantsOutput, `${JSON.stringify({ schema: 1, variants: variantMap })}\n`);
   console.log(`${fonts.length} fonts written`);
 } finally {

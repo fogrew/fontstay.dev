@@ -89,6 +89,7 @@ interface PoolFont {
   latinWidthEm: number | null;
   native: Vertical;
   dataset: OsFont;
+  cjk: boolean;
   styles: Partial<Record<StyleVariant, FaceInfo>>;
 }
 
@@ -134,12 +135,15 @@ export interface Ranking {
 }
 
 let pool: PoolFont[] | undefined;
+let poolSource: unknown;
 
 function fonts(): PoolFont[] {
-  if (pool) return pool;
+  const source = osFontMetrics();
+  if (pool && poolSource === source) return pool;
+  poolSource = source;
   const result: PoolFont[] = [];
   const measured = new Set<string>();
-  for (const metrics of osFontMetrics()) {
+  for (const metrics of source) {
     const dataset = osFontsDataset.fonts.find((font) => font.id === metrics.id);
     if (!dataset) continue;
     measured.add(metrics.id);
@@ -152,6 +156,7 @@ function fonts(): PoolFont[] {
       latinWidthEm: null,
       native: nativeOf(metrics),
       dataset,
+      cjk: metrics.cjk === true,
       get styles() {
         return Object.fromEntries(
           Object.entries(metrics.variants).map(([style, face]) => [
@@ -178,6 +183,7 @@ function fonts(): PoolFont[] {
       latinWidthEm: system.latinWidthEm,
       native: nativeOf(system.metrics),
       dataset,
+      cjk: false,
       styles: {},
     });
   }
@@ -257,6 +263,8 @@ const OWN_LETTERS: Record<Exclude<Language, 'en'>, RegExp> = {
   ar: /[\u0621-\u064a]/u,
   th: /[\u0e01-\u0e4e]/u,
   vi: /[\u00c0-\u01b0\u1ea0-\u1ef9]/u,
+  ja: /[\u3040-\u30ff\u4e00-\u9fff]/u,
+  zh: /[\u4e00-\u9fff]/u,
 };
 const OWN_COVERAGE = 0.9;
 
@@ -311,8 +319,10 @@ export function rankFor(
   // Russian pages never offered width-only fallbacks
   const widthOnly = language === 'en' || (hasLatin && language !== 'ru');
   const candidates: Candidate[] = [];
+  const cjkLanguage = language === 'ja' || language === 'zh';
   for (const base of fonts()) {
     if (!preinstalledOn(base.dataset, os)) continue;
+    if (!cjkLanguage && base.cjk) continue;
     const variant = style === 'regular' ? undefined : base.styles[style];
     const font = variant ? { ...base, ...variant } : base;
     try {

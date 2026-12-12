@@ -1,0 +1,4806 @@
+{
+  "ja": [
+    {
+      "codePoint": 32,
+      "weight": 38
+    },
+    {
+      "codePoint": 44,
+      "weight": 18
+    },
+    {
+      "codePoint": 48,
+      "weight": 259
+    },
+    {
+      "codePoint": 49,
+      "weight": 324
+    },
+    {
+      "codePoint": 50,
+      "weight": 161
+    },
+    {
+      "codePoint": 51,
+      "weight": 104
+    },
+    {
+      "codePoint": 52,
+      "weight": 66
+    },
+    {
+      "codePoint": 53,
+      "weight": 80
+    },
+    {
+      "codePoint": 54,
+      "weight": 68
+    },
+    {
+      "codePoint": 55,
+      "weight": 61
+    },
+    {
+      "codePoint": 56,
+      "weight": 61
+    },
+    {
+      "codePoint": 57,
+      "weight": 122
+    },
+    {
+      "codePoint": 12289,
+      "weight": 1684
+    },
+    {
+      "codePoint": 12290,
+      "weight": 1000
+    },
+    {
+      "codePoint": 12293,
+      "weight": 54
+    },
+    {
+      "codePoint": 12300,
+      "weight": 93
+    },
+    {
+      "codePoint": 12301,
+      "weight": 93
+    },
+    {
+      "codePoint": 12302,
+      "weight": 21
+    },
+    {
+      "codePoint": 12303,
+      "weight": 21
+    },
+    {
+      "codePoint": 12354,
+      "weight": 342
+    },
+    {
+      "codePoint": 12356,
+      "weight": 813
+    },
+    {
+      "codePoint": 12358,
+      "weight": 218
+    },
+    {
+      "codePoint": 12360,
+      "weight": 101
+    },
+    {
+      "codePoint": 12362,
+      "weight": 81
+    },
+    {
+      "codePoint": 12363,
+      "weight": 397
+    },
+    {
+      "codePoint": 12364,
+      "weight": 711
+    },
+    {
+      "codePoint": 12365,
+      "weight": 172
+    },
+    {
+      "codePoint": 12366,
+      "weight": 12
+    },
+    {
+      "codePoint": 12367,
+      "weight": 184
+    },
+    {
+      "codePoint": 12369,
+      "weight": 149
+    },
+    {
+      "codePoint": 12370,
+      "weight": 20
+    },
+    {
+      "codePoint": 12371,
+      "weight": 425
+    },
+    {
+      "codePoint": 12373,
+      "weight": 281
+    },
+    {
+      "codePoint": 12375,
+      "weight": 947
+    },
+    {
+      "codePoint": 12376,
+      "weight": 44
+    },
+    {
+      "codePoint": 12377,
+      "weight": 385
+    },
+    {
+      "codePoint": 12378,
+      "weight": 41
+    },
+    {
+      "codePoint": 12379,
+      "weight": 62
+    },
+    {
+      "codePoint": 12381,
+      "weight": 218
+    },
+    {
+      "codePoint": 12383,
+      "weight": 1145
+    },
+    {
+      "codePoint": 12384,
+      "weight": 144
+    },
+    {
+      "codePoint": 12385,
+      "weight": 72
+    },
+    {
+      "codePoint": 12387,
+      "weight": 407
+    },
+    {
+      "codePoint": 12388,
+      "weight": 129
+    },
+    {
+      "codePoint": 12390,
+      "weight": 703
+    },
+    {
+      "codePoint": 12391,
+      "weight": 730
+    },
+    {
+      "codePoint": 12392,
+      "weight": 874
+    },
+    {
+      "codePoint": 12393,
+      "weight": 82
+    },
+    {
+      "codePoint": 12394,
+      "weight": 627
+    },
+    {
+      "codePoint": 12395,
+      "weight": 1222
+    },
+    {
+      "codePoint": 12398,
+      "weight": 2016
+    },
+    {
+      "codePoint": 12399,
+      "weight": 1172
+    },
+    {
+      "codePoint": 12400,
+      "weight": 57
+    },
+    {
+      "codePoint": 12403,
+      "weight": 32
+    },
+    {
+      "codePoint": 12408,
+      "weight": 36
+    },
+    {
+      "codePoint": 12409,
+      "weight": 50
+    },
+    {
+      "codePoint": 12411,
+      "weight": 36
+    },
+    {
+      "codePoint": 12412,
+      "weight": 14
+    },
+    {
+      "codePoint": 12414,
+      "weight": 320
+    },
+    {
+      "codePoint": 12415,
+      "weight": 30
+    },
+    {
+      "codePoint": 12416,
+      "weight": 24
+    },
+    {
+      "codePoint": 12417,
+      "weight": 154
+    },
+    {
+      "codePoint": 12418,
+      "weight": 251
+    },
+    {
+      "codePoint": 12420,
+      "weight": 96
+    },
+    {
+      "codePoint": 12424,
+      "weight": 209
+    },
+    {
+      "codePoint": 12425,
+      "weight": 373
+    },
+    {
+      "codePoint": 12426,
+      "weight": 289
+    },
+    {
+      "codePoint": 12427,
+      "weight": 1020
+    },
+    {
+      "codePoint": 12428,
+      "weight": 536
+    },
+    {
+      "codePoint": 12429,
+      "weight": 55
+    },
+    {
+      "codePoint": 12431,
+      "weight": 83
+    },
+    {
+      "codePoint": 12434,
+      "weight": 851
+    },
+    {
+      "codePoint": 12435,
+      "weight": 78
+    },
+    {
+      "codePoint": 12449,
+      "weight": 39
+    },
+    {
+      "codePoint": 12450,
+      "weight": 337
+    },
+    {
+      "codePoint": 12451,
+      "weight": 144
+    },
+    {
+      "codePoint": 12452,
+      "weight": 270
+    },
+    {
+      "codePoint": 12454,
+      "weight": 79
+    },
+    {
+      "codePoint": 12455,
+      "weight": 57
+    },
+    {
+      "codePoint": 12456,
+      "weight": 78
+    },
+    {
+      "codePoint": 12457,
+      "weight": 25
+    },
+    {
+      "codePoint": 12458,
+      "weight": 115
+    },
+    {
+      "codePoint": 12459,
+      "weight": 149
+    },
+    {
+      "codePoint": 12460,
+      "weight": 47
+    },
+    {
+      "codePoint": 12461,
+      "weight": 68
+    },
+    {
+      "codePoint": 12462,
+      "weight": 33
+    },
+    {
+      "codePoint": 12463,
+      "weight": 167
+    },
+    {
+      "codePoint": 12464,
+      "weight": 70
+    },
+    {
+      "codePoint": 12465,
+      "weight": 47
+    },
+    {
+      "codePoint": 12466,
+      "weight": 26
+    },
+    {
+      "codePoint": 12467,
+      "weight": 110
+    },
+    {
+      "codePoint": 12468,
+      "weight": 29
+    },
+    {
+      "codePoint": 12469,
+      "weight": 83
+    },
+    {
+      "codePoint": 12470,
+      "weight": 19
+    },
+    {
+      "codePoint": 12471,
+      "weight": 149
+    },
+    {
+      "codePoint": 12472,
+      "weight": 122
+    },
+    {
+      "codePoint": 12473,
+      "weight": 474
+    },
+    {
+      "codePoint": 12474,
+      "weight": 39
+    },
+    {
+      "codePoint": 12475,
+      "weight": 56
+    },
+    {
+      "codePoint": 12476,
+      "weight": 17
+    },
+    {
+      "codePoint": 12477,
+      "weight": 28
+    },
+    {
+      "codePoint": 12479,
+      "weight": 143
+    },
+    {
+      "codePoint": 12480,
+      "weight": 49
+    },
+    {
+      "codePoint": 12481,
+      "weight": 60
+    },
+    {
+      "codePoint": 12483,
+      "weight": 218
+    },
+    {
+      "codePoint": 12484,
+      "weight": 33
+    },
+    {
+      "codePoint": 12486,
+      "weight": 123
+    },
+    {
+      "codePoint": 12487,
+      "weight": 124
+    },
+    {
+      "codePoint": 12488,
+      "weight": 343
+    },
+    {
+      "codePoint": 12489,
+      "weight": 222
+    },
+    {
+      "codePoint": 12490,
+      "weight": 82
+    },
+    {
+      "codePoint": 12491,
+      "weight": 99
+    },
+    {
+      "codePoint": 12493,
+      "weight": 46
+    },
+    {
+      "codePoint": 12494,
+      "weight": 45
+    },
+    {
+      "codePoint": 12495,
+      "weight": 40
+    },
+    {
+      "codePoint": 12496,
+      "weight": 97
+    },
+    {
+      "codePoint": 12497,
+      "weight": 74
+    },
+    {
+      "codePoint": 12498,
+      "weight": 28
+    },
+    {
+      "codePoint": 12499,
+      "weight": 57
+    },
+    {
+      "codePoint": 12500,
+      "weight": 32
+    },
+    {
+      "codePoint": 12501,
+      "weight": 149
+    },
+    {
+      "codePoint": 12502,
+      "weight": 81
+    },
+    {
+      "codePoint": 12503,
+      "weight": 119
+    },
+    {
+      "codePoint": 12504,
+      "weight": 27
+    },
+    {
+      "codePoint": 12505,
+      "weight": 49
+    },
+    {
+      "codePoint": 12506,
+      "weight": 37
+    },
+    {
+      "codePoint": 12507,
+      "weight": 16
+    },
+    {
+      "codePoint": 12508,
+      "weight": 32
+    },
+    {
+      "codePoint": 12509,
+      "weight": 58
+    },
+    {
+      "codePoint": 12510,
+      "weight": 151
+    },
+    {
+      "codePoint": 12511,
+      "weight": 50
+    },
+    {
+      "codePoint": 12512,
+      "weight": 89
+    },
+    {
+      "codePoint": 12513,
+      "weight": 91
+    },
+    {
+      "codePoint": 12514,
+      "weight": 48
+    },
+    {
+      "codePoint": 12515,
+      "weight": 79
+    },
+    {
+      "codePoint": 12516,
+      "weight": 26
+    },
+    {
+      "codePoint": 12517,
+      "weight": 67
+    },
+    {
+      "codePoint": 12518,
+      "weight": 26
+    },
+    {
+      "codePoint": 12519,
+      "weight": 49
+    },
+    {
+      "codePoint": 12520,
+      "weight": 21
+    },
+    {
+      "codePoint": 12521,
+      "weight": 288
+    },
+    {
+      "codePoint": 12522,
+      "weight": 330
+    },
+    {
+      "codePoint": 12523,
+      "weight": 379
+    },
+    {
+      "codePoint": 12524,
+      "weight": 137
+    },
+    {
+      "codePoint": 12525,
+      "weight": 170
+    },
+    {
+      "codePoint": 12527,
+      "weight": 21
+    },
+    {
+      "codePoint": 12531,
+      "weight": 685
+    },
+    {
+      "codePoint": 12532,
+      "weight": 27
+    },
+    {
+      "codePoint": 12539,
+      "weight": 219
+    },
+    {
+      "codePoint": 12540,
+      "weight": 796
+    },
+    {
+      "codePoint": 19968,
+      "weight": 88
+    },
+    {
+      "codePoint": 19975,
+      "weight": 19
+    },
+    {
+      "codePoint": 19978,
+      "weight": 81
+    },
+    {
+      "codePoint": 19979,
+      "weight": 31
+    },
+    {
+      "codePoint": 19981,
+      "weight": 41
+    },
+    {
+      "codePoint": 19982,
+      "weight": 17
+    },
+    {
+      "codePoint": 19990,
+      "weight": 68
+    },
+    {
+      "codePoint": 20013,
+      "weight": 84
+    },
+    {
+      "codePoint": 20027,
+      "weight": 39
+    },
+    {
+      "codePoint": 20104,
+      "weight": 19
+    },
+    {
+      "codePoint": 20105,
+      "weight": 31
+    },
+    {
+      "codePoint": 20107,
+      "weight": 48
+    },
+    {
+      "codePoint": 20108,
+      "weight": 13
+    },
+    {
+      "codePoint": 20154,
+      "weight": 200
+    },
+    {
+      "codePoint": 20170,
+      "weight": 27
+    },
+    {
+      "codePoint": 20182,
+      "weight": 21
+    },
+    {
+      "codePoint": 20184,
+      "weight": 29
+    },
+    {
+      "codePoint": 20195,
+      "weight": 68
+    },
+    {
+      "codePoint": 20197,
+      "weight": 36
+    },
+    {
+      "codePoint": 20214,
+      "weight": 15
+    },
+    {
+      "codePoint": 20219,
+      "weight": 16
+    },
+    {
+      "codePoint": 20225,
+      "weight": 15
+    },
+    {
+      "codePoint": 20250,
+      "weight": 65
+    },
+    {
+      "codePoint": 20253,
+      "weight": 16
+    },
+    {
+      "codePoint": 20301,
+      "weight": 17
+    },
+    {
+      "codePoint": 20302,
+      "weight": 13
+    },
+    {
+      "codePoint": 20303,
+      "weight": 18
+    },
+    {
+      "codePoint": 20307,
+      "weight": 22
+    },
+    {
+      "codePoint": 20309,
+      "weight": 23
+    },
+    {
+      "codePoint": 20316,
+      "weight": 50
+    },
+    {
+      "codePoint": 20351,
+      "weight": 38
+    },
+    {
+      "codePoint": 20379,
+      "weight": 17
+    },
+    {
+      "codePoint": 20385,
+      "weight": 15
+    },
+    {
+      "codePoint": 20418,
+      "weight": 16
+    },
+    {
+      "codePoint": 20445,
+      "weight": 29
+    },
+    {
+      "codePoint": 20449,
+      "weight": 29
+    },
+    {
+      "codePoint": 20505,
+      "weight": 18
+    },
+    {
+      "codePoint": 20633,
+      "weight": 14
+    },
+    {
+      "codePoint": 20685,
+      "weight": 19
+    },
+    {
+      "codePoint": 20778,
+      "weight": 12
+    },
+    {
+      "codePoint": 20803,
+      "weight": 22
+    },
+    {
+      "codePoint": 20808,
+      "weight": 18
+    },
+    {
+      "codePoint": 20826,
+      "weight": 26
+    },
+    {
+      "codePoint": 20837,
+      "weight": 39
+    },
+    {
+      "codePoint": 20840,
+      "weight": 45
+    },
+    {
+      "codePoint": 20844,
+      "weight": 29
+    },
+    {
+      "codePoint": 20849,
+      "weight": 30
+    },
+    {
+      "codePoint": 20869,
+      "weight": 28
+    },
+    {
+      "codePoint": 20877,
+      "weight": 12
+    },
+    {
+      "codePoint": 20986,
+      "weight": 67
+    },
+    {
+      "codePoint": 20998,
+      "weight": 55
+    },
+    {
+      "codePoint": 20999,
+      "weight": 11
+    },
+    {
+      "codePoint": 21021,
+      "weight": 36
+    },
+    {
+      "codePoint": 21028,
+      "weight": 22
+    },
+    {
+      "codePoint": 21029,
+      "weight": 13
+    },
+    {
+      "codePoint": 21033,
+      "weight": 24
+    },
+    {
+      "codePoint": 21046,
+      "weight": 26
+    },
+    {
+      "codePoint": 21069,
+      "weight": 61
+    },
+    {
+      "codePoint": 21106,
+      "weight": 12
+    },
+    {
+      "codePoint": 21147,
+      "weight": 43
+    },
+    {
+      "codePoint": 21152,
+      "weight": 23
+    },
+    {
+      "codePoint": 21172,
+      "weight": 16
+    },
+    {
+      "codePoint": 21205,
+      "weight": 51
+    },
+    {
+      "codePoint": 21209,
+      "weight": 15
+    },
+    {
+      "codePoint": 21213,
+      "weight": 12
+    },
+    {
+      "codePoint": 21218,
+      "weight": 11
+    },
+    {
+      "codePoint": 21270,
+      "weight": 46
+    },
+    {
+      "codePoint": 21271,
+      "weight": 35
+    },
+    {
+      "codePoint": 21306,
+      "weight": 18
+    },
+    {
+      "codePoint": 21322,
+      "weight": 18
+    },
+    {
+      "codePoint": 21332,
+      "weight": 21
+    },
+    {
+      "codePoint": 21335,
+      "weight": 29
+    },
+    {
+      "codePoint": 21451,
+      "weight": 11
+    },
+    {
+      "codePoint": 21453,
+      "weight": 12
+    },
+    {
+      "codePoint": 21462,
+      "weight": 32
+    },
+    {
+      "codePoint": 21463,
+      "weight": 34
+    },
+    {
+      "codePoint": 21475,
+      "weight": 15
+    },
+    {
+      "codePoint": 21476,
+      "weight": 14
+    },
+    {
+      "codePoint": 21487,
+      "weight": 39
+    },
+    {
+      "codePoint": 21490,
+      "weight": 26
+    },
+    {
+      "codePoint": 21512,
+      "weight": 52
+    },
+    {
+      "codePoint": 21516,
+      "weight": 35
+    },
+    {
+      "codePoint": 21517,
+      "weight": 28
+    },
+    {
+      "codePoint": 21521,
+      "weight": 22
+    },
+    {
+      "codePoint": 21547,
+      "weight": 21
+    },
+    {
+      "codePoint": 21578,
+      "weight": 22
+    },
+    {
+      "codePoint": 21619,
+      "weight": 12
+    },
+    {
+      "codePoint": 21629,
+      "weight": 15
+    },
+    {
+      "codePoint": 21644,
+      "weight": 23
+    },
+    {
+      "codePoint": 21697,
+      "weight": 24
+    },
+    {
+      "codePoint": 21729,
+      "weight": 17
+    },
+    {
+      "codePoint": 21839,
+      "weight": 31
+    },
+    {
+      "codePoint": 22238,
+      "weight": 22
+    },
+    {
+      "codePoint": 22243,
+      "weight": 14
+    },
+    {
+      "codePoint": 22269,
+      "weight": 166
+    },
+    {
+      "codePoint": 22303,
+      "weight": 18
+    },
+    {
+      "codePoint": 22312,
+      "weight": 23
+    },
+    {
+      "codePoint": 22320,
+      "weight": 136
+    },
+    {
+      "codePoint": 22495,
+      "weight": 32
+    },
+    {
+      "codePoint": 22577,
+      "weight": 26
+    },
+    {
+      "codePoint": 22580,
+      "weight": 48
+    },
+    {
+      "codePoint": 22659,
+      "weight": 17
+    },
+    {
+      "codePoint": 22679,
+      "weight": 16
+    },
+    {
+      "codePoint": 22793,
+      "weight": 24
+    },
+    {
+      "codePoint": 22806,
+      "weight": 24
+    },
+    {
+      "codePoint": 22810,
+      "weight": 64
+    },
+    {
+      "codePoint": 22823,
+      "weight": 128
+    },
+    {
+      "codePoint": 22825,
+      "weight": 15
+    },
+    {
+      "codePoint": 22899,
+      "weight": 73
+    },
+    {
+      "codePoint": 22909,
+      "weight": 15
+    },
+    {
+      "codePoint": 22987,
+      "weight": 33
+    },
+    {
+      "codePoint": 23376,
+      "weight": 36
+    },
+    {
+      "codePoint": 23384,
+      "weight": 15
+    },
+    {
+      "codePoint": 23398,
+      "weight": 61
+    },
+    {
+      "codePoint": 23433,
+      "weight": 11
+    },
+    {
+      "codePoint": 23436,
+      "weight": 17
+    },
+    {
+      "codePoint": 23448,
+      "weight": 12
+    },
+    {
+      "codePoint": 23450,
+      "weight": 49
+    },
+    {
+      "codePoint": 23455,
+      "weight": 35
+    },
+    {
+      "codePoint": 23459,
+      "weight": 15
+    },
+    {
+      "codePoint": 23475,
+      "weight": 13
+    },
+    {
+      "codePoint": 23478,
+      "weight": 56
+    },
+    {
+      "codePoint": 23519,
+      "weight": 14
+    },
+    {
+      "codePoint": 23550,
+      "weight": 57
+    },
+    {
+      "codePoint": 23567,
+      "weight": 23
+    },
+    {
+      "codePoint": 23569,
+      "weight": 18
+    },
+    {
+      "codePoint": 23616,
+      "weight": 11
+    },
+    {
+      "codePoint": 23637,
+      "weight": 13
+    },
+    {
+      "codePoint": 23665,
+      "weight": 16
+    },
+    {
+      "codePoint": 23798,
+      "weight": 23
+    },
+    {
+      "codePoint": 24029,
+      "weight": 19
+    },
+    {
+      "codePoint": 24030,
+      "weight": 30
+    },
+    {
+      "codePoint": 24066,
+      "weight": 46
+    },
+    {
+      "codePoint": 24093,
+      "weight": 16
+    },
+    {
+      "codePoint": 24120,
+      "weight": 28
+    },
+    {
+      "codePoint": 24179,
+      "weight": 28
+    },
+    {
+      "codePoint": 24180,
+      "weight": 240
+    },
+    {
+      "codePoint": 24195,
+      "weight": 25
+    },
+    {
+      "codePoint": 24220,
+      "weight": 22
+    },
+    {
+      "codePoint": 24230,
+      "weight": 24
+    },
+    {
+      "codePoint": 24314,
+      "weight": 20
+    },
+    {
+      "codePoint": 24341,
+      "weight": 16
+    },
+    {
+      "codePoint": 24375,
+      "weight": 20
+    },
+    {
+      "codePoint": 24403,
+      "weight": 48
+    },
+    {
+      "codePoint": 24418,
+      "weight": 14
+    },
+    {
+      "codePoint": 24433,
+      "weight": 22
+    },
+    {
+      "codePoint": 24441,
+      "weight": 21
+    },
+    {
+      "codePoint": 24444,
+      "weight": 195
+    },
+    {
+      "codePoint": 24460,
+      "weight": 76
+    },
+    {
+      "codePoint": 24471,
+      "weight": 27
+    },
+    {
+      "codePoint": 24515,
+      "weight": 19
+    },
+    {
+      "codePoint": 24517,
+      "weight": 28
+    },
+    {
+      "codePoint": 24605,
+      "weight": 20
+    },
+    {
+      "codePoint": 24615,
+      "weight": 60
+    },
+    {
+      "codePoint": 24847,
+      "weight": 25
+    },
+    {
+      "codePoint": 24907,
+      "weight": 16
+    },
+    {
+      "codePoint": 25104,
+      "weight": 51
+    },
+    {
+      "codePoint": 25126,
+      "weight": 56
+    },
+    {
+      "codePoint": 25147,
+      "weight": 19
+    },
+    {
+      "codePoint": 25152,
+      "weight": 24
+    },
+    {
+      "codePoint": 25163,
+      "weight": 29
+    },
+    {
+      "codePoint": 25237,
+      "weight": 42
+    },
+    {
+      "codePoint": 25345,
+      "weight": 32
+    },
+    {
+      "codePoint": 25369,
+      "weight": 16
+    },
+    {
+      "codePoint": 25552,
+      "weight": 17
+    },
+    {
+      "codePoint": 25903,
+      "weight": 38
+    },
+    {
+      "codePoint": 25919,
+      "weight": 50
+    },
+    {
+      "codePoint": 25945,
+      "weight": 36
+    },
+    {
+      "codePoint": 25968,
+      "weight": 45
+    },
+    {
+      "codePoint": 25991,
+      "weight": 27
+    },
+    {
+      "codePoint": 26009,
+      "weight": 18
+    },
+    {
+      "codePoint": 26029,
+      "weight": 14
+    },
+    {
+      "codePoint": 26032,
+      "weight": 44
+    },
+    {
+      "codePoint": 26041,
+      "weight": 46
+    },
+    {
+      "codePoint": 26063,
+      "weight": 22
+    },
+    {
+      "codePoint": 26085,
+      "weight": 72
+    },
+    {
+      "codePoint": 26126,
+      "weight": 41
+    },
+    {
+      "codePoint": 26144,
+      "weight": 24
+    },
+    {
+      "codePoint": 26178,
+      "weight": 70
+    },
+    {
+      "codePoint": 26332,
+      "weight": 13
+    },
+    {
+      "codePoint": 26354,
+      "weight": 12
+    },
+    {
+      "codePoint": 26360,
+      "weight": 19
+    },
+    {
+      "codePoint": 26368,
+      "weight": 93
+    },
+    {
+      "codePoint": 26376,
+      "weight": 82
+    },
+    {
+      "codePoint": 26377,
+      "weight": 19
+    },
+    {
+      "codePoint": 26395,
+      "weight": 14
+    },
+    {
+      "codePoint": 26397,
+      "weight": 17
+    },
+    {
+      "codePoint": 26399,
+      "weight": 32
+    },
+    {
+      "codePoint": 26412,
+      "weight": 30
+    },
+    {
+      "codePoint": 26469,
+      "weight": 17
+    },
+    {
+      "codePoint": 26481,
+      "weight": 14
+    },
+    {
+      "codePoint": 26524,
+      "weight": 18
+    },
+    {
+      "codePoint": 26619,
+      "weight": 16
+    },
+    {
+      "codePoint": 26657,
+      "weight": 13
+    },
+    {
+      "codePoint": 26893,
+      "weight": 16
+    },
+    {
+      "codePoint": 26989,
+      "weight": 49
+    },
+    {
+      "codePoint": 27005,
+      "weight": 12
+    },
+    {
+      "codePoint": 27096,
+      "weight": 20
+    },
+    {
+      "codePoint": 27177,
+      "weight": 19
+    },
+    {
+      "codePoint": 27231,
+      "weight": 29
+    },
+    {
+      "codePoint": 27424,
+      "weight": 12
+    },
+    {
+      "codePoint": 27425,
+      "weight": 19
+    },
+    {
+      "codePoint": 27490,
+      "weight": 14
+    },
+    {
+      "codePoint": 27491,
+      "weight": 16
+    },
+    {
+      "codePoint": 27507,
+      "weight": 11
+    },
+    {
+      "codePoint": 27508,
+      "weight": 23
+    },
+    {
+      "codePoint": 27515,
+      "weight": 14
+    },
+    {
+      "codePoint": 27531,
+      "weight": 18
+    },
+    {
+      "codePoint": 27578,
+      "weight": 11
+    },
+    {
+      "codePoint": 27663,
+      "weight": 15
+    },
+    {
+      "codePoint": 27665,
+      "weight": 49
+    },
+    {
+      "codePoint": 27671,
+      "weight": 43
+    },
+    {
+      "codePoint": 27700,
+      "weight": 23
+    },
+    {
+      "codePoint": 27714,
+      "weight": 13
+    },
+    {
+      "codePoint": 27770,
+      "weight": 22
+    },
+    {
+      "codePoint": 27835,
+      "weight": 26
+    },
+    {
+      "codePoint": 27861,
+      "weight": 45
+    },
+    {
+      "codePoint": 27963,
+      "weight": 13
+    },
+    {
+      "codePoint": 28023,
+      "weight": 50
+    },
+    {
+      "codePoint": 28168,
+      "weight": 14
+    },
+    {
+      "codePoint": 28187,
+      "weight": 12
+    },
+    {
+      "codePoint": 28204,
+      "weight": 13
+    },
+    {
+      "codePoint": 28207,
+      "weight": 12
+    },
+    {
+      "codePoint": 28436,
+      "weight": 18
+    },
+    {
+      "codePoint": 28857,
+      "weight": 20
+    },
+    {
+      "codePoint": 28982,
+      "weight": 16
+    },
+    {
+      "codePoint": 29289,
+      "weight": 42
+    },
+    {
+      "codePoint": 29305,
+      "weight": 22
+    },
+    {
+      "codePoint": 29366,
+      "weight": 15
+    },
+    {
+      "codePoint": 29420,
+      "weight": 16
+    },
+    {
+      "codePoint": 29575,
+      "weight": 14
+    },
+    {
+      "codePoint": 29579,
+      "weight": 26
+    },
+    {
+      "codePoint": 29694,
+      "weight": 43
+    },
+    {
+      "codePoint": 29702,
+      "weight": 40
+    },
+    {
+      "codePoint": 29983,
+      "weight": 72
+    },
+    {
+      "codePoint": 29987,
+      "weight": 22
+    },
+    {
+      "codePoint": 29992,
+      "weight": 57
+    },
+    {
+      "codePoint": 30001,
+      "weight": 18
+    },
+    {
+      "codePoint": 30007,
+      "weight": 15
+    },
+    {
+      "codePoint": 30011,
+      "weight": 37
+    },
+    {
+      "codePoint": 30028,
+      "weight": 38
+    },
+    {
+      "codePoint": 30330,
+      "weight": 67
+    },
+    {
+      "codePoint": 30340,
+      "weight": 142
+    },
+    {
+      "codePoint": 30343,
+      "weight": 14
+    },
+    {
+      "codePoint": 30435,
+      "weight": 12
+    },
+    {
+      "codePoint": 30446,
+      "weight": 36
+    },
+    {
+      "codePoint": 30452,
+      "weight": 13
+    },
+    {
+      "codePoint": 30456,
+      "weight": 15
+    },
+    {
+      "codePoint": 30528,
+      "weight": 15
+    },
+    {
+      "codePoint": 30693,
+      "weight": 32
+    },
+    {
+      "codePoint": 30740,
+      "weight": 15
+    },
+    {
+      "codePoint": 30772,
+      "weight": 15
+    },
+    {
+      "codePoint": 30906,
+      "weight": 26
+    },
+    {
+      "codePoint": 31034,
+      "weight": 24
+    },
+    {
+      "codePoint": 31038,
+      "weight": 27
+    },
+    {
+      "codePoint": 31080,
+      "weight": 22
+    },
+    {
+      "codePoint": 31169,
+      "weight": 56
+    },
+    {
+      "codePoint": 31227,
+      "weight": 25
+    },
+    {
+      "codePoint": 31278,
+      "weight": 13
+    },
+    {
+      "codePoint": 31350,
+      "weight": 16
+    },
+    {
+      "codePoint": 31354,
+      "weight": 15
+    },
+    {
+      "codePoint": 31435,
+      "weight": 53
+    },
+    {
+      "codePoint": 31532,
+      "weight": 19
+    },
+    {
+      "codePoint": 31859,
+      "weight": 24
+    },
+    {
+      "codePoint": 31995,
+      "weight": 13
+    },
+    {
+      "codePoint": 32000,
+      "weight": 30
+    },
+    {
+      "codePoint": 32004,
+      "weight": 38
+    },
+    {
+      "codePoint": 32032,
+      "weight": 15
+    },
+    {
+      "codePoint": 32066,
+      "weight": 25
+    },
+    {
+      "codePoint": 32068,
+      "weight": 22
+    },
+    {
+      "codePoint": 32076,
+      "weight": 22
+    },
+    {
+      "codePoint": 32080,
+      "weight": 31
+    },
+    {
+      "codePoint": 32113,
+      "weight": 36
+    },
+    {
+      "codePoint": 32154,
+      "weight": 27
+    },
+    {
+      "codePoint": 32218,
+      "weight": 13
+    },
+    {
+      "codePoint": 32622,
+      "weight": 15
+    },
+    {
+      "codePoint": 32771,
+      "weight": 26
+    },
+    {
+      "codePoint": 32773,
+      "weight": 98
+    },
+    {
+      "codePoint": 32887,
+      "weight": 11
+    },
+    {
+      "codePoint": 32946,
+      "weight": 13
+    },
+    {
+      "codePoint": 33021,
+      "weight": 42
+    },
+    {
+      "codePoint": 33258,
+      "weight": 63
+    },
+    {
+      "codePoint": 33391,
+      "weight": 12
+    },
+    {
+      "codePoint": 33521,
+      "weight": 21
+    },
+    {
+      "codePoint": 34892,
+      "weight": 74
+    },
+    {
+      "codePoint": 34899,
+      "weight": 21
+    },
+    {
+      "codePoint": 34920,
+      "weight": 32
+    },
+    {
+      "codePoint": 35069,
+      "weight": 11
+    },
+    {
+      "codePoint": 35199,
+      "weight": 12
+    },
+    {
+      "codePoint": 35201,
+      "weight": 54
+    },
+    {
+      "codePoint": 35211,
+      "weight": 49
+    },
+    {
+      "codePoint": 35215,
+      "weight": 12
+    },
+    {
+      "codePoint": 35299,
+      "weight": 24
+    },
+    {
+      "codePoint": 35328,
+      "weight": 63
+    },
+    {
+      "codePoint": 35336,
+      "weight": 20
+    },
+    {
+      "codePoint": 35373,
+      "weight": 32
+    },
+    {
+      "codePoint": 35430,
+      "weight": 12
+    },
+    {
+      "codePoint": 35441,
+      "weight": 13
+    },
+    {
+      "codePoint": 35469,
+      "weight": 15
+    },
+    {
+      "codePoint": 35486,
+      "weight": 42
+    },
+    {
+      "codePoint": 35500,
+      "weight": 13
+    },
+    {
+      "codePoint": 35519,
+      "weight": 24
+    },
+    {
+      "codePoint": 35542,
+      "weight": 22
+    },
+    {
+      "codePoint": 35686,
+      "weight": 22
+    },
+    {
+      "codePoint": 35696,
+      "weight": 27
+    },
+    {
+      "codePoint": 35703,
+      "weight": 13
+    },
+    {
+      "codePoint": 36039,
+      "weight": 34
+    },
+    {
+      "codePoint": 36062,
+      "weight": 14
+    },
+    {
+      "codePoint": 36074,
+      "weight": 16
+    },
+    {
+      "codePoint": 36215,
+      "weight": 24
+    },
+    {
+      "codePoint": 36523,
+      "weight": 19
+    },
+    {
+      "codePoint": 36557,
+      "weight": 35
+    },
+    {
+      "codePoint": 36817,
+      "weight": 24
+    },
+    {
+      "codePoint": 36848,
+      "weight": 24
+    },
+    {
+      "codePoint": 36865,
+      "weight": 12
+    },
+    {
+      "codePoint": 36890,
+      "weight": 26
+    },
+    {
+      "codePoint": 36899,
+      "weight": 22
+    },
+    {
+      "codePoint": 36914,
+      "weight": 24
+    },
+    {
+      "codePoint": 36942,
+      "weight": 14
+    },
+    {
+      "codePoint": 36947,
+      "weight": 19
+    },
+    {
+      "codePoint": 36948,
+      "weight": 26
+    },
+    {
+      "codePoint": 36969,
+      "weight": 13
+    },
+    {
+      "codePoint": 36984,
+      "weight": 33
+    },
+    {
+      "codePoint": 37096,
+      "weight": 58
+    },
+    {
+      "codePoint": 37117,
+      "weight": 26
+    },
+    {
+      "codePoint": 37197,
+      "weight": 22
+    },
+    {
+      "codePoint": 37325,
+      "weight": 14
+    },
+    {
+      "codePoint": 37329,
+      "weight": 28
+    },
+    {
+      "codePoint": 38263,
+      "weight": 37
+    },
+    {
+      "codePoint": 38283,
+      "weight": 32
+    },
+    {
+      "codePoint": 38291,
+      "weight": 97
+    },
+    {
+      "codePoint": 38306,
+      "weight": 49
+    },
+    {
+      "codePoint": 38480,
+      "weight": 12
+    },
+    {
+      "codePoint": 38498,
+      "weight": 19
+    },
+    {
+      "codePoint": 38520,
+      "weight": 13
+    },
+    {
+      "codePoint": 38538,
+      "weight": 13
+    },
+    {
+      "codePoint": 38555,
+      "weight": 25
+    },
+    {
+      "codePoint": 38598,
+      "weight": 19
+    },
+    {
+      "codePoint": 38651,
+      "weight": 19
+    },
+    {
+      "codePoint": 38750,
+      "weight": 19
+    },
+    {
+      "codePoint": 38754,
+      "weight": 20
+    },
+    {
+      "codePoint": 38761,
+      "weight": 12
+    },
+    {
+      "codePoint": 38911,
+      "weight": 18
+    },
+    {
+      "codePoint": 38936,
+      "weight": 31
+    },
+    {
+      "codePoint": 38988,
+      "weight": 20
+    },
+    {
+      "codePoint": 39640,
+      "weight": 45
+    },
+    {
+      "codePoint": 65285,
+      "weight": 19
+    },
+    {
+      "codePoint": 65288,
+      "weight": 49
+    },
+    {
+      "codePoint": 65289,
+      "weight": 49
+    },
+    {
+      "codePoint": 65311,
+      "weight": 13
+    }
+  ],
+  "zh": [
+    {
+      "codePoint": 32,
+      "weight": 278
+    },
+    {
+      "codePoint": 37,
+      "weight": 60
+    },
+    {
+      "codePoint": 44,
+      "weight": 82
+    },
+    {
+      "codePoint": 45,
+      "weight": 145
+    },
+    {
+      "codePoint": 46,
+      "weight": 171
+    },
+    {
+      "codePoint": 48,
+      "weight": 1528
+    },
+    {
+      "codePoint": 49,
+      "weight": 1881
+    },
+    {
+      "codePoint": 50,
+      "weight": 1125
+    },
+    {
+      "codePoint": 51,
+      "weight": 554
+    },
+    {
+      "codePoint": 52,
+      "weight": 433
+    },
+    {
+      "codePoint": 53,
+      "weight": 519
+    },
+    {
+      "codePoint": 54,
+      "weight": 491
+    },
+    {
+      "codePoint": 55,
+      "weight": 492
+    },
+    {
+      "codePoint": 56,
+      "weight": 573
+    },
+    {
+      "codePoint": 57,
+      "weight": 1047
+    },
+    {
+      "codePoint": 12289,
+      "weight": 1010
+    },
+    {
+      "codePoint": 12290,
+      "weight": 3960
+    },
+    {
+      "codePoint": 12298,
+      "weight": 224
+    },
+    {
+      "codePoint": 12299,
+      "weight": 224
+    },
+    {
+      "codePoint": 19968,
+      "weight": 1407
+    },
+    {
+      "codePoint": 19975,
+      "weight": 86
+    },
+    {
+      "codePoint": 19977,
+      "weight": 216
+    },
+    {
+      "codePoint": 19978,
+      "weight": 538
+    },
+    {
+      "codePoint": 19979,
+      "weight": 316
+    },
+    {
+      "codePoint": 19981,
+      "weight": 584
+    },
+    {
+      "codePoint": 19982,
+      "weight": 419
+    },
+    {
+      "codePoint": 19987,
+      "weight": 84
+    },
+    {
+      "codePoint": 19988,
+      "weight": 62
+    },
+    {
+      "codePoint": 19990,
+      "weight": 256
+    },
+    {
+      "codePoint": 19994,
+      "weight": 237
+    },
+    {
+      "codePoint": 19996,
+      "weight": 239
+    },
+    {
+      "codePoint": 20004,
+      "weight": 221
+    },
+    {
+      "codePoint": 20010,
+      "weight": 574
+    },
+    {
+      "codePoint": 20013,
+      "weight": 1132
+    },
+    {
+      "codePoint": 20026,
+      "weight": 1217
+    },
+    {
+      "codePoint": 20027,
+      "weight": 357
+    },
+    {
+      "codePoint": 20029,
+      "weight": 42
+    },
+    {
+      "codePoint": 20030,
+      "weight": 73
+    },
+    {
+      "codePoint": 20041,
+      "weight": 93
+    },
+    {
+      "codePoint": 20043,
+      "weight": 405
+    },
+    {
+      "codePoint": 20048,
+      "weight": 154
+    },
+    {
+      "codePoint": 20061,
+      "weight": 48
+    },
+    {
+      "codePoint": 20063,
+      "weight": 347
+    },
+    {
+      "codePoint": 20064,
+      "weight": 46
+    },
+    {
+      "codePoint": 20065,
+      "weight": 49
+    },
+    {
+      "codePoint": 20070,
+      "weight": 120
+    },
+    {
+      "codePoint": 20102,
+      "weight": 711
+    },
+    {
+      "codePoint": 20105,
+      "weight": 90
+    },
+    {
+      "codePoint": 20107,
+      "weight": 255
+    },
+    {
+      "codePoint": 20108,
+      "weight": 176
+    },
+    {
+      "codePoint": 20110,
+      "weight": 897
+    },
+    {
+      "codePoint": 20116,
+      "weight": 106
+    },
+    {
+      "codePoint": 20122,
+      "weight": 240
+    },
+    {
+      "codePoint": 20123,
+      "weight": 164
+    },
+    {
+      "codePoint": 20132,
+      "weight": 141
+    },
+    {
+      "codePoint": 20134,
+      "weight": 72
+    },
+    {
+      "codePoint": 20135,
+      "weight": 148
+    },
+    {
+      "codePoint": 20140,
+      "weight": 83
+    },
+    {
+      "codePoint": 20146,
+      "weight": 94
+    },
+    {
+      "codePoint": 20154,
+      "weight": 1059
+    },
+    {
+      "codePoint": 20170,
+      "weight": 43
+    },
+    {
+      "codePoint": 20173,
+      "weight": 58
+    },
+    {
+      "codePoint": 20174,
+      "weight": 149
+    },
+    {
+      "codePoint": 20182,
+      "weight": 635
+    },
+    {
+      "codePoint": 20195,
+      "weight": 258
+    },
+    {
+      "codePoint": 20196,
+      "weight": 56
+    },
+    {
+      "codePoint": 20197,
+      "weight": 588
+    },
+    {
+      "codePoint": 20204,
+      "weight": 212
+    },
+    {
+      "codePoint": 20214,
+      "weight": 69
+    },
+    {
+      "codePoint": 20215,
+      "weight": 51
+    },
+    {
+      "codePoint": 20219,
+      "weight": 243
+    },
+    {
+      "codePoint": 20221,
+      "weight": 74
+    },
+    {
+      "codePoint": 20234,
+      "weight": 74
+    },
+    {
+      "codePoint": 20247,
+      "weight": 67
+    },
+    {
+      "codePoint": 20250,
+      "weight": 539
+    },
+    {
+      "codePoint": 20256,
+      "weight": 114
+    },
+    {
+      "codePoint": 20262,
+      "weight": 57
+    },
+    {
+      "codePoint": 20271,
+      "weight": 51
+    },
+    {
+      "codePoint": 20294,
+      "weight": 233
+    },
+    {
+      "codePoint": 20301,
+      "weight": 341
+    },
+    {
+      "codePoint": 20302,
+      "weight": 57
+    },
+    {
+      "codePoint": 20303,
+      "weight": 43
+    },
+    {
+      "codePoint": 20307,
+      "weight": 246
+    },
+    {
+      "codePoint": 20315,
+      "weight": 59
+    },
+    {
+      "codePoint": 20316,
+      "weight": 393
+    },
+    {
+      "codePoint": 20351,
+      "weight": 222
+    },
+    {
+      "codePoint": 20363,
+      "weight": 47
+    },
+    {
+      "codePoint": 20379,
+      "weight": 74
+    },
+    {
+      "codePoint": 20381,
+      "weight": 45
+    },
+    {
+      "codePoint": 20415,
+      "weight": 60
+    },
+    {
+      "codePoint": 20445,
+      "weight": 139
+    },
+    {
+      "codePoint": 20449,
+      "weight": 103
+    },
+    {
+      "codePoint": 20462,
+      "weight": 56
+    },
+    {
+      "codePoint": 20505,
+      "weight": 44
+    },
+    {
+      "codePoint": 20570,
+      "weight": 45
+    },
+    {
+      "codePoint": 20687,
+      "weight": 59
+    },
+    {
+      "codePoint": 20799,
+      "weight": 82
+    },
+    {
+      "codePoint": 20803,
+      "weight": 137
+    },
+    {
+      "codePoint": 20808,
+      "weight": 85
+    },
+    {
+      "codePoint": 20809,
+      "weight": 78
+    },
+    {
+      "codePoint": 20811,
+      "weight": 202
+    },
+    {
+      "codePoint": 20826,
+      "weight": 81
+    },
+    {
+      "codePoint": 20837,
+      "weight": 213
+    },
+    {
+      "codePoint": 20840,
+      "weight": 185
+    },
+    {
+      "codePoint": 20843,
+      "weight": 67
+    },
+    {
+      "codePoint": 20844,
+      "weight": 441
+    },
+    {
+      "codePoint": 20845,
+      "weight": 51
+    },
+    {
+      "codePoint": 20848,
+      "weight": 138
+    },
+    {
+      "codePoint": 20849,
+      "weight": 176
+    },
+    {
+      "codePoint": 20851,
+      "weight": 153
+    },
+    {
+      "codePoint": 20852,
+      "weight": 65
+    },
+    {
+      "codePoint": 20853,
+      "weight": 47
+    },
+    {
+      "codePoint": 20854,
+      "weight": 378
+    },
+    {
+      "codePoint": 20855,
+      "weight": 67
+    },
+    {
+      "codePoint": 20856,
+      "weight": 44
+    },
+    {
+      "codePoint": 20869,
+      "weight": 232
+    },
+    {
+      "codePoint": 20877,
+      "weight": 77
+    },
+    {
+      "codePoint": 20889,
+      "weight": 49
+    },
+    {
+      "codePoint": 20891,
+      "weight": 322
+    },
+    {
+      "codePoint": 20892,
+      "weight": 50
+    },
+    {
+      "codePoint": 20896,
+      "weight": 44
+    },
+    {
+      "codePoint": 20915,
+      "weight": 98
+    },
+    {
+      "codePoint": 20934,
+      "weight": 48
+    },
+    {
+      "codePoint": 20960,
+      "weight": 56
+    },
+    {
+      "codePoint": 20986,
+      "weight": 462
+    },
+    {
+      "codePoint": 20987,
+      "weight": 95
+    },
+    {
+      "codePoint": 20998,
+      "weight": 342
+    },
+    {
+      "codePoint": 21010,
+      "weight": 64
+    },
+    {
+      "codePoint": 21015,
+      "weight": 108
+    },
+    {
+      "codePoint": 21017,
+      "weight": 147
+    },
+    {
+      "codePoint": 21019,
+      "weight": 72
+    },
+    {
+      "codePoint": 21021,
+      "weight": 74
+    },
+    {
+      "codePoint": 21033,
+      "weight": 239
+    },
+    {
+      "codePoint": 21035,
+      "weight": 93
+    },
+    {
+      "codePoint": 21040,
+      "weight": 426
+    },
+    {
+      "codePoint": 21046,
+      "weight": 223
+    },
+    {
+      "codePoint": 21069,
+      "weight": 265
+    },
+    {
+      "codePoint": 21095,
+      "weight": 74
+    },
+    {
+      "codePoint": 21147,
+      "weight": 176
+    },
+    {
+      "codePoint": 21150,
+      "weight": 62
+    },
+    {
+      "codePoint": 21151,
+      "weight": 71
+    },
+    {
+      "codePoint": 21152,
+      "weight": 252
+    },
+    {
+      "codePoint": 21153,
+      "weight": 122
+    },
+    {
+      "codePoint": 21160,
+      "weight": 270
+    },
+    {
+      "codePoint": 21161,
+      "weight": 71
+    },
+    {
+      "codePoint": 21183,
+      "weight": 45
+    },
+    {
+      "codePoint": 21253,
+      "weight": 107
+    },
+    {
+      "codePoint": 21270,
+      "weight": 203
+    },
+    {
+      "codePoint": 21271,
+      "weight": 214
+    },
+    {
+      "codePoint": 21306,
+      "weight": 327
+    },
+    {
+      "codePoint": 21307,
+      "weight": 58
+    },
+    {
+      "codePoint": 21313,
+      "weight": 139
+    },
+    {
+      "codePoint": 21315,
+      "weight": 53
+    },
+    {
+      "codePoint": 21319,
+      "weight": 53
+    },
+    {
+      "codePoint": 21322,
+      "weight": 50
+    },
+    {
+      "codePoint": 21326,
+      "weight": 173
+    },
+    {
+      "codePoint": 21327,
+      "weight": 57
+    },
+    {
+      "codePoint": 21333,
+      "weight": 90
+    },
+    {
+      "codePoint": 21335,
+      "weight": 230
+    },
+    {
+      "codePoint": 21338,
+      "weight": 57
+    },
+    {
+      "codePoint": 21344,
+      "weight": 65
+    },
+    {
+      "codePoint": 21345,
+      "weight": 78
+    },
+    {
+      "codePoint": 21355,
+      "weight": 47
+    },
+    {
+      "codePoint": 21360,
+      "weight": 61
+    },
+    {
+      "codePoint": 21363,
+      "weight": 73
+    },
+    {
+      "codePoint": 21364,
+      "weight": 46
+    },
+    {
+      "codePoint": 21382,
+      "weight": 80
+    },
+    {
+      "codePoint": 21407,
+      "weight": 161
+    },
+    {
+      "codePoint": 21435,
+      "weight": 90
+    },
+    {
+      "codePoint": 21439,
+      "weight": 100
+    },
+    {
+      "codePoint": 21442,
+      "weight": 94
+    },
+    {
+      "codePoint": 21448,
+      "weight": 72
+    },
+    {
+      "codePoint": 21450,
+      "weight": 302
+    },
+    {
+      "codePoint": 21451,
+      "weight": 45
+    },
+    {
+      "codePoint": 21453,
+      "weight": 91
+    },
+    {
+      "codePoint": 21457,
+      "weight": 420
+    },
+    {
+      "codePoint": 21462,
+      "weight": 92
+    },
+    {
+      "codePoint": 21463,
+      "weight": 133
+    },
+    {
+      "codePoint": 21464,
+      "weight": 95
+    },
+    {
+      "codePoint": 21475,
+      "weight": 192
+    },
+    {
+      "codePoint": 21476,
+      "weight": 113
+    },
+    {
+      "codePoint": 21478,
+      "weight": 66
+    },
+    {
+      "codePoint": 21482,
+      "weight": 107
+    },
+    {
+      "codePoint": 21487,
+      "weight": 308
+    },
+    {
+      "codePoint": 21488,
+      "weight": 188
+    },
+    {
+      "codePoint": 21490,
+      "weight": 83
+    },
+    {
+      "codePoint": 21495,
+      "weight": 117
+    },
+    {
+      "codePoint": 21496,
+      "weight": 143
+    },
+    {
+      "codePoint": 21508,
+      "weight": 114
+    },
+    {
+      "codePoint": 21512,
+      "weight": 188
+    },
+    {
+      "codePoint": 21513,
+      "weight": 51
+    },
+    {
+      "codePoint": 21516,
+      "weight": 329
+    },
+    {
+      "codePoint": 21517,
+      "weight": 337
+    },
+    {
+      "codePoint": 21518,
+      "weight": 554
+    },
+    {
+      "codePoint": 21521,
+      "weight": 107
+    },
+    {
+      "codePoint": 21592,
+      "weight": 206
+    },
+    {
+      "codePoint": 21608,
+      "weight": 53
+    },
+    {
+      "codePoint": 21629,
+      "weight": 91
+    },
+    {
+      "codePoint": 21644,
+      "weight": 782
+    },
+    {
+      "codePoint": 21697,
+      "weight": 112
+    },
+    {
+      "codePoint": 21704,
+      "weight": 53
+    },
+    {
+      "codePoint": 21709,
+      "weight": 47
+    },
+    {
+      "codePoint": 21733,
+      "weight": 57
+    },
+    {
+      "codePoint": 21830,
+      "weight": 72
+    },
+    {
+      "codePoint": 22120,
+      "weight": 80
+    },
+    {
+      "codePoint": 22235,
+      "weight": 118
+    },
+    {
+      "codePoint": 22238,
+      "weight": 97
+    },
+    {
+      "codePoint": 22240,
+      "weight": 273
+    },
+    {
+      "codePoint": 22242,
+      "weight": 89
+    },
+    {
+      "codePoint": 22253,
+      "weight": 82
+    },
+    {
+      "codePoint": 22260,
+      "weight": 46
+    },
+    {
+      "codePoint": 22269,
+      "weight": 1154
+    },
+    {
+      "codePoint": 22270,
+      "weight": 82
+    },
+    {
+      "codePoint": 22303,
+      "weight": 50
+    },
+    {
+      "codePoint": 22307,
+      "weight": 51
+    },
+    {
+      "codePoint": 22312,
+      "weight": 1455
+    },
+    {
+      "codePoint": 22320,
+      "weight": 538
+    },
+    {
+      "codePoint": 22330,
+      "weight": 206
+    },
+    {
+      "codePoint": 22343,
+      "weight": 57
+    },
+    {
+      "codePoint": 22411,
+      "weight": 122
+    },
+    {
+      "codePoint": 22478,
+      "weight": 176
+    },
+    {
+      "codePoint": 22495,
+      "weight": 65
+    },
+    {
+      "codePoint": 22522,
+      "weight": 130
+    },
+    {
+      "codePoint": 22530,
+      "weight": 57
+    },
+    {
+      "codePoint": 22612,
+      "weight": 48
+    },
+    {
+      "codePoint": 22622,
+      "weight": 43
+    },
+    {
+      "codePoint": 22659,
+      "weight": 59
+    },
+    {
+      "codePoint": 22686,
+      "weight": 51
+    },
+    {
+      "codePoint": 22763,
+      "weight": 158
+    },
+    {
+      "codePoint": 22768,
+      "weight": 58
+    },
+    {
+      "codePoint": 22788,
+      "weight": 79
+    },
+    {
+      "codePoint": 22791,
+      "weight": 51
+    },
+    {
+      "codePoint": 22797,
+      "weight": 64
+    },
+    {
+      "codePoint": 22806,
+      "weight": 210
+    },
+    {
+      "codePoint": 22810,
+      "weight": 348
+    },
+    {
+      "codePoint": 22823,
+      "weight": 826
+    },
+    {
+      "codePoint": 22825,
+      "weight": 200
+    },
+    {
+      "codePoint": 22826,
+      "weight": 97
+    },
+    {
+      "codePoint": 22827,
+      "weight": 77
+    },
+    {
+      "codePoint": 22833,
+      "weight": 53
+    },
+    {
+      "codePoint": 22836,
+      "weight": 79
+    },
+    {
+      "codePoint": 22870,
+      "weight": 45
+    },
+    {
+      "codePoint": 22885,
+      "weight": 74
+    },
+    {
+      "codePoint": 22899,
+      "weight": 144
+    },
+    {
+      "codePoint": 22905,
+      "weight": 143
+    },
+    {
+      "codePoint": 22909,
+      "weight": 75
+    },
+    {
+      "codePoint": 22914,
+      "weight": 161
+    },
+    {
+      "codePoint": 22982,
+      "weight": 44
+    },
+    {
+      "codePoint": 22987,
+      "weight": 159
+    },
+    {
+      "codePoint": 22996,
+      "weight": 64
+    },
+    {
+      "codePoint": 23041,
+      "weight": 73
+    },
+    {
+      "codePoint": 23376,
+      "weight": 282
+    },
+    {
+      "codePoint": 23383,
+      "weight": 96
+    },
+    {
+      "codePoint": 23384,
+      "weight": 65
+    },
+    {
+      "codePoint": 23395,
+      "weight": 53
+    },
+    {
+      "codePoint": 23398,
+      "weight": 567
+    },
+    {
+      "codePoint": 23427,
+      "weight": 126
+    },
+    {
+      "codePoint": 23433,
+      "weight": 143
+    },
+    {
+      "codePoint": 23436,
+      "weight": 51
+    },
+    {
+      "codePoint": 23447,
+      "weight": 48
+    },
+    {
+      "codePoint": 23448,
+      "weight": 70
+    },
+    {
+      "codePoint": 23450,
+      "weight": 204
+    },
+    {
+      "codePoint": 23454,
+      "weight": 125
+    },
+    {
+      "codePoint": 23458,
+      "weight": 58
+    },
+    {
+      "codePoint": 23459,
+      "weight": 53
+    },
+    {
+      "codePoint": 23460,
+      "weight": 51
+    },
+    {
+      "codePoint": 23478,
+      "weight": 395
+    },
+    {
+      "codePoint": 23481,
+      "weight": 65
+    },
+    {
+      "codePoint": 23494,
+      "weight": 61
+    },
+    {
+      "codePoint": 23545,
+      "weight": 321
+    },
+    {
+      "codePoint": 23546,
+      "weight": 45
+    },
+    {
+      "codePoint": 23548,
+      "weight": 95
+    },
+    {
+      "codePoint": 23556,
+      "weight": 50
+    },
+    {
+      "codePoint": 23558,
+      "weight": 186
+    },
+    {
+      "codePoint": 23567,
+      "weight": 245
+    },
+    {
+      "codePoint": 23569,
+      "weight": 82
+    },
+    {
+      "codePoint": 23572,
+      "weight": 283
+    },
+    {
+      "codePoint": 23601,
+      "weight": 156
+    },
+    {
+      "codePoint": 23612,
+      "weight": 124
+    },
+    {
+      "codePoint": 23616,
+      "weight": 98
+    },
+    {
+      "codePoint": 23618,
+      "weight": 71
+    },
+    {
+      "codePoint": 23621,
+      "weight": 66
+    },
+    {
+      "codePoint": 23637,
+      "weight": 113
+    },
+    {
+      "codePoint": 23646,
+      "weight": 111
+    },
+    {
+      "codePoint": 23665,
+      "weight": 180
+    },
+    {
+      "codePoint": 23681,
+      "weight": 54
+    },
+    {
+      "codePoint": 23707,
+      "weight": 101
+    },
+    {
+      "codePoint": 24030,
+      "weight": 191
+    },
+    {
+      "codePoint": 24037,
+      "weight": 238
+    },
+    {
+      "codePoint": 24049,
+      "weight": 84
+    },
+    {
+      "codePoint": 24050,
+      "weight": 148
+    },
+    {
+      "codePoint": 24052,
+      "weight": 150
+    },
+    {
+      "codePoint": 24066,
+      "weight": 284
+    },
+    {
+      "codePoint": 24067,
+      "weight": 163
+    },
+    {
+      "codePoint": 24072,
+      "weight": 86
+    },
+    {
+      "codePoint": 24076,
+      "weight": 65
+    },
+    {
+      "codePoint": 24093,
+      "weight": 121
+    },
+    {
+      "codePoint": 24102,
+      "weight": 116
+    },
+    {
+      "codePoint": 24109,
+      "weight": 47
+    },
+    {
+      "codePoint": 24120,
+      "weight": 195
+    },
+    {
+      "codePoint": 24179,
+      "weight": 232
+    },
+    {
+      "codePoint": 24180,
+      "weight": 1457
+    },
+    {
+      "codePoint": 24182,
+      "weight": 342
+    },
+    {
+      "codePoint": 24191,
+      "weight": 111
+    },
+    {
+      "codePoint": 24211,
+      "weight": 45
+    },
+    {
+      "codePoint": 24212,
+      "weight": 84
+    },
+    {
+      "codePoint": 24213,
+      "weight": 46
+    },
+    {
+      "codePoint": 24220,
+      "weight": 137
+    },
+    {
+      "codePoint": 24230,
+      "weight": 228
+    },
+    {
+      "codePoint": 24231,
+      "weight": 56
+    },
+    {
+      "codePoint": 24314,
+      "weight": 251
+    },
+    {
+      "codePoint": 24320,
+      "weight": 279
+    },
+    {
+      "codePoint": 24335,
+      "weight": 166
+    },
+    {
+      "codePoint": 24341,
+      "weight": 73
+    },
+    {
+      "codePoint": 24352,
+      "weight": 74
+    },
+    {
+      "codePoint": 24378,
+      "weight": 80
+    },
+    {
+      "codePoint": 24403,
+      "weight": 263
+    },
+    {
+      "codePoint": 24405,
+      "weight": 52
+    },
+    {
+      "codePoint": 24418,
+      "weight": 128
+    },
+    {
+      "codePoint": 24433,
+      "weight": 131
+    },
+    {
+      "codePoint": 24448,
+      "weight": 90
+    },
+    {
+      "codePoint": 24456,
+      "weight": 118
+    },
+    {
+      "codePoint": 24459,
+      "weight": 57
+    },
+    {
+      "codePoint": 24471,
+      "weight": 239
+    },
+    {
+      "codePoint": 24503,
+      "weight": 208
+    },
+    {
+      "codePoint": 24515,
+      "weight": 138
+    },
+    {
+      "codePoint": 24535,
+      "weight": 43
+    },
+    {
+      "codePoint": 24577,
+      "weight": 59
+    },
+    {
+      "codePoint": 24605,
+      "weight": 54
+    },
+    {
+      "codePoint": 24615,
+      "weight": 187
+    },
+    {
+      "codePoint": 24635,
+      "weight": 192
+    },
+    {
+      "codePoint": 24681,
+      "weight": 45
+    },
+    {
+      "codePoint": 24773,
+      "weight": 132
+    },
+    {
+      "codePoint": 24819,
+      "weight": 80
+    },
+    {
+      "codePoint": 24847,
+      "weight": 158
+    },
+    {
+      "codePoint": 24863,
+      "weight": 59
+    },
+    {
+      "codePoint": 25103,
+      "weight": 73
+    },
+    {
+      "codePoint": 25104,
+      "weight": 517
+    },
+    {
+      "codePoint": 25105,
+      "weight": 66
+    },
+    {
+      "codePoint": 25110,
+      "weight": 172
+    },
+    {
+      "codePoint": 25112,
+      "weight": 254
+    },
+    {
+      "codePoint": 25151,
+      "weight": 43
+    },
+    {
+      "codePoint": 25152,
+      "weight": 246
+    },
+    {
+      "codePoint": 25163,
+      "weight": 145
+    },
+    {
+      "codePoint": 25165,
+      "weight": 46
+    },
+    {
+      "codePoint": 25171,
+      "weight": 63
+    },
+    {
+      "codePoint": 25176,
+      "weight": 43
+    },
+    {
+      "codePoint": 25215,
+      "weight": 49
+    },
+    {
+      "codePoint": 25216,
+      "weight": 73
+    },
+    {
+      "codePoint": 25226,
+      "weight": 55
+    },
+    {
+      "codePoint": 25237,
+      "weight": 51
+    },
+    {
+      "codePoint": 25239,
+      "weight": 44
+    },
+    {
+      "codePoint": 25252,
+      "weight": 56
+    },
+    {
+      "codePoint": 25253,
+      "weight": 63
+    },
+    {
+      "codePoint": 25285,
+      "weight": 55
+    },
+    {
+      "codePoint": 25289,
+      "weight": 146
+    },
+    {
+      "codePoint": 25324,
+      "weight": 73
+    },
+    {
+      "codePoint": 25343,
+      "weight": 42
+    },
+    {
+      "codePoint": 25345,
+      "weight": 86
+    },
+    {
+      "codePoint": 25351,
+      "weight": 127
+    },
+    {
+      "codePoint": 25454,
+      "weight": 103
+    },
+    {
+      "codePoint": 25509,
+      "weight": 134
+    },
+    {
+      "codePoint": 25511,
+      "weight": 47
+    },
+    {
+      "codePoint": 25512,
+      "weight": 53
+    },
+    {
+      "codePoint": 25552,
+      "weight": 130
+    },
+    {
+      "codePoint": 25773,
+      "weight": 63
+    },
+    {
+      "codePoint": 25903,
+      "weight": 78
+    },
+    {
+      "codePoint": 25910,
+      "weight": 84
+    },
+    {
+      "codePoint": 25913,
+      "weight": 106
+    },
+    {
+      "codePoint": 25915,
+      "weight": 71
+    },
+    {
+      "codePoint": 25918,
+      "weight": 79
+    },
+    {
+      "codePoint": 25919,
+      "weight": 267
+    },
+    {
+      "codePoint": 25925,
+      "weight": 86
+    },
+    {
+      "codePoint": 25945,
+      "weight": 243
+    },
+    {
+      "codePoint": 25968,
+      "weight": 179
+    },
+    {
+      "codePoint": 25972,
+      "weight": 56
+    },
+    {
+      "codePoint": 25991,
+      "weight": 276
+    },
+    {
+      "codePoint": 26009,
+      "weight": 59
+    },
+    {
+      "codePoint": 26031,
+      "weight": 359
+    },
+    {
+      "codePoint": 26032,
+      "weight": 265
+    },
+    {
+      "codePoint": 26041,
+      "weight": 398
+    },
+    {
+      "codePoint": 26063,
+      "weight": 92
+    },
+    {
+      "codePoint": 26080,
+      "weight": 132
+    },
+    {
+      "codePoint": 26085,
+      "weight": 570
+    },
+    {
+      "codePoint": 26089,
+      "weight": 53
+    },
+    {
+      "codePoint": 26102,
+      "weight": 599
+    },
+    {
+      "codePoint": 26126,
+      "weight": 156
+    },
+    {
+      "codePoint": 26131,
+      "weight": 69
+    },
+    {
+      "codePoint": 26143,
+      "weight": 170
+    },
+    {
+      "codePoint": 26159,
+      "weight": 1318
+    },
+    {
+      "codePoint": 26222,
+      "weight": 99
+    },
+    {
+      "codePoint": 26354,
+      "weight": 57
+    },
+    {
+      "codePoint": 26356,
+      "weight": 114
+    },
+    {
+      "codePoint": 26364,
+      "weight": 56
+    },
+    {
+      "codePoint": 26366,
+      "weight": 117
+    },
+    {
+      "codePoint": 26368,
+      "weight": 319
+    },
+    {
+      "codePoint": 26376,
+      "weight": 509
+    },
+    {
+      "codePoint": 26377,
+      "weight": 946
+    },
+    {
+      "codePoint": 26381,
+      "weight": 75
+    },
+    {
+      "codePoint": 26395,
+      "weight": 46
+    },
+    {
+      "codePoint": 26397,
+      "weight": 116
+    },
+    {
+      "codePoint": 26399,
+      "weight": 229
+    },
+    {
+      "codePoint": 26408,
+      "weight": 51
+    },
+    {
+      "codePoint": 26410,
+      "weight": 55
+    },
+    {
+      "codePoint": 26412,
+      "weight": 296
+    },
+    {
+      "codePoint": 26415,
+      "weight": 97
+    },
+    {
+      "codePoint": 26426,
+      "weight": 231
+    },
+    {
+      "codePoint": 26432,
+      "weight": 45
+    },
+    {
+      "codePoint": 26435,
+      "weight": 100
+    },
+    {
+      "codePoint": 26446,
+      "weight": 78
+    },
+    {
+      "codePoint": 26449,
+      "weight": 95
+    },
+    {
+      "codePoint": 26465,
+      "weight": 94
+    },
+    {
+      "codePoint": 26469,
+      "weight": 356
+    },
+    {
+      "codePoint": 26500,
+      "weight": 62
+    },
+    {
+      "codePoint": 26519,
+      "weight": 114
+    },
+    {
+      "codePoint": 26524,
+      "weight": 89
+    },
+    {
+      "codePoint": 26597,
+      "weight": 66
+    },
+    {
+      "codePoint": 26631,
+      "weight": 75
+    },
+    {
+      "codePoint": 26657,
+      "weight": 110
+    },
+    {
+      "codePoint": 26679,
+      "weight": 72
+    },
+    {
+      "codePoint": 26680,
+      "weight": 52
+    },
+    {
+      "codePoint": 26681,
+      "weight": 71
+    },
+    {
+      "codePoint": 26684,
+      "weight": 163
+    },
+    {
+      "codePoint": 26696,
+      "weight": 58
+    },
+    {
+      "codePoint": 27004,
+      "weight": 50
+    },
+    {
+      "codePoint": 27169,
+      "weight": 53
+    },
+    {
+      "codePoint": 27425,
+      "weight": 225
+    },
+    {
+      "codePoint": 27431,
+      "weight": 66
+    },
+    {
+      "codePoint": 27468,
+      "weight": 63
+    },
+    {
+      "codePoint": 27490,
+      "weight": 45
+    },
+    {
+      "codePoint": 27491,
+      "weight": 136
+    },
+    {
+      "codePoint": 27492,
+      "weight": 292
+    },
+    {
+      "codePoint": 27493,
+      "weight": 54
+    },
+    {
+      "codePoint": 27494,
+      "weight": 76
+    },
+    {
+      "codePoint": 27515,
+      "weight": 81
+    },
+    {
+      "codePoint": 27573,
+      "weight": 62
+    },
+    {
+      "codePoint": 27597,
+      "weight": 81
+    },
+    {
+      "codePoint": 27599,
+      "weight": 98
+    },
+    {
+      "codePoint": 27604,
+      "weight": 171
+    },
+    {
+      "codePoint": 27665,
+      "weight": 304
+    },
+    {
+      "codePoint": 27668,
+      "weight": 72
+    },
+    {
+      "codePoint": 27700,
+      "weight": 171
+    },
+    {
+      "codePoint": 27714,
+      "weight": 83
+    },
+    {
+      "codePoint": 27721,
+      "weight": 72
+    },
+    {
+      "codePoint": 27743,
+      "weight": 88
+    },
+    {
+      "codePoint": 27801,
+      "weight": 49
+    },
+    {
+      "codePoint": 27809,
+      "weight": 114
+    },
+    {
+      "codePoint": 27827,
+      "weight": 109
+    },
+    {
+      "codePoint": 27835,
+      "weight": 148
+    },
+    {
+      "codePoint": 27861,
+      "weight": 325
+    },
+    {
+      "codePoint": 27874,
+      "weight": 86
+    },
+    {
+      "codePoint": 27915,
+      "weight": 44
+    },
+    {
+      "codePoint": 27931,
+      "weight": 60
+    },
+    {
+      "codePoint": 27954,
+      "weight": 90
+    },
+    {
+      "codePoint": 27963,
+      "weight": 94
+    },
+    {
+      "codePoint": 27966,
+      "weight": 63
+    },
+    {
+      "codePoint": 27969,
+      "weight": 110
+    },
+    {
+      "codePoint": 27982,
+      "weight": 48
+    },
+    {
+      "codePoint": 28023,
+      "weight": 271
+    },
+    {
+      "codePoint": 28145,
+      "weight": 55
+    },
+    {
+      "codePoint": 28165,
+      "weight": 90
+    },
+    {
+      "codePoint": 28201,
+      "weight": 51
+    },
+    {
+      "codePoint": 28207,
+      "weight": 139
+    },
+    {
+      "codePoint": 28216,
+      "weight": 105
+    },
+    {
+      "codePoint": 28246,
+      "weight": 71
+    },
+    {
+      "codePoint": 28286,
+      "weight": 84
+    },
+    {
+      "codePoint": 28304,
+      "weight": 52
+    },
+    {
+      "codePoint": 28385,
+      "weight": 43
+    },
+    {
+      "codePoint": 28436,
+      "weight": 107
+    },
+    {
+      "codePoint": 28779,
+      "weight": 61
+    },
+    {
+      "codePoint": 28857,
+      "weight": 89
+    },
+    {
+      "codePoint": 28909,
+      "weight": 57
+    },
+    {
+      "codePoint": 28982,
+      "weight": 152
+    },
+    {
+      "codePoint": 29233,
+      "weight": 68
+    },
+    {
+      "codePoint": 29238,
+      "weight": 73
+    },
+    {
+      "codePoint": 29255,
+      "weight": 79
+    },
+    {
+      "codePoint": 29256,
+      "weight": 78
+    },
+    {
+      "codePoint": 29273,
+      "weight": 56
+    },
+    {
+      "codePoint": 29289,
+      "weight": 330
+    },
+    {
+      "codePoint": 29305,
+      "weight": 260
+    },
+    {
+      "codePoint": 29366,
+      "weight": 53
+    },
+    {
+      "codePoint": 29420,
+      "weight": 57
+    },
+    {
+      "codePoint": 29575,
+      "weight": 49
+    },
+    {
+      "codePoint": 29579,
+      "weight": 159
+    },
+    {
+      "codePoint": 29615,
+      "weight": 60
+    },
+    {
+      "codePoint": 29616,
+      "weight": 281
+    },
+    {
+      "codePoint": 29677,
+      "weight": 69
+    },
+    {
+      "codePoint": 29699,
+      "weight": 197
+    },
+    {
+      "codePoint": 29702,
+      "weight": 244
+    },
+    {
+      "codePoint": 29926,
+      "weight": 45
+    },
+    {
+      "codePoint": 29983,
+      "weight": 433
+    },
+    {
+      "codePoint": 29992,
+      "weight": 397
+    },
+    {
+      "codePoint": 30001,
+      "weight": 347
+    },
+    {
+      "codePoint": 30005,
+      "weight": 233
+    },
+    {
+      "codePoint": 30007,
+      "weight": 61
+    },
+    {
+      "codePoint": 30011,
+      "weight": 72
+    },
+    {
+      "codePoint": 30028,
+      "weight": 124
+    },
+    {
+      "codePoint": 30041,
+      "weight": 51
+    },
+    {
+      "codePoint": 30149,
+      "weight": 71
+    },
+    {
+      "codePoint": 30333,
+      "weight": 78
+    },
+    {
+      "codePoint": 30334,
+      "weight": 53
+    },
+    {
+      "codePoint": 30340,
+      "weight": 4533
+    },
+    {
+      "codePoint": 30343,
+      "weight": 77
+    },
+    {
+      "codePoint": 30431,
+      "weight": 45
+    },
+    {
+      "codePoint": 30446,
+      "weight": 171
+    },
+    {
+      "codePoint": 30452,
+      "weight": 130
+    },
+    {
+      "codePoint": 30456,
+      "weight": 184
+    },
+    {
+      "codePoint": 30465,
+      "weight": 143
+    },
+    {
+      "codePoint": 30475,
+      "weight": 46
+    },
+    {
+      "codePoint": 30495,
+      "weight": 58
+    },
+    {
+      "codePoint": 30528,
+      "weight": 120
+    },
+    {
+      "codePoint": 30563,
+      "weight": 48
+    },
+    {
+      "codePoint": 30693,
+      "weight": 79
+    },
+    {
+      "codePoint": 30707,
+      "weight": 72
+    },
+    {
+      "codePoint": 30740,
+      "weight": 89
+    },
+    {
+      "codePoint": 30830,
+      "weight": 46
+    },
+    {
+      "codePoint": 31034,
+      "weight": 85
+    },
+    {
+      "codePoint": 31038,
+      "weight": 105
+    },
+    {
+      "codePoint": 31070,
+      "weight": 96
+    },
+    {
+      "codePoint": 31119,
+      "weight": 51
+    },
+    {
+      "codePoint": 31163,
+      "weight": 76
+    },
+    {
+      "codePoint": 31181,
+      "weight": 245
+    },
+    {
+      "codePoint": 31185,
+      "weight": 165
+    },
+    {
+      "codePoint": 31215,
+      "weight": 93
+    },
+    {
+      "codePoint": 31216,
+      "weight": 188
+    },
+    {
+      "codePoint": 31243,
+      "weight": 96
+    },
+    {
+      "codePoint": 31350,
+      "weight": 84
+    },
+    {
+      "codePoint": 31354,
+      "weight": 97
+    },
+    {
+      "codePoint": 31435,
+      "weight": 256
+    },
+    {
+      "codePoint": 31449,
+      "weight": 145
+    },
+    {
+      "codePoint": 31532,
+      "weight": 320
+    },
+    {
+      "codePoint": 31561,
+      "weight": 242
+    },
+    {
+      "codePoint": 31569,
+      "weight": 56
+    },
+    {
+      "codePoint": 31649,
+      "weight": 115
+    },
+    {
+      "codePoint": 31859,
+      "weight": 162
+    },
+    {
+      "codePoint": 31867,
+      "weight": 125
+    },
+    {
+      "codePoint": 31934,
+      "weight": 55
+    },
+    {
+      "codePoint": 31995,
+      "weight": 160
+    },
+    {
+      "codePoint": 32032,
+      "weight": 53
+    },
+    {
+      "codePoint": 32418,
+      "weight": 44
+    },
+    {
+      "codePoint": 32422,
+      "weight": 156
+    },
+    {
+      "codePoint": 32423,
+      "weight": 97
+    },
+    {
+      "codePoint": 32426,
+      "weight": 103
+    },
+    {
+      "codePoint": 32435,
+      "weight": 83
+    },
+    {
+      "codePoint": 32445,
+      "weight": 43
+    },
+    {
+      "codePoint": 32447,
+      "weight": 165
+    },
+    {
+      "codePoint": 32452,
+      "weight": 124
+    },
+    {
+      "codePoint": 32455,
+      "weight": 52
+    },
+    {
+      "codePoint": 32456,
+      "weight": 73
+    },
+    {
+      "codePoint": 32463,
+      "weight": 236
+    },
+    {
+      "codePoint": 32467,
+      "weight": 115
+    },
+    {
+      "codePoint": 32473,
+      "weight": 78
+    },
+    {
+      "codePoint": 32479,
+      "weight": 152
+    },
+    {
+      "codePoint": 32487,
+      "weight": 51
+    },
+    {
+      "codePoint": 32493,
+      "weight": 48
+    },
+    {
+      "codePoint": 32500,
+      "weight": 119
+    },
+    {
+      "codePoint": 32534,
+      "weight": 52
+    },
+    {
+      "codePoint": 32593,
+      "weight": 51
+    },
+    {
+      "codePoint": 32599,
+      "weight": 169
+    },
+    {
+      "codePoint": 32622,
+      "weight": 52
+    },
+    {
+      "codePoint": 32654,
+      "weight": 270
+    },
+    {
+      "codePoint": 32676,
+      "weight": 42
+    },
+    {
+      "codePoint": 32769,
+      "weight": 63
+    },
+    {
+      "codePoint": 32771,
+      "weight": 47
+    },
+    {
+      "codePoint": 32773,
+      "weight": 210
+    },
+    {
+      "codePoint": 32780,
+      "weight": 349
+    },
+    {
+      "codePoint": 32844,
+      "weight": 69
+    },
+    {
+      "codePoint": 32852,
+      "weight": 162
+    },
+    {
+      "codePoint": 32946,
+      "weight": 73
+    },
+    {
+      "codePoint": 33021,
+      "weight": 255
+    },
+    {
+      "codePoint": 33258,
+      "weight": 300
+    },
+    {
+      "codePoint": 33267,
+      "weight": 184
+    },
+    {
+      "codePoint": 33268,
+      "weight": 62
+    },
+    {
+      "codePoint": 33322,
+      "weight": 81
+    },
+    {
+      "codePoint": 33324,
+      "weight": 55
+    },
+    {
+      "codePoint": 33337,
+      "weight": 53
+    },
+    {
+      "codePoint": 33394,
+      "weight": 136
+    },
+    {
+      "codePoint": 33402,
+      "weight": 55
+    },
+    {
+      "codePoint": 33410,
+      "weight": 98
+    },
+    {
+      "codePoint": 33457,
+      "weight": 60
+    },
+    {
+      "codePoint": 33487,
+      "weight": 78
+    },
+    {
+      "codePoint": 33521,
+      "weight": 156
+    },
+    {
+      "codePoint": 33719,
+      "weight": 106
+    },
+    {
+      "codePoint": 33829,
+      "weight": 57
+    },
+    {
+      "codePoint": 33832,
+      "weight": 62
+    },
+    {
+      "codePoint": 33853,
+      "weight": 47
+    },
+    {
+      "codePoint": 33945,
+      "weight": 53
+    },
+    {
+      "codePoint": 34255,
+      "weight": 46
+    },
+    {
+      "codePoint": 34892,
+      "weight": 426
+    },
+    {
+      "codePoint": 34903,
+      "weight": 61
+    },
+    {
+      "codePoint": 34920,
+      "weight": 213
+    },
+    {
+      "codePoint": 34987,
+      "weight": 338
+    },
+    {
+      "codePoint": 35013,
+      "weight": 58
+    },
+    {
+      "codePoint": 35199,
+      "weight": 336
+    },
+    {
+      "codePoint": 35201,
+      "weight": 297
+    },
+    {
+      "codePoint": 35265,
+      "weight": 70
+    },
+    {
+      "codePoint": 35266,
+      "weight": 62
+    },
+    {
+      "codePoint": 35268,
+      "weight": 52
+    },
+    {
+      "codePoint": 35270,
+      "weight": 110
+    },
+    {
+      "codePoint": 35282,
+      "weight": 79
+    },
+    {
+      "codePoint": 35299,
+      "weight": 85
+    },
+    {
+      "codePoint": 35328,
+      "weight": 83
+    },
+    {
+      "codePoint": 35745,
+      "weight": 121
+    },
+    {
+      "codePoint": 35748,
+      "weight": 127
+    },
+    {
+      "codePoint": 35753,
+      "weight": 54
+    },
+    {
+      "codePoint": 35758,
+      "weight": 138
+    },
+    {
+      "codePoint": 35760,
+      "weight": 78
+    },
+    {
+      "codePoint": 35768,
+      "weight": 82
+    },
+    {
+      "codePoint": 35770,
+      "weight": 86
+    },
+    {
+      "codePoint": 35774,
+      "weight": 157
+    },
+    {
+      "codePoint": 35780,
+      "weight": 53
+    },
+    {
+      "codePoint": 35782,
+      "weight": 46
+    },
+    {
+      "codePoint": 35797,
+      "weight": 48
+    },
+    {
+      "codePoint": 35805,
+      "weight": 57
+    },
+    {
+      "codePoint": 35813,
+      "weight": 217
+    },
+    {
+      "codePoint": 35821,
+      "weight": 109
+    },
+    {
+      "codePoint": 35828,
+      "weight": 148
+    },
+    {
+      "codePoint": 35843,
+      "weight": 67
+    },
+    {
+      "codePoint": 35937,
+      "weight": 48
+    },
+    {
+      "codePoint": 36127,
+      "weight": 53
+    },
+    {
+      "codePoint": 36131,
+      "weight": 55
+    },
+    {
+      "codePoint": 36133,
+      "weight": 43
+    },
+    {
+      "codePoint": 36136,
+      "weight": 56
+    },
+    {
+      "codePoint": 36164,
+      "weight": 120
+    },
+    {
+      "codePoint": 36187,
+      "weight": 150
+    },
+    {
+      "codePoint": 36215,
+      "weight": 153
+    },
+    {
+      "codePoint": 36229,
+      "weight": 75
+    },
+    {
+      "codePoint": 36234,
+      "weight": 56
+    },
+    {
+      "codePoint": 36275,
+      "weight": 59
+    },
+    {
+      "codePoint": 36335,
+      "weight": 209
+    },
+    {
+      "codePoint": 36523,
+      "weight": 120
+    },
+    {
+      "codePoint": 36710,
+      "weight": 229
+    },
+    {
+      "codePoint": 36716,
+      "weight": 71
+    },
+    {
+      "codePoint": 36739,
+      "weight": 78
+    },
+    {
+      "codePoint": 36758,
+      "weight": 56
+    },
+    {
+      "codePoint": 36793,
+      "weight": 50
+    },
+    {
+      "codePoint": 36798,
+      "weight": 170
+    },
+    {
+      "codePoint": 36807,
+      "weight": 283
+    },
+    {
+      "codePoint": 36816,
+      "weight": 133
+    },
+    {
+      "codePoint": 36817,
+      "weight": 104
+    },
+    {
+      "codePoint": 36824,
+      "weight": 103
+    },
+    {
+      "codePoint": 36825,
+      "weight": 423
+    },
+    {
+      "codePoint": 36827,
+      "weight": 239
+    },
+    {
+      "codePoint": 36828,
+      "weight": 52
+    },
+    {
+      "codePoint": 36830,
+      "weight": 58
+    },
+    {
+      "codePoint": 36873,
+      "weight": 141
+    },
+    {
+      "codePoint": 36890,
+      "weight": 209
+    },
+    {
+      "codePoint": 36895,
+      "weight": 66
+    },
+    {
+      "codePoint": 36896,
+      "weight": 102
+    },
+    {
+      "codePoint": 36947,
+      "weight": 246
+    },
+    {
+      "codePoint": 37027,
+      "weight": 66
+    },
+    {
+      "codePoint": 37096,
+      "weight": 441
+    },
+    {
+      "codePoint": 37117,
+      "weight": 194
+    },
+    {
+      "codePoint": 37202,
+      "weight": 56
+    },
+    {
+      "codePoint": 37319,
+      "weight": 58
+    },
+    {
+      "codePoint": 37324,
+      "weight": 307
+    },
+    {
+      "codePoint": 37325,
+      "weight": 213
+    },
+    {
+      "codePoint": 37327,
+      "weight": 130
+    },
+    {
+      "codePoint": 37329,
+      "weight": 133
+    },
+    {
+      "codePoint": 38081,
+      "weight": 108
+    },
+    {
+      "codePoint": 38134,
+      "weight": 43
+    },
+    {
+      "codePoint": 38215,
+      "weight": 122
+    },
+    {
+      "codePoint": 38271,
+      "weight": 298
+    },
+    {
+      "codePoint": 38376,
+      "weight": 111
+    },
+    {
+      "codePoint": 38382,
+      "weight": 63
+    },
+    {
+      "codePoint": 38388,
+      "weight": 247
+    },
+    {
+      "codePoint": 38431,
+      "weight": 187
+    },
+    {
+      "codePoint": 38451,
+      "weight": 60
+    },
+    {
+      "codePoint": 38463,
+      "weight": 90
+    },
+    {
+      "codePoint": 38469,
+      "weight": 63
+    },
+    {
+      "codePoint": 38470,
+      "weight": 62
+    },
+    {
+      "codePoint": 38480,
+      "weight": 43
+    },
+    {
+      "codePoint": 38498,
+      "weight": 167
+    },
+    {
+      "codePoint": 38500,
+      "weight": 52
+    },
+    {
+      "codePoint": 38543,
+      "weight": 69
+    },
+    {
+      "codePoint": 38598,
+      "weight": 95
+    },
+    {
+      "codePoint": 38656,
+      "weight": 59
+    },
+    {
+      "codePoint": 38750,
+      "weight": 88
+    },
+    {
+      "codePoint": 38754,
+      "weight": 244
+    },
+    {
+      "codePoint": 38899,
+      "weight": 105
+    },
+    {
+      "codePoint": 39033,
+      "weight": 52
+    },
+    {
+      "codePoint": 39039,
+      "weight": 48
+    },
+    {
+      "codePoint": 39046,
+      "weight": 104
+    },
+    {
+      "codePoint": 39064,
+      "weight": 67
+    },
+    {
+      "codePoint": 39118,
+      "weight": 76
+    },
+    {
+      "codePoint": 39134,
+      "weight": 51
+    },
+    {
+      "codePoint": 39135,
+      "weight": 71
+    },
+    {
+      "codePoint": 39302,
+      "weight": 54
+    },
+    {
+      "codePoint": 39318,
+      "weight": 99
+    },
+    {
+      "codePoint": 39321,
+      "weight": 103
+    },
+    {
+      "codePoint": 39532,
+      "weight": 173
+    },
+    {
+      "codePoint": 39640,
+      "weight": 263
+    },
+    {
+      "codePoint": 40065,
+      "weight": 46
+    },
+    {
+      "codePoint": 40657,
+      "weight": 53
+    },
+    {
+      "codePoint": 40857,
+      "weight": 78
+    },
+    {
+      "codePoint": 65288,
+      "weight": 444
+    },
+    {
+      "codePoint": 65289,
+      "weight": 444
+    },
+    {
+      "codePoint": 65292,
+      "weight": 6150
+    },
+    {
+      "codePoint": 65306,
+      "weight": 86
+    },
+    {
+      "codePoint": 65307,
+      "weight": 85
+    }
+  ]
+}

@@ -857,7 +857,7 @@
   "cli_opt_audience": "שאילתת רשימת דפדפנים, אופציונלית עם חלקי \"os <system>\" ו-\"not os <system>\". ברירת מחדל: קו בסיס זמין באופן נרחב.",
   "cli_opt_format": "פורמט פלט, ראה להלן. ברירת מחדל: css.",
   "cli_opt_kind": "משפחה גנרית של הנפילות: sans-serif, serif, monospace או cursive. ברירת מחדל: זוהה מהגופן.",
-  "cli_opt_locale": "פרופיל התדירויות של ההתאמה: en,‏ ru,‏ el,‏ ar,‏ th,‏ vi. ברירת מחדל: en.",
+  "cli_opt_locale": "פרופיל התדירויות של ההתאמה: en,‏ ru,‏ el,‏ ar,‏ th,‏ vi,‏ ja,‏ zh. ברירת מחדל: en.",
   "cli_opt_range": "הוסף unicode-range עם הגליפים שכל גופן מכסה.",
   "cli_opt_scripts": "לא ליצור פָּנים נפרדות לקירילית, ליוונית, לערבית ולתאית.",
   "cli_opt_out": "כתוב את הפלט לקובץ במקום stdout.",

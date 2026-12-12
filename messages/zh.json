@@ -857,7 +857,7 @@
   "cli_opt_audience": "Browserslist 查询，可附带“os <system>”和“not os <system>”部分。默认：Baseline 广泛可用。",
   "cli_opt_format": "输出格式，见下文。默认：css。",
   "cli_opt_kind": "回退字体的通用字体族：sans-serif、serif、monospace 或 cursive。默认：根据字体检测。",
-  "cli_opt_locale": "匹配所用的频率配置：en, ru, el, ar, th, vi。默认：en。",
+  "cli_opt_locale": "匹配所用的频率配置：en, ru, el, ar, th, vi, ja, zh。默认：en。",
   "cli_opt_range": "添加 unicode-range，包含每个字体覆盖的字形。",
   "cli_opt_scripts": "不为西里尔文、希腊文、阿拉伯文和泰文单独输出字体面。",
   "cli_opt_out": "把输出写入文件，而不是 stdout。",

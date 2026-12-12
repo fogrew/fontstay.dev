@@ -608,6 +608,7 @@ export function ArticleView({
         new FontFace(keyOf(item.family), item.bytes.slice(0), {
           weight: previewWeightOf(item),
           style: item.fontStyle ?? 'normal',
+          ...(item.webRange ? { unicodeRange: item.webRange } : {}),
         }),
     );
     Promise.all(faces.map((face) => face.load()))

@@ -24,6 +24,7 @@ export interface FaceMetrics {
 
 export interface OsFontMetrics extends FaceMetrics {
   id: string;
+  cjk?: true;
   family: string;
   isVariable: boolean;
   variants: Partial<Record<StyleVariant, FaceMetrics>>;
@@ -90,6 +91,19 @@ let decoded: OsFontMetrics[] | undefined;
 export function osFontMetrics(): readonly OsFontMetrics[] {
   decoded ??= (raw as { fonts: RawMetrics[] }).fonts.map(decodeMetrics);
   return decoded;
+}
+
+let cjkLoading: Promise<void> | undefined;
+
+export function loadCjkMetrics(): Promise<void> {
+  cjkLoading ??= import('../data/cjk-metrics.json').then((module) => {
+    const fonts = (module.default as unknown as { fonts: RawMetrics[] }).fonts;
+    decoded = [
+      ...osFontMetrics(),
+      ...fonts.map((entry) => ({ ...decodeMetrics(entry), cjk: true as const })),
+    ];
+  });
+  return cjkLoading;
 }
 
 let variantsLoaded: Promise<void> | undefined;

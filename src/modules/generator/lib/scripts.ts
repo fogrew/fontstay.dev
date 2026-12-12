@@ -69,13 +69,15 @@ export function detectScripts(codePoints: ArrayLike<number>): ScriptId[] {
   return result;
 }
 
-const PRIMARY: Record<Language, ScriptId> = {
+const PRIMARY: Record<Language, ScriptId | 'cjk'> = {
   en: 'latin',
   vi: 'latin',
   ru: 'cyrillic',
   el: 'greek',
   ar: 'arabic',
   th: 'thai',
+  ja: 'cjk',
+  zh: 'cjk',
 };
 
 const WEIGHTS: Record<ScriptId, WeightsLanguage> = {
@@ -86,7 +88,7 @@ const WEIGHTS: Record<ScriptId, WeightsLanguage> = {
   thai: 'th',
 };
 
-export const primaryScript = (language: Language): ScriptId => PRIMARY[language];
+export const primaryScript = (language: Language): ScriptId | 'cjk' => PRIMARY[language];
 
 export function scriptWeights(script: ScriptId): GlyphWeight[] {
   return languageWeights(WEIGHTS[script]).filter(

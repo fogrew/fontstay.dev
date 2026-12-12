@@ -64,3 +64,11 @@ Arabic is about twice as fast with a system Arabic font first, in line with the 
 ## Not covered yet
 
 macOS and iOS coverage data. These are tracked as follow-up issues.
+
+## Japanese and Chinese fit
+
+On the `ja` and `zh` locales a CJK file (a numbered slice, or a full file) is fitted on the letter profile of the locale instead of on Latin: the 500 most frequent characters of Japanese (kana, kanji, punctuation) or the 700 of Simplified Chinese, measured against the advances of the CJK system fonts. The data is loaded on demand (`src/modules/generator/lib/cjk.ts`), so the initial JavaScript does not grow with it.
+
+- The profile follows the interface locale, like the other scripts. A slice counts as Japanese or Chinese when it covers half of the locale's probe characters (the share the slice picker asks for). The Latin file of the pair keeps its Latin fit.
+- Measured fonts: Yu Gothic, Microsoft YaHei and SimSun on Windows, Noto Sans CJK and Noto Serif CJK on Android and Linux. They are offered only for `ja` and `zh`, never for a Latin fit. A font has to draw 90 % of the profile to lead; Noto Serif CJK is measured on its Japanese subset and does not lead for Chinese. Traditional Chinese has no profile yet, and Apple fonts are not measured.
+- The preview and the layout-shift check use all files of a split family together: each file is registered with its own `unicode-range`, so a Latin file and a CJK slice (or a Vietnamese subset) draw one text.

@@ -1,5 +1,7 @@
+import { SLICE_COVERAGE } from '@/common/i18n';
 import { FitError, languageWeights } from '@/modules/fallback-fit';
 import type { FontMetrics } from '@/modules/font-metrics';
+import { cjkLoaded, isCjkLocale } from './cjk';
 import type { Language } from './per-os';
 
 export function isNoCoverage(error: unknown): boolean {
@@ -43,6 +45,8 @@ const PROBES: Record<Exclude<Language, 'en'>, string> = {
   ar: 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي',
   th: 'กขคงจชดตถทนบปพมยรลวสหอ',
   vi: 'ạảấầẩậắằđơưế',
+  ja: 'あいうえおアイウ',
+  zh: '的一是在不了有和人这',
 };
 
 const isFitted = (locale: string): locale is keyof typeof PROBES => Object.hasOwn(PROBES, locale);
@@ -51,7 +55,10 @@ export function fitLanguage(
   web: Pick<FontMetrics, 'codePoints'> | undefined,
   locale: string,
 ): Language {
-  return isFitted(locale) && web && covers(web, PROBES[locale]) ? locale : 'en';
+  if (!isFitted(locale) || !web || (isCjkLocale(locale) && !cjkLoaded())) return 'en';
+  return covers(web, PROBES[locale], isCjkLocale(locale) ? SLICE_COVERAGE : undefined)
+    ? locale
+    : 'en';
 }
 
 export function profileCoverage(codePoints: Iterable<number>, language: Language): number {
@@ -67,7 +74,9 @@ export function profileCoverage(codePoints: Iterable<number>, language: Language
 }
 
 export const localeShare = (web: Pick<FontMetrics, 'codePoints'>, locale: string): number =>
-  isFitted(locale) ? profileCoverage(web.codePoints, locale) : 0;
+  isFitted(locale) && (!isCjkLocale(locale) || cjkLoaded())
+    ? profileCoverage(web.codePoints, locale)
+    : 0;
 
 export const coversLatin = (web: Pick<FontMetrics, 'codePoints'>) => covers(web, LATIN_PROBE);
 

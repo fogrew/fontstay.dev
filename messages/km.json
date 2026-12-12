@@ -857,7 +857,7 @@
   "cli_opt_audience": "សំណួរ Browserslist ស្រេចចិត្តជាមួយ\"os<system>\"និង\"not os<system>\"ផ្នែក។ លំនាំដើម៖baseline អាចប្រើបានយ៉ាងទូលំទូលាយ។",
   "cli_opt_format": "ទ្រង់ទ្រាយលទ្ធផលសូមមើលខាងក្រោម។ លំនាំដើម:css។",
   "cli_opt_kind": "ក្រុមគ្រួសារទូទៅនៃ fallbacks នេះ: sans-serif, serif, monospace, cursive. លំនាំដើម:បានរកឃើញពីពុម្ពអក្សរ។",
-  "cli_opt_locale": "ទម្រង់ប្រេកង់នៃការផ្គូផ្គង៖ en, ru, el, ar, th, vi។ លំនាំដើម៖ en។",
+  "cli_opt_locale": "ទម្រង់ប្រេកង់នៃការផ្គូផ្គង៖ en, ru, el, ar, th, vi, ja, zh។ លំនាំដើម៖ en។",
   "cli_opt_range": "បន្ថែម unicode-range ជាមួយ glyph ដែលពុម្ពអក្សរនីមួយៗគ្របដណ្តប់។",
   "cli_opt_scripts": "កុំបង្កើត face ដាច់ដោយឡែកសម្រាប់អក្សរស៊ីរីលីក ក្រិក អារ៉ាប់ និងថៃ។",
   "cli_opt_out": "សរសេរលទ្ធផលទៅឯកសារជំនួសឲ្យ stdout ។",
