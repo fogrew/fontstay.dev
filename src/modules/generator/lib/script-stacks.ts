@@ -1,5 +1,6 @@
 import { quoteName } from '@/modules/export';
 import { type OsId, scriptCoverage, scriptShare } from '@/modules/os-fonts';
+import { HANS_ONLY_SPANS, HANT_ONLY_SPANS, type Span } from './zh-variants';
 
 export const STACK_SCRIPTS = [
   'arabic',
@@ -15,7 +16,7 @@ export const STACK_SCRIPTS = [
 ] as const;
 export type StackScript = (typeof STACK_SCRIPTS)[number];
 
-type Span = readonly [number, number];
+const IDEOGRAPHS = [0x4e00, 0x9fff] as const;
 
 interface ScriptStack {
   langs: readonly string[];
@@ -158,8 +159,8 @@ const STACKS: Record<StackScript, ScriptStack> = {
   },
   chinese_hans: {
     langs: ['zh-Hans', 'zh-CN', 'zh-SG'],
-    spans: [[0x4e00, 0x9fff]],
-    core: [[0x4e00, 0x9fff]],
+    spans: HANS_ONLY_SPANS,
+    core: HANS_ONLY_SPANS,
     minShare: 0.5,
     fonts: {
       windows: ['Microsoft YaHei', 'SimSun'],
@@ -172,8 +173,8 @@ const STACKS: Record<StackScript, ScriptStack> = {
   },
   chinese_hant: {
     langs: ['zh-Hant', 'zh-TW', 'zh-HK', 'zh-MO'],
-    spans: [[0x4e00, 0x9fff]],
-    core: [[0x4e00, 0x9fff]],
+    spans: HANT_ONLY_SPANS,
+    core: HANT_ONLY_SPANS,
     minShare: 0.5,
     fonts: {
       windows: ['Microsoft JhengHei'],
@@ -191,24 +192,46 @@ export const SCRIPT_CORE_SPANS: Record<StackScript, readonly Span[]> = Object.fr
 ) as Record<StackScript, readonly Span[]>;
 
 const MIN_LETTERS = 20;
+const KANA_HEAVY_SHARE = 0.2;
+
+const variantTable = new Uint8Array(0x10000);
+for (const [from, to] of HANS_ONLY_SPANS) variantTable.fill(1, from, to + 1);
+for (const [from, to] of HANT_ONLY_SPANS) variantTable.fill(2, from, to + 1);
 
 export function uncoveredScripts(codePoints: ArrayLike<number>): StackScript[] {
   const counts = Object.fromEntries(STACK_SCRIPTS.map((script) => [script, 0])) as Record<
     StackScript,
     number
   >;
+  let ideographs = 0;
   for (let index = 0; index < codePoints.length; index++) {
     const codePoint = codePoints[index] as number;
+    if (codePoint < 0x590) continue;
+    if (codePoint >= IDEOGRAPHS[0] && codePoint <= IDEOGRAPHS[1]) {
+      ideographs++;
+      const variant = variantTable[codePoint];
+      if (variant === 1) counts.chinese_hans++;
+      else if (variant === 2) counts.chinese_hant++;
+      continue;
+    }
+    if (!/\p{L}/u.test(String.fromCodePoint(codePoint))) continue;
     for (const script of STACK_SCRIPTS) {
-      if (
-        STACKS[script].spans.some(([from, to]) => codePoint >= from && codePoint <= to) &&
-        /\p{L}/u.test(String.fromCodePoint(codePoint))
-      ) {
+      if (STACKS[script].spans.some(([from, to]) => codePoint >= from && codePoint <= to)) {
         counts[script]++;
       }
     }
   }
-  return STACK_SCRIPTS.filter((script) => counts[script] < MIN_LETTERS);
+  const kana = counts.japanese;
+  const kanaHeavy = kana >= MIN_LETTERS && kana >= KANA_HEAVY_SHARE * (kana + ideographs);
+  const unresolvedChinese =
+    ideographs >= MIN_LETTERS &&
+    counts.chinese_hans < MIN_LETTERS &&
+    counts.chinese_hant < MIN_LETTERS;
+  return STACK_SCRIPTS.filter((script) => {
+    if (script !== 'chinese_hans' && script !== 'chinese_hant') return counts[script] < MIN_LETTERS;
+    if (kanaHeavy) return true;
+    return !unresolvedChinese && counts[script] < MIN_LETTERS;
+  });
 }
 
 export function fontCoversScript(font: string, script: StackScript): boolean | undefined {

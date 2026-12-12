@@ -28,4 +28,4 @@ Gaps (#172): iOS releases before the current one (no per-release Apple source), 
 
 ## Script coverage
 
-`data/script-coverage.json` holds, per font file, how many letters of the main block of each script-stack script (Arabic, Hebrew, Devanagari, Bengali, Tamil, Thai, kana, Hangul, Unified Ideographs) its `cmap` covers. `scriptCoverage(name)` looks a font up by family or alias. `pnpm os-fonts:scripts [extra font dirs...]` regenerates it from the sources in `scripts/os-fonts/script-sources.ts` (see `docs/script-stacks.md`).
+`data/script-coverage.json` holds, per font file, how many letters of the main block of each script-stack script (Arabic, Hebrew, Devanagari, Bengali, Tamil, Thai, kana, Hangul, and the GB 2312-only and Big5-only ideographs for Simplified and Traditional Chinese) its `cmap` covers. `scriptCoverage(name)` looks a font up by family or alias. `pnpm os-fonts:scripts [extra font dirs...]` regenerates it from the sources in `scripts/os-fonts/script-sources.ts` (see `docs/script-stacks.md`).

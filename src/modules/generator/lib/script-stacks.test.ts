@@ -11,6 +11,13 @@ import {
   uncoveredScripts,
 } from './script-stacks';
 
+const repeat = (codePoint: number, count: number) => new Uint32Array(count).fill(codePoint);
+const concat = (...parts: Uint32Array[]) => Uint32Array.from(parts.flatMap((part) => [...part]));
+const SIMPLIFIED = 0x5b66;
+const TRADITIONAL = 0x5b78;
+const SHARED = 0x4eba;
+const KANA = 0x3042;
+
 const range = (from: number, to: number) =>
   Uint32Array.from({ length: to - from + 1 }, (_, index) => from + index);
 
@@ -25,6 +32,49 @@ describe('uncoveredScripts', () => {
 
   it('ignores a few stray letters of a script', () => {
     expect(uncoveredScripts(range(0x620, 0x62a))).toContain('arabic');
+  });
+
+  it('needs only the Simplified stack for Simplified-only characters', () => {
+    const skipped = uncoveredScripts(repeat(SIMPLIFIED, 30));
+    expect(skipped).toContain('chinese_hant');
+    expect(skipped).not.toContain('chinese_hans');
+  });
+
+  it('needs only the Traditional stack for Traditional-only characters', () => {
+    const skipped = uncoveredScripts(repeat(TRADITIONAL, 30));
+    expect(skipped).toContain('chinese_hans');
+    expect(skipped).not.toContain('chinese_hant');
+  });
+
+  it('keeps both Chinese stacks when the ideographs do not tell the variants apart', () => {
+    const skipped = uncoveredScripts(repeat(SHARED, 30));
+    expect(skipped).not.toContain('chinese_hans');
+    expect(skipped).not.toContain('chinese_hant');
+  });
+
+  it('skips the Chinese stacks for kana-heavy text', () => {
+    const skipped = uncoveredScripts(concat(repeat(KANA, 40), repeat(SHARED, 40)));
+    expect(skipped).toContain('chinese_hans');
+    expect(skipped).toContain('chinese_hant');
+    expect(skipped).not.toContain('japanese');
+  });
+
+  it('picks the variant that reaches the threshold when shared characters dominate', () => {
+    const skipped = uncoveredScripts(concat(repeat(SHARED, 100), repeat(TRADITIONAL, 25)));
+    expect(skipped).toContain('chinese_hans');
+    expect(skipped).not.toContain('chinese_hant');
+  });
+
+  it('treats text at the kana share boundary as Japanese', () => {
+    const japanese = uncoveredScripts(concat(repeat(KANA, 25), repeat(SIMPLIFIED, 100)));
+    expect(japanese).toContain('chinese_hans');
+    const chinese = uncoveredScripts(concat(repeat(KANA, 24), repeat(SIMPLIFIED, 100)));
+    expect(chinese).not.toContain('chinese_hans');
+  });
+
+  it('keeps the Chinese stack for Chinese text with a few kana', () => {
+    const skipped = uncoveredScripts(concat(repeat(KANA, 20), repeat(SIMPLIFIED, 200)));
+    expect(skipped).not.toContain('chinese_hans');
   });
 });
 
@@ -103,6 +153,9 @@ describe('script coverage dataset', () => {
     expect(fontCoversScript('Arial', 'thai')).toBe(false);
     expect(fontCoversScript('Tahoma', 'thai')).toBe(true);
     expect(fontCoversScript('Malgun Gothic', 'chinese_hans')).toBe(false);
+    expect(fontCoversScript('Noto Sans CJK TC', 'chinese_hans')).toBe(false);
+    expect(fontCoversScript('Noto Sans CJK TC', 'chinese_hant')).toBe(true);
+    expect(fontCoversScript('Noto Sans CJK SC', 'chinese_hans')).toBe(true);
     expect(fontCoversScript('Nirmala UI', 'bengali')).toBe(true);
     expect(fontCoversScript('Noto Sans CJK JP', 'japanese')).toBe(true);
   });
