@@ -213,7 +213,9 @@ function stripStyleByHead(family: string, head: string, suffix: string): string 
   let key = '';
   for (let count = 1; count < words.length; count++) {
     const word = words[count - 1];
-    key += normalize(word?.[0] ?? '');
+    const part = normalize(word?.[0] ?? '');
+    if (!part) continue;
+    key += part;
     if (key.length > head.length) break;
     if (key !== head) continue;
     const next = words[count]?.index ?? family.length;
