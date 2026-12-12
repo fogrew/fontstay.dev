@@ -11,6 +11,7 @@ export interface ScriptSource {
   family: string;
   aliases?: readonly string[];
   files: readonly string[];
+  member?: string;
   download?: Download;
 }
 
@@ -28,6 +29,40 @@ export const SCRIPT_SOURCES: readonly ScriptSource[] = [
   { id: 'microsoft-yahei', family: 'Microsoft YaHei', files: ['msyh.ttc'] },
   { id: 'simsun', family: 'SimSun', files: ['simsun.ttc'] },
   { id: 'microsoft-jhenghei', family: 'Microsoft JhengHei', files: ['msjh.ttc'] },
+  { id: 'meiryo', family: 'Meiryo', files: ['meiryo.ttc'] },
+  { id: 'ms-mincho', family: 'MS Mincho', files: ['msmincho.ttc'] },
+  { id: 'yu-mincho', family: 'Yu Mincho', files: ['yumin.ttf'] },
+  { id: 'pmingliu', family: 'PMingLiU', files: ['mingliu.ttc'], member: 'PMingLiU' },
+  { id: 'geeza-pro', family: 'Geeza Pro', files: ['GeezaPro.ttc'] },
+  { id: 'arial-hebrew', family: 'Arial Hebrew', files: ['ArialHB.ttc'] },
+  { id: 'thonburi', family: 'Thonburi', files: ['Thonburi.ttc'] },
+  {
+    id: 'hiragino-sans',
+    family: 'Hiragino Sans',
+    files: ['ヒラギノ角ゴシック W3.ttc'],
+    member: 'Hiragino Sans W3',
+  },
+  { id: 'apple-sd-gothic-neo', family: 'Apple SD Gothic Neo', files: ['AppleSDGothicNeo.ttc'] },
+  { id: 'pingfang-sc', family: 'PingFang SC', files: ['PingFangUI.ttc'], member: 'PingFang SC' },
+  { id: 'pingfang-tc', family: 'PingFang TC', files: ['PingFangUI.ttc'], member: 'PingFang TC' },
+  { id: 'mshtakan', family: 'Mshtakan', files: ['Mshtakan.ttc'] },
+  { id: 'arial-unicode-ms', family: 'Arial Unicode MS', files: ['Arial Unicode.ttf'] },
+  {
+    id: 'devanagari-sangam-mn',
+    family: 'Devanagari Sangam MN',
+    files: ['Devanagari Sangam MN.ttc'],
+  },
+  { id: 'bangla-sangam-mn', family: 'Bangla Sangam MN', files: ['Bangla Sangam MN.ttc'] },
+  { id: 'tamil-sangam-mn', family: 'Tamil Sangam MN', files: ['Tamil Sangam MN.ttc'] },
+  { id: 'gujarati-sangam-mn', family: 'Gujarati Sangam MN', files: ['Gujarati Sangam MN.ttc'] },
+  { id: 'gurmukhi-sangam-mn', family: 'Gurmukhi Sangam MN', files: ['Gurmukhi Sangam MN.ttc'] },
+  { id: 'telugu-sangam-mn', family: 'Telugu Sangam MN', files: ['Telugu Sangam MN.ttc'] },
+  { id: 'kannada-sangam-mn', family: 'Kannada Sangam MN', files: ['Kannada Sangam MN.ttc'] },
+  { id: 'malayalam-sangam-mn', family: 'Malayalam Sangam MN', files: ['Malayalam Sangam MN.ttc'] },
+  { id: 'sinhala-sangam-mn', family: 'Sinhala Sangam MN', files: ['Sinhala Sangam MN.ttc'] },
+  { id: 'khmer-sangam-mn', family: 'Khmer Sangam MN', files: ['Khmer Sangam MN.ttf'] },
+  { id: 'lao-sangam-mn', family: 'Lao Sangam MN', files: ['Lao Sangam MN.ttf'] },
+  { id: 'myanmar-sangam-mn', family: 'Myanmar Sangam MN', files: ['Myanmar Sangam MN.ttc'] },
   {
     id: 'noto-sans-arabic',
     family: 'Noto Sans Arabic',

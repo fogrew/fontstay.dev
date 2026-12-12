@@ -19,6 +19,7 @@ const fontDirs = [
       ? [
           '/System/Library/Fonts',
           '/System/Library/Fonts/Supplemental',
+          '/System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved',
           '/Library/Fonts',
           join(homedir(), 'Library/Fonts'),
         ]
@@ -107,7 +108,14 @@ try {
       );
       continue;
     }
-    const bytes = isCollection(found.bytes) ? collectionMember(found.bytes, 0) : found.bytes;
+    const index =
+      spec.member && isCollection(found.bytes)
+        ? create(new Uint8Array(found.bytes)).fonts.findIndex(
+            (font) => font.familyName === spec.member,
+          )
+        : 0;
+    if (index < 0) throw new Error(`no collection member for ${spec.member}`);
+    const bytes = isCollection(found.bytes) ? collectionMember(found.bytes, index) : found.bytes;
     const covered = new Set(create(new Uint8Array(bytes)).characterSet);
     const scripts = {};
     for (const [script, spans] of Object.entries(SCRIPT_CORE_SPANS)) {

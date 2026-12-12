@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { homedir, platform, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { create } from 'fontkitten';
 import { createViteServer } from 'vitest/node';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -22,6 +23,7 @@ const fontDirs = [
       ? [
           '/System/Library/Fonts',
           '/System/Library/Fonts/Supplemental',
+          '/System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved',
           '/Library/Fonts',
           join(homedir(), 'Library/Fonts'),
         ]
@@ -107,11 +109,21 @@ try {
     return result;
   };
 
-  const measure = async (found, source, variation, localNamesOverride) => {
-    const member = isCollection(found.bytes) ? collectionMember(found.bytes, 0) : found.bytes;
+  const memberIndex = (bytes, family) => {
+    if (!family || !isCollection(bytes)) return 0;
+    const index = create(new Uint8Array(bytes)).fonts.findIndex(
+      (font) => font.familyName === family,
+    );
+    if (index < 0) throw new Error(`no collection member for ${family}`);
+    return index;
+  };
+
+  const measure = async (found, source, variation, localNamesOverride, memberFamily) => {
+    const index = memberIndex(found.bytes, memberFamily);
+    const member = isCollection(found.bytes) ? collectionMember(found.bytes, index) : found.bytes;
     // outlines do not count in the metrics; large CJK collections lose theirs to fit the parser's size limit
     const stripped = member.length > MAX_FONT_BYTES;
-    const bytes = stripped ? collectionMember(found.bytes, 0, OUTLINE_TABLES) : member;
+    const bytes = stripped ? collectionMember(found.bytes, index, OUTLINE_TABLES) : member;
     const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     const font = parseFontBuffer(buffer, variation ? { variation } : {});
     const wanted = [];
@@ -188,7 +200,7 @@ try {
       );
       continue;
     }
-    const base = await measure(found, source, undefined, spec.localNames);
+    const base = await measure(found, source, undefined, spec.localNames, spec.member);
     const variants = {};
     for (const style of STYLE_IDS) {
       const variant = VARIANT_SOURCES[spec.id]?.[style];

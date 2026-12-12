@@ -13,11 +13,19 @@ const fontDirs = [
       ? [
           '/System/Library/Fonts',
           '/System/Library/AssetsV2',
+          '/System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved',
           '/Library/Fonts',
           join(homedir(), 'Library/Fonts'),
         ]
       : ['/usr/share/fonts', '/usr/local/share/fonts', join(homedir(), '.fonts')]),
 ];
+
+const countCovered = (font, from, to) => {
+  const set = new Set(font.characterSet);
+  let count = 0;
+  for (let cp = from; cp <= to; cp++) if (set.has(cp)) count++;
+  return count;
+};
 
 const walk = (dir, found) => {
   let entries;
@@ -48,6 +56,8 @@ for (const path of files) {
       subfamily: font.subfamilyName,
       fullName: font.fullName,
       postscript: font.postscriptName,
+      georgian: countCovered(font, 0x10d0, 0x10ff),
+      armenian: countCovered(font, 0x531, 0x586),
     }));
   } catch (error) {
     entry.error = String(error?.message ?? error);
