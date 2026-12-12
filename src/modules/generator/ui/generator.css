@@ -1821,14 +1821,9 @@ html:not([data-sidebar-right="open"]) .ff-article-view__settings {
   position: fixed;
   inset: auto;
   box-sizing: border-box;
-  flex-wrap: wrap;
-  gap: var(--ff-space-2);
-  align-items: flex-end;
   max-inline-size: min(48rem, calc(100vw - 1rem));
-  max-block-size: calc(100dvh - 1rem);
   margin: 0;
-  padding: var(--ff-space-2);
-  overflow: auto;
+  padding: 0;
   border: 1px solid var(--ff-border);
   border-radius: var(--ff-radius);
   background: var(--ff-surface);
@@ -1841,8 +1836,15 @@ html:not([data-sidebar-right="open"]) .ff-article-view__settings {
   inset: 0;
   pointer-events: none;
 }
-.ff-format-bar:popover-open {
+.ff-format-bar__body {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--ff-space-2);
+  align-items: flex-end;
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - 1rem);
+  padding: var(--ff-space-2);
+  overflow: auto;
 }
 .ff-format-bar__field {
   flex: 0 1 8rem;
