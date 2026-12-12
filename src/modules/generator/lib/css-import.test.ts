@@ -203,15 +203,30 @@ describe('parseGoogleFontsLinks', () => {
     const html =
       '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&amp;family=Roboto&display=swap" rel="stylesheet">' +
       '@import url("https://fonts.googleapis.com/css?family=Lato:400,700");';
-    expect(parseGoogleFontsLinks(html)).toEqual([
-      { name: 'Open Sans', styles: 'wght@400;700' },
-      { name: 'Roboto', styles: '' },
-      { name: 'Lato', styles: '400,700' },
-    ]);
+    expect(parseGoogleFontsLinks(html)).toEqual({
+      families: [
+        { name: 'Open Sans', styles: 'wght@400;700' },
+        { name: 'Roboto', styles: '' },
+        { name: 'Lato', styles: '400,700' },
+      ],
+      truncated: false,
+    });
   });
 
   it('ignores other hosts', () => {
-    expect(parseGoogleFontsLinks('https://evil.example/css2?family=Inter')).toEqual([]);
+    expect(parseGoogleFontsLinks('https://evil.example/css2?family=Inter').families).toEqual([]);
+  });
+
+  it('reports families beyond the cap', () => {
+    const link = (count: number) =>
+      `https://fonts.googleapis.com/css2?${Array.from({ length: count }, (_, index) => `family=F${index}`).join('&')}`;
+    const full = parseGoogleFontsLinks(link(MAX_FACES));
+    expect(full.families).toHaveLength(MAX_FACES);
+    expect(full.truncated).toBe(false);
+    const over = parseGoogleFontsLinks(`${link(MAX_FACES)} ${link(3)}`);
+    expect(over.families).toHaveLength(MAX_FACES);
+    expect(over.truncated).toBe(true);
+    expect(parseGoogleFontsLinks(link(MAX_FACES + 1)).truncated).toBe(true);
   });
 });
 

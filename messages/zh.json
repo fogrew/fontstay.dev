@@ -576,6 +576,8 @@
   "limit_files": "{total} 个字体文件中有 {missing} 个未下载：最多获取 {limit} 个文件，每个文件都有大小限制，部分下载可能失败。使用这些文件的字体样式无法测量。",
   "limit_faces": "发现的字体样式超过 {limit} 个，其余已被丢弃。",
   "limit_audit": "拆分字体检查跳过了 {count} 条 @font-face 规则：最多检查 {limit} 条，无法读取的 unicode-range 会被跳过。其列表可能不完整。",
+  "limit_issues": "拆分字体列表最多显示 {limit} 条警告；还发现了更多警告，但已被略过。",
+  "limit_google": "发现超过 {limit} 个 Google Fonts 字体家族，其余已略过。",
   "limit_css_rules": "只读取了前 {limit} 条 @font-face 规则，其余已被丢弃。",
   "import_paste_error": "粘贴的文本不是有效的导入数据。",
   "import_confirm_title": "从 {origin} 导入？",

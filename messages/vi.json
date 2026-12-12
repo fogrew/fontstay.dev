@@ -576,6 +576,8 @@
   "limit_files": "{missing} trong {total} tệp phông chữ chưa được tải xuống: chỉ lấy tối đa {limit} tệp, mỗi tệp trong giới hạn kích thước và một số lượt tải có thể đã lỗi. Các kiểu chữ dùng chúng không thể đo được.",
   "limit_faces": "Tìm thấy hơn {limit} kiểu phông chữ; phần còn lại đã bị bỏ qua.",
   "limit_audit": "Công cụ kiểm tra phông chữ bị chia đã bỏ qua {count} quy tắc @font-face: kiểm tra tối đa {limit} quy tắc và bỏ qua unicode-range không đọc được. Danh sách của nó có thể chưa đầy đủ.",
+  "limit_issues": "Danh sách phông chữ bị chia hiển thị tối đa {limit} cảnh báo; còn nhiều cảnh báo khác đã được tìm thấy nhưng bị bỏ qua.",
+  "limit_google": "Đã tìm thấy hơn {limit} họ Google Fonts; phần còn lại bị bỏ qua.",
   "limit_css_rules": "Chỉ đọc {limit} quy tắc @font-face đầu tiên; phần còn lại đã bị bỏ qua.",
   "import_paste_error": "Văn bản đã dán không phải là dữ liệu nhập hợp lệ.",
   "import_confirm_title": "Nhập từ {origin}?",

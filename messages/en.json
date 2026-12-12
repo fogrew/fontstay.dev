@@ -576,6 +576,8 @@
   "limit_files": "{missing} of {total} font files were not downloaded: at most {limit} files are fetched, each within a size limit, and some downloads may have failed. Faces that use them cannot be measured.",
   "limit_faces": "More than {limit} font faces were found; the rest were left out.",
   "limit_audit": "The split-font check skipped {count} @font-face rules: at most {limit} are checked, and a unicode-range it cannot read is skipped. Its list may be incomplete.",
+  "limit_issues": "The split-font list shows at most {limit} warnings; more were found and left out.",
+  "limit_google": "More than {limit} Google Fonts families were found; the rest were left out.",
   "limit_css_rules": "Only the first {limit} @font-face rules were read; the rest were left out.",
   "import_paste_error": "The pasted text is not valid import data.",
   "import_confirm_title": "Import from {origin}?",

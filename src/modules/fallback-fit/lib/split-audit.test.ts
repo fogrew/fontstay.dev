@@ -148,6 +148,34 @@ describe('auditSplitFaces', () => {
       rule(`U+0-${(0xff + index).toString(16)}`),
     );
     expect(auditSplitFaces(many)).toHaveLength(50);
+    expect(auditSplit(many).capped).toBe(true);
+  });
+
+  it('does not report a cap when the issues fit', () => {
+    expect(auditSplit([rule('U+20-5F'), rule('U+40-7F')]).capped).toBe(false);
+    const over = Array.from({ length: 11 }, (_, index) =>
+      rule(`U+0-${(0xff + index).toString(16)}`),
+    );
+    const { issues, capped } = auditSplit(over);
+    expect(issues).toHaveLength(50);
+    expect(capped).toBe(true);
+    const fits = auditSplit(over.slice(0, 10));
+    expect(fits.issues).toHaveLength(45);
+    expect(fits.capped).toBe(false);
+  });
+
+  it('still reports a split family after another family hit the cap', () => {
+    const crowded = Array.from({ length: 11 }, (_, index) => ({
+      ...rule(`U+0-${(0xff + index).toString(16)}`),
+      family: 'A',
+    }));
+    const split = [
+      { ...rule('U+20-5F'), family: 'B' },
+      { ...rule('U+40-7F'), family: 'B' },
+    ];
+    const { issues, capped } = auditSplit([...crowded, ...split]);
+    expect(capped).toBe(true);
+    expect(issues.some((issue) => issue.kind === 'latin-split' && issue.family === 'B')).toBe(true);
   });
 
   it('stays bounded on hostile input', () => {

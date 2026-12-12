@@ -537,6 +537,33 @@ describe('fontstayCollect with a hostile or large cross-origin sheet', () => {
     expect(result.faces.map((face: { family: string }) => face.family)).toEqual(['A', 'B']);
   });
 
+  it('reads an unterminated final @font-face that holds a nested brace', async () => {
+    const { result } = await run(
+      '@font-face{font-family:A;src:url(a.woff2)}@font-face{font-family:B;src:url(b.woff2)@media{',
+    );
+    expect(result.faces.map((face: { family: string }) => face.family)).toEqual(['A', 'B']);
+  });
+
+  it('marks the result truncated when the sheet parser throws', async () => {
+    class Decoder {
+      decode() {
+        return Object.assign(new String('@font-face{font-family:A}'), {
+          replace() {
+            throw new RangeError('Maximum call stack size exceeded');
+          },
+        });
+      }
+    }
+    vi.stubGlobal('TextDecoder', Decoder);
+    try {
+      const { result } = await run('');
+      expect(result.truncated).toBe(true);
+      expect(result.faces).toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('reads @import url( followed by many spaces without backtracking', async () => {
     const { elapsed } = await run(`@import url(${' '.repeat(100)}`.repeat(4_000));
     expect(elapsed).toBeLessThan(3000);

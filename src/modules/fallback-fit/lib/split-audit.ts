@@ -22,7 +22,7 @@ export interface SplitIssue {
 export const MAX_AUDIT_RULES = 1024;
 const MAX_TOKENS = 1024;
 const MAX_OVERLAP_RULES = 128;
-const MAX_ISSUES = 50;
+export const MAX_ISSUES = 50;
 const MIN_OVERLAP = 16;
 const MAX_TEXT = 4096;
 const MAX_CODE_POINT = 0x10ffff;
@@ -107,6 +107,7 @@ function describeRanges(ranges: readonly CodePointRange[]) {
 export interface SplitAudit {
   issues: SplitIssue[];
   skipped: number;
+  capped: boolean;
 }
 
 export function auditSplitFaces(rules: readonly FaceRule[]): SplitIssue[] {
@@ -139,6 +140,7 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
   const split: SplitIssue[] = [];
   const late: SplitIssue[] = [];
   const overlap: SplitIssue[] = [];
+  let capped = false;
   for (const { rule, members } of groups.values()) {
     if (members.length < 2) continue;
     const label = {
@@ -165,15 +167,18 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
 
     const scan = members.slice(0, MAX_OVERLAP_RULES);
     skipped += members.length - scan.length;
-    for (let later = 1; later < scan.length; later++) {
+    pairs: for (let later = 1; !capped && later < scan.length; later++) {
       for (let earlier = 0; earlier < later; earlier++) {
-        if (late.length + overlap.length >= MAX_ISSUES) break;
         const first = scan[earlier] as Parsed;
         const second = scan[later] as Parsed;
         const shared = intersect(first.ranges, second.ranges);
         const sharedCount = countCodePoints(shared);
         if (sharedCount < MIN_OVERLAP || sharedCount * 4 < Math.min(first.size, second.size))
           continue;
+        if (late.length + overlap.length >= MAX_ISSUES) {
+          capped = true;
+          break pairs;
+        }
         const issue: SplitIssue = {
           kind: first.size > second.size ? 'late-real-face' : 'overlap',
           ...label,
@@ -185,5 +190,6 @@ export function auditSplit(rules: readonly FaceRule[]): SplitAudit {
       }
     }
   }
-  return { issues: [...split, ...late, ...overlap].slice(0, MAX_ISSUES), skipped };
+  const all = [...split, ...late, ...overlap];
+  return { issues: all.slice(0, MAX_ISSUES), skipped, capped: capped || all.length > MAX_ISSUES };
 }

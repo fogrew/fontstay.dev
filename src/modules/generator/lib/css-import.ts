@@ -311,12 +311,18 @@ export interface GoogleFamily {
   styles: string;
 }
 
-export function parseGoogleFontsLinks(text: string): GoogleFamily[] {
-  if (text.length > MAX_CSS_CHARS) return [];
+export interface GoogleLinks {
+  families: GoogleFamily[];
+  truncated: boolean;
+}
+
+export function parseGoogleFontsLinks(text: string): GoogleLinks {
   const families: GoogleFamily[] = [];
+  if (text.length > MAX_CSS_CHARS) return { families, truncated: false };
+  let truncated = false;
   const urls = text.matchAll(/https:\/\/fonts\.googleapis\.com\/css2?\?[^\s"'<>)]+/gi);
   for (const [raw] of urls) {
-    if (families.length >= MAX_FACES) break;
+    if (truncated) break;
     let params: URLSearchParams;
     try {
       params = new URL(raw.replace(/&amp;/g, '&')).searchParams;
@@ -326,8 +332,13 @@ export function parseGoogleFontsLinks(text: string): GoogleFamily[] {
     for (const value of params.getAll('family')) {
       const [name, styles = ''] = value.split(':');
       const clean = (name ?? '').replace(/\+/g, ' ').trim().slice(0, 100);
-      if (clean && families.length < MAX_FACES) families.push({ name: clean, styles });
+      if (!clean) continue;
+      if (families.length < MAX_FACES) families.push({ name: clean, styles });
+      else {
+        truncated = true;
+        break;
+      }
     }
   }
-  return families;
+  return { families, truncated };
 }

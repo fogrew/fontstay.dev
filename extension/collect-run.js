@@ -189,7 +189,7 @@ async function fontstayCollect(win, doc, options = {}) {
       imports.push(unquote(match[1]));
     }
     const rules = [];
-    for (const block of css.matchAll(/@font-face\s*\{([^{}]*)(?:\}|$)/gi)) {
+    for (const block of css.matchAll(/@font-face\s*\{([^}]*)(?:\}|$)/gi)) {
       const props = new Map();
       for (const declaration of block[1].match(/(?:[^;(]+|\([^)]*\)?)+/g) || []) {
         const colon = declaration.indexOf(':');
@@ -229,7 +229,14 @@ async function fontstayCollect(win, doc, options = {}) {
         if (!(result.reason instanceof RangeError)) lim.add('sheets');
         return;
       }
-      const { rules, imports } = textRules(result.value);
+      let parsed;
+      try {
+        parsed = textRules(result.value);
+      } catch {
+        cut = true;
+        return;
+      }
+      const { rules, imports } = parsed;
       walk(rules, batch[position]);
       for (const href of imports) defer(href, batch[position]);
     });
