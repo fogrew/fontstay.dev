@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { languageWeights } from '@/modules/fallback-fit';
-import { cjkOnlyPoints, fitLanguage } from './compute';
+import { cjkOnlyPoints, fitLanguage, localeShare, profileCoverage } from './compute';
+import { fitFonts } from './fit-fonts';
 import { font } from './font.test-util';
 import { rankFor } from './per-os';
 import { detectScripts, scriptFaces, scriptWeights } from './scripts';
+import { groupCodePoints } from './split-fonts';
 
 const span = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, index) => from + index);
@@ -141,5 +143,80 @@ describe('cjkOnlyPoints', () => {
     expect(cjkOnlyPoints(web('abcdefghijklmnopqrstuvwxyzあいう'))).toBeUndefined();
     expect(cjkOnlyPoints(web(' абвгд'))).toBeUndefined();
     expect(cjkOnlyPoints(web(''))).toBeUndefined();
+  });
+});
+
+describe('subset files', () => {
+  const greekLetters = greek.filter((point) => point !== 0x20);
+  const viSubset = font(vietnamese, 500);
+  const latinFile = font(
+    vietnameseText.filter((point) => !vietnamese.includes(point)),
+    500,
+  );
+
+  it('does not count a missing space against a script file', () => {
+    expect(profileCoverage(greekLetters, 'el')).toBeGreaterThan(0.9);
+    expect(profileCoverage(greekLetters.concat(0x20), 'el')).toBe(
+      profileCoverage(greekLetters, 'el'),
+    );
+  });
+
+  it('measures a split family together', () => {
+    const [alone] = groupCodePoints([viSubset]);
+    const [joined] = groupCodePoints([viSubset, latinFile]);
+    expect(profileCoverage(alone ?? [], 'vi')).toBeLessThan(0.9);
+    expect(profileCoverage(joined ?? [], 'vi')).toBeGreaterThan(0.9);
+  });
+
+  it('keeps faces of other families apart', () => {
+    const other = { ...latinFile, names: { ...latinFile.names, family: 'Other' } };
+    const [first] = groupCodePoints([viSubset, other]);
+    expect(first?.has(0x61)).toBe(false);
+  });
+
+  it('keeps other weights and italics apart', () => {
+    const bold = { ...latinFile, style: { ...latinFile.style, weight: 700 } };
+    const italic = { ...latinFile, style: { ...latinFile.style, italic: true } };
+    const [first] = groupCodePoints([viSubset, bold, italic]);
+    expect(first?.has(0x61)).toBe(false);
+  });
+
+  it('still reports low coverage for an incomplete subset', async () => {
+    const result = await fitFonts({
+      fonts: [
+        { fileName: 'vi.ttf', metrics: viSubset },
+        {
+          fileName: 'latin.ttf',
+          metrics: { ...latinFile, names: { ...latinFile.names, family: 'Other' } },
+        },
+      ],
+      audience: 'defaults',
+      systems: ['windows'],
+      locale: 'vi',
+      optimize: false,
+    });
+    expect(result.fonts[0]?.coverage).toBeLessThan(0.9);
+  });
+
+  it('puts the file that carries most of the locale profile first', () => {
+    expect(localeShare(latinFile, 'vi')).toBeGreaterThan(localeShare(viSubset, 'vi'));
+    expect(localeShare(font(vietnameseText, 500), 'vi')).toBeGreaterThan(
+      localeShare(latinFile, 'vi'),
+    );
+    expect(localeShare(latinFile, 'ja')).toBe(0);
+  });
+
+  it('reports no low coverage for a Vietnamese subset next to its Latin file', async () => {
+    const result = await fitFonts({
+      fonts: [
+        { fileName: 'vi.ttf', metrics: viSubset },
+        { fileName: 'latin.ttf', metrics: latinFile },
+      ],
+      audience: 'defaults',
+      systems: ['windows'],
+      locale: 'vi',
+      optimize: false,
+    });
+    expect(result.fonts.map((entry) => entry.coverage).every((value) => value >= 0.9)).toBe(true);
   });
 });

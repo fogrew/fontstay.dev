@@ -114,6 +114,8 @@ import {
   fitLanguage,
   isNoCoverage,
   LOW_COVERAGE,
+  localeShare,
+  profileCoverage,
   uncoveredFamilies,
 } from '../lib/compute';
 import { adjustmentOf, buildCss, fallbackFamilyName, type Overrides } from '../lib/css';
@@ -181,7 +183,7 @@ import {
   pinFitValues,
   type ShareInput,
 } from '../lib/share-build';
-import { splitFontRanges } from '../lib/split-fonts';
+import { groupCodePoints, splitFontRanges } from '../lib/split-fonts';
 import {
   clearStorage,
   loadSettings,
@@ -478,7 +480,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     }
     if (failures.length > 0)
       setError((message) => [message, ...failures].filter(Boolean).join(' '));
-    const rank = (font: LoadedFont) => (fitLanguage(font.metrics, locale) === 'en' ? 1 : 0);
+    const rank = (font: LoadedFont) => -localeShare(font.metrics, locale);
     if (localeFirst) added.sort((a, b) => rank(a) - rank(b));
     if (added.length > 0) {
       if (persist) {
@@ -764,10 +766,13 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   const currentPick = currentList.find((item) => item.id === editId) ?? currentList[0];
   const setList = (os: OsId, next: Candidate[]) =>
     setPicks((all) => ({ ...all, [os]: next.map((item) => item.id) }));
-  const coverage = Math.min(
-    1,
-    ...Object.values(rankings.result).map((ranking) => ranking?.coverage ?? 1),
-  );
+  const groupPoints = useMemo(() => groupCodePoints(fonts.map((font) => font.metrics)), [fonts]);
+  const hasRankings = Object.values(rankings.result).some(Boolean);
+  const coverage = useMemo(() => {
+    const index = selected ? fonts.indexOf(selected) : -1;
+    const points = index >= 0 ? groupPoints[index] : undefined;
+    return points && hasRankings ? profileCoverage(points, language) : 1;
+  }, [fonts, selected, groupPoints, hasRankings, language]);
 
   const valueKeyOf = (fontId: number, id: string) => `${fontId}:${id}`;
   const valueKey = (id: string) => valueKeyOf(selected?.id ?? 0, id);
