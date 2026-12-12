@@ -1,11 +1,9 @@
 import raw from '../data/script-coverage.json';
-import type { MetricsSource } from './metrics';
 
 export interface ScriptCoverageEntry {
   id: string;
   family: string;
   aliases: string[];
-  source: MetricsSource;
   scripts: Record<string, number>;
 }
 

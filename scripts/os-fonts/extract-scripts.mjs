@@ -8,6 +8,7 @@ import { createViteServer } from 'vitest/node';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const output = join(root, 'src/modules/os-fonts/data/script-coverage.json');
+const sourcesOutput = join(root, 'src/modules/os-fonts/data/script-coverage-sources.json');
 
 const extraDirs = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const fontDirs = [
@@ -43,8 +44,10 @@ try {
   );
 
   let existing = [];
+  let sources = {};
   try {
     existing = JSON.parse(readFileSync(output, 'utf8')).fonts;
+    sources = JSON.parse(readFileSync(sourcesOutput, 'utf8'));
   } catch {}
   const byId = new Map(existing.map((font) => [font.id, font]));
 
@@ -120,9 +123,9 @@ try {
       id: spec.id,
       family: spec.family,
       aliases: [...(spec.aliases ?? [])],
-      source: { ...source, sha256: createHash('sha256').update(bytes).digest('hex') },
       scripts,
     });
+    sources[spec.id] = { ...source, sha256: createHash('sha256').update(bytes).digest('hex') };
     console.log(
       `${spec.id}: ${Object.entries(scripts)
         .map(([script, share]) => `${script} ${share}/${totals[script]}`)
@@ -133,6 +136,10 @@ try {
   if (missing > 0) process.exitCode = 1;
   const fonts = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
   writeFileSync(output, `${JSON.stringify({ schema: 1, totals, fonts })}\n`);
+  const sortedSources = Object.fromEntries(
+    Object.entries(sources).sort(([a], [b]) => a.localeCompare(b)),
+  );
+  writeFileSync(sourcesOutput, `${JSON.stringify(sortedSources)}\n`);
   console.log(`${fonts.length} fonts written`);
 } finally {
   await server.close();
