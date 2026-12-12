@@ -26,6 +26,7 @@ export interface OsFontMetrics extends FaceMetrics {
   id: string;
   cjk?: true;
   family: string;
+  script?: 'ar' | 'th';
   isVariable: boolean;
   variants: Partial<Record<StyleVariant, FaceMetrics>>;
 }
@@ -45,6 +46,7 @@ interface RawFace {
 interface RawMetrics extends RawFace {
   id: string;
   family: string;
+  script?: 'ar' | 'th';
   isVariable: boolean;
   variants?: Partial<Record<StyleVariant, RawFace>>;
 }
@@ -81,6 +83,7 @@ export function decodeMetrics(entry: RawMetrics): OsFontMetrics {
     ...decodeFace(entry.id, entry),
     id: entry.id,
     family: entry.family,
+    ...(entry.script ? { script: entry.script } : {}),
     isVariable: entry.isVariable,
     variants,
   };

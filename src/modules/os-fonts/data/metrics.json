@@ -1869,6 +1869,7 @@
     {
       "id": "noto-naskh-arabic",
       "family": "Noto Naskh Arabic",
+      "script": "ar",
       "source": {
         "kind": "download",
         "file": "NotoNaskhArabic[wght].ttf",
@@ -1997,6 +1998,7 @@
     {
       "id": "noto-sans-thai",
       "family": "Noto Sans Thai",
+      "script": "th",
       "source": {
         "kind": "download",
         "file": "NotoSansThai[wdth,wght].ttf",

@@ -220,6 +220,7 @@ try {
     byId.set(spec.id, {
       id: spec.id,
       family: spec.family,
+      ...(spec.script ? { script: spec.script } : {}),
       ...base.entry,
       isVariable: base.isVariable,
       variants: { ...previous, ...variants },

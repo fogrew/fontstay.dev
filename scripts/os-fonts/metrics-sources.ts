@@ -29,6 +29,7 @@ export interface MetricsSource {
   localNames?: readonly string[];
   // written to the lazily loaded CJK metrics
   cjk?: boolean;
+  script?: 'ar' | 'th';
   download?: Download;
 }
 
@@ -81,6 +82,7 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
   {
     id: 'noto-naskh-arabic',
     family: 'Noto Naskh Arabic',
+    script: 'ar',
     files: [],
     download: {
       url: googleFonts('ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf'),
@@ -90,6 +92,7 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
   {
     id: 'noto-sans-thai',
     family: 'Noto Sans Thai',
+    script: 'th',
     files: [],
     download: {
       url: googleFonts('ofl/notosansthai/NotoSansThai%5Bwdth%2Cwght%5D.ttf'),

@@ -103,6 +103,8 @@ describe('rankFor', () => {
         expect(match?.coverage, id).toBeGreaterThan(0.95);
         expect(candidates[0]?.id, id).toBe(id);
       }
+      const english = rankFor(font(ascii, 520), 'android', 'en').candidates;
+      expect(english.some((item) => item.id === id)).toBe(false);
       const windows = rankFor(font([...ascii, ...letters], 520), 'windows', language).candidates;
       expect(windows.some((item) => item.id === id)).toBe(false);
     },
