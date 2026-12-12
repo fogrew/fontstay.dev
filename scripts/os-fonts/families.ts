@@ -116,6 +116,28 @@ export const FAMILIES: readonly FamilySpec[] = [
     androidFiles: /^NotoSansThai-/,
   },
   {
+    id: 'microsoft-jhenghei',
+    family: 'Microsoft JhengHei',
+    category: 'sans-serif',
+    windows: 'Microsoft JhengHei',
+  },
+  {
+    id: 'noto-sans-cjk-tc',
+    family: 'Noto Sans CJK TC',
+    category: 'sans-serif',
+    androidFiles: /^NotoSansCJK-/,
+    linuxPackages: ['fonts-noto-cjk'],
+    chromeosPackages: ['notofonts-cjk'],
+  },
+  {
+    id: 'noto-serif-cjk-tc',
+    family: 'Noto Serif CJK TC',
+    category: 'serif',
+    androidFiles: /^NotoSerifCJK-/,
+    linuxPackages: ['fonts-noto-cjk-extra'],
+    chromeosPackages: ['notofonts-cjk'],
+  },
+  {
     id: 'droid-sans-mono',
     family: 'Droid Sans Mono',
     category: 'monospace',

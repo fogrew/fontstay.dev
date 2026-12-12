@@ -1,8 +1,8 @@
 import { loadCjkWeights } from '@/modules/fallback-fit';
 import { loadCjkMetrics } from '@/modules/os-fonts';
 
-export const isCjkLocale = (locale: string): locale is 'ja' | 'zh' =>
-  locale === 'ja' || locale === 'zh';
+export const isCjkLocale = (locale: string): locale is 'ja' | 'zh' | 'zh-Hant' =>
+  locale === 'ja' || locale === 'zh' || locale === 'zh-Hant';
 
 let ready = false;
 

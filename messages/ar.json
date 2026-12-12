@@ -857,7 +857,7 @@
   "cli_opt_audience": "استعلام Browserslist، مع أجزاء اختيارية «os <system>» و«not os <system>». الافتراضي: baseline widely available.",
   "cli_opt_format": "صيغة المخرجات، انظر أدناه. الافتراضي: css.",
   "cli_opt_kind": "العائلة العامة للخطوط الاحتياطية: sans-serif أو serif أو monospace أو cursive. الافتراضي: يُكتشف من الخط.",
-  "cli_opt_locale": "ملف التكرار المستخدم في المطابقة: en, ru, el, ar, th, vi, ja, zh. الافتراضي: en.",
+  "cli_opt_locale": "ملف التكرار المستخدم في المطابقة: en, ru, el, ar, th, vi, ja, zh, zh-Hant. الافتراضي: en.",
   "cli_opt_range": "إضافة unicode-range بالرموز التي يغطيها كل خط.",
   "cli_opt_scripts": "عدم إنشاء وجوه منفصلة للسيريلية واليونانية والعربية والتايلاندية.",
   "cli_opt_out": "كتابة المخرجات في ملف بدل stdout.",

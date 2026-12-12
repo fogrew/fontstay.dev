@@ -1,7 +1,7 @@
 import frequencies from './frequencies.json';
 import type { GlyphWeight } from './model';
 
-type CjkLanguage = 'ja' | 'zh';
+type CjkLanguage = 'ja' | 'zh' | 'zh-Hant';
 export type WeightsLanguage = keyof typeof frequencies | CjkLanguage;
 
 let cjk: Record<CjkLanguage, GlyphWeight[]> | undefined;
@@ -22,8 +22,11 @@ export function loadCjkWeights(): Promise<void> {
 
 export const cjkWeightsLoaded = (): boolean => cjk !== undefined;
 
+const isCjkLanguage = (language: WeightsLanguage): language is CjkLanguage =>
+  language === 'ja' || language === 'zh' || language === 'zh-Hant';
+
 export function languageWeights(language: WeightsLanguage): GlyphWeight[] {
-  const table = language === 'ja' || language === 'zh' ? cjk?.[language] : frequencies[language];
+  const table = isCjkLanguage(language) ? cjk?.[language] : frequencies[language];
   if (!table) throw new Error('The Japanese and Chinese letter profiles are not loaded');
   return table.map((entry) => ({ ...entry }));
 }

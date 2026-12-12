@@ -857,7 +857,7 @@
   "cli_opt_audience": "બ્રાઉઝર્સલિસ્ટ ક્વેરી, વૈકલ્પિક રીતે \"os <system>\" અને \"not os <system>\" ભાગો સાથે. ડિફોલ્ટ: મૂળભૂત, વ્યાપકપણે ઉપલબ્ધ.",
   "cli_opt_format": "આઉટપુટ ફોર્મેટ, નીચે જુઓ. ડિફોલ્ટ: css.",
   "cli_opt_kind": "ફૉલબૅક્સ માટેની સામાન્ય પરિવાર: sans-serif, serif, monospace, cursive. ડિફૉલ્ટ: ફોન્ટમાંથી શોધવામાં આવે છે.",
-  "cli_opt_locale": "ફિટની ફ્રીક્વન્સી પ્રોફાઇલ: en, ru, el, ar, th, vi, ja, zh. ડિફૉલ્ટ: en.",
+  "cli_opt_locale": "ફિટની ફ્રીક્વન્સી પ્રોફાઇલ: en, ru, el, ar, th, vi, ja, zh, zh-Hant. ડિફૉલ્ટ: en.",
   "cli_opt_range": "દરેક ફોન્ટ દ્વારા આવરી લેવાતા ગ્લિફ્સ સાથે unicode-range ઉમેરો.",
   "cli_opt_scripts": "સિરિલિક, ગ્રીક, અરબી અને થાઈ માટે અલગ ફેસ ન બનાવો.",
   "cli_opt_out": "stdout ની જગ્યાએ આઉટપુટ ફાઇલમાં લખો.",

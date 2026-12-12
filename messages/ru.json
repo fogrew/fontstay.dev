@@ -857,7 +857,7 @@
   "cli_opt_audience": "Запрос Browserslist, при необходимости с частями «os <system>» и «not os <system>». По умолчанию: baseline widely available.",
   "cli_opt_format": "Формат вывода, см. ниже. По умолчанию: css.",
   "cli_opt_kind": "Родовое семейство запасных шрифтов: sans-serif, serif, monospace или cursive. По умолчанию определяется по шрифту.",
-  "cli_opt_locale": "Частотный профиль подбора: en, ru, el, ar, th, vi, ja, zh. По умолчанию: en.",
+  "cli_opt_locale": "Частотный профиль подбора: en, ru, el, ar, th, vi, ja, zh, zh-Hant. По умолчанию: en.",
   "cli_opt_range": "Добавить unicode-range с глифами, которые покрывает каждый шрифт.",
   "cli_opt_scripts": "Не создавать отдельные начертания для кириллицы, греческого, арабского и тайского.",
   "cli_opt_out": "Записать вывод в файл вместо stdout.",

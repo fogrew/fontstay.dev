@@ -47,6 +47,7 @@ const PROBES: Record<Exclude<Language, 'en'>, string> = {
   vi: 'ạảấầẩậắằđơưế',
   ja: 'あいうえおアイウ',
   zh: '的一是在不了有和人这',
+  'zh-Hant': '的一是在不了有和人這',
 };
 
 const isFitted = (locale: string): locale is keyof typeof PROBES => Object.hasOwn(PROBES, locale);

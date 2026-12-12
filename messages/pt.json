@@ -857,7 +857,7 @@
   "cli_opt_audience": "Consulta do Browserslist, opcionalmente com partes «os <system>» e «not os <system>». Padrão: baseline widely available.",
   "cli_opt_format": "Formato de saída, veja abaixo. Padrão: css.",
   "cli_opt_kind": "Família genérica das fontes de reserva: sans-serif, serif, monospace ou cursive. Padrão: detectada a partir da fonte.",
-  "cli_opt_locale": "Perfil de frequência do ajuste: en, ru, el, ar, th, vi, ja, zh. Padrão: en.",
+  "cli_opt_locale": "Perfil de frequência do ajuste: en, ru, el, ar, th, vi, ja, zh, zh-Hant. Padrão: en.",
   "cli_opt_range": "Adiciona unicode-range com os glifos que cada fonte cobre.",
   "cli_opt_scripts": "Não gera faces separadas para cirílico, grego, árabe e tailandês.",
   "cli_opt_out": "Grava a saída num arquivo em vez de stdout.",

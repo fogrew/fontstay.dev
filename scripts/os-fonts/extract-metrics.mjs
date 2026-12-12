@@ -143,7 +143,7 @@ try {
       const present = letters.filter((char) => covered.has(char.codePointAt(0)));
       return present.length >= letters.length * 0.9;
     };
-    for (const language of ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh']) {
+    for (const language of ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh', 'zh-Hant']) {
       if (!drawn(language)) continue;
       const ratio = await shapedRatio(bytes, font, language, { variation });
       ratios[language] = Math.round(ratio * 1e6) / 1e6;

@@ -857,7 +857,7 @@
   "cli_opt_audience": "Browserslist クエリ。「os <system>」と「not os <system>」の部分を付けることもできます。既定：Baseline 広く利用可能。",
   "cli_opt_format": "出力形式。下記を参照してください。既定：css。",
   "cli_opt_kind": "フォールバックの汎用ファミリー：sans-serif、serif、monospace、cursive。既定：フォントから検出。",
-  "cli_opt_locale": "調整に使う頻度プロファイル：en, ru, el, ar, th, vi, ja, zh。既定：en。",
+  "cli_opt_locale": "調整に使う頻度プロファイル：en, ru, el, ar, th, vi, ja, zh, zh-Hant。既定：en。",
   "cli_opt_range": "各フォントがカバーするグリフを持つ unicode-range を追加します。",
   "cli_opt_scripts": "キリル文字、ギリシャ文字、アラビア文字、タイ文字の個別のフェイスを出力しません。",
   "cli_opt_out": "出力を stdout ではなくファイルに書き込みます。",

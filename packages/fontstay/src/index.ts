@@ -37,7 +37,7 @@ export interface FitOptions {
   fonts: readonly FontFile[];
   audience?: string;
   systems?: readonly OsId[];
-  locale?: 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ja' | 'zh';
+  locale?: 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ja' | 'zh' | 'zh-Hant';
   kind?: Category;
   unicodeRange?: boolean;
   scripts?: boolean;

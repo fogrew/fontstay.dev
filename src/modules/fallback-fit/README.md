@@ -46,22 +46,23 @@ rendered-text optimization is a separate plan task.
 ## Frequency profiles
 
 `languageWeights(language)` returns fresh mutable copies for `en`, `ru`, `el`, `ar`,
-`th`, `vi`, `ja` and `zh`. `ja` and `zh` live in `frequencies-cjk.json`, a separate chunk:
-`loadCjkWeights()` has to resolve before `languageWeights('ja' | 'zh')` is called. English is the Latin profile shipped in Capsize unpack 4.0.1, based on
+`th`, `vi`, `ja`, `zh` and `zh-Hant`. `ja`, `zh` and `zh-Hant` live in `frequencies-cjk.json`, a separate chunk:
+`loadCjkWeights()` has to resolve before `languageWeights('ja' | 'zh' | 'zh-Hant')` is called. English is the Latin profile shipped in Capsize unpack 4.0.1, based on
 4,999 English Wikinews abstracts. The others count the letters of the script and ASCII
 space, digits and punctuation in the `# text` lines of one Universal Dependencies file
 each, with case preserved (Vietnamese counts all Latin letters, NFC, with the space the
 treebank puts before punctuation removed):
 
-| Language | Treebank file (commit)                                      | Sentences | License      |
-| -------- | ----------------------------------------------------------- | --------- | ------------ |
-| `ru`     | UD_Russian-GSD `ru_gsd-ud-train.conllu` (`0f34b73`)         | 3,850     | CC BY-SA 4.0 |
-| `el`     | UD_Greek-GUD `el_gud-ud-train.conllu` (`90c70c0`)           | 1,071     | CC BY-SA 4.0 |
-| `ar`     | UD_Arabic-PUD `ar_pud-ud-test.conllu` (`c606299`)           | 1,000     | CC BY-SA 3.0 |
-| `th`     | UD_Thai-PUD `th_pud-ud-test.conllu` (`6943238`)             | 1,000     | CC BY-SA 3.0 |
-| `vi`     | UD_Vietnamese-VTB `vi_vtb-ud-train.conllu` (`fa71308`)      | 1,400     | CC BY-SA 4.0 |
-| `ja`     | UD_Japanese-PUD `ja_pud-ud-test.conllu` (`cf69c5c`)         | 1,000     | CC BY-SA 3.0 |
-| `zh`     | UD_Chinese-GSDSimp `zh_gsdsimp-ud-train.conllu` (`b79a1c2`) | 3,997     | CC BY-SA 4.0 |
+| Language  | Treebank file (commit)                                      | Sentences | License      |
+| --------- | ----------------------------------------------------------- | --------- | ------------ |
+| `ru`      | UD_Russian-GSD `ru_gsd-ud-train.conllu` (`0f34b73`)         | 3,850     | CC BY-SA 4.0 |
+| `el`      | UD_Greek-GUD `el_gud-ud-train.conllu` (`90c70c0`)           | 1,071     | CC BY-SA 4.0 |
+| `ar`      | UD_Arabic-PUD `ar_pud-ud-test.conllu` (`c606299`)           | 1,000     | CC BY-SA 3.0 |
+| `th`      | UD_Thai-PUD `th_pud-ud-test.conllu` (`6943238`)             | 1,000     | CC BY-SA 3.0 |
+| `vi`      | UD_Vietnamese-VTB `vi_vtb-ud-train.conllu` (`fa71308`)      | 1,400     | CC BY-SA 4.0 |
+| `ja`      | UD_Japanese-PUD `ja_pud-ud-test.conllu` (`cf69c5c`)         | 1,000     | CC BY-SA 3.0 |
+| `zh`      | UD_Chinese-GSDSimp `zh_gsdsimp-ud-train.conllu` (`b79a1c2`) | 3,997     | CC BY-SA 4.0 |
+| `zh-Hant` | UD_Chinese-GSD `zh_gsd-ud-train.conllu` (`d01c0c0`)         | 3,997     | CC BY-SA 4.0 |
 
 These are corpus profiles, not universal frequencies for every kind of text.
 Custom `GlyphWeight[]` supports other scripts and language distributions.
@@ -77,7 +78,7 @@ Capsize's MIT license. Regenerate with extracted Capsize unpack 4.0.1
 the SHA-256 of every input:
 
 ```sh
-node scripts/build-fit-weights.mjs <capsize-module> <ru> <el> <ar> <th> <vi> <ja> <zh>
+node scripts/build-fit-weights.mjs <capsize-module> <ru> <el> <ar> <th> <vi> <ja> <zh> <zh-Hant>
 ```
 
 ## Reference tests

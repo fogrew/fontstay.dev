@@ -857,7 +857,7 @@
   "cli_opt_audience": "ব্রাউজারলিস্ট কোয়েরি, ঐচ্ছিকভাবে “os <system>” এবং “not os <system>” অংশগুলির সাথে। ডিফল্ট: বেসলাইন ব্যাপকভাবে উপলব্ধ।",
   "cli_opt_format": "আউটপুট বিন্যাস, নীচে দেখুন. ডিফল্ট: css.",
   "cli_opt_kind": "ফলব্যাকের সাধারণ পরিবার: sans-serif, serif, monospace, cursive। ডিফল্ট: ফন্ট থেকে সনাক্ত করা হয়েছে।",
-  "cli_opt_locale": "ফিটের ফ্রিকোয়েন্সি প্রোফাইল: en, ru, el, ar, th, vi, ja, zh. ডিফল্ট: en.",
+  "cli_opt_locale": "ফিটের ফ্রিকোয়েন্সি প্রোফাইল: en, ru, el, ar, th, vi, ja, zh, zh-Hant. ডিফল্ট: en.",
   "cli_opt_range": "প্রতিটি ফন্টের কভার করা গ্লিফ সহ unicode-range যোগ করুন।",
   "cli_opt_scripts": "সিরিলিক, গ্রিক, আরবি ও থাইয়ের জন্য আলাদা ফেস তৈরি করবেন না।",
   "cli_opt_out": "stdout এর পরিবর্তে একটি ফাইলে আউটপুট লিখুন।",

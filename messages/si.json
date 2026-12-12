@@ -857,7 +857,7 @@
   "cli_opt_audience": "Browserslist විමසුම, විකල්ප වශයෙන් \"os <system>\" සහ \"not os <system>\" කොටස් සමඟ. පෙරනිමි: මූලික රේඛාව පුළුල් ලෙස ලබා ගත හැකිය.",
   "cli_opt_format": "ප්‍රතිදාන ආකෘතිය, පහත බලන්න. පෙරනිමි: css.",
   "cli_opt_kind": "ෆෝල්බැක් වල සාමාන්‍ය පවුල: sans-serif, serif, monospace, cursive. පෙරනිමි: අකුරු වලින් හඳුනාගත්තා.",
-  "cli_opt_locale": "ගැළපීමේ සංඛ්‍යාත පැතිකඩ: en, ru, el, ar, th, vi, ja, zh. පෙරනිමිය: en.",
+  "cli_opt_locale": "ගැළපීමේ සංඛ්‍යාත පැතිකඩ: en, ru, el, ar, th, vi, ja, zh, zh-Hant. පෙරනිමිය: en.",
   "cli_opt_range": "එක් එක් අකුර ආවරණය කරන ග්ලිෆ් සහිත unicode-range එක් කරන්න.",
   "cli_opt_scripts": "සිරිලික්, ග්‍රීක, අරාබි සහ තායි සඳහා වෙන් වූ face නිර්මාණය නොකරන්න.",
   "cli_opt_out": "ප්‍රතිදානය stdout වෙනුවට ගොනුවකට ලියන්න.",
