@@ -767,11 +767,12 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   const setList = (os: OsId, next: Candidate[]) =>
     setPicks((all) => ({ ...all, [os]: next.map((item) => item.id) }));
   const groupPoints = useMemo(() => groupCodePoints(fonts.map((font) => font.metrics)), [fonts]);
-  const selectedPoints = groupPoints[fonts.indexOf(selected as LoadedFont)];
-  const coverage =
-    selectedPoints && Object.values(rankings.result).some(Boolean)
-      ? profileCoverage(selectedPoints, language)
-      : 1;
+  const hasRankings = Object.values(rankings.result).some(Boolean);
+  const coverage = useMemo(() => {
+    const index = selected ? fonts.indexOf(selected) : -1;
+    const points = index >= 0 ? groupPoints[index] : undefined;
+    return points && hasRankings ? profileCoverage(points, language) : 1;
+  }, [fonts, selected, groupPoints, hasRankings, language]);
 
   const valueKeyOf = (fontId: number, id: string) => `${fontId}:${id}`;
   const valueKey = (id: string) => valueKeyOf(selected?.id ?? 0, id);

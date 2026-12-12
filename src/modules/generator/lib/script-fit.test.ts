@@ -174,6 +174,30 @@ describe('subset files', () => {
     expect(first?.has(0x61)).toBe(false);
   });
 
+  it('keeps other weights and italics apart', () => {
+    const bold = { ...latinFile, style: { ...latinFile.style, weight: 700 } };
+    const italic = { ...latinFile, style: { ...latinFile.style, italic: true } };
+    const [first] = groupCodePoints([viSubset, bold, italic]);
+    expect(first?.has(0x61)).toBe(false);
+  });
+
+  it('still reports low coverage for an incomplete subset', async () => {
+    const result = await fitFonts({
+      fonts: [
+        { fileName: 'vi.ttf', metrics: viSubset },
+        {
+          fileName: 'latin.ttf',
+          metrics: { ...latinFile, names: { ...latinFile.names, family: 'Other' } },
+        },
+      ],
+      audience: 'defaults',
+      systems: ['windows'],
+      locale: 'vi',
+      optimize: false,
+    });
+    expect(result.fonts[0]?.coverage).toBeLessThan(0.9);
+  });
+
   it('puts the file that carries most of the locale profile first', () => {
     expect(localeShare(latinFile, 'vi')).toBeGreaterThan(localeShare(viSubset, 'vi'));
     expect(localeShare(font(vietnameseText, 500), 'vi')).toBeGreaterThan(
