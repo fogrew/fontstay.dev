@@ -91,3 +91,43 @@ export function sortRows(
     return order * direction || a.family.localeCompare(b.family);
   });
 }
+
+export const CATALOG_CATEGORIES: readonly Category[] = [
+  'serif',
+  'sans-serif',
+  'monospace',
+  'cursive',
+];
+
+export type GroupBy = 'none' | 'type' | 'os';
+export type OtherGroup = 'other';
+
+export interface CatalogGroup {
+  key: Category | OsId | OtherGroup | '';
+  rows: CatalogRow[];
+}
+
+export function groupRows(rows: readonly CatalogRow[], by: GroupBy): CatalogGroup[] {
+  if (by === 'none') return [{ key: '', rows: [...rows] }];
+  const groups: CatalogGroup[] =
+    by === 'type'
+      ? CATALOG_CATEGORIES.map((category) => ({
+          key: category,
+          rows: rows.filter((row) => row.category === category),
+        }))
+      : [
+          ...CATALOG_SYSTEMS.map((os) => ({
+            key: os,
+            rows: rows.filter((row) => isShipped(row.cells[os])),
+          })),
+          {
+            key: 'other' as const,
+            rows: rows.filter((row) => !CATALOG_SYSTEMS.some((os) => isShipped(row.cells[os]))),
+          },
+        ];
+  return groups.filter((group) => group.rows.length > 0);
+}
+
+function isShipped(cell: CatalogCell): boolean {
+  return cell.level === 'preinstalled' || cell.level === 'partial';
+}

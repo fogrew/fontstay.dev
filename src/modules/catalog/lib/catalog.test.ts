@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { osFontsDataset } from '@/modules/os-fonts';
-import { audienceCoverage, CATALOG_SYSTEMS, catalogRows, sortRows } from './catalog';
+import { audienceCoverage, CATALOG_SYSTEMS, catalogRows, groupRows, sortRows } from './catalog';
 
 describe('catalogRows', () => {
   const rows = catalogRows(osFontsDataset);
@@ -55,5 +55,57 @@ describe('sortRows', () => {
   it('sorts by the audience coverage', () => {
     const sorted = sortRows(rows, 'coverage', true, { windows: 100 });
     expect(audienceCoverage(sorted[0] as (typeof rows)[number], { windows: 100 })).toBe(100);
+  });
+});
+
+describe('groupRows', () => {
+  const rows = catalogRows(osFontsDataset);
+
+  it('keeps one ungrouped list for none', () => {
+    expect(groupRows(rows, 'none')).toEqual([{ key: '', rows }]);
+  });
+
+  it('groups by type without losing or duplicating a row', () => {
+    const groups = groupRows(rows, 'type');
+    expect(groups.flatMap((group) => group.rows)).toHaveLength(rows.length);
+    for (const group of groups) {
+      expect(group.rows.every((row) => row.category === group.key)).toBe(true);
+    }
+  });
+
+  it('puts a font preinstalled on several systems into each of their groups', () => {
+    const groups = groupRows(rows, 'os');
+    const arial = rows.find((row) => row.id === 'arial');
+    if (!arial) throw new Error('missing font');
+    const containing = groups.filter((group) => group.rows.includes(arial)).map((g) => g.key);
+    const shipped = CATALOG_SYSTEMS.filter((os) =>
+      ['preinstalled', 'partial'].includes(arial.cells[os].level),
+    );
+    expect(shipped.length).toBeGreaterThan(1);
+    expect(containing).toEqual(shipped);
+  });
+
+  it('lists only fonts that ship with the system in its group', () => {
+    for (const group of groupRows(rows, 'os')) {
+      if (group.key === 'other') continue;
+      const os = group.key as (typeof CATALOG_SYSTEMS)[number];
+      expect(group.rows.every((row) => row.cells[os].level !== 'on-demand')).toBe(true);
+      expect(group.rows.every((row) => row.cells[os].level !== 'unknown')).toBe(true);
+    }
+  });
+
+  it('collects fonts that ship nowhere into the last group and drops empty groups', () => {
+    const groups = groupRows(rows.slice(0, 0), 'os');
+    expect(groups).toEqual([]);
+    const lonely = rows.find((row) =>
+      CATALOG_SYSTEMS.every((os) => !['preinstalled', 'partial'].includes(row.cells[os].level)),
+    );
+    if (lonely) expect(groupRows([lonely], 'os')).toEqual([{ key: 'other', rows: [lonely] }]);
+  });
+
+  it('counts only the rows it is given', () => {
+    const windowsOnly = rows.filter((row) => row.cells.windows.level === 'preinstalled');
+    const total = groupRows(windowsOnly, 'os').find((group) => group.key === 'windows');
+    expect(total?.rows).toHaveLength(windowsOnly.length);
   });
 });

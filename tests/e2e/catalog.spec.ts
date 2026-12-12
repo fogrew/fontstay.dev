@@ -176,8 +176,41 @@ test('the catalog table filters by every column and groups by type', async ({ pa
   expect((await names()).length).toBeLessThanOrEqual(mono.length);
   await page.getByRole('button', { name: 'Reset filters' }).click();
 
-  await page.getByLabel('Group by type').check();
+  const grouping = page.getByRole('group', { name: 'Group by' });
+  await expect(grouping.getByRole('button', { name: 'None' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await grouping.getByRole('button', { name: 'Type' }).click();
   await expect(table.getByRole('columnheader', { name: /^Serif \(\d+\)$/ })).toBeVisible();
+});
+
+test('the catalog table groups by operating system and keeps the filters', async ({ page }) => {
+  await page.goto('/en/fonts/');
+  await page.waitForFunction(() => document.querySelector('astro-island:not([ssr])'));
+  const table = page.getByRole('table', { name: 'System fonts by operating system' });
+  const grouping = page.getByRole('group', { name: 'Group by' });
+  await grouping.getByRole('button', { name: 'System' }).click();
+  await expect(grouping.getByRole('button', { name: 'System' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  const windows = table.getByRole('columnheader', { name: /^Windows \(\d+\)$/ });
+  await expect(windows).toBeVisible();
+  await expect(table.getByRole('columnheader', { name: /^macOS \(\d+\)$/ })).toBeVisible();
+  const arial = table.getByRole('link', { name: 'Arial', exact: true });
+  expect(await arial.count()).toBeGreaterThan(1);
+
+  await page.getByLabel('Filter by font name').fill('arial');
+  const count = Number(/\((\d+)\)/.exec((await windows.textContent()) ?? '')?.[1]);
+  expect(count).toBeGreaterThan(0);
+  await expect(table.locator('tbody').first().locator('th[scope="row"]')).toHaveCount(count);
+  await expect(table.getByRole('link', { name: 'Georgia', exact: true })).toHaveCount(0);
+
+  await grouping.getByRole('button', { name: 'None' }).click();
+  await expect(table.locator('th[scope="colgroup"]')).toHaveCount(0);
+  const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
+  expect(results.violations).toEqual([]);
 });
 
 test('a preset stays applied to every uploaded font until it is cleared', async ({ page }) => {
