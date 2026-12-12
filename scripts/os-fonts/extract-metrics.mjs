@@ -13,7 +13,7 @@ const variantsOutput = join(root, 'src/modules/os-fonts/data/variants.json');
 const cache = join(tmpdir(), 'fontstay-os-fonts-cache');
 mkdirSync(cache, { recursive: true });
 
-const OUTLINE_TABLES = new Set(['glyf', 'loca', 'CFF ', 'CFF2']);
+const OUTLINE_TABLES = new Set(['glyf', 'loca', 'CFF ', 'CFF2', 'hvgl']);
 const extraDirs = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const fontDirs = [
   ...extraDirs,
