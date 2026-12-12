@@ -117,6 +117,28 @@ describe('scriptFaces for Arabic and Thai', () => {
   });
 });
 
+describe('scriptFaces shaped Arabic correction', () => {
+  const web = font([...latin, ...arabic], 500);
+  web.advances = Float64Array.from(web.codePoints, (codePoint) => (codePoint > 0x500 ? 800 : 500));
+  const tahoma = rankFor(web, 'windows', 'en').candidates.find((item) => item.id === 'tahoma');
+  if (!tahoma?.fit) throw new Error('no Tahoma');
+  const own = tahoma.fit.ratios?.ar;
+  const sizeOf = (webShaped?: Partial<Record<'arabic', number>>) =>
+    scriptFaces(web, tahoma.fit, 'en', tahoma.adjustment, tahoma.adjustment, false, webShaped)[0]
+      ?.adjustment.sizeAdjust ?? 0;
+
+  it('scales the face by the web font and fallback shaped ratios', () => {
+    if (!own) throw new Error('no Tahoma Arabic ratio');
+    const plain = sizeOf();
+    expect(sizeOf({ arabic: own * 0.8 })).toBeCloseTo(plain * 0.8, 6);
+    expect(sizeOf({ arabic: own * 1.25 })).toBeCloseTo(plain * 1.25, 6);
+  });
+
+  it('keeps the isolated fit without a web font ratio', () => {
+    expect(sizeOf({})).toBe(sizeOf());
+  });
+});
+
 describe('width-only system fonts on a script profile', () => {
   const codePoints = [
     ...Array.from({ length: 95 }, (_, index) => 0x20 + index),

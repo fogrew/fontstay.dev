@@ -1,6 +1,7 @@
 import type { FontMetrics } from '@/modules/font-metrics';
 import { type PredictFont, type SampleLanguage, samples, textWidth } from '@/modules/layout-shift';
-import type { Candidate } from './per-os';
+import type { Candidate, Language } from './per-os';
+import { type ShapedRatios, shapedLanguage, shapedScripts } from './scripts';
 import { type ShapeOptions, shapedWidthEm } from './shaping';
 
 const PROBE_PX = 100;
@@ -83,4 +84,19 @@ export async function webRatio(
 
 export function fallbackRatio(candidate: Candidate, language: SampleLanguage): number | null {
   return candidate.fit?.ratios?.[language] ?? null;
+}
+
+export async function measureShapedScripts(
+  bytes: ArrayBuffer | Uint8Array,
+  metrics: FontMetrics,
+  language: Language,
+): Promise<ShapedRatios> {
+  const found: ShapedRatios = {};
+  for (const script of shapedScripts(metrics.codePoints, language)) {
+    const used = shapedLanguage(script);
+    if (!used) continue;
+    const { ratio, failed } = await measureWebRatio(bytes, metrics, used);
+    if (!failed) found[script] = ratio;
+  }
+  return found;
 }

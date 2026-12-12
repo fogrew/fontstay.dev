@@ -125,6 +125,29 @@ export interface Applied {
   lineGapOverride: number;
 }
 
+const SHAPED_LANGUAGE: Partial<Record<ScriptId, Language>> = { arabic: 'ar' };
+
+export type ShapedRatios = Partial<Record<ScriptId, number>>;
+
+export function shapedScripts(codePoints: ArrayLike<number>, language: Language): ScriptId[] {
+  return detectScripts(codePoints).filter(
+    (script) => SHAPED_LANGUAGE[script] && primaryScript(language) !== script,
+  );
+}
+
+export const shapedLanguage = (script: ScriptId): Language | undefined => SHAPED_LANGUAGE[script];
+
+function shapeCorrection(
+  script: ScriptId,
+  fallback: FitFont,
+  webShaped: ShapedRatios | undefined,
+): number {
+  const used = SHAPED_LANGUAGE[script];
+  const web = webShaped?.[script];
+  const own = used ? fallback.ratios?.[used] : undefined;
+  return web && own && web > 0 && own > 0 ? web / own : 1;
+}
+
 export interface ScriptOverride {
   script: ScriptId;
   unicodeRange: string;
@@ -138,6 +161,7 @@ export function scriptFaces(
   fitted: FitAdjustment,
   applied: Applied,
   coveredOnly = false,
+  webShaped?: ShapedRatios,
 ): ScriptOverride[] {
   const primary = primaryScript(language);
   const scale = applied.sizeAdjust / fitted.sizeAdjust;
@@ -145,9 +169,10 @@ export function scriptFaces(
   for (const script of detectScripts(web.codePoints)) {
     if (script === primary) continue;
     const fit = scriptFit(web, fallback, script);
-    if (!fit) continue;
-    if (Math.abs(fit.sizeAdjust / fitted.sizeAdjust - 1) < SCRIPT_TOLERANCE) continue;
-    const sizeAdjust = fit.sizeAdjust * scale;
+    if (!fit || !fallback) continue;
+    const shaped = fit.sizeAdjust * shapeCorrection(script, fallback, webShaped);
+    if (Math.abs(shaped / fitted.sizeAdjust - 1) < SCRIPT_TOLERANCE) continue;
+    const sizeAdjust = shaped * scale;
     const ratio = applied.sizeAdjust / sizeAdjust;
     const own = coveredOnly
       ? compactRanges([...web.codePoints].filter((codePoint) => inScript(codePoint, script)))
