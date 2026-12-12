@@ -488,7 +488,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     }
     if (failures.length > 0)
       setError((message) => [message, ...failures].filter(Boolean).join(' '));
-    if (isCjkLocale(locale)) await loadCjkData();
+    if (isCjkLocale(locale)) await loadCjkData().catch(() => undefined);
     const rank = (font: LoadedFont) => -localeShare(font.metrics, locale);
     if (localeFirst) added.sort((a, b) => rank(a) - rank(b));
     if (added.length > 0) {
@@ -662,9 +662,14 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     () => (script ? uncoveredFamilies(fonts, script.probe, scriptShare) : []),
     [fonts, script],
   );
-  const [, setCjkReady] = useState(cjkLoaded());
+  const [cjkReady, setCjkReady] = useState(cjkLoaded());
   useEffect(() => {
-    if (isCjkLocale(locale) && !cjkLoaded()) void loadCjkData().then(() => setCjkReady(true));
+    if (isCjkLocale(locale) && !cjkLoaded()) {
+      void loadCjkData().then(
+        () => setCjkReady(true),
+        () => undefined,
+      );
+    }
   }, [locale]);
   const [variantsReady, setVariantsReady] = useState(false);
   const [webK, setWebK] = useState<Record<string, number>>({});
@@ -687,7 +692,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
         });
       }
     }
-  }, [fonts, locale]);
+  }, [fonts, locale, cjkReady]);
   const factorOf = (font: LoadedFont, used: Language = fitLanguage(font.metrics, locale)) =>
     webK[calibrationKey(font.id, used)] ?? 1;
   const fallbackFactor = (candidate: Candidate) =>

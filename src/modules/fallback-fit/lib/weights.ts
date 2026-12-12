@@ -8,9 +8,15 @@ let cjk: Record<CjkLanguage, GlyphWeight[]> | undefined;
 let cjkLoading: Promise<void> | undefined;
 
 export function loadCjkWeights(): Promise<void> {
-  cjkLoading ??= import('./frequencies-cjk.json').then((module) => {
-    cjk = module.default as Record<CjkLanguage, GlyphWeight[]>;
-  });
+  cjkLoading ??= import('./frequencies-cjk.json').then(
+    (module) => {
+      cjk = module.default as Record<CjkLanguage, GlyphWeight[]>;
+    },
+    (failure: unknown) => {
+      cjkLoading = undefined;
+      throw failure;
+    },
+  );
   return cjkLoading;
 }
 

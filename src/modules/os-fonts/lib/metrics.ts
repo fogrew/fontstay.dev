@@ -96,13 +96,19 @@ export function osFontMetrics(): readonly OsFontMetrics[] {
 let cjkLoading: Promise<void> | undefined;
 
 export function loadCjkMetrics(): Promise<void> {
-  cjkLoading ??= import('../data/cjk-metrics.json').then((module) => {
-    const fonts = (module.default as unknown as { fonts: RawMetrics[] }).fonts;
-    decoded = [
-      ...osFontMetrics(),
-      ...fonts.map((entry) => ({ ...decodeMetrics(entry), cjk: true as const })),
-    ];
-  });
+  cjkLoading ??= import('../data/cjk-metrics.json').then(
+    (module) => {
+      const fonts = (module.default as unknown as { fonts: RawMetrics[] }).fonts;
+      decoded = [
+        ...osFontMetrics(),
+        ...fonts.map((entry) => ({ ...decodeMetrics(entry), cjk: true as const })),
+      ];
+    },
+    (failure: unknown) => {
+      cjkLoading = undefined;
+      throw failure;
+    },
+  );
   return cjkLoading;
 }
 

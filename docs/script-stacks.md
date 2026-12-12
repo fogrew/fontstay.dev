@@ -71,4 +71,5 @@ On the `ja` and `zh` locales a CJK file (a numbered slice, or a full file) is fi
 
 - The profile follows the interface locale, like the other scripts. A slice counts as Japanese or Chinese when it covers half of the locale's probe characters (the share the slice picker asks for). The Latin file of the pair keeps its Latin fit.
 - Measured fonts: Yu Gothic, Microsoft YaHei and SimSun on Windows, Noto Sans CJK and Noto Serif CJK on Android and Linux. They are offered only for `ja` and `zh`, never for a Latin fit. A font has to draw 90 % of the profile to lead; Noto Serif CJK is measured on its Japanese subset and does not lead for Chinese. Traditional Chinese has no profile yet, and Apple fonts are not measured.
+- Bold and italic faces are fitted on the regular metrics of these fonts, which have no style variants.
 - The preview and the layout-shift check use all files of a split family together: each file is registered with its own `unicode-range`, so a Latin file and a CJK slice (or a Vietnamese subset) draw one text.
