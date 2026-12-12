@@ -92,25 +92,94 @@ class Metrics {
   }
 }
 
-export function textWidth(font: PredictFont, text: string, fontPx = 16): number {
-  const metrics = new Metrics(font);
-  const words = text.split(/\s+/).filter(Boolean);
-  const space = metrics.space(fontPx);
-  return (
-    words.reduce((sum, word) => sum + metrics.word(word, fontPx), 0) +
-    Math.max(0, words.length - 1) * space
+const THAI = /\p{Script=Thai}/u;
+let thaiSegmenter: Intl.Segmenter | null | undefined;
+
+const OPENING = /^[\p{Ps}\p{Pi}]+$/u;
+const splitCache = new Map<string, string[]>();
+const SPLIT_CACHE_LIMIT = 5000;
+
+export function splitWord(word: string): string[] {
+  if (!THAI.test(word)) return [word];
+  const cached = splitCache.get(word);
+  if (cached) return cached;
+  const parts = segmentWord(word);
+  if (splitCache.size >= SPLIT_CACHE_LIMIT) splitCache.clear();
+  splitCache.set(word, parts);
+  return parts;
+}
+
+function segmentWord(word: string): string[] {
+  if (thaiSegmenter === undefined) {
+    thaiSegmenter =
+      typeof Intl.Segmenter === 'function'
+        ? new Intl.Segmenter('th', { granularity: 'word' })
+        : null;
+  }
+  if (!thaiSegmenter) return [word];
+  const parts: string[] = [];
+  let prefix = '';
+  for (const { segment, isWordLike } of thaiSegmenter.segment(word)) {
+    if (isWordLike) {
+      parts.push(prefix + segment);
+      prefix = '';
+    } else if (OPENING.test(segment) || parts.length === 0) {
+      prefix += segment;
+    } else {
+      parts[parts.length - 1] += segment;
+    }
+  }
+  if (prefix) {
+    if (parts.length > 0) parts[parts.length - 1] += prefix;
+    else parts.push(prefix);
+  }
+  return parts;
+}
+
+interface Tokens {
+  widths: number[];
+  glued: boolean[];
+}
+
+function tokenize(metrics: Metrics, text: string, fontPx: number): Tokens {
+  const widths: number[] = [];
+  const glued: boolean[] = [];
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    for (const [index, part] of splitWord(word).entries()) {
+      widths.push(metrics.word(part, fontPx));
+      glued.push(index > 0);
+    }
+  }
+  return { widths, glued };
+}
+
+function naturalWidth({ widths, glued }: Tokens, space: number): number {
+  return widths.reduce(
+    (sum, width, index) => sum + width + (index > 0 && !glued[index] ? space : 0),
+    0,
   );
 }
 
-export function wrapLines(words: readonly number[], space: number, available: number): number {
+export function textWidth(font: PredictFont, text: string, fontPx = 16): number {
+  const metrics = new Metrics(font);
+  return naturalWidth(tokenize(metrics, text, fontPx), metrics.space(fontPx));
+}
+
+export function wrapLines(
+  words: readonly number[],
+  space: number,
+  available: number,
+  glued: readonly boolean[] = [],
+): number {
   if (words.length === 0) return 1;
   let lines = 1;
   let used = 0;
   for (const [index, width] of words.entries()) {
+    const gap = glued[index] ? 0 : space;
     if (index === 0) {
       used = width;
-    } else if (used + space + width <= available + WIDTH_EPSILON) {
-      used += space + width;
+    } else if (used + gap + width <= available + WIDTH_EPSILON) {
+      used += gap + width;
     } else {
       lines += 1;
       used = width;
@@ -135,16 +204,13 @@ export function layoutDocument(
     const room = viewportWidth - 2 * BODY_PADDING - style.indent;
     const outer = style.maxWidth === undefined ? room : Math.min(room, style.maxWidth);
     const available = Math.max(1, outer - 2 * style.padX);
-    const words = block.text
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((word) => metrics.word(word, style.fontPx));
+    const tokens = tokenize(metrics, block.text, style.fontPx);
     const space = metrics.space(style.fontPx);
-    const count = wrapLines(words, space, available);
+    const count = wrapLines(tokens.widths, space, available, tokens.glued);
     const lineHeight = metrics.lineHeight(style.fontPx, style.lineHeightEm);
-    const naturalWidth =
-      words.reduce((sum, width) => sum + width, 0) + Math.max(0, words.length - 1) * space;
-    const width = style.fitContent ? Math.min(naturalWidth, available) + 2 * style.padX : outer;
+    const width = style.fitContent
+      ? Math.min(naturalWidth(tokens, space), available) + 2 * style.padX
+      : outer;
     const gap =
       previousMargin === null ? style.marginTop : Math.max(previousMargin, style.marginTop);
     const top = bottom + gap;
