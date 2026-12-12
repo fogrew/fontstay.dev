@@ -15,7 +15,7 @@ For each script the web font cannot draw and the user ticks in the Tuning panel 
 ```
 
 - The font list is the union of the system fonts that carry the script on the systems currently enabled in the audience, in system order, followed by the page's generic family. The web font is left out on purpose, so spaces and letters come from the same font.
-- Scripts: Arabic, Hebrew, Devanagari, Bengali, Tamil, Thai, Japanese (kana), Korean (Hangul), Chinese simplified and Chinese traditional (selected by `zh-Hans`/`zh-CN`/`zh-SG` and `zh-Hant`/`zh-TW`/`zh-HK`/`zh-MO`; bare `zh` is left to the browser). A script is offered when the font has fewer than 20 letters of it.
+- Scripts: Arabic, Hebrew, Devanagari, Bengali, Tamil, Gujarati, Gurmukhi, Telugu, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Myanmar, Georgian, Armenian, Japanese (kana), Korean (Hangul), Chinese simplified and Chinese traditional (selected by `zh-Hans`/`zh-CN`/`zh-SG` and `zh-Hant`/`zh-TW`/`zh-HK`/`zh-MO`; bare `zh` is left to the browser). A script is offered when the font has fewer than 20 letters of it.
 - Candidates per system are curated in `src/modules/generator/lib/script-stacks.ts`; each is checked against the per-font coverage dataset (below) and dropped when its font file does not cover the script's main block (80 % of its letters; 90 % for kana and Hangul; 50 % of the variant-only characters for Chinese). A font without a dataset entry stays in the stack unverified.
 - `:lang()` matches through the inherited `lang` attribute, so the rule applies to every element of a page declared in that language and overrides `font-family` there (including headings with a different family). Latin words inside those elements use the system font too.
 
@@ -41,10 +41,10 @@ The Unified Ideographs block is shared by both variants, so `chinese_hans` is me
 
 ## Coverage dataset
 
-`src/modules/os-fonts/data/script-coverage.json` holds, per font, how many letters of each script's main block the font draws (with the per-script `totals` stored once), with the source file, its SHA-256 and, for downloads, the URL and license. It is regenerated with `pnpm os-fonts:scripts [extra font dirs...]` (reads the `cmap` of the font files; Windows fonts come from `%WINDIR%Fonts`, Noto fonts from a pinned google/fonts commit; entries for fonts it cannot find are kept).
+`src/modules/os-fonts/data/script-coverage.json` holds, per font, how many letters of each script's main block the font draws (with the per-script `totals` stored once), and `script-coverage-sources.json` beside it holds the source file, its SHA-256 and, for downloads, the URL and license of each font (kept out of the bundle). It is regenerated with `pnpm os-fonts:scripts [extra font dirs...]` (reads the `cmap` of the font files; Windows fonts come from `%WINDIR%Fonts`, Noto fonts from a pinned google/fonts commit; entries for fonts it cannot find are kept).
 
-- Verified: Segoe UI, Tahoma, Arial, Nirmala UI, Leelawadee UI, Yu Gothic, MS Gothic, Malgun Gothic, Microsoft YaHei, SimSun, Microsoft JhengHei (Windows 11 files) and Noto Sans / Naskh for each script (Noto Sans CJK names alias the Noto Sans JP/KR/SC/TC files).
-- Not verified: the macOS and iOS fonts (Geeza Pro, Arial Hebrew, the Sangam MN family, Thonburi, Hiragino Sans, Apple SD Gothic Neo, PingFang) have no dataset entry because the files are not available off macOS; run `pnpm os-fonts:scripts` and `pnpm os-fonts:metrics` on a Mac to fill them in, after adding them to `scripts/os-fonts/script-sources.ts`.
+- Verified: Segoe UI, Tahoma, Arial, Nirmala UI, Leelawadee UI, Myanmar Text, Sylfaen, Yu Gothic, MS Gothic, Malgun Gothic, Microsoft YaHei, SimSun, Microsoft JhengHei (Windows 11 files) and Noto Sans / Naskh for each script (Noto Sans CJK names alias the Noto Sans JP/KR/SC/TC files).
+- Not verified: the macOS and iOS fonts (Geeza Pro, Arial Hebrew, the Sangam MN family including the Gujarati, Gurmukhi, Telugu, Kannada, Malayalam, Sinhala, Lao, Khmer and Myanmar faces, Thonburi, Hiragino Sans, Apple SD Gothic Neo, PingFang) have no dataset entry because the files are not available off macOS; run `pnpm os-fonts:scripts` and `pnpm os-fonts:metrics` on a Mac to fill them in, after adding them to `scripts/os-fonts/script-sources.ts`.
 - Chinese simplified and traditional share one Unicode block, so the dataset cannot tell a Simplified-only font from a Traditional-only one; the two stacks differ by their curated candidates. Follow-up: #563.
 - Which system ships a font is still curated, as before.
 

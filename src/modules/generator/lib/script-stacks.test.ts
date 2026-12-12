@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { scriptCoverageEntries, scriptShare } from '@/modules/os-fonts';
 import {
@@ -11,6 +12,12 @@ import {
   uncoveredScripts,
 } from './script-stacks';
 
+const sources: Record<string, { sha256: string }> = JSON.parse(
+  readFileSync(
+    new URL('../../os-fonts/data/script-coverage-sources.json', import.meta.url),
+    'utf8',
+  ),
+);
 const repeat = (codePoint: number, count: number) => new Uint32Array(count).fill(codePoint);
 const concat = (...parts: Uint32Array[]) => Uint32Array.from(parts.flatMap((part) => [...part]));
 const SIMPLIFIED = 0x5b66;
@@ -125,7 +132,7 @@ describe('emoji fonts', () => {
 describe('script coverage dataset', () => {
   it('has an entry for every font the stacks name that ships with a source file', () => {
     for (const entry of scriptCoverageEntries) {
-      expect(entry.source.sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(sources[entry.id]?.sha256).toMatch(/^[0-9a-f]{64}$/);
       for (const script of Object.keys(entry.scripts)) {
         expect(scriptShare(entry, script)).toBeLessThanOrEqual(1);
       }
@@ -168,6 +175,56 @@ describe('script coverage dataset', () => {
   it('emits a rule for the new scripts', () => {
     expect(scriptStackRules(['korean'], ['windows', 'linux'], 'sans-serif')).toBe(
       ':lang(ko) {\n  font-family: "Malgun Gothic", "Noto Sans CJK KR", sans-serif;\n}',
+    );
+  });
+});
+
+describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
+  const blocks = {
+    gujarati: 0xa95,
+    gurmukhi: 0xa15,
+    telugu: 0xc15,
+    kannada: 0xc95,
+    malayalam: 0xd15,
+    sinhala: 0xd9a,
+    lao: 0xe81,
+    khmer: 0x1780,
+    myanmar: 0x1000,
+    georgian: 0x10d0,
+    armenian: 0x531,
+  } as const;
+
+  it('detects each script by its letters, including the Armenian block below Hebrew', () => {
+    for (const [script, codePoint] of Object.entries(blocks)) {
+      const skipped = uncoveredScripts(repeat(codePoint, 30));
+      expect(skipped).not.toContain(script);
+      expect(skipped).toContain('arabic');
+    }
+  });
+
+  it('keeps a Windows and a Noto font for each script and drops fonts that lack it', () => {
+    for (const script of Object.keys(blocks) as (keyof typeof blocks)[]) {
+      expect(scriptStackFonts(script, ['windows']).length).toBeGreaterThan(0);
+      expect(scriptStackFonts(script, ['linux'])).toEqual([
+        `Noto Sans ${script[0]?.toUpperCase()}${script.slice(1)}`,
+      ]);
+    }
+    expect(fontCoversScript('Nirmala UI', 'telugu')).toBe(true);
+    expect(fontCoversScript('Leelawadee UI', 'khmer')).toBe(true);
+    expect(fontCoversScript('Leelawadee UI', 'lao')).toBe(true);
+    expect(fontCoversScript('Myanmar Text', 'myanmar')).toBe(true);
+    expect(fontCoversScript('Segoe UI', 'georgian')).toBe(true);
+    expect(fontCoversScript('Tahoma', 'georgian')).toBe(false);
+    expect(fontCoversScript('Arial', 'armenian')).toBe(true);
+    expect(fontCoversScript('Nirmala UI', 'khmer')).toBe(false);
+  });
+
+  it('emits the :lang() rule with the system fonts', () => {
+    expect(scriptStackRules(['khmer'], ['windows', 'macos'], 'sans-serif')).toBe(
+      ':lang(km) {\n  font-family: "Leelawadee UI", "Khmer Sangam MN", sans-serif;\n}',
+    );
+    expect(scriptStackRules(['georgian'], ['windows', 'macos'], 'serif')).toBe(
+      ':lang(ka) {\n  font-family: "Segoe UI", "Sylfaen", serif;\n}',
     );
   });
 });
