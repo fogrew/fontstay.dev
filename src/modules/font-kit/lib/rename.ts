@@ -196,8 +196,19 @@ function styleHead(records: readonly NameRecord[]): string {
   return text && dash > 0 ? normalize(text.slice(0, dash)) : '';
 }
 
-function stripStyleByHead(family: string, head: string): string {
-  if (!head) return family;
+const REGULAR_SUFFIXES = new Set(['regular', 'book', 'roman', 'normal', 'rg', 'reg']);
+
+function abbreviates(short: string, long: string): boolean {
+  let at = 0;
+  for (const char of short) {
+    at = long.indexOf(char, at) + 1;
+    if (at === 0) return false;
+  }
+  return true;
+}
+
+function stripStyleByHead(family: string, head: string, suffix: string): string {
+  if (!head || !suffix) return family;
   const words = [...family.matchAll(/[^\s\-_]+/g)];
   let key = '';
   for (let count = 1; count < words.length; count++) {
@@ -207,6 +218,7 @@ function stripStyleByHead(family: string, head: string): string {
     if (key !== head) continue;
     const next = words[count]?.index ?? family.length;
     if (words.length - count > MAX_STYLE_WORDS || family.length - next > MAX_STYLE_LENGTH) break;
+    if (!abbreviates(suffix, normalize(family.slice(next)))) break;
     return family.slice(0, (word?.index ?? 0) + (word?.[0].length ?? 0));
   }
   return family;
@@ -217,18 +229,29 @@ interface LegacyStem {
   unresolved: boolean;
 }
 
-function legacyStem(records: readonly NameRecord[], family: string): LegacyStem {
-  const suffix = styleSuffix(records);
+interface StyleContext {
+  suffix: string;
+  head: string;
+  subfamily: string;
+}
+
+const styleContext = (records: readonly NameRecord[]): StyleContext => ({
+  suffix: styleSuffix(records),
+  head: styleHead(records),
+  subfamily: normalize(primaryText(records, 2) ?? ''),
+});
+
+function legacyStem(context: StyleContext, family: string): LegacyStem {
+  const { suffix, head, subfamily } = context;
   const bySuffix = stripStyle(family, suffix);
   if (bySuffix !== family) return { stem: bySuffix, unresolved: false };
-  const head = styleHead(records);
-  const byHead = stripStyleByHead(family, head);
+  const byHead = stripStyleByHead(family, head, suffix);
   if (byHead !== family) return { stem: byHead, unresolved: false };
-  const subfamily = normalize(primaryText(records, 2) ?? '');
   const key = normalize(family);
   const unresolved =
     suffix !== '' &&
     !suffix.startsWith(subfamily) &&
+    !REGULAR_SUFFIXES.has(suffix) &&
     !head.startsWith(key) &&
     /[\s\-_]/.test(family.trim());
   return { stem: family, unresolved };
@@ -239,7 +262,7 @@ function sourceFamily(records: readonly NameRecord[]): string | null {
   if (preferred) return preferred;
   const legacy = primaryText(records, 1)?.trim();
   if (!legacy) return null;
-  const { stem, unresolved } = legacyStem(records, legacy);
+  const { stem, unresolved } = legacyStem(styleContext(records), legacy);
   if (unresolved) throw new KitError('rename-unsupported');
   return stem || legacy;
 }
@@ -275,13 +298,17 @@ function reservedPlan(
   const oldKey = normalize(oldFamily);
   if (request.reservedNames.length > 0) {
     const legacy = new Set<string>();
+    const seen = new Set<string>();
+    const context = styleContext(records);
     for (const record of records) {
       const text = record.nameId === 1 ? decode(record)?.trim() : null;
-      if (!text || normalize(text).includes(oldKey)) continue;
-      const { stem } = legacyStem(records, text);
+      if (!text || seen.has(text)) continue;
+      seen.add(text);
+      if (normalize(text).includes(oldKey)) continue;
+      const { stem } = legacyStem(context, text);
       const brand = stem === text ? brandOf(text) : stem;
       if (brand !== oldFamily && isBrand(brand)) legacy.add(brand);
-      if (legacy.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
+      if (legacy.size >= MAX_FALLBACK_FAMILIES) break;
     }
     return {
       reserved: [...request.reservedNames],
@@ -291,6 +318,7 @@ function reservedPlan(
   }
   const families = new Set<string>([oldFamily]);
   const stems = new Set<string>();
+  const context = styleContext(records);
   for (const record of records) {
     const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
     if (!text || !normalize(text)) continue;
@@ -298,7 +326,7 @@ function reservedPlan(
     if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
     if (record.nameId === 16) stems.add(text);
     else {
-      const { stem } = legacyStem(records, text);
+      const { stem } = legacyStem(context, text);
       if (!normalize(text).includes(oldKey)) stems.add(stem === text ? brandOf(text) : stem);
     }
   }

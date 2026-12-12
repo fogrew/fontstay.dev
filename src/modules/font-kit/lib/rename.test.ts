@@ -451,6 +451,46 @@ describe('renameFont fallback on static families', () => {
     expect(performance.now() - started).toBeLessThan(1000);
   });
 
+  it('treats a PostScript name without a hyphen as the whole family', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      style: 'Light',
+      legacyOnly: true,
+      postscript: 'FooLight',
+    });
+    expect((await fallback(source)).names.family).toBe('Zeta Sans');
+  });
+
+  it('does not refuse when the PostScript prefix equals the whole legacy family', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Light',
+      legacyOnly: true,
+      postscript: 'FooSansLight-Lt',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans');
+  });
+
+  it('keeps a trailing family word that the PostScript name omits', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Bold',
+      legacyOnly: true,
+      postscript: 'Foo-Bold',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans Bold');
+  });
+
+  it('does not refuse a regular face whose PostScript suffix is a regular alias', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Regular',
+      legacyOnly: true,
+      postscript: 'Foo-Book',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans');
+  });
+
   it('derives the style from the PostScript name prefix in linear time', async () => {
     const source = withStaticFamily(otf, {
       family: `a${' '.repeat(30000)}b`,
