@@ -267,6 +267,7 @@ const OWN_LETTERS: Record<Exclude<Language, 'en'>, RegExp> = {
   vi: /[\u00c0-\u01b0\u1ea0-\u1ef9]/u,
   ja: /[\u3040-\u30ff\u4e00-\u9fff]/u,
   zh: /[\u4e00-\u9fff]/u,
+  'zh-Hant': /[\u4e00-\u9fff]/u,
 };
 const OWN_COVERAGE = 0.9;
 
@@ -321,7 +322,7 @@ export function rankFor(
   // Russian pages never offered width-only fallbacks
   const widthOnly = language === 'en' || (hasLatin && language !== 'ru');
   const candidates: Candidate[] = [];
-  const cjkLanguage = language === 'ja' || language === 'zh';
+  const cjkLanguage = language === 'ja' || language === 'zh' || language === 'zh-Hant';
   for (const base of fonts()) {
     if (!preinstalledOn(base.dataset, os)) continue;
     if (!cjkLanguage && base.cjk) continue;

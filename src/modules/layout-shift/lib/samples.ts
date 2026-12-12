@@ -1,4 +1,4 @@
-export type SampleLanguage = 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ja' | 'zh';
+export type SampleLanguage = 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ja' | 'zh' | 'zh-Hant';
 
 export interface Sample {
   title: string;
@@ -147,6 +147,22 @@ export const samples: Record<SampleLanguage, Sample> = {
     quote:
       '天行健， 君子以自强不息。 地势坤， 君子以厚德载物。 学而时习之， 不亦说乎？ 有朋自远方来， 不亦乐乎？',
     buttons: ['下载', '了解更多', '登录'],
+  },
+  'zh-Hant': {
+    title: '不會讓頁面跳動的字體',
+    intro:
+      '頁面會先用 備用字體顯示， 隨後切換為 網路字體。 當兩種字體的 寬度或高度不同時， 切換位置以下的 每一行都會 發生移動。',
+    heading: '版面為什麼會移動',
+    paragraphs: [
+      '用備用字體排版的文字， 很少與同樣的文字 在網路字體中的 寬度完全一致， 因此換行位置會改變， 段落的行數會增加或減少， 下方的內容 隨之被推下或拉上。',
+      '調整備用字體的 大小和垂直度量後， 兩種字體 佔用的空間 幾乎相同， 字體切換時 頁面上的任何內容 都不會移動。',
+      '按鈕、選單項目和圖說 這類短文字 主要是寬度變化， 而長段落 因換行不同， 主要是高度變化。',
+    ],
+    items: ['匹配每個字元的寬度', '匹配頂部和底部', '匹配行距', '測量結果'],
+    subheading: '用來測試換行的名句',
+    quote:
+      '天行健， 君子以自強不息。 地勢坤， 君子以厚德載物。 學而時習之， 不亦說乎？ 有朋自遠方來， 不亦樂乎？',
+    buttons: ['下載', '瞭解更多', '登入'],
   },
   vi: {
     title: 'Phông chữ không làm trang bị xê dịch',

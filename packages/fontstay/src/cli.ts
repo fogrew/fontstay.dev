@@ -39,7 +39,7 @@ Options:
                            config, or baseline widely available if none)
   -f, --format <format>    ${EXPORT_FORMATS.join(', ')} (default: css)
   -k, --kind <kind>        Fallback kind: ${CATEGORIES.join(', ')} (default: detected from the font)
-      --locale <en|ru|el|ar|th|vi|ja|zh>
+      --locale <en|ru|el|ar|th|vi|ja|zh|zh-Hant>
                            Frequency profile for the fit (default: en)
       --unicode-range      Add unicode-range from the glyphs the font covers
       --no-scripts         Do not emit separate faces for other scripts
@@ -58,7 +58,7 @@ export interface Io {
 }
 
 const LOW_COVERAGE = 0.9;
-const LOCALES = ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh'] as const;
+const LOCALES = ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh', 'zh-Hant'] as const;
 
 class UsageError extends Error {}
 

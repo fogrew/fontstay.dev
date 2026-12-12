@@ -256,11 +256,11 @@ describe('subset files', () => {
 describe('Japanese and Chinese', () => {
   beforeAll(loadCjkData);
 
-  const profile = (language: 'ja' | 'zh') =>
+  const profile = (language: 'ja' | 'zh' | 'zh-Hant') =>
     languageWeights(language)
       .map(({ codePoint }) => codePoint)
       .filter((codePoint) => codePoint >= 0x3040);
-  const slice = (language: 'ja' | 'zh') => ({
+  const slice = (language: 'ja' | 'zh' | 'zh-Hant') => ({
     ...font(profile(language), 1000),
     names: { family: 'Slice', fullName: 'Slice', postscript: 'Slice' },
   });
@@ -272,6 +272,7 @@ describe('Japanese and Chinese', () => {
   it.each([
     ['ja', 0x3042],
     ['zh', 0x7684],
+    ['zh-Hant', 0x9019],
   ] as const)('has a letter profile for %s', (language, letter) => {
     const weights = languageWeights(language);
     expect(weights.find(({ codePoint }) => codePoint === letter)?.weight).toBeGreaterThan(0);
@@ -284,6 +285,38 @@ describe('Japanese and Chinese', () => {
     expect(fitLanguage(half, 'en')).toBe('en');
     expect(fitLanguage(font(span(0x4e00, 0x4e20), 1000), 'ja')).toBe('en');
     expect(fitLanguage(slice('zh'), 'zh')).toBe('zh');
+    expect(fitLanguage(slice('zh-Hant'), 'zh-Hant')).toBe('zh-Hant');
+    expect(fitLanguage(font(span(0x4e00, 0x4e20), 1000), 'zh-Hant')).toBe('en');
+  });
+
+  it('keeps the Traditional profile apart from the Simplified one', () => {
+    const traditional = new Set(languageWeights('zh-Hant').map(({ codePoint }) => codePoint));
+    const simplified = new Set(languageWeights('zh').map(({ codePoint }) => codePoint));
+    expect(traditional.has(0x9019)).toBe(true);
+    expect(traditional.has(0x8fd9)).toBe(false);
+    expect(simplified.has(0x8fd9)).toBe(true);
+    expect(simplified.has(0x9019)).toBe(false);
+  });
+
+  it('ranks the Traditional Chinese system fonts for a Traditional slice', () => {
+    const web = slice('zh-Hant');
+    const windows = rankFor(web, 'windows', 'zh-Hant').candidates;
+    expect(windows.map((item) => item.id)).toContain('microsoft-jhenghei');
+    expect(windows.every((item) => item.language === 'zh-Hant')).toBe(true);
+    const android = rankFor(web, 'android', 'zh-Hant').candidates.map((item) => item.id);
+    expect(android).toEqual(expect.arrayContaining(['noto-sans-cjk-tc', 'noto-serif-cjk-tc']));
+  });
+
+  it('fits a Traditional Chinese slice on the zh-Hant locale', async () => {
+    const result = await fitFonts({
+      fonts: [{ fileName: 'slice.ttf', metrics: slice('zh-Hant') }],
+      audience: 'defaults',
+      systems: ['windows'],
+      locale: 'zh-Hant',
+      optimize: false,
+    });
+    expect(result.fonts[0]?.language).toBe('zh-Hant');
+    expect(result.fonts[0]?.picks.map((pick) => pick.system)).toEqual(['windows']);
   });
 
   it('ranks the system fonts that draw the script for a slice without Latin', () => {
@@ -302,7 +335,16 @@ describe('Japanese and Chinese', () => {
   });
 
   it('keeps the CJK system fonts out of fits of other languages', () => {
-    const cjk = ['yu-gothic', 'microsoft-yahei', 'simsun', 'noto-sans-cjk', 'noto-serif-cjk'];
+    const cjk = [
+      'yu-gothic',
+      'microsoft-yahei',
+      'simsun',
+      'microsoft-jhenghei',
+      'noto-sans-cjk',
+      'noto-serif-cjk',
+      'noto-sans-cjk-tc',
+      'noto-serif-cjk-tc',
+    ];
     for (const os of ['windows', 'android', 'linux'] as const) {
       const english = rankFor(font(latin, 500), os, 'en').candidates.map((item) => item.id);
       expect(english.filter((id) => cjk.includes(id))).toEqual([]);

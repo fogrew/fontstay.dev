@@ -32,6 +32,11 @@ const CORPORA = {
     letters: '\u3000-\u303f\u4e00-\u9fff\uff00-\uffef',
     top: 700,
   },
+  'zh-Hant': {
+    sha256: 'e49c17c615b3492073825a5c2abcd68b5087d58686db0f314553ba103d3c65e9',
+    letters: '\u3000-\u303f\u4e00-\u9fff\uff00-\uffef',
+    top: 700,
+  },
 };
 const SHARED = '\u0020-\u0040\u005b-\u0060\u007b-\u007e';
 
@@ -79,11 +84,11 @@ for (const [index, [language, { sha256: expected, letters, top }]] of Object.ent
   output[language] = entries(Object.fromEntries(kept));
   console.log(JSON.stringify({ language, sentences, characters: output[language].length }));
 }
-const { ja, zh, ...eager } = output;
+const { ja, zh, 'zh-Hant': zhHant, ...eager } = output;
 const write = (name, data) =>
   writeFileSync(
     new URL(`../src/modules/fallback-fit/lib/${name}`, import.meta.url),
     `${JSON.stringify(data, null, 2)}\n`,
   );
 write('frequencies.json', eager);
-write('frequencies-cjk.json', { ja, zh });
+write('frequencies-cjk.json', { ja, zh, 'zh-Hant': zhHant });

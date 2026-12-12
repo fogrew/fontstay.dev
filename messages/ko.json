@@ -857,7 +857,7 @@
   "cli_opt_audience": "Browserslist 쿼리이며, 선택적으로 “os <system>” 및 “not os <system>” 부분을 포함할 수 있습니다. 기본값: baseline widely available.",
   "cli_opt_format": "출력 형식은 아래를 참조하십시오. 기본값: css.",
   "cli_opt_kind": "대체 글꼴의 일반 범주: sans-serif, serif, monospace, cursive. 기본값: 글꼴에서 자동으로 감지됨.",
-  "cli_opt_locale": "맞춤에 사용할 빈도 프로필: en, ru, el, ar, th, vi, ja, zh. 기본값: en.",
+  "cli_opt_locale": "맞춤에 사용할 빈도 프로필: en, ru, el, ar, th, vi, ja, zh, zh-Hant. 기본값: en.",
   "cli_opt_range": "각 글꼴이 지원하는 글리프로 unicode-range를 추가합니다.",
   "cli_opt_scripts": "키릴, 그리스, 아랍, 태국 문자용 별도 페이스를 생성하지 않습니다.",
   "cli_opt_out": "출력을 stdout 대신 파일에 기록하십시오.",

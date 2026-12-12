@@ -232,6 +232,29 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
       license: 'OFL-1.1',
     },
   },
+  { id: 'microsoft-jhenghei', family: 'Microsoft JhengHei', files: ['msjh.ttc'], cjk: true },
+  {
+    id: 'noto-sans-cjk-tc',
+    family: 'Noto Sans CJK TC',
+    files: [],
+    localNames: ['Noto Sans CJK TC Regular', 'NotoSansCJKtc-Regular'],
+    cjk: true,
+    download: {
+      url: notoCjk('Sans/SubsetOTF/TC/NotoSansTC-Regular.otf'),
+      license: 'OFL-1.1',
+    },
+  },
+  {
+    id: 'noto-serif-cjk-tc',
+    family: 'Noto Serif CJK TC',
+    files: [],
+    localNames: ['Noto Serif CJK TC Regular', 'NotoSerifCJKtc-Regular'],
+    cjk: true,
+    download: {
+      url: notoCjk('Serif/SubsetOTF/TC/NotoSerifTC-Regular.otf'),
+      license: 'OFL-1.1',
+    },
+  },
   {
     id: 'droid-sans-mono',
     family: 'Droid Sans Mono',
@@ -240,10 +263,10 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
   },
 ];
 
-// the ideographs and kana of the ja and zh letter profiles (only these are measured)
+// the ideographs and kana of the ja, zh and zh-Hant letter profiles (only these are measured)
 export const CJK_POINTS: readonly number[] = [
   ...new Set(
-    [...frequencies.ja, ...frequencies.zh]
+    [...frequencies.ja, ...frequencies.zh, ...frequencies['zh-Hant']]
       .map((entry) => entry.codePoint)
       .filter((codePoint) => codePoint >= 0x2e80),
   ),

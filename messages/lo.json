@@ -857,7 +857,7 @@
   "cli_opt_audience": "ຄຳສອບຖາມ Browserslist, ສາມາດມີສ່ວນ “os <system>” ແລະ “not os <system>” ໄດ້. ຄ່າເລີ່ມຕົ້ນ: baseline widely available.",
   "cli_opt_format": "ຮູບແບບຜົນຜະລິດ,ເບິ່ງຂ້າງລຸ່ມນີ້. ຄ່າເລີ່ມຕົ້ນ:css.",
   "cli_opt_kind": "ຄອບຄົວທົ່ວໄປຂອງການລົ້ມລົງ: sans-serif, serif, monospace, cursive. ຄ່າເລີ່ມຕົ້ນ:ກວດພົບຈາກຕົວອັກສອນ.",
-  "cli_opt_locale": "ໂປຣໄຟລ໌ຄວາມຖີ່ຂອງການປັບ: en, ru, el, ar, th, vi, ja, zh. ຄ່າເລີ່ມຕົ້ນ: en.",
+  "cli_opt_locale": "ໂປຣໄຟລ໌ຄວາມຖີ່ຂອງການປັບ: en, ru, el, ar, th, vi, ja, zh, zh-Hant. ຄ່າເລີ່ມຕົ້ນ: en.",
   "cli_opt_range": "ເພີ່ມ unicode-range ຕາມ glyph ທີ່ແຕ່ລະຕົວອັກສອນຄອບຄຸມ.",
   "cli_opt_scripts": "ບໍ່ຕ້ອງສ້າງ face ແຍກສຳລັບຊີຣິລລິກ, ກຣີກ, ອາຫຣັບ ແລະ ໄທ.",
   "cli_opt_out": "ຂຽນຜົນຜະລິດໃສ່ໄຟລ໌ແທນທີ່ຈະເປັນ stdout.",

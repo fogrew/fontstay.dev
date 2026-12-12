@@ -78,6 +78,7 @@ const PRIMARY: Record<Language, ScriptId | 'cjk'> = {
   th: 'thai',
   ja: 'cjk',
   zh: 'cjk',
+  'zh-Hant': 'cjk',
 };
 
 const WEIGHTS: Record<ScriptId, WeightsLanguage> = {
