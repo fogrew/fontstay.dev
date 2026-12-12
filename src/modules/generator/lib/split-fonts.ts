@@ -16,3 +16,23 @@ export function splitFontRanges(
     })),
   );
 }
+
+export function groupCodePoints(
+  fonts: readonly Pick<FontMetrics, 'names' | 'style' | 'codePoints'>[],
+): Set<number>[] {
+  const groups = new Map<string, Set<number>>();
+  const keys = fonts.map((metrics) =>
+    JSON.stringify([
+      targetFamilyOf(metrics).toLowerCase(),
+      metrics.style.weight,
+      metrics.style.italic,
+    ]),
+  );
+  for (const [index, metrics] of fonts.entries()) {
+    const key = keys[index] ?? '';
+    const group = groups.get(key) ?? new Set<number>();
+    for (const point of metrics.codePoints) group.add(point);
+    groups.set(key, group);
+  }
+  return keys.map((key) => groups.get(key) ?? new Set<number>());
+}

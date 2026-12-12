@@ -12,7 +12,7 @@ import { CssExportError, type ExportInput, quoteName } from '@/modules/export';
 import { compactRanges, formatUnicodeRange, StackResolveError } from '@/modules/fallback-fit';
 import type { FontMetrics } from '@/modules/font-metrics';
 import { type Category, loadVariantMetrics, type OsId } from '@/modules/os-fonts';
-import { cjkOnlyPoints, fitLanguage, isNoCoverage } from './compute';
+import { cjkOnlyPoints, fitLanguage, isNoCoverage, profileCoverage } from './compute';
 import { adjustmentOf, buildCss, fallbackFamilyName, type Overrides } from './css';
 import { loadingCss, loadingScript } from './loading';
 import { newOptimizerState, type OptimizerState, optimizeFaces } from './optimize-fit';
@@ -40,7 +40,7 @@ import {
   uncoveredScripts,
 } from './script-stacks';
 import { scriptFaces } from './scripts';
-import { splitFontRanges, targetFamilyOf } from './split-fonts';
+import { groupCodePoints, splitFontRanges, targetFamilyOf } from './split-fonts';
 
 const MIN_SHARE = 1;
 const ALL_SYSTEMS = ['windows', 'macos', 'ios', 'android', 'linux', 'chromeos'] as const;
@@ -120,13 +120,13 @@ async function fitFont(
   strategy: boolean,
   optimizer: OptimizerState | undefined,
   splitRange: string | undefined,
+  groupPoints: ReadonlySet<number>,
 ): Promise<{ output: FontOutput; report: FitFontReport } | undefined> {
   const { metrics } = font;
   const language = fitLanguage(metrics, options.locale ?? 'en');
   const style: FontStyleKey = styleKeyOf(metrics.style);
   const kind: Category = font.kind ?? metrics.style.category ?? 'sans-serif';
 
-  let coverage = 1;
   let anyRanking: Ranking | undefined;
   const lists: Partial<Record<OsId, Candidate[]>> = {};
   for (const os of systems) {
@@ -138,9 +138,9 @@ async function fitFont(
       continue;
     }
     anyRanking ??= ranking;
-    coverage = Math.min(coverage, ranking.coverage);
     lists[os] = ranking.candidates.filter((item) => item.category === kind);
   }
+  const coverage = anyRanking ? profileCoverage(groupPoints, language) : 1;
   const defaults = consolidate(lists, shares);
   const chosen: Picked[] = systems.flatMap((os) => {
     const all = lists[os];
@@ -294,6 +294,7 @@ export async function fitFonts(options: FitOptions): Promise<FitResult> {
   const reports: FitFontReport[] = [];
   const optimizer = options.optimize === false ? undefined : newOptimizerState();
   const splits = splitFontRanges(options.fonts.map((font) => font.metrics));
+  const groups = groupCodePoints(options.fonts.map((font) => font.metrics));
   for (const [index, font] of options.fonts.entries()) {
     const fitted = await fitFont(
       font,
@@ -303,6 +304,7 @@ export async function fitFonts(options: FitOptions): Promise<FitResult> {
       strategy,
       optimizer,
       splits[index],
+      groups[index] ?? new Set(),
     );
     if (!fitted) {
       throw new FitRunError('no-fit', `No fallback could be fitted for ${font.fileName}.`);

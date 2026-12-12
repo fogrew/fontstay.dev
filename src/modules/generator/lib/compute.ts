@@ -1,4 +1,4 @@
-import { FitError } from '@/modules/fallback-fit';
+import { FitError, languageWeights } from '@/modules/fallback-fit';
 import type { FontMetrics } from '@/modules/font-metrics';
 import type { Language } from './per-os';
 
@@ -53,6 +53,21 @@ export function fitLanguage(
 ): Language {
   return isFitted(locale) && web && covers(web, PROBES[locale]) ? locale : 'en';
 }
+
+export function profileCoverage(codePoints: Iterable<number>, language: Language): number {
+  const covered = new Set(codePoints);
+  let total = 0;
+  let present = 0;
+  for (const { codePoint, weight } of languageWeights(language)) {
+    if (/\s/u.test(String.fromCodePoint(codePoint))) continue;
+    total += weight;
+    if (covered.has(codePoint)) present += weight;
+  }
+  return total === 0 ? 1 : present / total;
+}
+
+export const localeShare = (web: Pick<FontMetrics, 'codePoints'>, locale: string): number =>
+  isFitted(locale) ? profileCoverage(web.codePoints, locale) : 0;
 
 export const coversLatin = (web: Pick<FontMetrics, 'codePoints'>) => covers(web, LATIN_PROBE);
 
