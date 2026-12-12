@@ -223,38 +223,40 @@ export function FormatBar({
       role="dialog"
       aria-label={`${t.format_bar_label()}: ${labels[level]}`}
     >
-      <Select
-        compact
-        label={t.format_level()}
-        value={level}
-        options={present.map((value) => ({ value, label: labels[value] }))}
-        onChange={(value) => onLevel(value as TextLevel)}
-      />
-      {slider('size', t.preview_size_label(), level === 'body' ? BODY_SIZE : LEVEL_SIZE, 1, 'px')}
-      {slider('lineHeight', t.preview_line_height_label(), LINE_HEIGHT, 0.05, '')}
-      {level !== 'code' && (
+      <div class="ff-format-bar__body">
         <Select
           compact
-          label={t.article_wrap_label()}
-          value={style.wrap ?? 'wrap'}
-          options={wraps}
-          onChange={(value) => onChange({ wrap: value as Wrap })}
+          label={t.format_level()}
+          value={level}
+          options={present.map((value) => ({ value, label: labels[value] }))}
+          onChange={(value) => onLevel(value as TextLevel)}
         />
-      )}
-      {font && <Select compact {...font} />}
-      <div class="ff-format-bar__actions">
-        <button type="button" class="ff-control ff-button ff-button--secondary" onClick={onReset}>
-          {t.format_reset()}
-        </button>
-        <button
-          type="button"
-          class="ff-control ff-button ff-button--secondary ff-format-bar__close"
-          aria-label={t.format_close()}
-          title={t.format_close()}
-          onClick={close}
-        >
-          <span aria-hidden="true">×</span>
-        </button>
+        {slider('size', t.preview_size_label(), level === 'body' ? BODY_SIZE : LEVEL_SIZE, 1, 'px')}
+        {slider('lineHeight', t.preview_line_height_label(), LINE_HEIGHT, 0.05, '')}
+        {level !== 'code' && (
+          <Select
+            compact
+            label={t.article_wrap_label()}
+            value={style.wrap ?? 'wrap'}
+            options={wraps}
+            onChange={(value) => onChange({ wrap: value as Wrap })}
+          />
+        )}
+        {font && <Select compact {...font} />}
+        <div class="ff-format-bar__actions">
+          <button type="button" class="ff-control ff-button ff-button--secondary" onClick={onReset}>
+            {t.format_reset()}
+          </button>
+          <button
+            type="button"
+            class="ff-control ff-button ff-button--secondary ff-format-bar__close"
+            aria-label={t.format_close()}
+            title={t.format_close()}
+            onClick={close}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
       </div>
     </div>
   );

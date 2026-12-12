@@ -180,3 +180,32 @@ test('the bar stays put while a value changes and fits a short viewport', async 
   await close.click();
   await expect(bar(page)).toHaveCount(0);
 });
+
+test('vision simulation also covers the option lists and the scrolled area of the bar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 500, height: 150 });
+  await open(page);
+  await page.locator('html').evaluate((html) => html.setAttribute('data-vision', 'protanopia'));
+  await preview(page, '.ff-article__heading').click();
+  await expect(bar(page)).toBeVisible();
+
+  await level(page).click();
+  await expect(page.locator('.ff-format-bar .ff-select__list')).toHaveCSS(
+    'filter',
+    /ff-protanopia/,
+  );
+  await page.keyboard.press('Escape');
+
+  const covered = await bar(page).evaluate((element) => {
+    const body = element.querySelector('.ff-format-bar__body');
+    const overlay = Number.parseFloat(getComputedStyle(element, '::after').height);
+    return {
+      scrolls: (body?.scrollHeight ?? 0) > (body?.clientHeight ?? 0),
+      overlay,
+      height: element.getBoundingClientRect().height,
+    };
+  });
+  expect(covered.scrolls).toBe(true);
+  expect(covered.overlay).toBeCloseTo(covered.height - 2, 0);
+});
