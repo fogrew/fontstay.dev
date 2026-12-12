@@ -15,6 +15,8 @@ import {
 
 const ascii = Array.from({ length: 95 }, (_, index) => 0x20 + index);
 const cyrillic = Array.from({ length: 64 }, (_, index) => 0x410 + index);
+const arabic = Array.from({ length: 42 }, (_, index) => 0x621 + index);
+const thai = Array.from({ length: 62 }, (_, index) => 0xe01 + index);
 
 describe('rankFor', () => {
   it('scores imported element boxes instead of the sample documents', () => {
@@ -87,6 +89,24 @@ describe('rankFor', () => {
     expect(arial?.coverage).toBeGreaterThan(0.95);
     expect(arial?.latinOnly).toBe(false);
   });
+
+  it.each([
+    ['ar', arabic, 'noto-naskh-arabic'],
+    ['th', thai, 'noto-sans-thai'],
+  ] as const)(
+    'offers the system %s face on Android, also for a script-only font',
+    (language, letters, id) => {
+      for (const codePoints of [[...ascii, ...letters], letters]) {
+        const candidates = rankFor(font(codePoints, 520), 'android', language).candidates;
+        const match = candidates.find((item) => item.id === id);
+        expect(match?.language, id).toBe(language);
+        expect(match?.coverage, id).toBeGreaterThan(0.95);
+        expect(candidates[0]?.id, id).toBe(id);
+      }
+      const windows = rankFor(font([...ascii, ...letters], 520), 'windows', language).candidates;
+      expect(windows.some((item) => item.id === id)).toBe(false);
+    },
+  );
 
   it('knows which systems have candidates', () => {
     const systems = systemsWithFonts();

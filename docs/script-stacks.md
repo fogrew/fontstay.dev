@@ -44,7 +44,7 @@ The Unified Ideographs block is shared by both variants, so `chinese_hans` is me
 `src/modules/os-fonts/data/script-coverage.json` holds, per font, how many letters of each script's main block the font draws (with the per-script `totals` stored once), with the source file, its SHA-256 and, for downloads, the URL and license. It is regenerated with `pnpm os-fonts:scripts [extra font dirs...]` (reads the `cmap` of the font files; Windows fonts come from `%WINDIR%Fonts`, Noto fonts from a pinned google/fonts commit; entries for fonts it cannot find are kept).
 
 - Verified: Segoe UI, Tahoma, Arial, Nirmala UI, Leelawadee UI, Yu Gothic, MS Gothic, Malgun Gothic, Microsoft YaHei, SimSun, Microsoft JhengHei (Windows 11 files) and Noto Sans / Naskh for each script (Noto Sans CJK names alias the Noto Sans JP/KR/SC/TC files).
-- Not verified: the macOS and iOS fonts (Geeza Pro, Arial Hebrew, the Sangam MN family, Thonburi, Hiragino Sans, Apple SD Gothic Neo, PingFang) have no dataset entry because the files are not available off macOS; run `pnpm os-fonts:scripts` on a Mac to fill them in, after adding them to `scripts/os-fonts/script-sources.ts`.
+- Not verified: the macOS and iOS fonts (Geeza Pro, Arial Hebrew, the Sangam MN family, Thonburi, Hiragino Sans, Apple SD Gothic Neo, PingFang) have no dataset entry because the files are not available off macOS; run `pnpm os-fonts:scripts` and `pnpm os-fonts:metrics` on a Mac to fill them in, after adding them to `scripts/os-fonts/script-sources.ts`.
 - Chinese simplified and traditional share one Unicode block, so the dataset cannot tell a Simplified-only font from a Traditional-only one; the two stacks differ by their curated candidates. Follow-up: #563.
 - Which system ships a font is still curated, as before.
 

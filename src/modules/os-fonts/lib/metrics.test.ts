@@ -30,14 +30,22 @@ describe('bundled metrics', () => {
     for (const font of osFontMetrics()) expect(ids.has(font.id), font.id).toBe(true);
   });
 
-  it('carries shaped width ratios for every face and language', () => {
+  it('carries shaped width ratios for every face and every language it draws', () => {
     for (const font of osFontMetrics()) {
       for (const face of [font, ...Object.values(font.variants)]) {
-        for (const language of ['en', 'ru']) {
-          expect(face.ratios?.[language], `${font.id} ${language}`).toBeGreaterThan(0.5);
-        }
+        const ratios = Object.entries(face.ratios ?? {});
+        expect(ratios.length, font.id).toBeGreaterThan(0);
+        for (const [language, ratio] of ratios)
+          expect(ratio, `${font.id} ${language}`).toBeGreaterThan(0.5);
       }
     }
+  });
+
+  it('measures the Arabic and Thai faces Android ships', () => {
+    expect(byId('noto-naskh-arabic').ratios?.ar).toBeGreaterThan(0.5);
+    expect(byId('noto-naskh-arabic').ratios?.th).toBeUndefined();
+    expect(byId('noto-sans-thai').ratios?.th).toBeGreaterThan(0.5);
+    expect(byId('noto-sans-thai').ratios?.ar).toBeUndefined();
   });
 
   it('keeps sorted code points and positive units per em', () => {

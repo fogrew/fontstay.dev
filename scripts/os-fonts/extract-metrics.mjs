@@ -144,7 +144,7 @@ try {
       return present.length >= letters.length * 0.9;
     };
     for (const language of ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh']) {
-      if (language !== 'en' && language !== 'ru' && !drawn(language)) continue;
+      if (!drawn(language)) continue;
       const ratio = await shapedRatio(bytes, font, language, { variation });
       ratios[language] = Math.round(ratio * 1e6) / 1e6;
     }

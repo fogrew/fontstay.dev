@@ -79,6 +79,24 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
     },
   },
   {
+    id: 'noto-naskh-arabic',
+    family: 'Noto Naskh Arabic',
+    files: [],
+    download: {
+      url: googleFonts('ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf'),
+      license: 'OFL-1.1',
+    },
+  },
+  {
+    id: 'noto-sans-thai',
+    family: 'Noto Sans Thai',
+    files: [],
+    download: {
+      url: googleFonts('ofl/notosansthai/NotoSansThai%5Bwdth%2Cwght%5D.ttf'),
+      license: 'OFL-1.1',
+    },
+  },
+  {
     id: 'arimo',
     family: 'Arimo',
     files: [],

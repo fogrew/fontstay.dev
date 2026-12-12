@@ -104,6 +104,18 @@ export const FAMILIES: readonly FamilySpec[] = [
     chromeosPackages: ['notofonts-cjk'],
   },
   {
+    id: 'noto-naskh-arabic',
+    family: 'Noto Naskh Arabic',
+    category: 'sans-serif',
+    androidFiles: /^NotoNaskhArabic-/,
+  },
+  {
+    id: 'noto-sans-thai',
+    family: 'Noto Sans Thai',
+    category: 'sans-serif',
+    androidFiles: /^NotoSansThai-/,
+  },
+  {
     id: 'droid-sans-mono',
     family: 'Droid Sans Mono',
     category: 'monospace',
