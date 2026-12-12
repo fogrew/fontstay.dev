@@ -367,6 +367,53 @@ describe('renameFont fallback on static families', () => {
     expect(parsed.names.fullName).toBe('Zeta Sans Light');
   });
 
+  it('replaces the legacy family stem when reserved names are declared', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo', legacyFamily: 'Bar', style: 'Light' });
+    const { font } = await gateFace('convert', source);
+    const output = await renameFont(
+      source,
+      { reservedNames: ['Foo'], newFamily: 'Zeta Sans' },
+      font,
+    );
+    const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+    expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    const name = readSfnt(output).tables.find((table) => table.tag === 'name');
+    expect(new TextDecoder('latin1').decode(name?.data)).not.toContain('B\0a\0r');
+  });
+
+  it.each([[[]], [['Foo']]])(
+    'keeps the style when the PostScript style is abbreviated (reserved %j)',
+    async (reservedNames) => {
+      const source = withStaticFamily(otf, {
+        family: 'Foo',
+        style: 'Light',
+        legacyOnly: true,
+        postscript: 'Foo-Lt',
+      });
+      const { font } = await gateFace('convert', source);
+      const output = await renameFont(source, { reservedNames, newFamily: 'Zeta Sans' }, font);
+      const parsed = (await loadFontParse()).parseFontBuffer(output.slice().buffer);
+      expect(parsed.names.family).toBe('Zeta Sans Light');
+      expect(parsed.names.fullName).toBe('Zeta Sans Light');
+    },
+  );
+
+  it.each([[[]], [['Foo']]])(
+    'refuses when the style of an ID1-only family cannot be derived (reserved %j)',
+    async (reservedNames) => {
+      const source = withStaticFamily(otf, {
+        family: 'Foo Sans',
+        style: 'Light',
+        legacyOnly: true,
+        postscript: 'FS-Lt',
+      });
+      const { font } = await gateFace('convert', source);
+      expect(
+        await codeOf(() => renameFont(source, { reservedNames, newFamily: 'Zeta Sans' }, font)),
+      ).toBe('rename-unsupported');
+    },
+  );
+
   it('renames a font whose legacy family shares no word with the preferred family', async () => {
     const source = withStaticFamily(otf, { family: 'Foo', legacyFamily: 'Qux', style: 'Light' });
     const parsed = await fallback(source);
@@ -398,6 +445,81 @@ describe('renameFont fallback on static families', () => {
       legacyFamily: `a${' '.repeat(30000)}b`,
       style: 'y',
       postscript: 'Foo-y',
+    });
+    const started = performance.now();
+    await codeOf(() => renamed(source));
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
+  it('treats a PostScript name without a hyphen as the whole family', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo',
+      style: 'Light',
+      legacyOnly: true,
+      postscript: 'FooLight',
+    });
+    expect((await fallback(source)).names.family).toBe('Zeta Sans');
+  });
+
+  it('does not refuse when the PostScript prefix equals the whole legacy family', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Light',
+      legacyOnly: true,
+      postscript: 'FooSansLight-Lt',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans');
+  });
+
+  it('rejects a new family that contains a replaced legacy stem on the declared path', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo', legacyFamily: 'Qux', style: 'Light' });
+    const { font } = await gateFace('convert', source);
+    expect(
+      await codeOf(() =>
+        renameFont(source, { reservedNames: ['Foo'], newFamily: 'Qux Open' }, font),
+      ),
+    ).toBe('rename-invalid');
+  });
+
+  it('refuses instead of treating a family word as style for an abbreviated suffix', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Light',
+      legacyOnly: true,
+      postscript: 'Foo-Lt',
+    });
+    const { font } = await gateFace('convert', source);
+    expect(
+      await codeOf(() => renameFont(source, { reservedNames: [], newFamily: 'Zeta Sans' }, font)),
+    ).toBe('rename-unsupported');
+  });
+
+  it('keeps a trailing family word that the PostScript name omits', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Bold',
+      legacyOnly: true,
+      postscript: 'Foo-Bold',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans Bold');
+  });
+
+  it('does not refuse a regular face whose PostScript suffix is a regular alias', async () => {
+    const source = withStaticFamily(otf, {
+      family: 'Foo Sans',
+      style: 'Regular',
+      legacyOnly: true,
+      postscript: 'Foo-Book',
+    });
+    expect((await fallback(source)).names.fullName).toBe('Zeta Sans');
+  });
+
+  it('derives the style from the PostScript name prefix in linear time', async () => {
+    const source = withStaticFamily(otf, {
+      family: `a${' '.repeat(30000)}b`,
+      style: 'y',
+      legacyOnly: true,
+      postscript: 'ab-z',
     });
     const started = performance.now();
     await codeOf(() => renamed(source));

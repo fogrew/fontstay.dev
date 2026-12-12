@@ -190,11 +190,87 @@ function stripStyle(family: string, suffix: string): string {
   return family;
 }
 
+function styleHead(records: readonly NameRecord[]): string {
+  const text = primaryText(records, 6);
+  const dash = text ? text.lastIndexOf('-') : -1;
+  return text && dash > 0 ? normalize(text.slice(0, dash)) : '';
+}
+
+const REGULAR_SUFFIXES = new Set(['regular', 'book', 'roman', 'normal', 'rg', 'reg']);
+
+function abbreviates(short: string, long: string): boolean {
+  let at = 0;
+  for (const char of short) {
+    at = long.indexOf(char, at) + 1;
+    if (at === 0) return false;
+  }
+  return true;
+}
+
+function stripStyleByHead(family: string, head: string, suffix: string): string {
+  if (!head || !suffix) return family;
+  const words = [...family.matchAll(/[^\s\-_]+/g)];
+  let key = '';
+  for (let count = 1; count < words.length; count++) {
+    const word = words[count - 1];
+    const part = normalize(word?.[0] ?? '');
+    if (!part) continue;
+    key += part;
+    if (key.length > head.length) break;
+    if (key !== head) continue;
+    const next = words[count]?.index ?? family.length;
+    if (words.length - count > MAX_STYLE_WORDS || family.length - next > MAX_STYLE_LENGTH) break;
+    const rest = normalize(family.slice(next));
+    if (rest[0] !== suffix[0] || !abbreviates(suffix, rest)) break;
+    return family.slice(0, (word?.index ?? 0) + (word?.[0].length ?? 0));
+  }
+  return family;
+}
+
+interface LegacyStem {
+  stem: string;
+  unresolved: boolean;
+}
+
+interface StyleContext {
+  suffix: string;
+  head: string;
+  consistent: boolean;
+}
+
+function styleContext(records: readonly NameRecord[]): StyleContext {
+  const suffix = styleSuffix(records);
+  const subfamily = normalize(primaryText(records, 2) ?? '');
+  return {
+    suffix,
+    head: styleHead(records),
+    consistent:
+      suffix === '' ||
+      suffix.startsWith(subfamily) ||
+      REGULAR_SUFFIXES.has(suffix) ||
+      abbreviates(suffix, subfamily),
+  };
+}
+
+function legacyStem(context: StyleContext, family: string): LegacyStem {
+  const { suffix, head, consistent } = context;
+  const bySuffix = stripStyle(family, suffix);
+  if (bySuffix !== family) return { stem: bySuffix, unresolved: false };
+  const byHead = stripStyleByHead(family, head, suffix);
+  if (byHead !== family) return { stem: byHead, unresolved: false };
+  const key = normalize(family);
+  const unresolved = !consistent && !head.startsWith(key) && /[\s\-_]/.test(family.trim());
+  return { stem: family, unresolved };
+}
+
 function sourceFamily(records: readonly NameRecord[]): string | null {
   const preferred = primaryText(records, 16);
   if (preferred) return preferred;
-  const legacy = primaryText(records, 1);
-  return legacy ? stripStyle(legacy.trim(), styleSuffix(records)) || legacy : null;
+  const legacy = primaryText(records, 1)?.trim();
+  if (!legacy) return null;
+  const { stem, unresolved } = legacyStem(styleContext(records), legacy);
+  if (unresolved) throw new KitError('rename-unsupported');
+  return stem || legacy;
 }
 
 export const normalizeFamily = (value: string) => value.normalize('NFC').trim();
@@ -206,11 +282,15 @@ const MAX_FALLBACK_FAMILIES = 16;
 interface ReservedPlan {
   reserved: string[];
   replaced: string[];
+  avoided: string[];
   fallback: boolean;
 }
 
 const isPrimaryLanguage = ({ platform, language }: NameRecord) =>
   platform === 0 || (platform === 1 && language === 0) || (platform === 3 && language === 0x409);
+
+const brandOf = (name: string) => name.split(/[\s\-_]+/)[0] ?? '';
+const isBrand = (word: string) => normalize(word).length >= MIN_BRAND_LENGTH;
 
 const holdsReserved = (text: string, keys: readonly string[]) => {
   const key = normalize(text);
@@ -222,13 +302,31 @@ function reservedPlan(
   records: readonly NameRecord[],
   oldFamily: string,
 ): ReservedPlan {
-  if (request.reservedNames.length > 0)
-    return { reserved: [...request.reservedNames], replaced: [oldFamily], fallback: false };
-  const brandOf = (name: string) => name.split(/[\s\-_]+/)[0] ?? '';
   const oldKey = normalize(oldFamily);
+  if (request.reservedNames.length > 0) {
+    const legacy = new Set<string>();
+    const seen = new Set<string>();
+    const context = styleContext(records);
+    for (const record of records) {
+      const text = record.nameId === 1 ? decode(record)?.trim() : null;
+      if (!text || seen.has(text)) continue;
+      seen.add(text);
+      if (normalize(text).includes(oldKey)) continue;
+      const { stem } = legacyStem(context, text);
+      const brand = stem === text ? brandOf(text) : stem;
+      if (brand !== oldFamily && isBrand(brand)) legacy.add(brand);
+      if (legacy.size >= MAX_FALLBACK_FAMILIES) break;
+    }
+    return {
+      reserved: [...request.reservedNames],
+      replaced: [oldFamily, ...[...legacy].sort((a, b) => b.length - a.length)],
+      avoided: [...legacy],
+      fallback: false,
+    };
+  }
   const families = new Set<string>([oldFamily]);
   const stems = new Set<string>();
-  const suffix = styleSuffix(records);
+  const context = styleContext(records);
   for (const record of records) {
     const text = FAMILY_IDS.has(record.nameId) ? decode(record)?.trim() : null;
     if (!text || !normalize(text)) continue;
@@ -236,11 +334,10 @@ function reservedPlan(
     if (families.size > MAX_FALLBACK_FAMILIES) throw new KitError('rename-unsupported');
     if (record.nameId === 16) stems.add(text);
     else {
-      const stem = stripStyle(text, suffix);
+      const { stem } = legacyStem(context, text);
       if (!normalize(text).includes(oldKey)) stems.add(stem === text ? brandOf(text) : stem);
     }
   }
-  const isBrand = (word: string) => normalize(word).length >= MIN_BRAND_LENGTH;
   const brands = [...families].map(brandOf).filter(isBrand);
   const oldBrand = brandOf(oldFamily);
   const legacy = [...stems].filter((stem) => stem !== oldFamily && isBrand(stem));
@@ -250,10 +347,19 @@ function reservedPlan(
       ...(isBrand(oldBrand) && compact(oldBrand).length >= MIN_BRAND_LENGTH ? [oldBrand] : []),
     ]),
   ];
-  return { reserved: [...new Set([...families, ...brands, ...legacy])], replaced, fallback: true };
+  return {
+    reserved: [...new Set([...families, ...brands, ...legacy])],
+    replaced,
+    avoided: [],
+    fallback: true,
+  };
 }
 
-function validatedFamily(request: RenameRequest, oldFamily: string): string {
+function validatedFamily(
+  request: RenameRequest,
+  oldFamily: string,
+  avoided: readonly string[],
+): string {
   const family = normalizeFamily(request.newFamily);
   if (
     family.length === 0 ||
@@ -265,7 +371,9 @@ function validatedFamily(request: RenameRequest, oldFamily: string): string {
   const key = normalize(family);
   if (
     key === normalize(oldFamily) ||
-    request.reservedNames.some((name) => normalize(name) && key.includes(normalize(name)))
+    [...request.reservedNames, ...avoided].some(
+      (name) => normalize(name) && key.includes(normalize(name)),
+    )
   )
     throw new KitError('rename-invalid');
   return family;
@@ -319,7 +427,7 @@ export async function renameFont(
   const plan = reservedPlan(declared, names.records, oldFamily);
   const request = { ...declared, reservedNames: plan.reserved };
   if (!request.reservedNames.some((name) => normalize(name))) throw new KitError('rename-invalid');
-  const family = validatedFamily(request, oldFamily);
+  const family = validatedFamily(request, oldFamily, plan.avoided);
 
   const reservedKeys = plan.reserved.map(normalize).filter(Boolean);
   const records: NameRecord[] = [];
