@@ -194,16 +194,9 @@ export const SCRIPT_CORE_SPANS: Record<StackScript, readonly Span[]> = Object.fr
 const MIN_LETTERS = 20;
 const KANA_HEAVY_SHARE = 0.2;
 
-let variantTable: Uint8Array | undefined;
-
-function chineseVariant(codePoint: number): 0 | 1 | 2 {
-  if (!variantTable) {
-    variantTable = new Uint8Array(0x10000);
-    for (const [from, to] of HANS_ONLY_SPANS) variantTable.fill(1, from, to + 1);
-    for (const [from, to] of HANT_ONLY_SPANS) variantTable.fill(2, from, to + 1);
-  }
-  return (variantTable[codePoint] ?? 0) as 0 | 1 | 2;
-}
+const variantTable = new Uint8Array(0x10000);
+for (const [from, to] of HANS_ONLY_SPANS) variantTable.fill(1, from, to + 1);
+for (const [from, to] of HANT_ONLY_SPANS) variantTable.fill(2, from, to + 1);
 
 export function uncoveredScripts(codePoints: ArrayLike<number>): StackScript[] {
   const counts = Object.fromEntries(STACK_SCRIPTS.map((script) => [script, 0])) as Record<
@@ -214,14 +207,14 @@ export function uncoveredScripts(codePoints: ArrayLike<number>): StackScript[] {
   for (let index = 0; index < codePoints.length; index++) {
     const codePoint = codePoints[index] as number;
     if (codePoint < 0x590) continue;
-    if (!/\p{L}/u.test(String.fromCodePoint(codePoint))) continue;
     if (codePoint >= IDEOGRAPHS[0] && codePoint <= IDEOGRAPHS[1]) {
       ideographs++;
-      const variant = chineseVariant(codePoint);
+      const variant = variantTable[codePoint];
       if (variant === 1) counts.chinese_hans++;
       else if (variant === 2) counts.chinese_hant++;
       continue;
     }
+    if (!/\p{L}/u.test(String.fromCodePoint(codePoint))) continue;
     for (const script of STACK_SCRIPTS) {
       if (STACKS[script].spans.some(([from, to]) => codePoint >= from && codePoint <= to)) {
         counts[script]++;

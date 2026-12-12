@@ -59,6 +59,19 @@ describe('uncoveredScripts', () => {
     expect(skipped).not.toContain('japanese');
   });
 
+  it('picks the variant that reaches the threshold when shared characters dominate', () => {
+    const skipped = uncoveredScripts(concat(repeat(SHARED, 100), repeat(TRADITIONAL, 25)));
+    expect(skipped).toContain('chinese_hans');
+    expect(skipped).not.toContain('chinese_hant');
+  });
+
+  it('treats text at the kana share boundary as Japanese', () => {
+    const japanese = uncoveredScripts(concat(repeat(KANA, 25), repeat(SIMPLIFIED, 100)));
+    expect(japanese).toContain('chinese_hans');
+    const chinese = uncoveredScripts(concat(repeat(KANA, 24), repeat(SIMPLIFIED, 100)));
+    expect(chinese).not.toContain('chinese_hans');
+  });
+
   it('keeps the Chinese stack for Chinese text with a few kana', () => {
     const skipped = uncoveredScripts(concat(repeat(KANA, 20), repeat(SIMPLIFIED, 200)));
     expect(skipped).not.toContain('chinese_hans');
