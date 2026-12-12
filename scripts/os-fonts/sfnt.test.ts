@@ -51,4 +51,36 @@ describe('collectionMember', () => {
   it('rejects out-of-range members', () => {
     expect(() => collectionMember(collectionOf('abcd'), 1)).toThrow();
   });
+
+  it('adds empty outline tables to a member that has none', () => {
+    const tables = { head: new Uint8Array(54), hvgl: new Uint8Array(8), maxp: new Uint8Array(6) };
+    new DataView(tables.maxp.buffer).setUint16(4, 3);
+    const tags = Object.keys(tables);
+    const bytes = new Uint8Array(12 + tags.length * 16 + 80);
+    const view = new DataView(bytes.buffer);
+    view.setUint32(0, 0x00010000);
+    view.setUint16(4, tags.length);
+    let offset = 12 + tags.length * 16;
+    tags.forEach((tag, table) => {
+      const data = tables[tag as keyof typeof tables];
+      bytes.set(new TextEncoder().encode(tag), 12 + table * 16);
+      view.setUint32(12 + table * 16 + 8, offset);
+      view.setUint32(12 + table * 16 + 12, data.length);
+      bytes.set(data, offset);
+      offset += Math.ceil(data.length / 4) * 4;
+    });
+    const member = collectionMember(bytes, 0, new Set(['glyf', 'loca', 'hvgl']));
+    const out = new DataView(member.buffer);
+    const found = new Map<string, number>();
+    for (let table = 0; table < out.getUint16(4); table++) {
+      const record = 12 + table * 16;
+      found.set(
+        new TextDecoder().decode(member.subarray(record, record + 4)),
+        out.getUint32(record + 12),
+      );
+    }
+    expect(found.get('hvgl')).toBe(0);
+    expect(found.get('glyf')).toBe(0);
+    expect(found.get('loca')).toBe(16);
+  });
 });
