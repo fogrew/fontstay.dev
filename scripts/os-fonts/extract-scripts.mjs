@@ -60,9 +60,9 @@ try {
       } catch {
         continue;
       }
-      const entries = new Map(listing.map((name) => [name.toLowerCase(), name]));
+      const entries = new Map(listing.map((name) => [name.normalize('NFC').toLowerCase(), name]));
       for (const wanted of names) {
-        const found = entries.get(wanted.toLowerCase());
+        const found = entries.get(wanted.normalize('NFC').toLowerCase());
         if (found) return { bytes: readFileSync(join(dir, found)), file: found };
       }
     }

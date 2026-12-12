@@ -70,9 +70,11 @@ try {
   const findLocal = (names) => {
     for (const dir of fontDirs) {
       if (!existsSync(dir)) continue;
-      const entries = new Map(readdirSync(dir).map((name) => [name.toLowerCase(), name]));
+      const entries = new Map(
+        readdirSync(dir).map((name) => [name.normalize('NFC').toLowerCase(), name]),
+      );
       for (const wanted of names) {
-        const found = entries.get(wanted.toLowerCase());
+        const found = entries.get(wanted.normalize('NFC').toLowerCase());
         if (found) return { bytes: readFileSync(join(dir, found)), file: found };
       }
     }
@@ -124,6 +126,19 @@ try {
     // outlines do not count in the metrics; large CJK collections lose theirs to fit the parser's size limit
     const stripped = member.length > MAX_FONT_BYTES;
     const bytes = stripped ? collectionMember(found.bytes, index, OUTLINE_TABLES) : member;
+    if (bytes.length > MAX_FONT_BYTES) {
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const tables = [];
+      for (let table = 0; table < view.getUint16(4); table++) {
+        const record = 12 + table * 16;
+        tables.push(
+          `${String.fromCharCode(...bytes.subarray(record, record + 4))} ${view.getUint32(record + 12)}`,
+        );
+      }
+      throw new Error(
+        `too large after stripping outlines (${bytes.length} bytes): ${tables.join(', ')}`,
+      );
+    }
     const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     const font = parseFontBuffer(buffer, variation ? { variation } : {});
     const wanted = [];
