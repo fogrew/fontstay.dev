@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir, platform, release } from 'node:os';
 import { dirname, join } from 'node:path';
 import { create } from 'fontkitten';
@@ -48,8 +48,9 @@ const faces = [];
 for (const path of files) {
   const entry = { dir: join(path, '..'), file: path.slice(join(path, '..').length + 1) };
   try {
-    entry.size = statSync(path).size;
-    const loaded = create(new Uint8Array(readFileSync(path)));
+    const bytes = readFileSync(path);
+    entry.size = bytes.length;
+    const loaded = create(new Uint8Array(bytes));
     const members = loaded.fonts ?? [loaded];
     entry.faces = members.map((font) => ({
       family: font.familyName,
