@@ -1,7 +1,7 @@
 ---
 import { type Locale, localizeHref, messagesFor } from '@/common/i18n';
 import { catalogFontState, encodeShareState } from '@/modules/generator';
-import { osAvailability, osFontMetrics, osFontsDataset } from '@/modules/os-fonts';
+import { loadCjkMetrics, osAvailability, osFontMetrics, osFontsDataset } from '@/modules/os-fonts';
 
 interface Props {
   locale: Locale;
@@ -12,6 +12,7 @@ const { locale, id } = Astro.props;
 const t = messagesFor(locale);
 const font = osFontsDataset.fonts.find((item) => item.id === id);
 if (!font) throw new Error(`Unknown font ${id}`);
+await loadCjkMetrics();
 const metrics = osFontMetrics().find((item) => item.id === id);
 const generatorState = catalogFontState(id);
 const generatorHref = generatorState

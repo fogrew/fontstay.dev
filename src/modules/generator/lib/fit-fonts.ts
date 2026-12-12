@@ -13,6 +13,7 @@ import { compactRanges, formatUnicodeRange, StackResolveError } from '@/modules/
 import type { FontMetrics } from '@/modules/font-metrics';
 import { type Category, loadVariantMetrics, type OsId } from '@/modules/os-fonts';
 import { measureShapedScripts } from './calibration';
+import { isCjkLocale, loadCjkData } from './cjk';
 import { cjkOnlyPoints, fitLanguage, isNoCoverage, profileCoverage } from './compute';
 import { adjustmentOf, buildCss, fallbackFamilyName, type Overrides } from './css';
 import { loadingCss, loadingScript } from './loading';
@@ -290,6 +291,7 @@ export async function fitFonts(options: FitOptions): Promise<FitResult> {
   if (systems.length === 0) {
     throw new FitRunError('no-systems', 'No system in the audience has fallback fonts to fit.');
   }
+  if (isCjkLocale(options.locale ?? 'en')) await loadCjkData();
   if (options.fonts.some((font) => styleKeyOf(font.metrics.style) !== 'regular')) {
     await loadVariantMetrics();
   }

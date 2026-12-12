@@ -22,6 +22,8 @@ export const DEFAULT_VIEWPORTS: readonly Viewport[] = [
 
 export interface SimulationInput {
   webBytes: ArrayBuffer;
+  webRange?: string | undefined;
+  siblings?: readonly { bytes: ArrayBuffer; unicodeRange: string }[] | undefined;
   fallbackFontFaces: string;
   fallbackFamilies: readonly string[];
   generic: string;
@@ -185,13 +187,21 @@ async function openSession(input: SimulationInput, viewport: Viewport): Promise<
     sheet.replaceSync(buildStylesheet(input));
     doc.adoptedStyleSheets = [sheet];
     buildSample(doc, input.language, input.blocks);
-    const web = new (view as unknown as { FontFace: typeof FontFace }).FontFace(
-      WEB_FAMILY,
-      input.webBytes.slice(0),
-    );
-    await web.load();
+    const FontFaceOf = (view as unknown as { FontFace: typeof FontFace }).FontFace;
+    const faces = [
+      new FontFaceOf(WEB_FAMILY, input.webBytes.slice(0), {
+        ...(input.webRange ? { unicodeRange: input.webRange } : {}),
+      }),
+      ...(input.siblings ?? []).map(
+        (sibling) =>
+          new FontFaceOf(WEB_FAMILY, sibling.bytes.slice(0), {
+            unicodeRange: sibling.unicodeRange,
+          }),
+      ),
+    ];
+    await Promise.all(faces.map((face) => face.load()));
     throwIfAborted(input.signal);
-    doc.fonts.add(web);
+    for (const face of faces) doc.fonts.add(face);
     doc.body.className = 'sim-b';
     await doc.fonts.load(`16px ${quote(WEB_FAMILY)}`);
     await doc.fonts.ready;

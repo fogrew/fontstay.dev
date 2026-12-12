@@ -1,3 +1,7 @@
+import frequencies from '../../src/modules/fallback-fit/lib/frequencies-cjk.json' with {
+  type: 'json',
+};
+
 const GOOGLE_FONTS = 'bd8f81ddb5c74d5c8897b36ad88b440266245103';
 const googleFonts = (path: string) =>
   `https://raw.githubusercontent.com/google/fonts/${GOOGLE_FONTS}/${path}`;
@@ -5,6 +9,9 @@ const DEJAVU =
   'https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip';
 const LIBERATION =
   'https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz';
+const NOTO_CJK = 'f8d157532fbfaeda587e826d4cd5b21a49186f7c';
+const notoCjk = (path: string) =>
+  `https://raw.githubusercontent.com/notofonts/noto-cjk/${NOTO_CJK}/${path}`;
 const AOSP_DROID_MONO =
   'https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/DroidSansMono.ttf?format=TEXT';
 
@@ -19,6 +26,9 @@ export interface MetricsSource {
   id: string;
   family: string;
   files: readonly string[];
+  localNames?: readonly string[];
+  // written to the lazily loaded CJK metrics
+  cjk?: boolean;
   download?: Download;
 }
 
@@ -176,6 +186,31 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
       license: 'OFL-1.1',
     },
   },
+  { id: 'yu-gothic', family: 'Yu Gothic', files: ['YuGothR.ttc'], cjk: true },
+  { id: 'microsoft-yahei', family: 'Microsoft YaHei', files: ['msyh.ttc'], cjk: true },
+  { id: 'simsun', family: 'SimSun', files: ['simsun.ttc'], cjk: true },
+  {
+    id: 'noto-sans-cjk',
+    family: 'Noto Sans CJK JP',
+    files: [],
+    localNames: ['Noto Sans CJK JP Regular', 'NotoSansCJKjp-Regular'],
+    cjk: true,
+    download: {
+      url: notoCjk('Sans/SubsetOTF/SC/NotoSansSC-Regular.otf'),
+      license: 'OFL-1.1',
+    },
+  },
+  {
+    id: 'noto-serif-cjk',
+    family: 'Noto Serif CJK JP',
+    files: [],
+    localNames: ['Noto Serif CJK JP Regular', 'NotoSerifCJKjp-Regular'],
+    cjk: true,
+    download: {
+      url: notoCjk('Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf'),
+      license: 'OFL-1.1',
+    },
+  },
   {
     id: 'droid-sans-mono',
     family: 'Droid Sans Mono',
@@ -183,6 +218,15 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
     download: { url: AOSP_DROID_MONO, base64: true, license: 'Apache-2.0' },
   },
 ];
+
+// the ideographs and kana of the ja and zh letter profiles (only these are measured)
+export const CJK_POINTS: readonly number[] = [
+  ...new Set(
+    [...frequencies.ja, ...frequencies.zh]
+      .map((entry) => entry.codePoint)
+      .filter((codePoint) => codePoint >= 0x2e80),
+  ),
+].sort((a, b) => a - b);
 
 export const SCRIPT_RANGES: readonly (readonly [number, number])[] = [
   [0x20, 0x7e],

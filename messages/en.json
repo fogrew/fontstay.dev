@@ -857,7 +857,7 @@
   "cli_opt_audience": "Browserslist query, optionally with “os <system>” and “not os <system>” parts. Default: baseline widely available.",
   "cli_opt_format": "Output format, see below. Default: css.",
   "cli_opt_kind": "Generic family of the fallbacks: sans-serif, serif, monospace or cursive. Default: detected from the font.",
-  "cli_opt_locale": "Frequency profile of the fit: en, ru, el, ar, th, vi. Default: en.",
+  "cli_opt_locale": "Frequency profile of the fit: en, ru, el, ar, th, vi, ja, zh. Default: en.",
   "cli_opt_range": "Add unicode-range with the glyphs each font covers.",
   "cli_opt_scripts": "Do not emit separate faces for Cyrillic, Greek, Arabic and Thai.",
   "cli_opt_out": "Write the output to a file instead of stdout.",

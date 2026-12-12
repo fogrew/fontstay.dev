@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { type FitFont, languageWeights } from '@/modules/fallback-fit';
+import { loadCjkData } from './cjk';
 import { cjkOnlyPoints, fitLanguage, localeShare, profileCoverage } from './compute';
 import { fitFonts } from './fit-fonts';
 import { font } from './font.test-util';
@@ -234,7 +235,7 @@ describe('subset files', () => {
     expect(localeShare(font(vietnameseText, 500), 'vi')).toBeGreaterThan(
       localeShare(latinFile, 'vi'),
     );
-    expect(localeShare(latinFile, 'ja')).toBe(0);
+    expect(localeShare(latinFile, 'ja')).toBeLessThan(0.1);
   });
 
   it('reports no low coverage for a Vietnamese subset next to its Latin file', async () => {
@@ -249,5 +250,80 @@ describe('subset files', () => {
       optimize: false,
     });
     expect(result.fonts.map((entry) => entry.coverage).every((value) => value >= 0.9)).toBe(true);
+  });
+});
+
+describe('Japanese and Chinese', () => {
+  beforeAll(loadCjkData);
+
+  const profile = (language: 'ja' | 'zh') =>
+    languageWeights(language)
+      .map(({ codePoint }) => codePoint)
+      .filter((codePoint) => codePoint >= 0x3040);
+  const slice = (language: 'ja' | 'zh') => ({
+    ...font(profile(language), 1000),
+    names: { family: 'Slice', fullName: 'Slice', postscript: 'Slice' },
+  });
+  const latinOf = (family: string) => ({
+    ...font(latin, 500),
+    names: { family, fullName: family, postscript: family },
+  });
+
+  it.each([
+    ['ja', 0x3042],
+    ['zh', 0x7684],
+  ] as const)('has a letter profile for %s', (language, letter) => {
+    const weights = languageWeights(language);
+    expect(weights.find(({ codePoint }) => codePoint === letter)?.weight).toBeGreaterThan(0);
+    expect(weights.length).toBeGreaterThan(400);
+  });
+
+  it('follows a slice that covers half of the probe', () => {
+    const half = font([0x3042, 0x3044, 0x3046, 0x3048, ...span(0x4e00, 0x4e20)], 1000);
+    expect(fitLanguage(half, 'ja')).toBe('ja');
+    expect(fitLanguage(half, 'en')).toBe('en');
+    expect(fitLanguage(font(span(0x4e00, 0x4e20), 1000), 'ja')).toBe('en');
+    expect(fitLanguage(slice('zh'), 'zh')).toBe('zh');
+  });
+
+  it('ranks the system fonts that draw the script for a slice without Latin', () => {
+    const web = slice('ja');
+    const windows = rankFor(web, 'windows', 'ja').candidates;
+    expect(windows.map((item) => item.id)).toEqual(
+      expect.arrayContaining(['microsoft-yahei', 'simsun']),
+    );
+    expect(windows.every((item) => item.language === 'ja')).toBe(true);
+    const android = rankFor(web, 'android', 'ja').candidates;
+    expect(android.map((item) => item.id)).toEqual(
+      expect.arrayContaining(['noto-sans-cjk', 'noto-serif-cjk']),
+    );
+    const chinese = rankFor(slice('zh'), 'windows', 'zh').candidates.map((item) => item.id);
+    expect(chinese).toContain('microsoft-yahei');
+  });
+
+  it('keeps the CJK system fonts out of fits of other languages', () => {
+    const cjk = ['yu-gothic', 'microsoft-yahei', 'simsun', 'noto-sans-cjk', 'noto-serif-cjk'];
+    for (const os of ['windows', 'android', 'linux'] as const) {
+      const english = rankFor(font(latin, 500), os, 'en').candidates.map((item) => item.id);
+      expect(english.filter((id) => cjk.includes(id))).toEqual([]);
+    }
+  });
+
+  it('fits a slice and its Latin file separately', async () => {
+    const result = await fitFonts({
+      fonts: [
+        { fileName: 'latin.ttf', metrics: latinOf('Slice') },
+        { fileName: 'slice.ttf', metrics: slice('ja') },
+      ],
+      audience: 'defaults',
+      systems: ['android'],
+      locale: 'ja',
+      optimize: false,
+    });
+    const [latinReport, sliceReport] = result.fonts;
+    expect(latinReport?.language).toBe('en');
+    expect(sliceReport?.language).toBe('ja');
+    expect(sliceReport?.picks.map((pick) => pick.family)).toEqual(['Noto Sans CJK JP']);
+    expect(result.input.fontFaces).toContain('Noto Sans CJK JP');
   });
 });

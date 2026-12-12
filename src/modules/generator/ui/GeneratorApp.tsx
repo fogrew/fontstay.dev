@@ -108,6 +108,7 @@ import {
 } from '@/modules/site-import';
 import type { ShiftReport, ToolHost } from '@/modules/webmcp';
 import { fallbackRatio, measureWebRatio } from '../lib/calibration';
+import { cjkLoaded, isCjkLocale, loadCjkData } from '../lib/cjk';
 import {
   cjkOnlyPoints,
   displayName,
@@ -190,7 +191,7 @@ import {
   pinFitValues,
   type ShareInput,
 } from '../lib/share-build';
-import { groupCodePoints, splitFontRanges } from '../lib/split-fonts';
+import { groupCodePoints, sameFace, splitFontRanges, webRangeOf } from '../lib/split-fonts';
 import {
   clearStorage,
   loadSettings,
@@ -487,6 +488,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     }
     if (failures.length > 0)
       setError((message) => [message, ...failures].filter(Boolean).join(' '));
+    if (isCjkLocale(locale)) await loadCjkData().catch(() => undefined);
     const rank = (font: LoadedFont) => -localeShare(font.metrics, locale);
     if (localeFirst) added.sort((a, b) => rank(a) - rank(b));
     if (added.length > 0) {
@@ -660,6 +662,15 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
     () => (script ? uncoveredFamilies(fonts, script.probe, scriptShare) : []),
     [fonts, script],
   );
+  const [cjkReady, setCjkReady] = useState(cjkLoaded());
+  useEffect(() => {
+    if (isCjkLocale(locale) && !cjkLoaded()) {
+      void loadCjkData().then(
+        () => setCjkReady(true),
+        () => undefined,
+      );
+    }
+  }, [locale]);
   const [variantsReady, setVariantsReady] = useState(false);
   const [webK, setWebK] = useState<Record<string, number>>({});
   const [webKFailed, setWebKFailed] = useState<Record<string, boolean>>({});
@@ -681,7 +692,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
         });
       }
     }
-  }, [fonts, locale]);
+  }, [fonts, locale, cjkReady]);
   const factorOf = (font: LoadedFont, used: Language = fitLanguage(font.metrics, locale)) =>
     webK[calibrationKey(font.id, used)] ?? 1;
   const fallbackFactor = (candidate: Candidate) =>
@@ -933,6 +944,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
   };
   const coverageRange = coverageRanges.length > 0 ? formatUnicodeRange(coverageRanges) : undefined;
   const selectedCjk = selected && cjkOnlyPoints(selected.metrics);
+  const splitSelected = selected !== undefined && isSplit(selected);
   let simulation: PanelInput | undefined;
   let output: ReturnType<typeof buildCss> | undefined;
   if (selected && plan && previewPick) {
@@ -965,6 +977,17 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
       if (selected) {
         simulation = {
           webBytes: selected.bytes,
+          webRange: splitSelected ? webRangeOf(selected.metrics) : undefined,
+          siblings: splitSelected
+            ? fonts
+                .filter(
+                  (other) => other.id !== selected.id && sameFace(other.metrics, selected.metrics),
+                )
+                .flatMap((other) => {
+                  const unicodeRange = webRangeOf(other.metrics);
+                  return unicodeRange ? [{ bytes: other.bytes, unicodeRange }] : [];
+                })
+            : [],
           fallbackFontFaces: output.fontFaces,
           fallbackFamilies: faces.map((face) =>
             fallbackFamilyName(family, face.family, faces.length),
@@ -2020,6 +2043,7 @@ export function GeneratorApp({ locale }: { locale: Locale }) {
             fallback: entry.fallback,
             adjustment: entry.adjustment,
             unicodeRange: entry.range,
+            webRange: isSplit(entry.font) ? webRangeOf(entry.font.metrics) : undefined,
             scripts: entry.scripts,
             ...cssDescriptorsOf(entry.fallback.style, entry.font.metrics),
           },

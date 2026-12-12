@@ -857,7 +857,7 @@
   "cli_opt_audience": "የBrowserslist መጠይቅ፣ እንደ አማራጭ ከ«os <system>» እና «not os <system>» ክፍሎች ጋር። ነባሪ፦ baseline widely available.",
   "cli_opt_format": "የውጤት ቅርጸት, ከታች ይመልከቱ. ነባሪ ፡ css።",
   "cli_opt_kind": "የተተኪዎቹ አጠቃላይ ቤተሰብ፦ sans-serif, serif, monospace, cursive። ነባሪ፦ ከቅርጸ-ቁምፊው የሚታወቅ።",
-  "cli_opt_locale": "የማጣጣሚያው የድግግሞሽ መገለጫ፦ en, ru, el, ar, th, vi. ነባሪ፦ en.",
+  "cli_opt_locale": "የማጣጣሚያው የድግግሞሽ መገለጫ፦ en, ru, el, ar, th, vi, ja, zh. ነባሪ፦ en.",
   "cli_opt_range": "እያንዳንዱ ቅርጸ-ቁምፊ የሚሸፍናቸውን ግሊፎች የያዘ unicode-range ያክሉ።",
   "cli_opt_scripts": "ለሲሪሊክ፣ ለግሪክ፣ ለዐረብኛ እና ለታይ የተለዩ face አይፍጠሩ።",
   "cli_opt_out": "ውጤቱን ከstdout ይልቅ ወደ ፋይል ይጻፉ።",

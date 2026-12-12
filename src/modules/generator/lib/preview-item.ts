@@ -13,6 +13,7 @@ export interface PreviewItem {
   adjustment: Overrides;
   scripts?: readonly { unicodeRange: string; adjustment: Overrides }[] | undefined;
   unicodeRange?: string | undefined;
+  webRange?: string | undefined;
   fontWeight?: number | undefined;
   fontWeightMax?: number | undefined;
   fontStyle?: 'italic' | undefined;

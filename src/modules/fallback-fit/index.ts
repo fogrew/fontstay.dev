@@ -44,4 +44,9 @@ export {
   subsetCoverage,
   UnicodeRangeError,
 } from './lib/unicode-range';
-export { languageWeights, type WeightsLanguage } from './lib/weights';
+export {
+  cjkWeightsLoaded,
+  languageWeights,
+  loadCjkWeights,
+  type WeightsLanguage,
+} from './lib/weights';

@@ -857,7 +857,7 @@
   "cli_opt_audience": "Truy vấn Browserslist, có thể kèm các phần “os <system>” và “not os <system>”. Mặc định: baseline được hỗ trợ rộng rãi.",
   "cli_opt_format": "Định dạng đầu ra, xem bên dưới. Mặc định: css.",
   "cli_opt_kind": "Họ chung của các phông chữ dự phòng: sans-serif, serif, monospace hoặc cursive. Mặc định: nhận diện từ phông chữ.",
-  "cli_opt_locale": "Hồ sơ tần suất của phép điều chỉnh: en, ru, el, ar, th, vi. Mặc định: en.",
+  "cli_opt_locale": "Hồ sơ tần suất của phép điều chỉnh: en, ru, el, ar, th, vi, ja, zh. Mặc định: en.",
   "cli_opt_range": "Thêm unicode-range với các glyph mà mỗi phông chữ phủ.",
   "cli_opt_scripts": "Không tạo các face riêng cho Kirin, Hy Lạp, Ả Rập và Thái.",
   "cli_opt_out": "Ghi đầu ra vào một tệp thay vì stdout.",

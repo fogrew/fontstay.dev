@@ -22,6 +22,16 @@ const CORPORA = {
     sha256: '1df180722db99b724f7368aca50597133bee28606de3394cd8d12a57da89978d',
     letters: 'A-Za-z\u00c0-\u01b0\u1ea0-\u1ef9',
   },
+  ja: {
+    sha256: '7ac51383189bdf5513102f9f8ac7ee1b967d5449f8c2dc1a9108fa21a8f1a688',
+    letters: '\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef',
+    top: 500,
+  },
+  zh: {
+    sha256: 'afa9d230acde5173c779d9a1b270a1da0c2174df47fbc74151c4c9958d113d02',
+    letters: '\u3000-\u303f\u4e00-\u9fff\uff00-\uffef',
+    top: 700,
+  },
 };
 const SHARED = '\u0020-\u0040\u005b-\u0060\u007b-\u007e';
 
@@ -47,7 +57,7 @@ const entries = (weights) =>
     .sort((a, b) => a.codePoint - b.codePoint);
 
 const output = { en: entries(latin) };
-for (const [index, [language, { sha256: expected, letters }]] of Object.entries(
+for (const [index, [language, { sha256: expected, letters, top }]] of Object.entries(
   CORPORA,
 ).entries()) {
   const corpus = readFileSync(corpusFiles[index], 'utf8');
@@ -65,10 +75,15 @@ for (const [index, [language, { sha256: expected, letters }]] of Object.entries(
       if (wanted.test(char)) counts.set(char, (counts.get(char) ?? 0) + 1);
     }
   }
-  output[language] = entries(Object.fromEntries(counts));
+  const kept = top ? new Map([...counts].sort((a, b) => b[1] - a[1]).slice(0, top)) : counts;
+  output[language] = entries(Object.fromEntries(kept));
   console.log(JSON.stringify({ language, sentences, characters: output[language].length }));
 }
-writeFileSync(
-  new URL('../src/modules/fallback-fit/lib/frequencies.json', import.meta.url),
-  `${JSON.stringify(output, null, 2)}\n`,
-);
+const { ja, zh, ...eager } = output;
+const write = (name, data) =>
+  writeFileSync(
+    new URL(`../src/modules/fallback-fit/lib/${name}`, import.meta.url),
+    `${JSON.stringify(data, null, 2)}\n`,
+  );
+write('frequencies.json', eager);
+write('frequencies-cjk.json', { ja, zh });

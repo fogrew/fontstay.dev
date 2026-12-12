@@ -170,6 +170,16 @@ test('the Japanese page adds Latin and one numbered slice', async ({ page }) => 
   expect(results.violations).toEqual([]);
   await page.locator('.ff-source__add button').click();
   await expect.poll(() => requested.sort()).toEqual(['/s/jp/119.woff2', '/s/jp/latin.woff2']);
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const ranges = [...document.fonts]
+          .filter((face) => face.family.includes('ff-web-'))
+          .map((face) => face.unicodeRange);
+        return ranges.length >= 2 && ranges.every((range) => range !== 'U+0-10FFFF');
+      }),
+    )
+    .toBe(true);
 });
 
 test('the English page offers no numbered slices', async ({ page }) => {

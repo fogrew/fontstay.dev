@@ -857,7 +857,7 @@
   "cli_opt_audience": "คิวรี Browserslist อาจมีส่วน “os <system>” และ “not os <system>” ค่าเริ่มต้น: baseline ที่รองรับอย่างกว้างขวาง",
   "cli_opt_format": "รูปแบบเอาต์พุต ดูด้านล่าง ค่าเริ่มต้น: css",
   "cli_opt_kind": "ตระกูลทั่วไปของฟอนต์สำรอง: sans-serif, serif, monospace หรือ cursive ค่าเริ่มต้น: ตรวจจากฟอนต์",
-  "cli_opt_locale": "โปรไฟล์ความถี่ของการปรับ: en, ru, el, ar, th, vi ค่าเริ่มต้น: en",
+  "cli_opt_locale": "โปรไฟล์ความถี่ของการปรับ: en, ru, el, ar, th, vi, ja, zh ค่าเริ่มต้น: en",
   "cli_opt_range": "เพิ่ม unicode-range พร้อมกลิฟที่แต่ละฟอนต์ครอบคลุม",
   "cli_opt_scripts": "ไม่สร้าง face แยกสำหรับซีริลลิก กรีก อาหรับ และไทย",
   "cli_opt_out": "เขียนเอาต์พุตลงไฟล์แทน stdout",

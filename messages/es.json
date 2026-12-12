@@ -857,7 +857,7 @@
   "cli_opt_audience": "Consulta de Browserslist, opcionalmente con partes «os <system>» y «not os <system>». Por defecto: baseline widely available.",
   "cli_opt_format": "Formato de salida, véase más abajo. Por defecto: css.",
   "cli_opt_kind": "Familia genérica de las fuentes de reserva: sans-serif, serif, monospace o cursive. Por defecto: se detecta a partir de la fuente.",
-  "cli_opt_locale": "Perfil de frecuencias del ajuste: en, ru, el, ar, th, vi. Por defecto: en.",
+  "cli_opt_locale": "Perfil de frecuencias del ajuste: en, ru, el, ar, th, vi, ja, zh. Por defecto: en.",
   "cli_opt_range": "Añade unicode-range con los glifos que cubre cada fuente.",
   "cli_opt_scripts": "No genera caras separadas para cirílico, griego, árabe y tailandés.",
   "cli_opt_out": "Escribe la salida en un archivo en lugar de stdout.",

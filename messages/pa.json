@@ -857,7 +857,7 @@
   "cli_opt_audience": "ਬ੍ਰਾਊਜ਼ਰਲਿਸਟ ਕੁਐਰੀ, ਵਿਕਲਪਿਕ ਤੌਰ 'ਤੇ \"os <system>\" ਅਤੇ \"not os <system>\" ਹਿੱਸਿਆਂ ਨਾਲ। ਡਿਫੌਲਟ: ਬੁਨਿਆਦੀ, ਵਿਆਪਕ ਤੌਰ 'ਤੇ ਉਪਲਬਧ।",
   "cli_opt_format": "ਆਉਟਪੁੱਟ ਫਾਰਮੈਟ, ਹੇਠਾਂ ਵੇਖੋ। ਡਿਫੌਲਟ: css।",
   "cli_opt_kind": "ਫਾਲਬੈਕਸ ਦੀ ਆਮ ਸ਼੍ਰੇਣੀ: sans-serif, serif, monospace, cursive। ਡਿਫੌਲਟ: ਫੌਂਟ ਤੋਂ ਪਛਾਣਿਆ ਜਾਂਦਾ ਹੈ।",
-  "cli_opt_locale": "ਫਿੱਟ ਦੀ ਬਾਰੰਬਾਰਤਾ ਪ੍ਰੋਫਾਈਲ: en, ru, el, ar, th, vi. ਮੂਲ: en.",
+  "cli_opt_locale": "ਫਿੱਟ ਦੀ ਬਾਰੰਬਾਰਤਾ ਪ੍ਰੋਫਾਈਲ: en, ru, el, ar, th, vi, ja, zh. ਮੂਲ: en.",
   "cli_opt_range": "ਹਰ ਫੌਂਟ ਵੱਲੋਂ ਕਵਰ ਕੀਤੇ ਗਲਿਫ਼ਾਂ ਦੇ ਨਾਲ unicode-range ਸ਼ਾਮਲ ਕਰੋ।",
   "cli_opt_scripts": "ਸਿਰਿਲਿਕ, ਯੂਨਾਨੀ, ਅਰਬੀ ਅਤੇ ਥਾਈ ਲਈ ਵੱਖਰੇ ਫੇਸ ਨਾ ਬਣਾਓ।",
   "cli_opt_out": "stdout ਦੀ ਬਜਾਏ ਆਉਟਪੁੱਟ ਨੂੰ ਇੱਕ ਫਾਈਲ ਵਿੱਚ ਲਿਖੋ।",

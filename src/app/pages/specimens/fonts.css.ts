@@ -1,6 +1,7 @@
-import { osFontMetrics, osFontsDataset } from '@/modules/os-fonts';
+import { loadCjkMetrics, osFontMetrics, osFontsDataset } from '@/modules/os-fonts';
 
-export function GET() {
+export async function GET() {
+  await loadCjkMetrics();
   const metrics = osFontMetrics();
   const rules = osFontsDataset.fonts.map((font) => {
     const names = [...(metrics.find((item) => item.id === font.id)?.localNames ?? []), font.family];
