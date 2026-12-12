@@ -254,9 +254,10 @@ export function includesScript(
   );
   const split = covering.length > 0;
   const scriptFamilies = new Set(covering.flatMap(({ family }) => family?.toLowerCase() ?? []));
-  const unsourced = value.faces.some(
-    ({ family, url }) => !url && scriptFamilies.has(family.toLowerCase()),
+  const sourced = new Set(
+    value.faces.flatMap(({ family, url }) => (url ? family.toLowerCase() : [])),
   );
+  const unsourced = [...scriptFamilies].some((family) => !sourced.has(family));
   const groups = new Map<string, (string | undefined)[]>();
   for (const { family, weight, style, url } of value.faces) {
     const key = `${family}|${weight}|${style}`;

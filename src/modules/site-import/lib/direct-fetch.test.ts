@@ -491,9 +491,20 @@ describe('mergeFaces with a locale script', () => {
     const scan = scanCss(`${css}${other}`, 'https://a.test/', 0x430);
     const value = { faces: mergeFaces(scan.faces), rules: scan.rules, files: [{}, {}, {}] };
     expect(includesScript(value, 0x430)).toBe(false);
+    const only = scanCss(css, 'https://a.test/', 0x430);
     expect(
-      includesScript({ ...value, faces: value.faces.filter((f) => f.family === 'A') }, 0x430),
+      includesScript({ faces: mergeFaces(only.faces), rules: only.rules, files: [{}, {}] }, 0x430),
     ).toBe(true);
+  });
+
+  it('matches the family name case-insensitively and rejects non-HTTPS sources', () => {
+    const other = `@font-face{font-family:b;src:url(http://a.test/b.woff2);unicode-range:U+0400-045F}`;
+    const scan = scanCss(`${css}${other}`, 'https://a.test/', 0x430);
+    const faces = [
+      ...mergeFaces(scan.faces),
+      { family: 'B', weight: 400, style: 'normal' as const },
+    ];
+    expect(includesScript({ faces, rules: scan.rules, files: [{}, {}, {}] }, 0x430)).toBe(false);
   });
 
   it('keeps every Latin file ahead of the script files', () => {
