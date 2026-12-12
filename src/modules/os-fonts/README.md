@@ -28,7 +28,7 @@ The CJK fonts (Yu Gothic, Microsoft YaHei, SimSun, Noto Sans CJK, Noto Serif CJK
 
 `pnpm os-fonts:metrics [extra font dirs...]` regenerates the file with the production parser (`parseFontBuffer`), running it through a Vite server. It searches the system font directories (Windows `%WINDIR%\Fonts`, macOS `/System/Library/Fonts`, `/System/Library/Fonts/Supplemental`, `/Library/Fonts`, Linux `/usr/share/fonts`, plus the extra directories), downloads open-source fonts from pinned URLs (cached in the OS temp directory) and keeps previous entries for fonts it cannot find. Font collections use their first member. Helvetica, Helvetica Neue and Lucida Grande need a macOS run.
 
-Arabic and Thai system faces (#630): Android ships Noto Naskh Arabic and Noto Sans Thai (AOSP `fonts.xml`, Android 10 to 16), measured from the open Google Fonts files. Geeza Pro and Thonburi (macOS, iOS) are proprietary, have no entry yet and need `pnpm os-fonts:metrics` on a Mac (tracked in #728).
+Arabic and Thai system faces (#630): Android ships Noto Naskh Arabic and Noto Sans Thai (AOSP `fonts.xml`, Android 10 to 16), measured from the open Google Fonts variable files as a proxy for the AOSP static files. Geeza Pro and Thonburi (macOS, iOS) are proprietary, have no entry yet and need `pnpm os-fonts:metrics` on a Mac (tracked in #728).
 
 ## Script coverage
 
