@@ -238,7 +238,7 @@ function bestUrl(source: string, base: string): string {
 export function includesScript(
   value: {
     faces: readonly { family: string; weight: number; style: string; url?: string }[];
-    rules?: readonly { unicodeRange?: string }[];
+    rules?: readonly { family?: string; unicodeRange?: string }[];
     files: readonly unknown[];
   },
   scriptPoint?: number | number[],
@@ -246,12 +246,18 @@ export function includesScript(
   if (scriptPoint === undefined) return false;
   const sliced = Array.isArray(scriptPoint);
   const points = [scriptPoint].flat();
-  const split = value.rules?.some(
+  const covering = (value.rules ?? []).filter(
     ({ unicodeRange }) =>
       unicodeRange &&
       (sliced || !latinCoverage(unicodeRange)) &&
       countCovered(unicodeRange, points) > 0,
   );
+  const split = covering.length > 0;
+  const scriptFamilies = new Set(covering.flatMap(({ family }) => family?.toLowerCase() ?? []));
+  const sourced = new Set(
+    value.faces.flatMap(({ family, url }) => (url ? family.toLowerCase() : [])),
+  );
+  const unsourced = [...scriptFamilies].some((family) => !sourced.has(family));
   const groups = new Map<string, (string | undefined)[]>();
   for (const { family, weight, style, url } of value.faces) {
     const key = `${family}|${weight}|${style}`;
@@ -260,7 +266,8 @@ export function includesScript(
   const pairs = [...groups.values()].filter((urls) => urls.length > 1);
   const urls = new Set(value.faces.flatMap(({ url }) => url ?? []));
   return (
-    Boolean(split) &&
+    split &&
+    !unsourced &&
     pairs.length > 0 &&
     pairs.every((pair) => pair.every(Boolean)) &&
     value.files.length >= urls.size
