@@ -251,6 +251,7 @@ function legacyStem(context: StyleContext, family: string): LegacyStem {
   const unresolved =
     suffix !== '' &&
     !suffix.startsWith(subfamily) &&
+    !abbreviates(suffix, subfamily) &&
     !REGULAR_SUFFIXES.has(suffix) &&
     !head.startsWith(key) &&
     /[\s\-_]/.test(family.trim());
@@ -276,6 +277,7 @@ const MAX_FALLBACK_FAMILIES = 16;
 interface ReservedPlan {
   reserved: string[];
   replaced: string[];
+  avoided: string[];
   fallback: boolean;
 }
 
@@ -313,6 +315,7 @@ function reservedPlan(
     return {
       reserved: [...request.reservedNames],
       replaced: [oldFamily, ...[...legacy].sort((a, b) => b.length - a.length)],
+      avoided: [...legacy],
       fallback: false,
     };
   }
@@ -339,10 +342,19 @@ function reservedPlan(
       ...(isBrand(oldBrand) && compact(oldBrand).length >= MIN_BRAND_LENGTH ? [oldBrand] : []),
     ]),
   ];
-  return { reserved: [...new Set([...families, ...brands, ...legacy])], replaced, fallback: true };
+  return {
+    reserved: [...new Set([...families, ...brands, ...legacy])],
+    replaced,
+    avoided: [],
+    fallback: true,
+  };
 }
 
-function validatedFamily(request: RenameRequest, oldFamily: string): string {
+function validatedFamily(
+  request: RenameRequest,
+  oldFamily: string,
+  avoided: readonly string[],
+): string {
   const family = normalizeFamily(request.newFamily);
   if (
     family.length === 0 ||
@@ -354,7 +366,9 @@ function validatedFamily(request: RenameRequest, oldFamily: string): string {
   const key = normalize(family);
   if (
     key === normalize(oldFamily) ||
-    request.reservedNames.some((name) => normalize(name) && key.includes(normalize(name)))
+    [...request.reservedNames, ...avoided].some(
+      (name) => normalize(name) && key.includes(normalize(name)),
+    )
   )
     throw new KitError('rename-invalid');
   return family;
@@ -408,7 +422,7 @@ export async function renameFont(
   const plan = reservedPlan(declared, names.records, oldFamily);
   const request = { ...declared, reservedNames: plan.reserved };
   if (!request.reservedNames.some((name) => normalize(name))) throw new KitError('rename-invalid');
-  const family = validatedFamily(request, oldFamily);
+  const family = validatedFamily(request, oldFamily, plan.avoided);
 
   const reservedKeys = plan.reserved.map(normalize).filter(Boolean);
   const records: NameRecord[] = [];

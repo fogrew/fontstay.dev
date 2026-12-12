@@ -471,6 +471,16 @@ describe('renameFont fallback on static families', () => {
     expect((await fallback(source)).names.fullName).toBe('Zeta Sans');
   });
 
+  it('rejects a new family that contains a replaced legacy stem on the declared path', async () => {
+    const source = withStaticFamily(otf, { family: 'Foo', legacyFamily: 'Qux', style: 'Light' });
+    const { font } = await gateFace('convert', source);
+    expect(
+      await codeOf(() =>
+        renameFont(source, { reservedNames: ['Foo'], newFamily: 'Qux Open' }, font),
+      ),
+    ).toBe('rename-invalid');
+  });
+
   it('keeps a trailing family word that the PostScript name omits', async () => {
     const source = withStaticFamily(otf, {
       family: 'Foo Sans',
