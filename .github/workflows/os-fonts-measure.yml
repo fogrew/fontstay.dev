@@ -34,7 +34,25 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Install Windows font capabilities
+        if: ${{ runner.os == 'Windows' }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force os-fonts-results | Out-Null
+          Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Select-Object Name, State | ConvertTo-Json | Set-Content os-fonts-results/capabilities-before.json
+          foreach ($capability in Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Where-Object { $_.Name -match 'Jpan|Hans|Hant' }) {
+            Write-Host "Installing $($capability.Name)"
+            Add-WindowsCapability -Online -Name $capability.Name
+          }
+          Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Select-Object Name, State | ConvertTo-Json | Set-Content os-fonts-results/capabilities-after.json
+      - name: Download macOS on-demand fonts
+        if: ${{ runner.os == 'macOS' }}
+        continue-on-error: true
+        run: |
+          mkdir -p os-fonts-results
+          swift scripts/os-fonts/download-apple-fonts.swift "PingFang SC" "PingFang TC" "PingFang HK" 2>&1 | tee os-fonts-results/apple-download.log
       - name: List installed fonts
+        shell: bash
         run: node scripts/os-fonts/list-installed.mjs os-fonts-results/installed-fonts.json
       - name: Measure metrics
         if: ${{ !cancelled() }}
