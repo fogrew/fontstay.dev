@@ -326,6 +326,10 @@ describe('Japanese and Chinese', () => {
     ['macos', 'zh', ['songti-sc']],
     ['macos', 'zh-Hant', ['songti-tc']],
     ['windows', 'ja', ['ms-gothic']],
+    ['chromeos', 'ja', ['noto-sans-cjk', 'noto-serif-cjk']],
+    ['chromeos', 'zh', ['noto-sans-cjk', 'noto-serif-cjk-sc']],
+    ['chromeos', 'zh-Hant', ['noto-sans-cjk-tc', 'noto-serif-cjk-tc']],
+    ['android', 'zh', ['noto-serif-cjk-sc']],
   ] as const)('offers the measured CJK system fonts on %s for %s', (os, language, ids) => {
     const candidates = rankFor(slice(language), os, language).candidates.map((item) => item.id);
     expect(candidates).toEqual(expect.arrayContaining([...ids]));
@@ -351,9 +355,10 @@ describe('Japanese and Chinese', () => {
       'noto-sans-cjk',
       'noto-serif-cjk',
       'noto-sans-cjk-tc',
+      'noto-serif-cjk-sc',
       'noto-serif-cjk-tc',
     ];
-    for (const os of ['windows', 'macos', 'android', 'linux'] as const) {
+    for (const os of ['windows', 'macos', 'android', 'linux', 'chromeos'] as const) {
       const english = rankFor(font(latin, 500), os, 'en').candidates.map((item) => item.id);
       expect(english.filter((id) => cjk.includes(id))).toEqual([]);
     }

@@ -98,6 +98,11 @@ describe('preferredMember', () => {
     expect(preferredMember(members, 'Songti TC')).toBe(3);
   });
 
+  it('picks the wanted subfamily', () => {
+    expect(preferredMember(members, 'Songti TC', 'Bold')).toBe(2);
+    expect(preferredMember(members, 'Songti SC', 'Black')).toBe(0);
+  });
+
   it('falls back to the first member of the family', () => {
     expect(preferredMember([{ family: 'A', subfamily: 'Thin' }], 'A')).toBe(0);
     expect(preferredMember(members.slice(2, 3), 'Songti TC')).toBe(0);

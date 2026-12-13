@@ -127,7 +127,7 @@ export const FAMILIES: readonly FamilySpec[] = [
     category: 'sans-serif',
     androidFiles: /^NotoSansCJK-/,
     linuxPackages: ['fonts-noto-cjk'],
-    chromeosPackages: ['notofonts-cjk'],
+    chromeosPackages: ['noto-cjk'],
   },
   {
     id: 'noto-serif-cjk',
@@ -135,7 +135,7 @@ export const FAMILIES: readonly FamilySpec[] = [
     category: 'serif',
     androidFiles: /^NotoSerifCJK-/,
     linuxPackages: ['fonts-noto-cjk-extra'],
-    chromeosPackages: ['notofonts-cjk'],
+    chromeosPackages: ['noto-cjk'],
   },
   {
     id: 'noto-naskh-arabic',
@@ -156,12 +156,20 @@ export const FAMILIES: readonly FamilySpec[] = [
     windows: 'Microsoft JhengHei',
   },
   {
+    id: 'noto-serif-cjk-sc',
+    family: 'Noto Serif CJK SC',
+    category: 'serif',
+    androidFiles: /^NotoSerifCJK-/,
+    linuxPackages: ['fonts-noto-cjk-extra'],
+    chromeosPackages: ['noto-cjk'],
+  },
+  {
     id: 'noto-sans-cjk-tc',
     family: 'Noto Sans CJK TC',
     category: 'sans-serif',
     androidFiles: /^NotoSansCJK-/,
     linuxPackages: ['fonts-noto-cjk'],
-    chromeosPackages: ['notofonts-cjk'],
+    chromeosPackages: ['noto-cjk'],
   },
   {
     id: 'noto-serif-cjk-tc',
@@ -169,7 +177,7 @@ export const FAMILIES: readonly FamilySpec[] = [
     category: 'serif',
     androidFiles: /^NotoSerifCJK-/,
     linuxPackages: ['fonts-noto-cjk-extra'],
-    chromeosPackages: ['notofonts-cjk'],
+    chromeosPackages: ['noto-cjk'],
   },
   {
     id: 'droid-sans-mono',

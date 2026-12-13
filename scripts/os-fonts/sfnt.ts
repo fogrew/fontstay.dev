@@ -67,12 +67,16 @@ export interface MemberName {
   subfamily: string;
 }
 
-// the Regular face of the wanted family, else its first member
-export function preferredMember(members: readonly MemberName[], family?: string): number {
+// the wanted subfamily (Regular by default) of the wanted family, else its first member
+export function preferredMember(
+  members: readonly MemberName[],
+  family?: string,
+  subfamily = 'Regular',
+): number {
   const matching = members
     .map((member, index) => ({ member, index }))
     .filter(({ member }) => !family || member.family === family);
-  const regular = matching.find(({ member }) => member.subfamily === 'Regular');
+  const regular = matching.find(({ member }) => member.subfamily === subfamily);
   const found = regular ?? matching[0];
   if (!found) throw new Error(`no collection member for ${family}`);
   return found.index;

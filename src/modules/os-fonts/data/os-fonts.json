@@ -2,16 +2,12 @@
   "schema": 1,
   "generated": "2026-11-07",
   "platforms": {
-    "windows": {
-      "versions": ["7", "8.1", "10", "11"]
-    },
+    "windows": { "versions": ["7", "8.1", "10", "11"] },
     "macos": {
       "versions": ["10.15", "11", "12", "13", "14", "15", "26", "current"],
       "note": "Releases 11 to 26 come from the per-release Apple support lists, which do not separate installed from downloadable fonts; the status is inferred from the current Apple system fonts page."
     },
-    "ios": {
-      "versions": ["current"]
-    },
+    "ios": { "versions": ["current"] },
     "android": {
       "versions": ["10", "11", "12", "13", "14", "15", "16"],
       "note": "AOSP fonts only; vendor builds add or replace fonts, and local() support depends on the browser."
@@ -2649,6 +2645,48 @@
           "versions": ["debian-13"],
           "status": "preinstalled",
           "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
         }
       ]
     },
@@ -2710,6 +2748,48 @@
           "versions": ["debian-13"],
           "status": "preinstalled",
           "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
         }
       ]
     },
@@ -2924,6 +3004,48 @@
           "versions": ["debian-13"],
           "status": "preinstalled",
           "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
         }
       ]
     },
@@ -2985,6 +3107,48 @@
           "versions": ["debian-13"],
           "status": "preinstalled",
           "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
         }
       ]
     },
@@ -3571,6 +3735,109 @@
       "family": "Caladea",
       "category": "serif",
       "availability": [
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-serif-cjk-sc",
+      "family": "Noto Serif CJK SC",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
         {
           "os": "chromeos",
           "versions": ["R100"],

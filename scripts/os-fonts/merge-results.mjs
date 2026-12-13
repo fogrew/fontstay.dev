@@ -45,7 +45,18 @@ for (const dir of dirs) {
   const other = read(dir, 'variants.json')?.variants ?? {};
   for (const [id, entry] of Object.entries(other)) {
     const fresh = added.some((a) => a === `metrics.json:${id}` || a === `cjk-metrics.json:${id}`);
-    if (metricIds.has(id) && fresh) variants.variants[id] = entry;
+    if (!metricIds.has(id)) continue;
+    if (fresh) variants.variants[id] = entry;
+    else {
+      const styles = variants.variants[id] ?? {};
+      for (const [style, face] of Object.entries(entry)) {
+        if (replace.has(id) || !styles[style]) {
+          styles[style] = face;
+          added.push(`variants.json:${id}:${style}`);
+        }
+      }
+      variants.variants[id] = styles;
+    }
   }
   for (const [id, entry] of Object.entries(read(dir, 'script-coverage-sources.json') ?? {})) {
     if (added.includes(`script-coverage.json:${id}`) && (!known.has(id) || replace.has(id))) {

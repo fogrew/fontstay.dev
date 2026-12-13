@@ -6,6 +6,9 @@ export const STYLE_IDS: readonly StyleId[] = ['bold', 'italic', 'bold-italic'];
 export interface VariantSource {
   files?: readonly string[];
   download?: Download;
+  // collection member to measure: family name and subfamily (Regular by default)
+  member?: string;
+  subfamily?: string;
   variation?: Record<string, number>;
   localNames?: readonly string[];
 }
@@ -80,6 +83,23 @@ const variable = (
   };
 };
 
+const NOTO_CJK = 'f8d157532fbfaeda587e826d4cd5b21a49186f7c';
+const notoCjkBold = (path: string, family: string, postscript: string): VariantSources => ({
+  bold: {
+    download: {
+      url: `https://raw.githubusercontent.com/notofonts/noto-cjk/${NOTO_CJK}/${path}`,
+      license: 'OFL-1.1',
+    },
+    localNames: [`${family} Bold`, `${postscript}-Bold`],
+  },
+});
+
+const face = (file: string, member?: string, subfamily?: string): VariantSource => ({
+  files: [file],
+  ...(member ? { member } : {}),
+  ...(subfamily ? { subfamily } : {}),
+});
+
 const DEJAVU_PREFIX = 'dejavu-fonts-ttf-2.37/ttf/';
 const LIBERATION_PREFIX = 'liberation-fonts-ttf-2.1.5/';
 
@@ -101,6 +121,44 @@ export const VARIANT_SOURCES: Readonly<Record<string, VariantSources>> = {
   'comic-sans-ms': local('comicbd.ttf', 'comici.ttf', 'comicz.ttf'),
   'segoe-script': local('segoescb.ttf'),
   consolas: local('consolab.ttf', 'consolai.ttf', 'consolaz.ttf'),
+  'yu-gothic': { bold: face('YuGothB.ttc', 'Yu Gothic') },
+  'microsoft-yahei': { bold: face('msyhbd.ttc', 'Microsoft YaHei') },
+  'microsoft-jhenghei': { bold: face('msjhbd.ttc', 'Microsoft JhengHei') },
+  'yu-mincho': { bold: face('yumindb.ttf') },
+  meiryo: {
+    bold: face('meiryob.ttc', 'Meiryo', 'Bold'),
+    italic: face('meiryo.ttc', 'Meiryo', 'Italic'),
+    'bold-italic': face('meiryob.ttc', 'Meiryo', 'Bold Italic'),
+  },
+  'hiragino-sans': { bold: face('ヒラギノ角ゴシック W6.ttc', 'Hiragino Sans W6') },
+  'hiragino-mincho-pron': { bold: face('ヒラギノ明朝 ProN.ttc', 'Hiragino Mincho ProN W6') },
+  'songti-sc': { bold: face('Songti.ttc', 'Songti SC', 'Bold') },
+  'songti-tc': { bold: face('Songti.ttc', 'Songti TC', 'Bold') },
+  'noto-sans-cjk': notoCjkBold(
+    'Sans/SubsetOTF/SC/NotoSansSC-Bold.otf',
+    'Noto Sans CJK JP',
+    'NotoSansCJKjp',
+  ),
+  'noto-sans-cjk-tc': notoCjkBold(
+    'Sans/SubsetOTF/TC/NotoSansTC-Bold.otf',
+    'Noto Sans CJK TC',
+    'NotoSansCJKtc',
+  ),
+  'noto-serif-cjk': notoCjkBold(
+    'Serif/SubsetOTF/JP/NotoSerifJP-Bold.otf',
+    'Noto Serif CJK JP',
+    'NotoSerifCJKjp',
+  ),
+  'noto-serif-cjk-sc': notoCjkBold(
+    'Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf',
+    'Noto Serif CJK SC',
+    'NotoSerifCJKsc',
+  ),
+  'noto-serif-cjk-tc': notoCjkBold(
+    'Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf',
+    'Noto Serif CJK TC',
+    'NotoSerifCJKtc',
+  ),
   roboto: variable(
     'Roboto',
     'ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf',

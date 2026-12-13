@@ -289,6 +289,17 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
   { id: 'brush-script-mt', family: 'Brush Script MT', files: ['Brush Script.ttf'] },
   { id: 'microsoft-jhenghei', family: 'Microsoft JhengHei', files: ['msjh.ttc'], cjk: true },
   {
+    id: 'noto-serif-cjk-sc',
+    family: 'Noto Serif CJK SC',
+    files: [],
+    localNames: ['Noto Serif CJK SC Regular', 'NotoSerifCJKsc-Regular'],
+    cjk: true,
+    download: {
+      url: notoCjk('Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf'),
+      license: 'OFL-1.1',
+    },
+  },
+  {
     id: 'noto-sans-cjk-tc',
     family: 'Noto Sans CJK TC',
     files: [],
