@@ -1,0 +1,3939 @@
+{
+  "schema": 1,
+  "totals": {
+    "arabic": 153,
+    "hebrew": 31,
+    "devanagari": 81,
+    "bengali": 55,
+    "tamil": 37,
+    "gujarati": 53,
+    "gurmukhi": 51,
+    "telugu": 58,
+    "kannada": 58,
+    "malayalam": 67,
+    "sinhala": 59,
+    "thai": 57,
+    "lao": 56,
+    "khmer": 54,
+    "myanmar": 74,
+    "georgian": 47,
+    "armenian": 80,
+    "japanese": 183,
+    "korean": 11172,
+    "chinese_hans": 2380,
+    "chinese_hant": 8668,
+    "georgian_full": 173,
+    "ethiopic": 326,
+    "tibetan": 50,
+    "mongolian": 129,
+    "syriac": 34,
+    "thaana": 39,
+    "oriya": 53,
+    "canadian_syllabics": 637,
+    "cherokee": 92,
+    "javanese": 48
+  },
+  "runtimes": [
+    {
+      "name": "iOS 18.5",
+      "build": "22F77",
+      "files": {
+        "System/Library/Fonts/AppFonts/AlNile.ttc": "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e",
+        "System/Library/Fonts/AppFonts/AppleGothic.otf": "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a",
+        "System/Library/Fonts/AppFonts/Damascus.ttc": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+        "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+        "System/Library/Fonts/AppFonts/Farah.ttc": "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f",
+        "System/Library/Fonts/AppFonts/HiraginoMincho.ttc": "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba",
+        "System/Library/Fonts/AppFonts/LockClock.ttf": "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec",
+        "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf": "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48",
+        "System/Library/Fonts/AppFonts/Mishafi.ttf": "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a",
+        "System/Library/Fonts/Core/AppleSDGothicNeo.ttc": "b322fe1308fad47f37971edef0b26188f64efb6f135f8de75d2534762c5c6792",
+        "System/Library/Fonts/Core/ArialHB.ttc": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+        "System/Library/Fonts/Core/CJKSymbolsFallback.ttc": "3824dbac83b9bbf71ab868f9d9ada21ff43ebf7a3647393878ea0d3bb990bd7f",
+        "System/Library/Fonts/Core/CourierNew.ttf": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+        "System/Library/Fonts/Core/CourierNewBold.ttf": "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a",
+        "System/Library/Fonts/Core/CourierNewBoldItalic.ttf": "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d",
+        "System/Library/Fonts/Core/CourierNewItalic.ttf": "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1",
+        "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc": "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70",
+        "System/Library/Fonts/Core/EuphemiaCAS.ttc": "dedb13ddf44caf14aeaf47ca8bbd9c991626c624083bef673eddd3f33a7ebc41",
+        "System/Library/Fonts/Core/Fallback.ttf": "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98",
+        "System/Library/Fonts/Core/Galvji.ttc": "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59",
+        "System/Library/Fonts/Core/GeezaPro.ttc": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+        "System/Library/Fonts/Core/Helvetica.ttc": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+        "System/Library/Fonts/Core/HelveticaNeue.ttc": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+        "System/Library/Fonts/Core/HiraginoKakuGothic.ttc": "03c3d993c833488dcdc64589f4d6bf10e1fac24b814e7c3f87f6bfd056d7477e",
+        "System/Library/Fonts/Core/Kailasa.ttc": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+        "System/Library/Fonts/Core/Kefa.ttf": "53c315b96f6a5abd3332327e4fe62de14951b96f546b8f7b8bd193d8e3c26bb1",
+        "System/Library/Fonts/Core/KhmerSangamMN.ttf": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+        "System/Library/Fonts/Core/KohinoorBangla.ttc": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+        "System/Library/Fonts/Core/KohinoorGujarati.ttc": "407d03ab88e010423aae3d6948d2d06cb86b303a089105f874d293f620a5af57",
+        "System/Library/Fonts/Core/KohinoorTelugu.ttc": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+        "System/Library/Fonts/Core/LaoSangamMN.ttf": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+        "System/Library/Fonts/Core/LastResort.otf": "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c",
+        "System/Library/Fonts/Core/MalayalamSangamMN.ttc": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+        "System/Library/Fonts/Core/MuktaMahee.ttc": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+        "System/Library/Fonts/Core/MyanmarSangamMN.ttc": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+        "System/Library/Fonts/Core/NotoNastaliq.ttc": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+        "System/Library/Fonts/Core/NotoSansArmenian.ttc": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+        "System/Library/Fonts/Core/NotoSansKannada.ttc": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+        "System/Library/Fonts/Core/NotoSansMyanmar.ttc": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+        "System/Library/Fonts/Core/NotoSansOriya.ttc": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+        "System/Library/Fonts/Core/SFArabic.ttf": "451ee7a0e386a98d7c1c3858dcfef1de6fe031bf360233a3cf65c9bd4dd157c4",
+        "System/Library/Fonts/Core/SFArabicRounded.ttf": "5c50480d8829632c044baed461fa7f3bc6864f06d05a1c78109c819de8e38e39",
+        "System/Library/Fonts/Core/SFArmenian.ttf": "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9",
+        "System/Library/Fonts/Core/SFArmenianRounded.ttf": "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec",
+        "System/Library/Fonts/Core/SFGeorgian.ttf": "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a",
+        "System/Library/Fonts/Core/SFGeorgianRounded.ttf": "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed",
+        "System/Library/Fonts/Core/SFHebrew.ttf": "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45",
+        "System/Library/Fonts/Core/SFHebrewRounded.ttf": "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0",
+        "System/Library/Fonts/Core/SinhalaSangamMN.ttc": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+        "System/Library/Fonts/Core/TamilSangamMN.ttc": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+        "System/Library/Fonts/Core/Thonburi.ttc": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+        "System/Library/Fonts/Core/ThonburiUI.ttc": "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402",
+        "System/Library/Fonts/Core/TimesNewRoman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+        "System/Library/Fonts/Core/TimesNewRomanBold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb",
+        "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf": "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a",
+        "System/Library/Fonts/Core/TimesNewRomanItalic.ttf": "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0",
+        "System/Library/Fonts/Core/ZitherIndia.otf": "dc64cc402d7d248774a15deb11a65f84952baf335548a58fa3750ed880537e0b",
+        "System/Library/Fonts/Core/ZitherIndiaNarrow.otf": "e81533e4d7c858c979347c54be5d06fda0ce245d8427bfa0c48d93a2c40f2bd2",
+        "System/Library/Fonts/CoreAddition/Keycaps.ttc": "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333",
+        "System/Library/Fonts/CoreAddition/KeycapsPad.ttc": "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd",
+        "System/Library/Fonts/CoreAddition/PhoneKeyCaps.ttf": "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c",
+        "System/Library/Fonts/CoreAddition/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc": "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0",
+        "System/Library/Fonts/CoreUI/Menlo.ttc": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+        "System/Library/Fonts/LanguageSupport/Kohinoor.ttc": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+        "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf": "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab",
+        "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf": "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef",
+        "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf": "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117",
+        "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf": "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894",
+        "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf": "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf": "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73",
+        "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf": "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf": "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd",
+        "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+        "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+        "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "System/Library/Fonts/Watch/SukhumvitSet.ttc": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+        "System/Library/Fonts/WebFonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "System/Library/Fonts/WebFonts/ArialBold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf": "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731",
+        "System/Library/Fonts/WebFonts/ArialItalic.ttf": "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98",
+        "System/Library/Fonts/WebFonts/Verdana.ttf": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98",
+        "System/Library/Fonts/WebFonts/VerdanaBold.ttf": "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0",
+        "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf": "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4",
+        "System/Library/Fonts/WebFonts/VerdanaItalic.ttf": "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44",
+        "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc": "ae0aeea8ce656655e84f947143eea225954845f97c110b4ef1efd83472850733"
+      }
+    },
+    {
+      "name": "iOS 18.6",
+      "build": "22G86",
+      "files": {
+        "System/Library/Fonts/AppFonts/AlNile.ttc": "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e",
+        "System/Library/Fonts/AppFonts/AppleGothic.otf": "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a",
+        "System/Library/Fonts/AppFonts/Damascus.ttc": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+        "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+        "System/Library/Fonts/AppFonts/Farah.ttc": "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f",
+        "System/Library/Fonts/AppFonts/HiraginoMincho.ttc": "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba",
+        "System/Library/Fonts/AppFonts/LockClock.ttf": "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec",
+        "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf": "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48",
+        "System/Library/Fonts/AppFonts/Mishafi.ttf": "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a",
+        "System/Library/Fonts/Core/AppleSDGothicNeo.ttc": "b322fe1308fad47f37971edef0b26188f64efb6f135f8de75d2534762c5c6792",
+        "System/Library/Fonts/Core/ArialHB.ttc": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+        "System/Library/Fonts/Core/CJKSymbolsFallback.ttc": "3824dbac83b9bbf71ab868f9d9ada21ff43ebf7a3647393878ea0d3bb990bd7f",
+        "System/Library/Fonts/Core/CourierNew.ttf": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+        "System/Library/Fonts/Core/CourierNewBold.ttf": "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a",
+        "System/Library/Fonts/Core/CourierNewBoldItalic.ttf": "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d",
+        "System/Library/Fonts/Core/CourierNewItalic.ttf": "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1",
+        "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc": "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70",
+        "System/Library/Fonts/Core/EuphemiaCAS.ttc": "dedb13ddf44caf14aeaf47ca8bbd9c991626c624083bef673eddd3f33a7ebc41",
+        "System/Library/Fonts/Core/Fallback.ttf": "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98",
+        "System/Library/Fonts/Core/Galvji.ttc": "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59",
+        "System/Library/Fonts/Core/GeezaPro.ttc": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+        "System/Library/Fonts/Core/Helvetica.ttc": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+        "System/Library/Fonts/Core/HelveticaNeue.ttc": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+        "System/Library/Fonts/Core/HiraginoKakuGothic.ttc": "03c3d993c833488dcdc64589f4d6bf10e1fac24b814e7c3f87f6bfd056d7477e",
+        "System/Library/Fonts/Core/Kailasa.ttc": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+        "System/Library/Fonts/Core/Kefa.ttf": "53c315b96f6a5abd3332327e4fe62de14951b96f546b8f7b8bd193d8e3c26bb1",
+        "System/Library/Fonts/Core/KhmerSangamMN.ttf": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+        "System/Library/Fonts/Core/KohinoorBangla.ttc": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+        "System/Library/Fonts/Core/KohinoorGujarati.ttc": "407d03ab88e010423aae3d6948d2d06cb86b303a089105f874d293f620a5af57",
+        "System/Library/Fonts/Core/KohinoorTelugu.ttc": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+        "System/Library/Fonts/Core/LaoSangamMN.ttf": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+        "System/Library/Fonts/Core/LastResort.otf": "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c",
+        "System/Library/Fonts/Core/MalayalamSangamMN.ttc": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+        "System/Library/Fonts/Core/MuktaMahee.ttc": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+        "System/Library/Fonts/Core/MyanmarSangamMN.ttc": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+        "System/Library/Fonts/Core/NotoNastaliq.ttc": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+        "System/Library/Fonts/Core/NotoSansArmenian.ttc": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+        "System/Library/Fonts/Core/NotoSansKannada.ttc": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+        "System/Library/Fonts/Core/NotoSansMyanmar.ttc": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+        "System/Library/Fonts/Core/NotoSansOriya.ttc": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+        "System/Library/Fonts/Core/SFArabic.ttf": "451ee7a0e386a98d7c1c3858dcfef1de6fe031bf360233a3cf65c9bd4dd157c4",
+        "System/Library/Fonts/Core/SFArabicRounded.ttf": "5c50480d8829632c044baed461fa7f3bc6864f06d05a1c78109c819de8e38e39",
+        "System/Library/Fonts/Core/SFArmenian.ttf": "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9",
+        "System/Library/Fonts/Core/SFArmenianRounded.ttf": "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec",
+        "System/Library/Fonts/Core/SFGeorgian.ttf": "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a",
+        "System/Library/Fonts/Core/SFGeorgianRounded.ttf": "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed",
+        "System/Library/Fonts/Core/SFHebrew.ttf": "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45",
+        "System/Library/Fonts/Core/SFHebrewRounded.ttf": "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0",
+        "System/Library/Fonts/Core/SinhalaSangamMN.ttc": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+        "System/Library/Fonts/Core/TamilSangamMN.ttc": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+        "System/Library/Fonts/Core/Thonburi.ttc": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+        "System/Library/Fonts/Core/ThonburiUI.ttc": "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402",
+        "System/Library/Fonts/Core/TimesNewRoman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+        "System/Library/Fonts/Core/TimesNewRomanBold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb",
+        "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf": "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a",
+        "System/Library/Fonts/Core/TimesNewRomanItalic.ttf": "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0",
+        "System/Library/Fonts/Core/ZitherIndia.otf": "dc64cc402d7d248774a15deb11a65f84952baf335548a58fa3750ed880537e0b",
+        "System/Library/Fonts/Core/ZitherMalayalam.otf": "b8e0f6836f31430aa7e37268eee6c14f28745c1074ae71553b14b015fffe86f5",
+        "System/Library/Fonts/Core/ZitherTamil.otf": "ef5864f1ef6724c62470e40ccf4c796dcad823d2dfec11e4cbb12fb1290bfd67",
+        "System/Library/Fonts/CoreAddition/Keycaps.ttc": "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333",
+        "System/Library/Fonts/CoreAddition/KeycapsPad.ttc": "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd",
+        "System/Library/Fonts/CoreAddition/PhoneKeyCaps.ttf": "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c",
+        "System/Library/Fonts/CoreAddition/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc": "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0",
+        "System/Library/Fonts/CoreUI/Menlo.ttc": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+        "System/Library/Fonts/LanguageSupport/Kohinoor.ttc": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+        "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf": "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab",
+        "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf": "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef",
+        "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf": "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117",
+        "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf": "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894",
+        "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf": "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf": "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73",
+        "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf": "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf": "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd",
+        "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+        "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+        "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "System/Library/Fonts/Watch/SukhumvitSet.ttc": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+        "System/Library/Fonts/WebFonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "System/Library/Fonts/WebFonts/ArialBold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf": "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731",
+        "System/Library/Fonts/WebFonts/ArialItalic.ttf": "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98",
+        "System/Library/Fonts/WebFonts/Verdana.ttf": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98",
+        "System/Library/Fonts/WebFonts/VerdanaBold.ttf": "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0",
+        "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf": "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4",
+        "System/Library/Fonts/WebFonts/VerdanaItalic.ttf": "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44",
+        "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc": "ae0aeea8ce656655e84f947143eea225954845f97c110b4ef1efd83472850733"
+      }
+    },
+    {
+      "name": "iOS 26.0",
+      "build": "23A8464",
+      "files": {
+        "System/Library/Fonts/AppFonts/AlNile.ttc": "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e",
+        "System/Library/Fonts/AppFonts/AppleGothic.otf": "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a",
+        "System/Library/Fonts/AppFonts/Damascus.ttc": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+        "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+        "System/Library/Fonts/AppFonts/Farah.ttc": "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f",
+        "System/Library/Fonts/AppFonts/HiraginoMincho.ttc": "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba",
+        "System/Library/Fonts/AppFonts/LockClock.ttf": "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec",
+        "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf": "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48",
+        "System/Library/Fonts/AppFonts/Mishafi.ttf": "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a",
+        "System/Library/Fonts/Core/AppleSDGothicNeo.ttc": "b439ea327c00f2acd42e37471c29e3be060b1c80188fe659a391aeb54643740c",
+        "System/Library/Fonts/Core/ArialHB.ttc": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+        "System/Library/Fonts/Core/CJKSymbolsFallback.ttc": "f5da5a9233a7fcc6d05f663cfbb865785c9e7d14f3e4fffd559695c7e0edd9aa",
+        "System/Library/Fonts/Core/CourierNew.ttf": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+        "System/Library/Fonts/Core/CourierNewBold.ttf": "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a",
+        "System/Library/Fonts/Core/CourierNewBoldItalic.ttf": "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d",
+        "System/Library/Fonts/Core/CourierNewItalic.ttf": "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1",
+        "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc": "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70",
+        "System/Library/Fonts/Core/EuphemiaCAS.ttc": "dedb13ddf44caf14aeaf47ca8bbd9c991626c624083bef673eddd3f33a7ebc41",
+        "System/Library/Fonts/Core/Fallback.ttf": "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98",
+        "System/Library/Fonts/Core/Galvji.ttc": "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59",
+        "System/Library/Fonts/Core/GeezaPro.ttc": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+        "System/Library/Fonts/Core/Helvetica.ttc": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+        "System/Library/Fonts/Core/HelveticaNeue.ttc": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+        "System/Library/Fonts/Core/HiraginoKakuGothic.ttc": "03c3d993c833488dcdc64589f4d6bf10e1fac24b814e7c3f87f6bfd056d7477e",
+        "System/Library/Fonts/Core/Kailasa.ttc": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+        "System/Library/Fonts/Core/KefaIII.ttf": "4ff85e88a78f731edb91611d0bdcbb48624852e1db5f3a17c22ff2f5a161f72b",
+        "System/Library/Fonts/Core/KhmerSangamMN.ttf": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+        "System/Library/Fonts/Core/KohinoorBangla.ttc": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+        "System/Library/Fonts/Core/KohinoorGujarati.ttc": "67709848ad44a7258afefa74c7d86d98c629698cf767393baae540f3c3d218d3",
+        "System/Library/Fonts/Core/KohinoorTelugu.ttc": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+        "System/Library/Fonts/Core/LaoSangamMN.ttf": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+        "System/Library/Fonts/Core/LastResort.otf": "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c",
+        "System/Library/Fonts/Core/MalayalamSangamMN.ttc": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+        "System/Library/Fonts/Core/MuktaMahee.ttc": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+        "System/Library/Fonts/Core/MyanmarSangamMN.ttc": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+        "System/Library/Fonts/Core/NotoNastaliq.ttc": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+        "System/Library/Fonts/Core/NotoSansArmenian.ttc": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+        "System/Library/Fonts/Core/NotoSansKannada.ttc": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+        "System/Library/Fonts/Core/NotoSansMyanmar.ttc": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+        "System/Library/Fonts/Core/NotoSansOriya.ttc": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+        "System/Library/Fonts/Core/SFArabic.ttf": "451ee7a0e386a98d7c1c3858dcfef1de6fe031bf360233a3cf65c9bd4dd157c4",
+        "System/Library/Fonts/Core/SFArabicRounded.ttf": "5c50480d8829632c044baed461fa7f3bc6864f06d05a1c78109c819de8e38e39",
+        "System/Library/Fonts/Core/SFArmenian.ttf": "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9",
+        "System/Library/Fonts/Core/SFArmenianRounded.ttf": "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec",
+        "System/Library/Fonts/Core/SFGeorgian.ttf": "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a",
+        "System/Library/Fonts/Core/SFGeorgianRounded.ttf": "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed",
+        "System/Library/Fonts/Core/SFHebrew.ttf": "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45",
+        "System/Library/Fonts/Core/SFHebrewRounded.ttf": "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0",
+        "System/Library/Fonts/Core/SFIndia.ttc": "5f69026d6e92a21c3023b253c7a447e366fdcd2ac030a2960c5a9f8e7bf71928",
+        "System/Library/Fonts/Core/SinhalaSangamMN.ttc": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+        "System/Library/Fonts/Core/TamilSangamMN.ttc": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+        "System/Library/Fonts/Core/Thonburi.ttc": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+        "System/Library/Fonts/Core/ThonburiUI.ttc": "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402",
+        "System/Library/Fonts/Core/TimesNewRoman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+        "System/Library/Fonts/Core/TimesNewRomanBold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb",
+        "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf": "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a",
+        "System/Library/Fonts/Core/TimesNewRomanItalic.ttf": "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0",
+        "System/Library/Fonts/CoreAddition/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc": "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0",
+        "System/Library/Fonts/CoreUI/Keycaps.ttc": "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333",
+        "System/Library/Fonts/CoreUI/KeycapsPad.ttc": "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd",
+        "System/Library/Fonts/CoreUI/Menlo.ttc": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+        "System/Library/Fonts/CoreUI/PhoneKeyCaps.ttf": "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c",
+        "System/Library/Fonts/LanguageSupport/Kohinoor.ttc": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+        "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf": "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab",
+        "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf": "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef",
+        "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf": "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117",
+        "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf": "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894",
+        "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf": "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf": "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73",
+        "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf": "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf": "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd",
+        "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+        "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+        "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "System/Library/Fonts/Watch/SukhumvitSet.ttc": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+        "System/Library/Fonts/WebFonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "System/Library/Fonts/WebFonts/ArialBold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf": "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731",
+        "System/Library/Fonts/WebFonts/ArialItalic.ttf": "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98",
+        "System/Library/Fonts/WebFonts/Verdana.ttf": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98",
+        "System/Library/Fonts/WebFonts/VerdanaBold.ttf": "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0",
+        "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf": "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4",
+        "System/Library/Fonts/WebFonts/VerdanaItalic.ttf": "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44",
+        "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc": "7ea432196657d83d2675521224be420f9aeb0d7e9def7da6cb2b4c364d8e0983"
+      }
+    },
+    {
+      "name": "iOS 26.1",
+      "build": "23B86",
+      "files": {
+        "System/Library/Fonts/AppFonts/AlNile.ttc": "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e",
+        "System/Library/Fonts/AppFonts/AppleGothic.otf": "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a",
+        "System/Library/Fonts/AppFonts/Damascus.ttc": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+        "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+        "System/Library/Fonts/AppFonts/Farah.ttc": "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f",
+        "System/Library/Fonts/AppFonts/HiraginoMincho.ttc": "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba",
+        "System/Library/Fonts/AppFonts/LockClock.ttf": "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec",
+        "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf": "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48",
+        "System/Library/Fonts/AppFonts/Mishafi.ttf": "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a",
+        "System/Library/Fonts/Core/AppleSDGothicNeo.ttc": "b439ea327c00f2acd42e37471c29e3be060b1c80188fe659a391aeb54643740c",
+        "System/Library/Fonts/Core/ArialHB.ttc": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+        "System/Library/Fonts/Core/CJKSymbolsFallback.ttc": "f5da5a9233a7fcc6d05f663cfbb865785c9e7d14f3e4fffd559695c7e0edd9aa",
+        "System/Library/Fonts/Core/CourierNew.ttf": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+        "System/Library/Fonts/Core/CourierNewBold.ttf": "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a",
+        "System/Library/Fonts/Core/CourierNewBoldItalic.ttf": "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d",
+        "System/Library/Fonts/Core/CourierNewItalic.ttf": "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1",
+        "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc": "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70",
+        "System/Library/Fonts/Core/EuphemiaCAS.ttc": "dedb13ddf44caf14aeaf47ca8bbd9c991626c624083bef673eddd3f33a7ebc41",
+        "System/Library/Fonts/Core/Fallback.ttf": "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98",
+        "System/Library/Fonts/Core/Galvji.ttc": "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59",
+        "System/Library/Fonts/Core/GeezaPro.ttc": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+        "System/Library/Fonts/Core/Helvetica.ttc": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+        "System/Library/Fonts/Core/HelveticaNeue.ttc": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+        "System/Library/Fonts/Core/HiraginoKakuGothic.ttc": "03c3d993c833488dcdc64589f4d6bf10e1fac24b814e7c3f87f6bfd056d7477e",
+        "System/Library/Fonts/Core/Kailasa.ttc": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+        "System/Library/Fonts/Core/KefaIII.ttf": "4ff85e88a78f731edb91611d0bdcbb48624852e1db5f3a17c22ff2f5a161f72b",
+        "System/Library/Fonts/Core/KhmerSangamMN.ttf": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+        "System/Library/Fonts/Core/KohinoorBangla.ttc": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+        "System/Library/Fonts/Core/KohinoorGujarati.ttc": "67709848ad44a7258afefa74c7d86d98c629698cf767393baae540f3c3d218d3",
+        "System/Library/Fonts/Core/KohinoorTelugu.ttc": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+        "System/Library/Fonts/Core/LaoSangamMN.ttf": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+        "System/Library/Fonts/Core/LastResort.otf": "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c",
+        "System/Library/Fonts/Core/MalayalamSangamMN.ttc": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+        "System/Library/Fonts/Core/MuktaMahee.ttc": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+        "System/Library/Fonts/Core/MyanmarSangamMN.ttc": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+        "System/Library/Fonts/Core/NotoNastaliq.ttc": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+        "System/Library/Fonts/Core/NotoSansArmenian.ttc": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+        "System/Library/Fonts/Core/NotoSansKannada.ttc": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+        "System/Library/Fonts/Core/NotoSansMyanmar.ttc": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+        "System/Library/Fonts/Core/NotoSansOriya.ttc": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+        "System/Library/Fonts/Core/SFArabic.ttf": "451ee7a0e386a98d7c1c3858dcfef1de6fe031bf360233a3cf65c9bd4dd157c4",
+        "System/Library/Fonts/Core/SFArabicRounded.ttf": "5c50480d8829632c044baed461fa7f3bc6864f06d05a1c78109c819de8e38e39",
+        "System/Library/Fonts/Core/SFArmenian.ttf": "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9",
+        "System/Library/Fonts/Core/SFArmenianRounded.ttf": "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec",
+        "System/Library/Fonts/Core/SFGeorgian.ttf": "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a",
+        "System/Library/Fonts/Core/SFGeorgianRounded.ttf": "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed",
+        "System/Library/Fonts/Core/SFHebrew.ttf": "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45",
+        "System/Library/Fonts/Core/SFHebrewRounded.ttf": "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0",
+        "System/Library/Fonts/Core/SFIndia.ttc": "916442a89365d36af212d77ab594a0e4e0476e51729419f44451b07591e046e4",
+        "System/Library/Fonts/Core/SinhalaSangamMN.ttc": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+        "System/Library/Fonts/Core/TamilSangamMN.ttc": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+        "System/Library/Fonts/Core/Thonburi.ttc": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+        "System/Library/Fonts/Core/ThonburiUI.ttc": "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402",
+        "System/Library/Fonts/Core/TimesNewRoman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+        "System/Library/Fonts/Core/TimesNewRomanBold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb",
+        "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf": "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a",
+        "System/Library/Fonts/Core/TimesNewRomanItalic.ttf": "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0",
+        "System/Library/Fonts/CoreAddition/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc": "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0",
+        "System/Library/Fonts/CoreUI/Keycaps.ttc": "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333",
+        "System/Library/Fonts/CoreUI/KeycapsPad.ttc": "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd",
+        "System/Library/Fonts/CoreUI/Menlo.ttc": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+        "System/Library/Fonts/CoreUI/PhoneKeyCaps.ttf": "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c",
+        "System/Library/Fonts/LanguageSupport/Kohinoor.ttc": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+        "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf": "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab",
+        "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf": "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef",
+        "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf": "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117",
+        "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf": "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894",
+        "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf": "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf": "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73",
+        "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf": "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf": "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd",
+        "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+        "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+        "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "System/Library/Fonts/Watch/SukhumvitSet.ttc": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+        "System/Library/Fonts/WebFonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "System/Library/Fonts/WebFonts/ArialBold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf": "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731",
+        "System/Library/Fonts/WebFonts/ArialItalic.ttf": "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98",
+        "System/Library/Fonts/WebFonts/Verdana.ttf": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98",
+        "System/Library/Fonts/WebFonts/VerdanaBold.ttf": "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0",
+        "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf": "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4",
+        "System/Library/Fonts/WebFonts/VerdanaItalic.ttf": "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44",
+        "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc": "7ea432196657d83d2675521224be420f9aeb0d7e9def7da6cb2b4c364d8e0983"
+      }
+    },
+    {
+      "name": "iOS 26.2",
+      "build": "23C54",
+      "files": {
+        "System/Library/Fonts/AppFonts/AlNile.ttc": "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e",
+        "System/Library/Fonts/AppFonts/AppleGothic.otf": "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a",
+        "System/Library/Fonts/AppFonts/Damascus.ttc": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+        "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+        "System/Library/Fonts/AppFonts/Farah.ttc": "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f",
+        "System/Library/Fonts/AppFonts/HiraginoMincho.ttc": "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba",
+        "System/Library/Fonts/AppFonts/LockClock.ttf": "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec",
+        "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf": "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48",
+        "System/Library/Fonts/AppFonts/Mishafi.ttf": "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a",
+        "System/Library/Fonts/Core/AppleSDGothicNeo.ttc": "b439ea327c00f2acd42e37471c29e3be060b1c80188fe659a391aeb54643740c",
+        "System/Library/Fonts/Core/ArialHB.ttc": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+        "System/Library/Fonts/Core/CJKSymbolsFallback.ttc": "f5da5a9233a7fcc6d05f663cfbb865785c9e7d14f3e4fffd559695c7e0edd9aa",
+        "System/Library/Fonts/Core/CourierNew.ttf": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+        "System/Library/Fonts/Core/CourierNewBold.ttf": "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a",
+        "System/Library/Fonts/Core/CourierNewBoldItalic.ttf": "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d",
+        "System/Library/Fonts/Core/CourierNewItalic.ttf": "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1",
+        "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc": "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70",
+        "System/Library/Fonts/Core/EuphemiaCAS.ttc": "dedb13ddf44caf14aeaf47ca8bbd9c991626c624083bef673eddd3f33a7ebc41",
+        "System/Library/Fonts/Core/Fallback.ttf": "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98",
+        "System/Library/Fonts/Core/Galvji.ttc": "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59",
+        "System/Library/Fonts/Core/GeezaPro.ttc": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+        "System/Library/Fonts/Core/Helvetica.ttc": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+        "System/Library/Fonts/Core/HelveticaNeue.ttc": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+        "System/Library/Fonts/Core/HiraginoKakuGothic.ttc": "03c3d993c833488dcdc64589f4d6bf10e1fac24b814e7c3f87f6bfd056d7477e",
+        "System/Library/Fonts/Core/Kailasa.ttc": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+        "System/Library/Fonts/Core/KefaIII.ttf": "4ff85e88a78f731edb91611d0bdcbb48624852e1db5f3a17c22ff2f5a161f72b",
+        "System/Library/Fonts/Core/KhmerSangamMN.ttf": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+        "System/Library/Fonts/Core/KohinoorBangla.ttc": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+        "System/Library/Fonts/Core/KohinoorGujarati.ttc": "67709848ad44a7258afefa74c7d86d98c629698cf767393baae540f3c3d218d3",
+        "System/Library/Fonts/Core/KohinoorTelugu.ttc": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+        "System/Library/Fonts/Core/LaoSangamMN.ttf": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+        "System/Library/Fonts/Core/LastResort.otf": "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c",
+        "System/Library/Fonts/Core/MalayalamSangamMN.ttc": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+        "System/Library/Fonts/Core/MuktaMahee.ttc": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+        "System/Library/Fonts/Core/MyanmarSangamMN.ttc": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+        "System/Library/Fonts/Core/NotoNastaliq.ttc": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+        "System/Library/Fonts/Core/NotoSansArmenian.ttc": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+        "System/Library/Fonts/Core/NotoSansKannada.ttc": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+        "System/Library/Fonts/Core/NotoSansMyanmar.ttc": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+        "System/Library/Fonts/Core/NotoSansOriya.ttc": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+        "System/Library/Fonts/Core/SFArabic.ttf": "451ee7a0e386a98d7c1c3858dcfef1de6fe031bf360233a3cf65c9bd4dd157c4",
+        "System/Library/Fonts/Core/SFArabicRounded.ttf": "5c50480d8829632c044baed461fa7f3bc6864f06d05a1c78109c819de8e38e39",
+        "System/Library/Fonts/Core/SFArmenian.ttf": "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9",
+        "System/Library/Fonts/Core/SFArmenianRounded.ttf": "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec",
+        "System/Library/Fonts/Core/SFGeorgian.ttf": "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a",
+        "System/Library/Fonts/Core/SFGeorgianRounded.ttf": "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed",
+        "System/Library/Fonts/Core/SFHebrew.ttf": "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45",
+        "System/Library/Fonts/Core/SFHebrewRounded.ttf": "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0",
+        "System/Library/Fonts/Core/SFIndia.ttc": "916442a89365d36af212d77ab594a0e4e0476e51729419f44451b07591e046e4",
+        "System/Library/Fonts/Core/SinhalaSangamMN.ttc": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+        "System/Library/Fonts/Core/TamilSangamMN.ttc": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+        "System/Library/Fonts/Core/Thonburi.ttc": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+        "System/Library/Fonts/Core/ThonburiUI.ttc": "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402",
+        "System/Library/Fonts/Core/TimesNewRoman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+        "System/Library/Fonts/Core/TimesNewRomanBold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb",
+        "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf": "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a",
+        "System/Library/Fonts/Core/TimesNewRomanItalic.ttf": "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0",
+        "System/Library/Fonts/CoreAddition/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc": "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0",
+        "System/Library/Fonts/CoreUI/Keycaps.ttc": "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333",
+        "System/Library/Fonts/CoreUI/KeycapsPad.ttc": "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd",
+        "System/Library/Fonts/CoreUI/Menlo.ttc": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+        "System/Library/Fonts/CoreUI/PhoneKeyCaps.ttf": "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c",
+        "System/Library/Fonts/LanguageSupport/Kohinoor.ttc": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+        "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf": "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab",
+        "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf": "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef",
+        "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf": "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117",
+        "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf": "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894",
+        "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf": "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf": "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73",
+        "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf": "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf": "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd",
+        "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+        "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+        "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "System/Library/Fonts/Watch/SukhumvitSet.ttc": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+        "System/Library/Fonts/WebFonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "System/Library/Fonts/WebFonts/ArialBold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf": "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731",
+        "System/Library/Fonts/WebFonts/ArialItalic.ttf": "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98",
+        "System/Library/Fonts/WebFonts/Verdana.ttf": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98",
+        "System/Library/Fonts/WebFonts/VerdanaBold.ttf": "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0",
+        "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf": "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4",
+        "System/Library/Fonts/WebFonts/VerdanaItalic.ttf": "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44",
+        "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc": "7ea432196657d83d2675521224be420f9aeb0d7e9def7da6cb2b4c364d8e0983"
+      }
+    },
+    {
+      "name": "iOS 26.4",
+      "build": "23E254a",
+      "files": {
+        "System/Library/Fonts/AppFonts/AlNile.ttc": "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e",
+        "System/Library/Fonts/AppFonts/AppleGothic.otf": "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a",
+        "System/Library/Fonts/AppFonts/Damascus.ttc": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+        "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+        "System/Library/Fonts/AppFonts/Farah.ttc": "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f",
+        "System/Library/Fonts/AppFonts/HiraginoMincho.ttc": "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba",
+        "System/Library/Fonts/AppFonts/LockClock.ttf": "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec",
+        "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf": "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48",
+        "System/Library/Fonts/AppFonts/Mishafi.ttf": "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a",
+        "System/Library/Fonts/Core/AppleSDGothicNeo.ttc": "b439ea327c00f2acd42e37471c29e3be060b1c80188fe659a391aeb54643740c",
+        "System/Library/Fonts/Core/ArialHB.ttc": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+        "System/Library/Fonts/Core/CJKSymbolsFallback.ttc": "f5da5a9233a7fcc6d05f663cfbb865785c9e7d14f3e4fffd559695c7e0edd9aa",
+        "System/Library/Fonts/Core/CourierNew.ttf": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+        "System/Library/Fonts/Core/CourierNewBold.ttf": "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a",
+        "System/Library/Fonts/Core/CourierNewBoldItalic.ttf": "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d",
+        "System/Library/Fonts/Core/CourierNewItalic.ttf": "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1",
+        "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc": "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70",
+        "System/Library/Fonts/Core/EuphemiaCAS.ttc": "10cec00bc47c1a5e16f5ed8102b8891b3e1c9a8928264c434ba3c923eb2933a8",
+        "System/Library/Fonts/Core/Fallback.ttf": "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98",
+        "System/Library/Fonts/Core/Galvji.ttc": "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59",
+        "System/Library/Fonts/Core/GeezaPro.ttc": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+        "System/Library/Fonts/Core/Helvetica.ttc": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+        "System/Library/Fonts/Core/HelveticaNeue.ttc": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+        "System/Library/Fonts/Core/HiraginoKakuGothic.ttc": "28533d16827f00c94c1482007f4358ad29cbee5aa52e57cc8b482af97f890fe8",
+        "System/Library/Fonts/Core/Kailasa.ttc": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+        "System/Library/Fonts/Core/KefaIII.ttf": "f89effe0ab7261b828835cde58c794e753d214ddc381d523225a1d66779f9a8c",
+        "System/Library/Fonts/Core/KhmerSangamMN.ttf": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+        "System/Library/Fonts/Core/KohinoorBangla.ttc": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+        "System/Library/Fonts/Core/KohinoorGujarati.ttc": "67709848ad44a7258afefa74c7d86d98c629698cf767393baae540f3c3d218d3",
+        "System/Library/Fonts/Core/KohinoorTelugu.ttc": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+        "System/Library/Fonts/Core/LaoSangamMN.ttf": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+        "System/Library/Fonts/Core/LastResort.otf": "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c",
+        "System/Library/Fonts/Core/MalayalamSangamMN.ttc": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+        "System/Library/Fonts/Core/MuktaMahee.ttc": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+        "System/Library/Fonts/Core/MyanmarSangamMN.ttc": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+        "System/Library/Fonts/Core/NotoNastaliq.ttc": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+        "System/Library/Fonts/Core/NotoSansArmenian.ttc": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+        "System/Library/Fonts/Core/NotoSansKannada.ttc": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+        "System/Library/Fonts/Core/NotoSansMyanmar.ttc": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+        "System/Library/Fonts/Core/NotoSansOriya.ttc": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+        "System/Library/Fonts/Core/SFArabic.ttf": "ba98313de36d7e3b3bcfe0b9a8bfee0eff99460d7e2d3097a6dfd05d5d15b01e",
+        "System/Library/Fonts/Core/SFArabicRounded.ttf": "ed2acafdf9cb8f55b584cfcc03ec06e3f84312fccb526b0c3b7c56d08e1d13a1",
+        "System/Library/Fonts/Core/SFArmenian.ttf": "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9",
+        "System/Library/Fonts/Core/SFArmenianRounded.ttf": "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec",
+        "System/Library/Fonts/Core/SFGeorgian.ttf": "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a",
+        "System/Library/Fonts/Core/SFGeorgianRounded.ttf": "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed",
+        "System/Library/Fonts/Core/SFHebrew.ttf": "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45",
+        "System/Library/Fonts/Core/SFHebrewRounded.ttf": "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0",
+        "System/Library/Fonts/Core/SFIndia.ttc": "4eb5daed8fbed9bf4c2708003b78744b3d9beed164217e28d83680e83bd37437",
+        "System/Library/Fonts/Core/SinhalaSangamMN.ttc": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+        "System/Library/Fonts/Core/TamilSangamMN.ttc": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+        "System/Library/Fonts/Core/Thonburi.ttc": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+        "System/Library/Fonts/Core/ThonburiUI.ttc": "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402",
+        "System/Library/Fonts/Core/TimesNewRoman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+        "System/Library/Fonts/Core/TimesNewRomanBold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb",
+        "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf": "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a",
+        "System/Library/Fonts/Core/TimesNewRomanItalic.ttf": "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0",
+        "System/Library/Fonts/CoreAddition/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc": "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0",
+        "System/Library/Fonts/CoreUI/Keycaps.ttc": "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333",
+        "System/Library/Fonts/CoreUI/KeycapsPad.ttc": "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd",
+        "System/Library/Fonts/CoreUI/Menlo.ttc": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+        "System/Library/Fonts/CoreUI/PhoneKeyCaps.ttf": "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c",
+        "System/Library/Fonts/LanguageSupport/Kohinoor.ttc": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+        "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf": "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab",
+        "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf": "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef",
+        "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf": "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117",
+        "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf": "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894",
+        "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf": "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf": "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73",
+        "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf": "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf": "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd",
+        "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+        "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+        "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "System/Library/Fonts/Watch/SukhumvitSet.ttc": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+        "System/Library/Fonts/WebFonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "System/Library/Fonts/WebFonts/ArialBold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf": "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731",
+        "System/Library/Fonts/WebFonts/ArialItalic.ttf": "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98",
+        "System/Library/Fonts/WebFonts/Verdana.ttf": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98",
+        "System/Library/Fonts/WebFonts/VerdanaBold.ttf": "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0",
+        "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf": "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4",
+        "System/Library/Fonts/WebFonts/VerdanaItalic.ttf": "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44",
+        "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc": "13b201d63324db59de86956c11c46d1f0ad9ac0aeaa0b9d035c012a794062db7"
+      }
+    },
+    {
+      "name": "iOS 26.5",
+      "build": "23F77",
+      "files": {
+        "System/Library/Fonts/AppFonts/AlNile.ttc": "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e",
+        "System/Library/Fonts/AppFonts/AppleGothic.otf": "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a",
+        "System/Library/Fonts/AppFonts/Damascus.ttc": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+        "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+        "System/Library/Fonts/AppFonts/Farah.ttc": "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f",
+        "System/Library/Fonts/AppFonts/HiraginoMincho.ttc": "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba",
+        "System/Library/Fonts/AppFonts/LockClock.ttf": "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec",
+        "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf": "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48",
+        "System/Library/Fonts/AppFonts/Mishafi.ttf": "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a",
+        "System/Library/Fonts/Core/AppleSDGothicNeo.ttc": "b439ea327c00f2acd42e37471c29e3be060b1c80188fe659a391aeb54643740c",
+        "System/Library/Fonts/Core/ArialHB.ttc": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+        "System/Library/Fonts/Core/CJKSymbolsFallback.ttc": "f5da5a9233a7fcc6d05f663cfbb865785c9e7d14f3e4fffd559695c7e0edd9aa",
+        "System/Library/Fonts/Core/CourierNew.ttf": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+        "System/Library/Fonts/Core/CourierNewBold.ttf": "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a",
+        "System/Library/Fonts/Core/CourierNewBoldItalic.ttf": "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d",
+        "System/Library/Fonts/Core/CourierNewItalic.ttf": "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1",
+        "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc": "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70",
+        "System/Library/Fonts/Core/EuphemiaCAS.ttc": "10cec00bc47c1a5e16f5ed8102b8891b3e1c9a8928264c434ba3c923eb2933a8",
+        "System/Library/Fonts/Core/Fallback.ttf": "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98",
+        "System/Library/Fonts/Core/Galvji.ttc": "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59",
+        "System/Library/Fonts/Core/GeezaPro.ttc": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+        "System/Library/Fonts/Core/Helvetica.ttc": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+        "System/Library/Fonts/Core/HelveticaNeue.ttc": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+        "System/Library/Fonts/Core/HiraginoKakuGothic.ttc": "28533d16827f00c94c1482007f4358ad29cbee5aa52e57cc8b482af97f890fe8",
+        "System/Library/Fonts/Core/Kailasa.ttc": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+        "System/Library/Fonts/Core/KefaIII.ttf": "f89effe0ab7261b828835cde58c794e753d214ddc381d523225a1d66779f9a8c",
+        "System/Library/Fonts/Core/KhmerSangamMN.ttf": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+        "System/Library/Fonts/Core/KohinoorBangla.ttc": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+        "System/Library/Fonts/Core/KohinoorGujarati.ttc": "67709848ad44a7258afefa74c7d86d98c629698cf767393baae540f3c3d218d3",
+        "System/Library/Fonts/Core/KohinoorTelugu.ttc": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+        "System/Library/Fonts/Core/LaoSangamMN.ttf": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+        "System/Library/Fonts/Core/LastResort.otf": "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c",
+        "System/Library/Fonts/Core/MalayalamSangamMN.ttc": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+        "System/Library/Fonts/Core/MuktaMahee.ttc": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+        "System/Library/Fonts/Core/MyanmarSangamMN.ttc": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+        "System/Library/Fonts/Core/NotoNastaliq.ttc": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+        "System/Library/Fonts/Core/NotoSansArmenian.ttc": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+        "System/Library/Fonts/Core/NotoSansKannada.ttc": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+        "System/Library/Fonts/Core/NotoSansMyanmar.ttc": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+        "System/Library/Fonts/Core/NotoSansOriya.ttc": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+        "System/Library/Fonts/Core/SFArabic.ttf": "ba98313de36d7e3b3bcfe0b9a8bfee0eff99460d7e2d3097a6dfd05d5d15b01e",
+        "System/Library/Fonts/Core/SFArabicRounded.ttf": "ed2acafdf9cb8f55b584cfcc03ec06e3f84312fccb526b0c3b7c56d08e1d13a1",
+        "System/Library/Fonts/Core/SFArmenian.ttf": "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9",
+        "System/Library/Fonts/Core/SFArmenianRounded.ttf": "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec",
+        "System/Library/Fonts/Core/SFGeorgian.ttf": "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a",
+        "System/Library/Fonts/Core/SFGeorgianRounded.ttf": "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed",
+        "System/Library/Fonts/Core/SFHebrew.ttf": "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45",
+        "System/Library/Fonts/Core/SFHebrewRounded.ttf": "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0",
+        "System/Library/Fonts/Core/SFIndia.ttc": "4eb5daed8fbed9bf4c2708003b78744b3d9beed164217e28d83680e83bd37437",
+        "System/Library/Fonts/Core/SinhalaSangamMN.ttc": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+        "System/Library/Fonts/Core/TamilSangamMN.ttc": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+        "System/Library/Fonts/Core/Thonburi.ttc": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+        "System/Library/Fonts/Core/ThonburiUI.ttc": "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402",
+        "System/Library/Fonts/Core/TimesNewRoman.ttf": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+        "System/Library/Fonts/Core/TimesNewRomanBold.ttf": "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb",
+        "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf": "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a",
+        "System/Library/Fonts/Core/TimesNewRomanItalic.ttf": "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0",
+        "System/Library/Fonts/CoreAddition/STIXGeneral.otf": "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7",
+        "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc": "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0",
+        "System/Library/Fonts/CoreUI/Keycaps.ttc": "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333",
+        "System/Library/Fonts/CoreUI/KeycapsPad.ttc": "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd",
+        "System/Library/Fonts/CoreUI/Menlo.ttc": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+        "System/Library/Fonts/CoreUI/PhoneKeyCaps.ttf": "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c",
+        "System/Library/Fonts/LanguageSupport/Kohinoor.ttc": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+        "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf": "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab",
+        "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf": "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef",
+        "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf": "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117",
+        "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf": "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894",
+        "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf": "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf": "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73",
+        "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf": "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+        "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf": "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd",
+        "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+        "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+        "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf": "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c",
+        "System/Library/Fonts/Watch/SukhumvitSet.ttc": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+        "System/Library/Fonts/WebFonts/Arial.ttf": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+        "System/Library/Fonts/WebFonts/ArialBold.ttf": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+        "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf": "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731",
+        "System/Library/Fonts/WebFonts/ArialItalic.ttf": "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98",
+        "System/Library/Fonts/WebFonts/Verdana.ttf": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98",
+        "System/Library/Fonts/WebFonts/VerdanaBold.ttf": "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0",
+        "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf": "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4",
+        "System/Library/Fonts/WebFonts/VerdanaItalic.ttf": "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44",
+        "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc": "13b201d63324db59de86956c11c46d1f0ad9ac0aeaa0b9d035c012a794062db7"
+      }
+    }
+  ],
+  "files": {
+    "ef8e9a2e578d12fdedf719b70c12eb631996bd8bfd46ecbee0b0c7cc23832d3e": {
+      "file": "System/Library/Fonts/AppFonts/AlNile.ttc",
+      "size": 131264,
+      "faces": [
+        {
+          "family": "Al Nile",
+          "subfamily": "Regular",
+          "postscript": "AlNile",
+          "scripts": { "arabic": 50 }
+        },
+        {
+          "family": "Al Nile",
+          "subfamily": "Bold",
+          "postscript": "AlNile-Bold",
+          "scripts": { "arabic": 50 }
+        }
+      ]
+    },
+    "e1f335f95481031869da7e145b8c469aa72082ecb115e13d09252ebfcc68007a": {
+      "file": "System/Library/Fonts/AppFonts/AppleGothic.otf",
+      "size": 2244728,
+      "faces": [
+        {
+          "family": "AppleGothic",
+          "subfamily": "Regular",
+          "postscript": "AppleGothic",
+          "scripts": { "korean": 11172 }
+        }
+      ]
+    },
+    "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed": {
+      "file": "System/Library/Fonts/AppFonts/Damascus.ttc",
+      "size": 2231520,
+      "faces": [
+        {
+          "family": "Damascus",
+          "subfamily": "Regular",
+          "postscript": "Damascus",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": "Damascus",
+          "subfamily": "Light",
+          "postscript": "DamascusLight",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": "Damascus",
+          "subfamily": "Medium",
+          "postscript": "DamascusMedium",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": "Damascus",
+          "subfamily": "Bold",
+          "postscript": "DamascusBold",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": "Damascus",
+          "subfamily": "Semi Bold",
+          "postscript": "DamascusSemiBold",
+          "scripts": { "arabic": 152 }
+        }
+      ]
+    },
+    "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b": {
+      "file": "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc",
+      "size": 1029884,
+      "faces": [
+        {
+          "family": "Devanagari Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "DevanagariSangamMN",
+          "scripts": { "devanagari": 81 }
+        },
+        {
+          "family": "Devanagari Sangam MN",
+          "subfamily": "Bold",
+          "postscript": "DevanagariSangamMN-Bold",
+          "scripts": { "devanagari": 81 }
+        }
+      ]
+    },
+    "506964e2a985915d493bb4095b753a42c0a66930f1b5156502ac38025a11ab2f": {
+      "file": "System/Library/Fonts/AppFonts/Farah.ttc",
+      "size": 91112,
+      "faces": [
+        {
+          "family": "Farah",
+          "subfamily": "Regular",
+          "postscript": "Farah",
+          "scripts": { "arabic": 49 }
+        }
+      ]
+    },
+    "af8212a87ca4bcd4b88ea64b2ead3b6e480b4feca3f4b89cf6287958fba2f1ba": {
+      "file": "System/Library/Fonts/AppFonts/HiraginoMincho.ttc",
+      "size": 19357152,
+      "faces": [
+        {
+          "family": "Hiragino Mincho ProN W3",
+          "preferred": "Hiragino Mincho ProN",
+          "subfamily": "Regular",
+          "postscript": "HiraMinProN-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Mincho Pro W3",
+          "preferred": "Hiragino Mincho Pro",
+          "subfamily": "Regular",
+          "postscript": "HiraMinPro-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 330, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Mincho ProN W6",
+          "preferred": "Hiragino Mincho ProN",
+          "subfamily": "Regular",
+          "postscript": "HiraMinProN-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Mincho Pro W6",
+          "preferred": "Hiragino Mincho Pro",
+          "subfamily": "Regular",
+          "postscript": "HiraMinPro-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 330, "chinese_hant": 4349 }
+        }
+      ]
+    },
+    "35d98f319b0d677935cb4d5219964bcf6b588af5853a5a94c6e0b094d55763ec": {
+      "file": "System/Library/Fonts/AppFonts/LockClock.ttf",
+      "size": 34308,
+      "faces": [
+        {
+          "family": ".Lock Clock",
+          "subfamily": "Light",
+          "postscript": "LockClock-Light",
+          "scripts": { "chinese_hant": 1 }
+        }
+      ]
+    },
+    "b7197cab3cbde52a62dc0030ed63e23a82b6f2386653bb6e7d942f7713b32c48": {
+      "file": "System/Library/Fonts/AppFonts/MarkerFeltThin.ttf",
+      "size": 190512,
+      "faces": [
+        {
+          "family": "Marker Felt",
+          "subfamily": "Thin",
+          "postscript": "MarkerFelt-Thin",
+          "scripts": { "cherokee": 85 }
+        }
+      ]
+    },
+    "9205bf166b7dfba088ce6a93552d93e36f57ecd015e34b6cedcac960fcedf58a": {
+      "file": "System/Library/Fonts/AppFonts/Mishafi.ttf",
+      "size": 1294044,
+      "faces": [
+        {
+          "family": "Mishafi",
+          "subfamily": "Regular",
+          "postscript": "DiwanMishafi",
+          "scripts": { "arabic": 37 }
+        }
+      ]
+    },
+    "b322fe1308fad47f37971edef0b26188f64efb6f135f8de75d2534762c5c6792": {
+      "file": "System/Library/Fonts/Core/AppleSDGothicNeo.ttc",
+      "size": 22252152,
+      "faces": [
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Regular",
+          "postscript": "AppleSDGothicNeo-Regular",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Regular",
+          "postscript": ".AppleSDGothicNeoI-Regular",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Regular",
+          "postscript": ".AppleSDGothicNeoW-Regular",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Medium",
+          "postscript": "AppleSDGothicNeo-Medium",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Medium",
+          "postscript": ".AppleSDGothicNeoI-Medium",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Medium",
+          "postscript": ".AppleSDGothicNeoW-Medium",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "SemiBold",
+          "postscript": "AppleSDGothicNeo-SemiBold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "SemiBold",
+          "postscript": ".AppleSDGothicNeoI-SemiBold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "SemiBold",
+          "postscript": ".AppleSDGothicNeoW-SemiBold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Bold",
+          "postscript": "AppleSDGothicNeo-Bold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Bold",
+          "postscript": ".AppleSDGothicNeoI-Bold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Bold",
+          "postscript": ".AppleSDGothicNeoW-Bold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Light",
+          "postscript": "AppleSDGothicNeo-Light",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Light",
+          "postscript": ".AppleSDGothicNeoI-Light",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Light",
+          "postscript": ".AppleSDGothicNeoW-Light",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Thin",
+          "postscript": "AppleSDGothicNeo-Thin",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Thin",
+          "postscript": ".AppleSDGothicNeoI-Thin",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Thin",
+          "postscript": ".AppleSDGothicNeoW-Thin",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "UltraLight",
+          "postscript": "AppleSDGothicNeo-UltraLight",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "UltraLight",
+          "postscript": ".AppleSDGothicNeoI-UltraLight",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "UltraLight",
+          "postscript": ".AppleSDGothicNeoW-UltraLight",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        }
+      ]
+    },
+    "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e": {
+      "file": "System/Library/Fonts/Core/ArialHB.ttc",
+      "size": 133400,
+      "faces": [
+        {
+          "family": "Arial Hebrew",
+          "subfamily": "Regular",
+          "postscript": "ArialHebrew",
+          "scripts": { "hebrew": 30 }
+        },
+        {
+          "family": "Arial Hebrew",
+          "subfamily": "Bold",
+          "postscript": "ArialHebrew-Bold",
+          "scripts": { "hebrew": 30 }
+        },
+        {
+          "family": "Arial Hebrew",
+          "subfamily": "Light",
+          "postscript": "ArialHebrew-Light",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "3824dbac83b9bbf71ab868f9d9ada21ff43ebf7a3647393878ea0d3bb990bd7f": {
+      "file": "System/Library/Fonts/Core/CJKSymbolsFallback.ttc",
+      "size": 485196,
+      "faces": [
+        {
+          "family": ".CJK Symbols Fallback HK Thin",
+          "preferred": ".CJK Symbols Fallback HK",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackHK-Thin",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback MO Thin",
+          "preferred": ".CJK Symbols Fallback MO",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackMO-Thin",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback SC Thin",
+          "preferred": ".CJK Symbols Fallback SC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackSC-Thin",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback TC Thin",
+          "preferred": ".CJK Symbols Fallback TC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackTC-Thin",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch HK Thin",
+          "preferred": ".CJK Symbols Fallback Watch HK",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchHK-Thin",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch MO Thin",
+          "preferred": ".CJK Symbols Fallback Watch MO",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchMO-Thin",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch SC Thin",
+          "preferred": ".CJK Symbols Fallback Watch SC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchSC-Thin",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch TC Thin",
+          "preferred": ".CJK Symbols Fallback Watch TC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchTC-Thin",
+          "scripts": { "japanese": 174 }
+        }
+      ]
+    },
+    "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247": {
+      "file": "System/Library/Fonts/Core/CourierNew.ttf",
+      "size": 684624,
+      "faces": [
+        {
+          "family": "Courier New",
+          "subfamily": "Regular",
+          "postscript": "CourierNewPSMT",
+          "scripts": { "arabic": 147, "hebrew": 30 }
+        }
+      ]
+    },
+    "500df4e46b554ae7d646e8727952fd8c7e60e94423481f6b82325cfddba2ee6a": {
+      "file": "System/Library/Fonts/Core/CourierNewBold.ttf",
+      "size": 691796,
+      "faces": [
+        {
+          "family": "Courier New",
+          "subfamily": "Bold",
+          "postscript": "CourierNewPS-BoldMT",
+          "scripts": { "arabic": 147, "hebrew": 30 }
+        }
+      ]
+    },
+    "60e4c514200985d3f8405af039ffb89cd24b45fef5005b019825a4937b96135d": {
+      "file": "System/Library/Fonts/Core/CourierNewBoldItalic.ttf",
+      "size": 506640,
+      "faces": [
+        {
+          "family": "Courier New",
+          "subfamily": "Bold Italic",
+          "postscript": "CourierNewPS-BoldItalicMT",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "b5c6d453f16fb1693652671fa2e11d8c8ad1cd0046c3f38ae2608d165838ecf1": {
+      "file": "System/Library/Fonts/Core/CourierNewItalic.ttf",
+      "size": 589900,
+      "faces": [
+        {
+          "family": "Courier New",
+          "subfamily": "Italic",
+          "postscript": "CourierNewPS-ItalicMT",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "f1b07ae62b9e195f6094de76cf8121af59fb02487d9f96a2ca5970757ce41d70": {
+      "file": "System/Library/Fonts/Core/DecoTypeNastaleeqUrdu.ttc",
+      "size": 32828516,
+      "faces": [
+        {
+          "family": ".DecoType Nastaleeq Urdu UI",
+          "subfamily": "Regular",
+          "postscript": ".DecoTypeNastaleeqUrduUI-Regular",
+          "scripts": { "arabic": 146 }
+        },
+        {
+          "family": ".DecoType Nastaleeq Urdu UI",
+          "subfamily": "Bold",
+          "postscript": ".DecoTypeNastaleeqUrduUI-Bold",
+          "scripts": { "arabic": 146 }
+        }
+      ]
+    },
+    "dedb13ddf44caf14aeaf47ca8bbd9c991626c624083bef673eddd3f33a7ebc41": {
+      "file": "System/Library/Fonts/Core/EuphemiaCAS.ttc",
+      "size": 261436,
+      "faces": [
+        {
+          "family": "Euphemia UCAS",
+          "subfamily": "Regular",
+          "postscript": "EuphemiaUCAS",
+          "scripts": { "canadian_syllabics": 628 }
+        },
+        {
+          "family": "Euphemia UCAS",
+          "subfamily": "Bold",
+          "postscript": "EuphemiaUCAS-Bold",
+          "scripts": { "canadian_syllabics": 628 }
+        },
+        {
+          "family": "Euphemia UCAS",
+          "subfamily": "Italic",
+          "postscript": "EuphemiaUCAS-Italic",
+          "scripts": { "canadian_syllabics": 628 }
+        }
+      ]
+    },
+    "98db800b5bdb616c43e6dac4f44c623bfeb4b15ecaa0600e53487addb2f08e98": {
+      "file": "System/Library/Fonts/Core/Fallback.ttf",
+      "size": 20416,
+      "faces": [
+        {
+          "family": ".PhoneFallback",
+          "subfamily": "Regular",
+          "postscript": ".PhoneFallback",
+          "scripts": { "georgian_full": 38 }
+        }
+      ]
+    },
+    "9bea2f62bc59af098b555ed0e7f63423839a25adce6bcb102ddea4b066570a59": {
+      "file": "System/Library/Fonts/Core/Galvji.ttc",
+      "size": 208108,
+      "faces": [
+        {
+          "family": "Galvji",
+          "subfamily": "Regular",
+          "postscript": "Galvji",
+          "scripts": { "cherokee": 92 }
+        },
+        {
+          "family": "Galvji",
+          "subfamily": "Bold",
+          "postscript": "Galvji-Bold",
+          "scripts": { "cherokee": 92 }
+        }
+      ]
+    },
+    "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2": {
+      "file": "System/Library/Fonts/Core/GeezaPro.ttc",
+      "size": 979396,
+      "faces": [
+        {
+          "family": "Geeza Pro",
+          "subfamily": "Regular",
+          "postscript": "GeezaPro",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": "Geeza Pro",
+          "subfamily": "Bold",
+          "postscript": "GeezaPro-Bold",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": ".Geeza Pro Interface",
+          "subfamily": "Regular",
+          "postscript": ".GeezaProInterface",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": ".Geeza Pro Interface",
+          "subfamily": "Bold",
+          "postscript": ".GeezaProInterface-Bold",
+          "scripts": { "arabic": 152 }
+        },
+        {
+          "family": ".Geeza Pro Interface",
+          "subfamily": "Light",
+          "postscript": ".GeezaProInterface-Light",
+          "scripts": { "arabic": 152 }
+        }
+      ]
+    },
+    "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1": {
+      "file": "System/Library/Fonts/Core/Helvetica.ttc",
+      "size": 1195996,
+      "faces": [
+        {
+          "family": "Helvetica",
+          "subfamily": "Regular",
+          "postscript": "Helvetica",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        },
+        {
+          "family": "Helvetica",
+          "subfamily": "Bold",
+          "postscript": "Helvetica-Bold",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        },
+        {
+          "family": "Helvetica",
+          "subfamily": "Oblique",
+          "postscript": "Helvetica-Oblique",
+          "scripts": { "georgian": 39, "georgian_full": 78 }
+        },
+        {
+          "family": "Helvetica",
+          "subfamily": "Bold Oblique",
+          "postscript": "Helvetica-BoldOblique",
+          "scripts": { "georgian": 39, "georgian_full": 78 }
+        },
+        {
+          "family": "Helvetica",
+          "subfamily": "Light",
+          "postscript": "Helvetica-Light",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        }
+      ]
+    },
+    "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700": {
+      "file": "System/Library/Fonts/Core/HelveticaNeue.ttc",
+      "size": 2268920,
+      "faces": [
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "Regular",
+          "postscript": "HelveticaNeue",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        },
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "Italic",
+          "postscript": "HelveticaNeue-Italic",
+          "scripts": { "georgian": 39, "georgian_full": 78 }
+        },
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "Medium",
+          "postscript": "HelveticaNeue-Medium",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        },
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "Bold",
+          "postscript": "HelveticaNeue-Bold",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        },
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "Bold Italic",
+          "postscript": "HelveticaNeue-BoldItalic",
+          "scripts": { "georgian": 39, "georgian_full": 78 }
+        },
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "UltraLight",
+          "postscript": "HelveticaNeue-UltraLight",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        },
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "Thin",
+          "postscript": "HelveticaNeue-Thin",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        },
+        {
+          "family": "Helvetica Neue",
+          "subfamily": "Light",
+          "postscript": "HelveticaNeue-Light",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        }
+      ]
+    },
+    "03c3d993c833488dcdc64589f4d6bf10e1fac24b814e7c3f87f6bfd056d7477e": {
+      "file": "System/Library/Fonts/Core/HiraginoKakuGothic.ttc",
+      "size": 41229336,
+      "faces": [
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W1",
+          "postscript": ".HiraKakuInterface-W1",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W1",
+          "postscript": ".HiraKakuInterfaceWatch-W1",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W2",
+          "postscript": ".HiraKakuInterface-W2",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "Regular",
+          "postscript": ".HiraKakuInterfaceWatch-W2",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": "Hiragino Sans W3",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W3",
+          "postscript": ".HiraKakuInterface-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W3",
+          "postscript": ".HiraKakuInterfaceWatch-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic ProN W3",
+          "preferred": "Hiragino Kaku Gothic ProN",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuProN-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic Pro W3",
+          "preferred": "Hiragino Kaku Gothic Pro",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuPro-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 330, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W4",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W4",
+          "postscript": ".HiraKakuInterface-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W4",
+          "postscript": ".HiraKakuInterfaceWatch-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W5",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W5",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W5",
+          "postscript": ".HiraKakuInterface-W5",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W5",
+          "postscript": ".HiraKakuInterfaceWatch-W5",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W6",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W6",
+          "postscript": ".HiraKakuInterface-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W6",
+          "postscript": ".HiraKakuInterfaceWatch-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic ProN W6",
+          "preferred": "Hiragino Kaku Gothic ProN",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuProN-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic Pro W6",
+          "preferred": "Hiragino Kaku Gothic Pro",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuPro-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 330, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W7",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W7",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W7",
+          "postscript": ".HiraKakuInterface-W7",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W7",
+          "postscript": ".HiraKakuInterfaceWatch-W7",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": "Hiragino Sans W8",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W8",
+          "postscript": ".HiraKakuInterface-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W8",
+          "postscript": ".HiraKakuInterfaceWatch-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic Std W8",
+          "preferred": "Hiragino Kaku Gothic Std",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuStd-W8",
+          "scripts": { "japanese": 179, "chinese_hans": 197, "chinese_hant": 2370 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic StdN W8",
+          "preferred": "Hiragino Kaku Gothic StdN",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuStdN-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        }
+      ]
+    },
+    "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551": {
+      "file": "System/Library/Fonts/Core/Kailasa.ttc",
+      "size": 1178132,
+      "faces": [
+        {
+          "family": "Kailasa",
+          "preferred": "Kailasa",
+          "subfamily": "Regular",
+          "postscript": "Kailasa",
+          "scripts": { "tibetan": 49 }
+        },
+        {
+          "family": "Kailasa",
+          "preferred": "Kailasa",
+          "subfamily": "Bold",
+          "postscript": "Kailasa-Bold",
+          "scripts": { "tibetan": 49 }
+        }
+      ]
+    },
+    "53c315b96f6a5abd3332327e4fe62de14951b96f546b8f7b8bd193d8e3c26bb1": {
+      "file": "System/Library/Fonts/Core/Kefa.ttf",
+      "size": 186908,
+      "faces": [
+        {
+          "family": "Kefa",
+          "preferred": "Kefa",
+          "subfamily": "Regular",
+          "postscript": "Kefa-Regular",
+          "scripts": { "ethiopic": 326 }
+        }
+      ]
+    },
+    "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424": {
+      "file": "System/Library/Fonts/Core/KhmerSangamMN.ttf",
+      "size": 188048,
+      "faces": [
+        {
+          "family": "Khmer Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "KhmerSangamMN",
+          "scripts": { "khmer": 54 }
+        }
+      ]
+    },
+    "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d": {
+      "file": "System/Library/Fonts/Core/KohinoorBangla.ttc",
+      "size": 428688,
+      "faces": [
+        {
+          "family": "Kohinoor Bangla",
+          "preferred": "Kohinoor Bangla",
+          "subfamily": "Regular",
+          "postscript": "KohinoorBangla-Regular",
+          "scripts": { "bengali": 54 }
+        },
+        {
+          "family": "Kohinoor Bangla",
+          "preferred": "Kohinoor Bangla",
+          "subfamily": "Semibold",
+          "postscript": "KohinoorBangla-Semibold",
+          "scripts": { "bengali": 54 }
+        },
+        {
+          "family": "Kohinoor Bangla",
+          "preferred": "Kohinoor Bangla",
+          "subfamily": "Light",
+          "postscript": "KohinoorBangla-Light",
+          "scripts": { "bengali": 54 }
+        }
+      ]
+    },
+    "407d03ab88e010423aae3d6948d2d06cb86b303a089105f874d293f620a5af57": {
+      "file": "System/Library/Fonts/Core/KohinoorGujarati.ttc",
+      "size": 317908,
+      "faces": [
+        {
+          "family": "Kohinoor Gujarati",
+          "preferred": "Kohinoor Gujarati",
+          "subfamily": "Bold",
+          "postscript": "KohinoorGujarati-Bold",
+          "scripts": { "gujarati": 53 }
+        },
+        {
+          "family": "Kohinoor Gujarati",
+          "preferred": "Kohinoor Gujarati",
+          "subfamily": "Light",
+          "postscript": "KohinoorGujarati-Light",
+          "scripts": { "gujarati": 53 }
+        },
+        {
+          "family": "Kohinoor Gujarati",
+          "preferred": "Kohinoor Gujarati",
+          "subfamily": "Regular",
+          "postscript": "KohinoorGujarati-Regular",
+          "scripts": { "gujarati": 53 }
+        }
+      ]
+    },
+    "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd": {
+      "file": "System/Library/Fonts/Core/KohinoorTelugu.ttc",
+      "size": 408012,
+      "faces": [
+        {
+          "family": "Kohinoor Telugu",
+          "subfamily": "Regular",
+          "postscript": "KohinoorTelugu-Regular",
+          "scripts": { "telugu": 56 }
+        },
+        {
+          "family": "Kohinoor Telugu",
+          "preferred": "Kohinoor Telugu",
+          "subfamily": "Medium",
+          "postscript": "KohinoorTelugu-Medium",
+          "scripts": { "telugu": 56 }
+        },
+        {
+          "family": "Kohinoor Telugu",
+          "preferred": "Kohinoor Telugu",
+          "subfamily": "Light",
+          "postscript": "KohinoorTelugu-Light",
+          "scripts": { "telugu": 56 }
+        }
+      ]
+    },
+    "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356": {
+      "file": "System/Library/Fonts/Core/LaoSangamMN.ttf",
+      "size": 58092,
+      "faces": [
+        {
+          "family": "Lao Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "LaoSangamMN",
+          "scripts": { "lao": 40 }
+        }
+      ]
+    },
+    "31eee5cd991e615fa7c8288555ace70b1170b4c18e35cbd18cf49428aa41838c": {
+      "file": "System/Library/Fonts/Core/LastResort.otf",
+      "size": 2532,
+      "faces": [
+        {
+          "family": ".LastResort",
+          "subfamily": "Regular",
+          "postscript": "LastResort",
+          "scripts": {
+            "arabic": 153,
+            "hebrew": 31,
+            "devanagari": 81,
+            "bengali": 55,
+            "tamil": 37,
+            "gujarati": 53,
+            "gurmukhi": 51,
+            "telugu": 58,
+            "kannada": 58,
+            "malayalam": 67,
+            "sinhala": 59,
+            "thai": 57,
+            "lao": 56,
+            "khmer": 54,
+            "myanmar": 74,
+            "georgian": 47,
+            "armenian": 80,
+            "japanese": 183,
+            "korean": 11172,
+            "chinese_hans": 2380,
+            "chinese_hant": 8668,
+            "georgian_full": 173,
+            "ethiopic": 326,
+            "tibetan": 50,
+            "mongolian": 129,
+            "syriac": 34,
+            "thaana": 39,
+            "oriya": 53,
+            "canadian_syllabics": 637,
+            "cherokee": 92,
+            "javanese": 48
+          }
+        }
+      ]
+    },
+    "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5": {
+      "file": "System/Library/Fonts/Core/MalayalamSangamMN.ttc",
+      "size": 184960,
+      "faces": [
+        {
+          "family": "Malayalam Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "MalayalamSangamMN",
+          "scripts": { "malayalam": 62 }
+        },
+        {
+          "family": "Malayalam Sangam MN",
+          "subfamily": "Bold",
+          "postscript": "MalayalamSangamMN-Bold",
+          "scripts": { "malayalam": 62 }
+        }
+      ]
+    },
+    "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be": {
+      "file": "System/Library/Fonts/Core/MuktaMahee.ttc",
+      "size": 385528,
+      "faces": [
+        {
+          "family": "MuktaMahee Regular",
+          "preferred": "Mukta Mahee",
+          "subfamily": "Regular",
+          "postscript": "MuktaMahee-Regular",
+          "scripts": { "gurmukhi": 51 }
+        },
+        {
+          "family": "MuktaMahee Light",
+          "preferred": "Mukta Mahee",
+          "subfamily": "Regular",
+          "postscript": "MuktaMahee-Light",
+          "scripts": { "gurmukhi": 51 }
+        },
+        {
+          "family": "MuktaMahee Bold",
+          "preferred": "Mukta Mahee",
+          "subfamily": "Regular",
+          "postscript": "MuktaMahee-Bold",
+          "scripts": { "gurmukhi": 51 }
+        }
+      ]
+    },
+    "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504": {
+      "file": "System/Library/Fonts/Core/MyanmarSangamMN.ttc",
+      "size": 193720,
+      "faces": [
+        {
+          "family": "Myanmar Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "MyanmarSangamMN",
+          "scripts": { "myanmar": 48 }
+        },
+        {
+          "family": "Myanmar Sangam MN",
+          "subfamily": "Bold",
+          "postscript": "MyanmarSangamMN-Bold",
+          "scripts": { "myanmar": 48 }
+        }
+      ]
+    },
+    "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155": {
+      "file": "System/Library/Fonts/Core/NotoNastaliq.ttc",
+      "size": 920488,
+      "faces": [
+        {
+          "family": "Noto Nastaliq Urdu",
+          "subfamily": "Regular",
+          "postscript": "NotoNastaliqUrdu",
+          "scripts": { "arabic": 108 }
+        },
+        {
+          "family": ".Noto Nastaliq Urdu UI",
+          "subfamily": "Regular",
+          "postscript": ".NotoNastaliqUrduUI",
+          "scripts": { "arabic": 108 }
+        },
+        {
+          "family": "Noto Nastaliq Urdu",
+          "subfamily": "Bold",
+          "postscript": "NotoNastaliqUrdu-Bold",
+          "scripts": { "arabic": 108 }
+        },
+        {
+          "family": ".Noto Nastaliq Urdu UI",
+          "subfamily": "Bold",
+          "postscript": ".NotoNastaliqUrduUI-Bold",
+          "scripts": { "arabic": 108 }
+        }
+      ]
+    },
+    "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a": {
+      "file": "System/Library/Fonts/Core/NotoSansArmenian.ttc",
+      "size": 57788,
+      "faces": [
+        {
+          "family": "Noto Sans Armenian",
+          "subfamily": "Bold",
+          "postscript": "NotoSansArmenian-Bold",
+          "scripts": { "armenian": 78 }
+        },
+        {
+          "family": "Noto Sans Armenian Light",
+          "preferred": "Noto Sans Armenian",
+          "subfamily": "Regular",
+          "postscript": "NotoSansArmenian-Light",
+          "scripts": { "armenian": 78 }
+        },
+        {
+          "family": "Noto Sans Armenian",
+          "subfamily": "Regular",
+          "postscript": "NotoSansArmenian-Regular",
+          "scripts": { "armenian": 78 }
+        }
+      ]
+    },
+    "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc": {
+      "file": "System/Library/Fonts/Core/NotoSansKannada.ttc",
+      "size": 363232,
+      "faces": [
+        {
+          "family": "Noto Sans Kannada Light",
+          "preferred": "Noto Sans Kannada",
+          "subfamily": "Regular",
+          "postscript": "NotoSansKannada-Light",
+          "scripts": { "kannada": 56 }
+        },
+        {
+          "family": "Noto Sans Kannada",
+          "subfamily": "Regular",
+          "postscript": "NotoSansKannada-Regular",
+          "scripts": { "kannada": 56 }
+        },
+        {
+          "family": "Noto Sans Kannada",
+          "subfamily": "Bold",
+          "postscript": "NotoSansKannada-Bold",
+          "scripts": { "kannada": 56 }
+        }
+      ]
+    },
+    "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473": {
+      "file": "System/Library/Fonts/Core/NotoSansMyanmar.ttc",
+      "size": 651988,
+      "faces": [
+        {
+          "family": "Noto Sans Myanmar",
+          "subfamily": "Bold",
+          "postscript": "NotoSansMyanmar-Bold",
+          "scripts": { "myanmar": 74 }
+        },
+        {
+          "family": "Noto Sans Myanmar Light",
+          "preferred": "Noto Sans Myanmar",
+          "subfamily": "Regular",
+          "postscript": "NotoSansMyanmar-Light",
+          "scripts": { "myanmar": 74 }
+        },
+        {
+          "family": "Noto Sans Myanmar",
+          "subfamily": "Regular",
+          "postscript": "NotoSansMyanmar-Regular",
+          "scripts": { "myanmar": 74 }
+        },
+        {
+          "family": "Noto Sans Zawgyi",
+          "subfamily": "Bold",
+          "postscript": "NotoSansZawgyi-Bold",
+          "scripts": { "myanmar": 73 }
+        },
+        {
+          "family": "Noto Sans Zawgyi Light",
+          "preferred": "Noto Sans Zawgyi",
+          "subfamily": "Regular",
+          "postscript": "NotoSansZawgyi-Light",
+          "scripts": { "myanmar": 73 }
+        },
+        {
+          "family": "Noto Sans Zawgyi",
+          "subfamily": "Regular",
+          "postscript": "NotoSansZawgyi-Regular",
+          "scripts": { "myanmar": 73 }
+        }
+      ]
+    },
+    "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee": {
+      "file": "System/Library/Fonts/Core/NotoSansOriya.ttc",
+      "size": 318288,
+      "faces": [
+        {
+          "family": "Noto Sans Oriya",
+          "subfamily": "Regular",
+          "postscript": "NotoSansOriya",
+          "scripts": { "oriya": 53 }
+        },
+        {
+          "family": "Noto Sans Oriya",
+          "subfamily": "Bold",
+          "postscript": "NotoSansOriya-Bold",
+          "scripts": { "oriya": 53 }
+        }
+      ]
+    },
+    "451ee7a0e386a98d7c1c3858dcfef1de6fe031bf360233a3cf65c9bd4dd157c4": {
+      "file": "System/Library/Fonts/Core/SFArabic.ttf",
+      "size": 724668,
+      "faces": [
+        {
+          "family": ".SF Arabic",
+          "preferred": ".SF Arabic",
+          "subfamily": "Regular",
+          "postscript": ".SFArabic-Regular",
+          "scripts": { "arabic": 153 }
+        }
+      ]
+    },
+    "5c50480d8829632c044baed461fa7f3bc6864f06d05a1c78109c819de8e38e39": {
+      "file": "System/Library/Fonts/Core/SFArabicRounded.ttf",
+      "size": 790104,
+      "faces": [
+        {
+          "family": ".SF Arabic Rounded",
+          "preferred": ".SF Arabic Rounded",
+          "subfamily": "Regular",
+          "postscript": ".SFArabicRounded-Regular",
+          "scripts": { "arabic": 153 }
+        }
+      ]
+    },
+    "da7fe100609bb010b83e9100063ea37bead5686a29357160df3ee8952e6694e9": {
+      "file": "System/Library/Fonts/Core/SFArmenian.ttf",
+      "size": 89192,
+      "faces": [
+        {
+          "family": ".SF Armenian",
+          "preferred": ".SF Armenian",
+          "subfamily": "Regular",
+          "postscript": ".SFArmenian-Regular",
+          "scripts": { "armenian": 78 }
+        }
+      ]
+    },
+    "38b2bd28128c13137bfe857ba453834a37e4db8f95fc1401af5716a88c9287ec": {
+      "file": "System/Library/Fonts/Core/SFArmenianRounded.ttf",
+      "size": 65056,
+      "faces": [
+        {
+          "family": ".SF Armenian Rounded",
+          "preferred": ".SF Armenian Rounded",
+          "subfamily": "Regular",
+          "postscript": ".SFArmenianRounded-Regular",
+          "scripts": { "armenian": 78 }
+        }
+      ]
+    },
+    "2883559d4abaa31d7cc89a5864652c5c5a08037bd4bb7814c45c1270d15d673a": {
+      "file": "System/Library/Fonts/Core/SFGeorgian.ttf",
+      "size": 96976,
+      "faces": [
+        {
+          "family": ".SF Georgian",
+          "preferred": ".SF Georgian",
+          "subfamily": "Regular",
+          "postscript": ".SFGeorgian-Regular",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        }
+      ]
+    },
+    "1166757dd758fd9f3229a101bfbb3f50fee76167e2f3c4d119d7a4675a3ab2ed": {
+      "file": "System/Library/Fonts/Core/SFGeorgianRounded.ttf",
+      "size": 64016,
+      "faces": [
+        {
+          "family": ".SF Georgian Rounded",
+          "preferred": ".SF Georgian Rounded",
+          "subfamily": "Regular",
+          "postscript": ".SFGeorgianRounded-Regular",
+          "scripts": { "georgian": 47, "georgian_full": 93 }
+        }
+      ]
+    },
+    "9b492b1a29bd3cc7e7d63095b160b30f93aac1deec65ed3680d0f23941b92a45": {
+      "file": "System/Library/Fonts/Core/SFHebrew.ttf",
+      "size": 64604,
+      "faces": [
+        {
+          "family": ".SF Hebrew",
+          "preferred": ".SF Hebrew",
+          "subfamily": "Regular",
+          "postscript": ".SFHebrew-Regular",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "2582c01fc5abdf2838c068b9811a5c9c2e82ea753d1c564bddcee8fc3abb47d0": {
+      "file": "System/Library/Fonts/Core/SFHebrewRounded.ttf",
+      "size": 57444,
+      "faces": [
+        {
+          "family": ".SF Hebrew Rounded",
+          "preferred": ".SF Hebrew Rounded",
+          "subfamily": "Regular",
+          "postscript": ".SFHebrewRounded-Regular",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4": {
+      "file": "System/Library/Fonts/Core/SinhalaSangamMN.ttc",
+      "size": 757768,
+      "faces": [
+        {
+          "family": "Sinhala Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "SinhalaSangamMN",
+          "scripts": { "sinhala": 59 }
+        },
+        {
+          "family": "Sinhala Sangam MN",
+          "subfamily": "Bold",
+          "postscript": "SinhalaSangamMN-Bold",
+          "scripts": { "sinhala": 59 }
+        }
+      ]
+    },
+    "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf": {
+      "file": "System/Library/Fonts/Core/TamilSangamMN.ttc",
+      "size": 365320,
+      "faces": [
+        {
+          "family": "Tamil Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "TamilSangamMN",
+          "scripts": { "tamil": 37 }
+        },
+        {
+          "family": "Grantha Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "GranthaSangamMN-Regular",
+          "scripts": { "tamil": 37 }
+        },
+        {
+          "family": "Tamil Sangam MN",
+          "subfamily": "Bold",
+          "postscript": "TamilSangamMN-Bold",
+          "scripts": { "tamil": 37 }
+        },
+        {
+          "family": "Grantha Sangam MN",
+          "preferred": "Grantha Sangam MN",
+          "subfamily": "Regular",
+          "postscript": "GranthaSangamMN-Bold",
+          "scripts": { "tamil": 37 }
+        }
+      ]
+    },
+    "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1": {
+      "file": "System/Library/Fonts/Core/Thonburi.ttc",
+      "size": 1515388,
+      "faces": [
+        {
+          "family": "Thonburi",
+          "subfamily": "Regular",
+          "postscript": "Thonburi",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": "Thonburi",
+          "subfamily": "Bold",
+          "postscript": "Thonburi-Bold",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": "Thonburi",
+          "subfamily": "Light",
+          "postscript": "Thonburi-Light",
+          "scripts": { "thai": 57 }
+        }
+      ]
+    },
+    "810e5ec99d51fc040764d2b8a652e40c9b01235bebff13680861c0fb80f7e402": {
+      "file": "System/Library/Fonts/Core/ThonburiUI.ttc",
+      "size": 80900,
+      "faces": [
+        {
+          "family": ".ThonburiUI",
+          "preferred": ".ThonburiUI",
+          "subfamily": "Regular",
+          "postscript": ".ThonburiUI-Regular",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": ".ThonburiUIWatch",
+          "preferred": ".ThonburiUIWatch",
+          "subfamily": "Regular",
+          "postscript": ".ThonburiUIWatch-Regular",
+          "scripts": { "thai": 57 }
+        }
+      ]
+    },
+    "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3": {
+      "file": "System/Library/Fonts/Core/TimesNewRoman.ttf",
+      "size": 824920,
+      "faces": [
+        {
+          "family": "Times New Roman",
+          "subfamily": "Regular",
+          "postscript": "TimesNewRomanPSMT",
+          "scripts": { "arabic": 147, "hebrew": 30 }
+        }
+      ]
+    },
+    "50f5b1f27b7d34621090e437e8b1dd4510a22d2823fc876b3286bed327b64bbb": {
+      "file": "System/Library/Fonts/Core/TimesNewRomanBold.ttf",
+      "size": 832472,
+      "faces": [
+        {
+          "family": "Times New Roman",
+          "subfamily": "Bold",
+          "postscript": "TimesNewRomanPS-BoldMT",
+          "scripts": { "arabic": 147, "hebrew": 30 }
+        }
+      ]
+    },
+    "906157e8294fdf168d83002eaabde01c2d30fc3f44977be89e33fa22f262002a": {
+      "file": "System/Library/Fonts/Core/TimesNewRomanBoldItalic.ttf",
+      "size": 620008,
+      "faces": [
+        {
+          "family": "Times New Roman",
+          "subfamily": "Bold Italic",
+          "postscript": "TimesNewRomanPS-BoldItalicMT",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "7bb99c3a67697fbce15ab66d806d9a2151432ce1dab2eaba4156e1251da486c0": {
+      "file": "System/Library/Fonts/Core/TimesNewRomanItalic.ttf",
+      "size": 660268,
+      "faces": [
+        {
+          "family": "Times New Roman",
+          "subfamily": "Italic",
+          "postscript": "TimesNewRomanPS-ItalicMT",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "dc64cc402d7d248774a15deb11a65f84952baf335548a58fa3750ed880537e0b": {
+      "file": "System/Library/Fonts/Core/ZitherIndia.otf",
+      "size": 3032136,
+      "faces": [
+        {
+          "family": ".Zither India",
+          "subfamily": "Regular",
+          "postscript": ".ZitherIndia-Regular",
+          "scripts": {
+            "devanagari": 81,
+            "bengali": 54,
+            "gujarati": 53,
+            "gurmukhi": 51,
+            "telugu": 57,
+            "kannada": 57,
+            "oriya": 53
+          }
+        }
+      ]
+    },
+    "e81533e4d7c858c979347c54be5d06fda0ce245d8427bfa0c48d93a2c40f2bd2": {
+      "file": "System/Library/Fonts/Core/ZitherIndiaNarrow.otf",
+      "size": 235584,
+      "faces": [
+        {
+          "family": ".Zither India Narrow",
+          "subfamily": "Regular",
+          "postscript": ".ZitherIndiaNarrow-Regular",
+          "scripts": { "tamil": 37, "malayalam": 67 }
+        }
+      ]
+    },
+    "ced8783402e623c786d425367cb33c1668d2a4c460c1f81612cd019df3b9e333": {
+      "file": "System/Library/Fonts/CoreUI/Keycaps.ttc",
+      "size": 3582028,
+      "faces": [
+        {
+          "family": ".Keycaps",
+          "subfamily": "Keys",
+          "postscript": ".Keycaps-Keys",
+          "scripts": { "thai": 57, "japanese": 168, "chinese_hant": 1, "tibetan": 49 }
+        },
+        {
+          "family": ".Keycaps A",
+          "subfamily": "Keys",
+          "postscript": ".KeycapsA-Keys",
+          "scripts": { "thai": 57, "japanese": 168, "chinese_hant": 1, "tibetan": 49 }
+        },
+        {
+          "family": ".Keycaps B",
+          "subfamily": "Keys",
+          "postscript": ".KeycapsB-Keys",
+          "scripts": { "thai": 57, "japanese": 168, "chinese_hant": 1, "tibetan": 49 }
+        },
+        {
+          "family": ".Keycaps",
+          "subfamily": "Popups",
+          "postscript": ".Keycaps-Popups",
+          "scripts": { "thai": 57, "japanese": 168, "chinese_hant": 1, "tibetan": 49 }
+        }
+      ]
+    },
+    "9f2a2356fbc5e60c196f947413d34b57870c2bd64cd4521807ee90ff98e639dd": {
+      "file": "System/Library/Fonts/CoreUI/KeycapsPad.ttc",
+      "size": 1897684,
+      "faces": [
+        {
+          "family": ".Keycaps Pad",
+          "subfamily": "Keys",
+          "postscript": ".KeycapsPad-Keys",
+          "scripts": { "thai": 57, "japanese": 168, "chinese_hant": 1, "tibetan": 49 }
+        },
+        {
+          "family": ".Keycaps Pad A",
+          "subfamily": "Keys",
+          "postscript": ".KeycapsPadA-Keys",
+          "scripts": { "thai": 57, "japanese": 168, "chinese_hant": 1, "tibetan": 49 }
+        }
+      ]
+    },
+    "0ebbd05a89b7a6da95405a17aafe5717c138314aa55e9ff44bf762bf07e15c5c": {
+      "file": "System/Library/Fonts/CoreUI/PhoneKeyCaps.ttf",
+      "size": 881676,
+      "faces": [
+        {
+          "family": ".PhoneKeyCaps",
+          "subfamily": "Regular",
+          "postscript": ".PhoneKeyCaps",
+          "scripts": { "thai": 57, "japanese": 3, "chinese_hant": 1, "tibetan": 49 }
+        }
+      ]
+    },
+    "5add3f3f2bd7fd897d2fa5ccbe468607c52111dc44cdfaaf2d851a574f5357a7": {
+      "file": "System/Library/Fonts/CoreAddition/STIXGeneral.otf",
+      "size": 369156,
+      "faces": [
+        {
+          "family": "STIXGeneral",
+          "subfamily": "Regular",
+          "postscript": "STIXGeneral-Regular",
+          "scripts": { "japanese": 1 }
+        }
+      ]
+    },
+    "1129e740671eb79e89d820dfc9142adf647ee5e2594b59539cb9c243ae4ea1e0": {
+      "file": "System/Library/Fonts/CoreUI/HiraginoMaruGothProN.ttc",
+      "size": 9718696,
+      "faces": [
+        {
+          "family": "Hiragino Maru Gothic Pro W4",
+          "preferred": "Hiragino Maru Gothic Pro",
+          "subfamily": "Regular",
+          "postscript": "HiraMaruPro-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 330, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Maru Gothic ProN W4",
+          "preferred": "Hiragino Maru Gothic ProN",
+          "subfamily": "Regular",
+          "postscript": "HiraMaruProN-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        }
+      ]
+    },
+    "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6": {
+      "file": "System/Library/Fonts/CoreUI/Menlo.ttc",
+      "size": 1350836,
+      "faces": [
+        {
+          "family": "Menlo",
+          "subfamily": "Regular",
+          "postscript": "Menlo-Regular",
+          "scripts": { "georgian": 44, "georgian_full": 87 }
+        },
+        {
+          "family": "Menlo",
+          "subfamily": "Bold",
+          "postscript": "Menlo-Bold",
+          "scripts": { "georgian": 44, "georgian_full": 87 }
+        },
+        {
+          "family": "Menlo",
+          "subfamily": "Italic",
+          "postscript": "Menlo-Italic",
+          "scripts": { "georgian": 44, "georgian_full": 87 }
+        },
+        {
+          "family": "Menlo",
+          "subfamily": "Bold Italic",
+          "postscript": "Menlo-BoldItalic",
+          "scripts": { "georgian": 44, "georgian_full": 87 }
+        }
+      ]
+    },
+    "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e": {
+      "file": "System/Library/Fonts/LanguageSupport/Kohinoor.ttc",
+      "size": 836712,
+      "faces": [
+        {
+          "family": "Kohinoor Devanagari",
+          "preferred": "Kohinoor Devanagari",
+          "subfamily": "Regular",
+          "postscript": "KohinoorDevanagari-Regular",
+          "scripts": { "devanagari": 81 }
+        },
+        {
+          "family": "Kohinoor Devanagari",
+          "preferred": "Kohinoor Devanagari",
+          "subfamily": "Semibold",
+          "postscript": "KohinoorDevanagari-Semibold",
+          "scripts": { "devanagari": 81 }
+        },
+        {
+          "family": "Kohinoor Devanagari",
+          "preferred": "Kohinoor Devanagari",
+          "subfamily": "Light",
+          "postscript": "KohinoorDevanagari-Light",
+          "scripts": { "devanagari": 81 }
+        }
+      ]
+    },
+    "4ca58c4f467db4ca8df06ce40f7cc8b27ded41963984f8a4d441285335626dab": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansAdlam-Regular.ttf",
+      "size": 61236,
+      "faces": [
+        {
+          "family": "Noto Sans Adlam",
+          "subfamily": "Regular",
+          "postscript": "NotoSansAdlam-Regular",
+          "scripts": { "arabic": 1 }
+        }
+      ]
+    },
+    "1ade06c5d328f0978d173c18a061ec3b157ba7ced3f4449ad73e16add4f24eef": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansBuginese-Regular.ttf",
+      "size": 7236,
+      "faces": [
+        {
+          "family": "Noto Sans Buginese",
+          "subfamily": "Regular",
+          "postscript": "NotoSansBuginese-Regular",
+          "scripts": { "javanese": 1 }
+        }
+      ]
+    },
+    "b7f8287bb749f2a1ff4910e3ddbe2c7a8b22cb3947d8ac7b80f9b6d7e483a117": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansCanadianAboriginal-Regular.otf",
+      "size": 41468,
+      "faces": [
+        {
+          "family": "Noto Sans CanAborig",
+          "preferred": "Noto Sans Canadian Aboriginal",
+          "subfamily": "Regular",
+          "postscript": "NotoSansCanadianAboriginal-Regular",
+          "scripts": { "canadian_syllabics": 637 }
+        }
+      ]
+    },
+    "2c3b37dbaf80f240b432a5805160add5a4307a9d3adb4a632a1ce52a3e53f894": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansHanifiRohingya-Regular.ttf",
+      "size": 19400,
+      "faces": [
+        {
+          "family": "Noto Sans HanifiRohg",
+          "preferred": "Noto Sans Hanifi Rohingya",
+          "subfamily": "Regular",
+          "postscript": "NotoSansHanifiRohingya-Regular",
+          "scripts": { "arabic": 1 }
+        }
+      ]
+    },
+    "18254c5855aa9ec145cbcbf3c2db69daf52f323e3ac2b049d137b6ec85c50a28": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansJavanese-Regular.otf",
+      "size": 86944,
+      "faces": [
+        {
+          "family": "Noto Sans Javanese",
+          "subfamily": "Regular",
+          "postscript": "NotoSansJavanese-Regular",
+          "scripts": { "javanese": 48 }
+        }
+      ]
+    },
+    "4d17d30a0c47a4b2dc87a61f4751e9e54740d4fb3631a991e1c0369ee38c4f73": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansMandaic-Regular.ttf",
+      "size": 18908,
+      "faces": [
+        {
+          "family": "Noto Sans Mandaic",
+          "subfamily": "Regular",
+          "postscript": "NotoSansMandaic-Regular",
+          "scripts": { "arabic": 1 }
+        }
+      ]
+    },
+    "f30038aeca2c7d0f44c085df4c7ecb598e04732b70daab8219ae29be6861011d": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansManichaean-Regular.ttf",
+      "size": 31448,
+      "faces": [
+        {
+          "family": "Noto Sans Manichaean",
+          "subfamily": "Regular",
+          "postscript": "NotoSansManichaean-Regular",
+          "scripts": { "arabic": 1 }
+        }
+      ]
+    },
+    "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf",
+      "size": 253932,
+      "faces": [
+        {
+          "family": "Noto Sans Mongolian",
+          "subfamily": "Regular",
+          "postscript": "NotoSansMongolian-Regular",
+          "scripts": { "mongolian": 129 }
+        }
+      ]
+    },
+    "08553bb6205276d6e96ecee2c31b626f3f3e5774dbfb83011fdd1095ec3d68cd": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansPsalterPahlavi-Regular.ttf",
+      "size": 21676,
+      "faces": [
+        {
+          "family": "Noto Sans PsaPahlavi",
+          "preferred": "Noto Sans Psalter Pahlavi",
+          "subfamily": "Regular",
+          "postscript": "NotoSansPsalterPahlavi-Regular",
+          "scripts": { "arabic": 1 }
+        }
+      ]
+    },
+    "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf",
+      "size": 115268,
+      "faces": [
+        {
+          "family": "Noto Sans Syriac",
+          "subfamily": "Regular",
+          "postscript": "NotoSansSyriac-Regular",
+          "scripts": { "arabic": 2, "syriac": 34 }
+        }
+      ]
+    },
+    "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4": {
+      "file": "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf",
+      "size": 18792,
+      "faces": [
+        {
+          "family": "Noto Sans Thaana",
+          "subfamily": "Regular",
+          "postscript": "NotoSansThaana-Regular",
+          "scripts": { "thaana": 39 }
+        }
+      ]
+    },
+    "3a5f3f26f40d5698b3c62dd085d48d6663696a3f80825aab8b553d5097518e8c": {
+      "file": "System/Library/Fonts/UnicodeSupport/STIXTwoMath.otf",
+      "size": 838652,
+      "faces": [
+        {
+          "family": "STIX Two Math",
+          "subfamily": "Regular",
+          "postscript": "STIXTwoMath-Regular",
+          "scripts": { "japanese": 1 }
+        }
+      ]
+    },
+    "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75": {
+      "file": "System/Library/Fonts/Watch/SukhumvitSet.ttc",
+      "size": 356420,
+      "faces": [
+        {
+          "family": "Sukhumvit Set",
+          "preferred": "Sukhumvit Set",
+          "subfamily": "Thin",
+          "postscript": "SukhumvitSet-Thin",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": "Sukhumvit Set",
+          "preferred": "Sukhumvit Set",
+          "subfamily": "Light",
+          "postscript": "SukhumvitSet-Light",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": "Sukhumvit Set",
+          "preferred": "Sukhumvit Set",
+          "subfamily": "Text",
+          "postscript": "SukhumvitSet-Text",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": "Sukhumvit Set",
+          "preferred": "Sukhumvit Set",
+          "subfamily": "Medium",
+          "postscript": "SukhumvitSet-Medium",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": "Sukhumvit Set",
+          "preferred": "Sukhumvit Set",
+          "subfamily": "Semi Bold",
+          "postscript": "SukhumvitSet-SemiBold",
+          "scripts": { "thai": 57 }
+        },
+        {
+          "family": "Sukhumvit Set",
+          "preferred": "Sukhumvit Set",
+          "subfamily": "Bold",
+          "postscript": "SukhumvitSet-Bold",
+          "scripts": { "thai": 57 }
+        }
+      ]
+    },
+    "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9": {
+      "file": "System/Library/Fonts/WebFonts/Arial.ttf",
+      "size": 773236,
+      "faces": [
+        {
+          "family": "Arial",
+          "subfamily": "Regular",
+          "postscript": "ArialMT",
+          "scripts": { "arabic": 147, "hebrew": 30 }
+        }
+      ]
+    },
+    "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0": {
+      "file": "System/Library/Fonts/WebFonts/ArialBold.ttf",
+      "size": 750984,
+      "faces": [
+        {
+          "family": "Arial",
+          "subfamily": "Bold",
+          "postscript": "Arial-BoldMT",
+          "scripts": { "arabic": 147, "hebrew": 30 }
+        }
+      ]
+    },
+    "374b0190a9844343110d8f8ed1818117a4591803d022bbb2bd189d63a681e731": {
+      "file": "System/Library/Fonts/WebFonts/ArialBoldItalic.ttf",
+      "size": 558672,
+      "faces": [
+        {
+          "family": "Arial",
+          "subfamily": "Bold Italic",
+          "postscript": "Arial-BoldItalicMT",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "ce1d2f1ab89db45f9796100eee960f5702a40e84c225c2b48c3ec3e81d153f98": {
+      "file": "System/Library/Fonts/WebFonts/ArialItalic.ttf",
+      "size": 553284,
+      "faces": [
+        {
+          "family": "Arial",
+          "subfamily": "Italic",
+          "postscript": "Arial-ItalicMT",
+          "scripts": { "hebrew": 30 }
+        }
+      ]
+    },
+    "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98": {
+      "file": "System/Library/Fonts/WebFonts/Verdana.ttf",
+      "size": 186188,
+      "faces": [
+        {
+          "family": "Verdana",
+          "subfamily": "Regular",
+          "postscript": "Verdana",
+          "scripts": { "armenian": 2 }
+        }
+      ]
+    },
+    "480f66b66430bdfa6e9a2199e4bf8f79d915221e60d58e7a32b4ff50645de2e0": {
+      "file": "System/Library/Fonts/WebFonts/VerdanaBold.ttf",
+      "size": 153260,
+      "faces": [
+        {
+          "family": "Verdana",
+          "subfamily": "Bold",
+          "postscript": "Verdana-Bold",
+          "scripts": { "armenian": 2 }
+        }
+      ]
+    },
+    "252ef50efa09218d77d83311b531c14d7c0d45230e79389bd3db78448bc942f4": {
+      "file": "System/Library/Fonts/WebFonts/VerdanaBoldItalic.ttf",
+      "size": 173132,
+      "faces": [
+        {
+          "family": "Verdana",
+          "subfamily": "Bold Italic",
+          "postscript": "Verdana-BoldItalic",
+          "scripts": { "armenian": 2 }
+        }
+      ]
+    },
+    "a1149e84da9e5c0a9b4cad68b62542b8503cb16ed8d1d7efd2640b36ce202b44": {
+      "file": "System/Library/Fonts/WebFonts/VerdanaItalic.ttf",
+      "size": 174612,
+      "faces": [
+        {
+          "family": "Verdana",
+          "subfamily": "Italic",
+          "postscript": "Verdana-Italic",
+          "scripts": { "armenian": 2 }
+        }
+      ]
+    },
+    "ae0aeea8ce656655e84f947143eea225954845f97c110b4ef1efd83472850733": {
+      "file": "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc",
+      "size": 56102280,
+      "faces": [
+        {
+          "family": ".PingFang UI Text SC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUITextSC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Text TC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUITextTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Text HK",
+          "subfamily": "Default",
+          "postscript": ".PingFangUITextHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Text MO",
+          "subfamily": "Default",
+          "postscript": ".PingFangUITextMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Display SC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIDisplaySC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Display TC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIDisplayTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Display HK",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIDisplayHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Display MO",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIDisplayMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Text SC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchTextSC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Text TC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchTextTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Text HK",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchTextHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Text MO",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchTextMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Display SC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchDisplaySC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Display TC",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchDisplayTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Display HK",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchDisplayHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch Display MO",
+          "subfamily": "Default",
+          "postscript": ".PingFangUIWatchDisplayMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang SC",
+          "subfamily": "Medium",
+          "postscript": "PingFangSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang TC",
+          "subfamily": "Medium",
+          "postscript": "PingFangTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang HK",
+          "subfamily": "Medium",
+          "postscript": "PingFangHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang MO",
+          "subfamily": "Medium",
+          "postscript": "PingFangMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang SC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang TC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang HK",
+          "subfamily": "Medium",
+          "postscript": ".PingFangHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang MO",
+          "subfamily": "Medium",
+          "postscript": ".PingFangMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch SC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch TC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch HK",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch MO",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        }
+      ]
+    },
+    "b8e0f6836f31430aa7e37268eee6c14f28745c1074ae71553b14b015fffe86f5": {
+      "file": "System/Library/Fonts/Core/ZitherMalayalam.otf",
+      "size": 67036,
+      "faces": [
+        {
+          "family": ".Zither Malayalam",
+          "subfamily": "Regular",
+          "postscript": ".ZitherMalayalam-Regular",
+          "scripts": { "malayalam": 67 }
+        }
+      ]
+    },
+    "ef5864f1ef6724c62470e40ccf4c796dcad823d2dfec11e4cbb12fb1290bfd67": {
+      "file": "System/Library/Fonts/Core/ZitherTamil.otf",
+      "size": 168848,
+      "faces": [
+        {
+          "family": ".Zither Tamil",
+          "subfamily": "Regular",
+          "postscript": ".ZitherTamil-Regular",
+          "scripts": { "tamil": 37 }
+        }
+      ]
+    },
+    "b439ea327c00f2acd42e37471c29e3be060b1c80188fe659a391aeb54643740c": {
+      "file": "System/Library/Fonts/Core/AppleSDGothicNeo.ttc",
+      "size": 43157960,
+      "faces": [
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Regular",
+          "postscript": "AppleSDGothicNeo-Regular",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Regular",
+          "postscript": ".AppleSDGothicNeoI-Regular",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Regular",
+          "postscript": ".AppleSDGothicNeoW-Regular",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Medium",
+          "postscript": "AppleSDGothicNeo-Medium",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Medium",
+          "postscript": ".AppleSDGothicNeoI-Medium",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Medium",
+          "postscript": ".AppleSDGothicNeoW-Medium",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "SemiBold",
+          "postscript": "AppleSDGothicNeo-SemiBold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "SemiBold",
+          "postscript": ".AppleSDGothicNeoI-SemiBold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "SemiBold",
+          "postscript": ".AppleSDGothicNeoW-SemiBold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Bold",
+          "postscript": "AppleSDGothicNeo-Bold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Bold",
+          "postscript": ".AppleSDGothicNeoI-Bold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Bold",
+          "postscript": ".AppleSDGothicNeoW-Bold",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Light",
+          "postscript": "AppleSDGothicNeo-Light",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Light",
+          "postscript": ".AppleSDGothicNeoI-Light",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Light",
+          "postscript": ".AppleSDGothicNeoW-Light",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "Thin",
+          "postscript": "AppleSDGothicNeo-Thin",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "Thin",
+          "postscript": ".AppleSDGothicNeoI-Thin",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "Thin",
+          "postscript": ".AppleSDGothicNeoW-Thin",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": "Apple SD Gothic Neo",
+          "preferred": "Apple SD Gothic Neo",
+          "subfamily": "UltraLight",
+          "postscript": "AppleSDGothicNeo-UltraLight",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoI",
+          "preferred": ".Apple SD Gothic NeoI",
+          "subfamily": "UltraLight",
+          "postscript": ".AppleSDGothicNeoI-UltraLight",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        },
+        {
+          "family": ".Apple SD Gothic NeoW",
+          "preferred": ".Apple SD Gothic NeoW",
+          "subfamily": "UltraLight",
+          "postscript": ".AppleSDGothicNeoW-UltraLight",
+          "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+        }
+      ]
+    },
+    "f5da5a9233a7fcc6d05f663cfbb865785c9e7d14f3e4fffd559695c7e0edd9aa": {
+      "file": "System/Library/Fonts/Core/CJKSymbolsFallback.ttc",
+      "size": 790260,
+      "faces": [
+        {
+          "family": ".CJK Symbols Fallback HK",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackHK-Regular",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback JA",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackJA-Regular",
+          "scripts": { "japanese": 181 }
+        },
+        {
+          "family": ".CJK Symbols Fallback MO",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackMO-Regular",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback SC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackSC-Regular",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback TC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackTC-Regular",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch HK",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchHK-Regular",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch JA",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchJA-Regular",
+          "scripts": { "japanese": 181 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch MO",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchMO-Regular",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch SC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchSC-Regular",
+          "scripts": { "japanese": 174 }
+        },
+        {
+          "family": ".CJK Symbols Fallback Watch TC",
+          "subfamily": "Regular",
+          "postscript": ".CJKSymbolsFallbackWatchTC-Regular",
+          "scripts": { "japanese": 174 }
+        }
+      ]
+    },
+    "4ff85e88a78f731edb91611d0bdcbb48624852e1db5f3a17c22ff2f5a161f72b": {
+      "file": "System/Library/Fonts/Core/KefaIII.ttf",
+      "size": 528184,
+      "faces": [
+        {
+          "family": "Kefa III",
+          "subfamily": "Regular",
+          "postscript": "KefaIII-Regular",
+          "scripts": { "ethiopic": 326 }
+        }
+      ]
+    },
+    "67709848ad44a7258afefa74c7d86d98c629698cf767393baae540f3c3d218d3": {
+      "file": "System/Library/Fonts/Core/KohinoorGujarati.ttc",
+      "size": 317908,
+      "faces": [
+        {
+          "family": "Kohinoor Gujarati",
+          "preferred": "Kohinoor Gujarati",
+          "subfamily": "Bold",
+          "postscript": "KohinoorGujarati-Bold",
+          "scripts": { "gujarati": 53 }
+        },
+        {
+          "family": "Kohinoor Gujarati",
+          "preferred": "Kohinoor Gujarati",
+          "subfamily": "Light",
+          "postscript": "KohinoorGujarati-Light",
+          "scripts": { "gujarati": 53 }
+        },
+        {
+          "family": "Kohinoor Gujarati",
+          "preferred": "Kohinoor Gujarati",
+          "subfamily": "Regular",
+          "postscript": "KohinoorGujarati-Regular",
+          "scripts": { "gujarati": 53 }
+        }
+      ]
+    },
+    "5f69026d6e92a21c3023b253c7a447e366fdcd2ac030a2960c5a9f8e7bf71928": {
+      "file": "System/Library/Fonts/Core/SFIndia.ttc",
+      "size": 2268076,
+      "faces": [
+        {
+          "family": ".SF Bangla",
+          "subfamily": "Regular",
+          "postscript": ".SFBangla-Regular",
+          "scripts": { "bengali": 54 }
+        },
+        {
+          "family": ".SF Devanagari",
+          "subfamily": "Regular",
+          "postscript": ".SFDevanagari-Regular",
+          "scripts": { "devanagari": 81 }
+        },
+        {
+          "family": ".SF Gujarati",
+          "subfamily": "Regular",
+          "postscript": ".SFGujarati-Regular",
+          "scripts": { "gujarati": 53 }
+        },
+        {
+          "family": ".SF Gurmukhi",
+          "subfamily": "Regular",
+          "postscript": ".SFGurmukhi-Regular",
+          "scripts": { "gurmukhi": 51 }
+        },
+        {
+          "family": ".SF Kannada",
+          "subfamily": "Regular",
+          "postscript": ".SFKannada-Regular",
+          "scripts": { "kannada": 57 }
+        },
+        {
+          "family": ".SF Malayalam",
+          "subfamily": "Regular",
+          "postscript": ".SFMalayalam-Regular",
+          "scripts": { "malayalam": 67 }
+        },
+        {
+          "family": ".SF Odia",
+          "subfamily": "Regular",
+          "postscript": ".SFOdia-Regular",
+          "scripts": { "oriya": 53 }
+        },
+        {
+          "family": ".SF Tamil",
+          "subfamily": "Regular",
+          "postscript": ".SFTamil-Regular",
+          "scripts": { "tamil": 37 }
+        },
+        {
+          "family": ".SF Telugu",
+          "subfamily": "Regular",
+          "postscript": ".SFTelugu-Regular",
+          "scripts": { "telugu": 57 }
+        }
+      ]
+    },
+    "7ea432196657d83d2675521224be420f9aeb0d7e9def7da6cb2b4c364d8e0983": {
+      "file": "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc",
+      "size": 61081560,
+      "faces": [
+        {
+          "family": ".PingFang UI SC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextSC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI TC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI HK",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI MO",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI JA",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI SC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplaySC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI TC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI HK",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI MO",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI JA",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch SC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextSC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch TC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch HK",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch MO",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch JA",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch SC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplaySC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch TC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch HK",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch MO",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch JA",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang SC",
+          "subfamily": "Medium",
+          "postscript": "PingFangSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang TC",
+          "subfamily": "Medium",
+          "postscript": "PingFangTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang HK",
+          "subfamily": "Medium",
+          "postscript": "PingFangHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang MO",
+          "subfamily": "Medium",
+          "postscript": "PingFangMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang SC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang TC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang HK",
+          "subfamily": "Medium",
+          "postscript": ".PingFangHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang MO",
+          "subfamily": "Medium",
+          "postscript": ".PingFangMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch SC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch TC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch HK",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch MO",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        }
+      ]
+    },
+    "916442a89365d36af212d77ab594a0e4e0476e51729419f44451b07591e046e4": {
+      "file": "System/Library/Fonts/Core/SFIndia.ttc",
+      "size": 2268964,
+      "faces": [
+        {
+          "family": ".SF Bangla",
+          "subfamily": "Regular",
+          "postscript": ".SFBangla-Regular",
+          "scripts": { "bengali": 54 }
+        },
+        {
+          "family": ".SF Devanagari",
+          "subfamily": "Regular",
+          "postscript": ".SFDevanagari-Regular",
+          "scripts": { "devanagari": 81 }
+        },
+        {
+          "family": ".SF Gujarati",
+          "subfamily": "Regular",
+          "postscript": ".SFGujarati-Regular",
+          "scripts": { "gujarati": 53 }
+        },
+        {
+          "family": ".SF Gurmukhi",
+          "subfamily": "Regular",
+          "postscript": ".SFGurmukhi-Regular",
+          "scripts": { "gurmukhi": 51 }
+        },
+        {
+          "family": ".SF Kannada",
+          "subfamily": "Regular",
+          "postscript": ".SFKannada-Regular",
+          "scripts": { "kannada": 57 }
+        },
+        {
+          "family": ".SF Malayalam",
+          "subfamily": "Regular",
+          "postscript": ".SFMalayalam-Regular",
+          "scripts": { "malayalam": 67 }
+        },
+        {
+          "family": ".SF Odia",
+          "subfamily": "Regular",
+          "postscript": ".SFOdia-Regular",
+          "scripts": { "oriya": 53 }
+        },
+        {
+          "family": ".SF Tamil",
+          "subfamily": "Regular",
+          "postscript": ".SFTamil-Regular",
+          "scripts": { "tamil": 37 }
+        },
+        {
+          "family": ".SF Telugu",
+          "subfamily": "Regular",
+          "postscript": ".SFTelugu-Regular",
+          "scripts": { "telugu": 57 }
+        }
+      ]
+    },
+    "10cec00bc47c1a5e16f5ed8102b8891b3e1c9a8928264c434ba3c923eb2933a8": {
+      "file": "System/Library/Fonts/Core/EuphemiaCAS.ttc",
+      "size": 490384,
+      "faces": [
+        {
+          "family": "Euphemia UCAS",
+          "subfamily": "Regular",
+          "postscript": "EuphemiaUCAS",
+          "scripts": { "canadian_syllabics": 637 }
+        },
+        {
+          "family": "Euphemia UCAS",
+          "subfamily": "Bold",
+          "postscript": "EuphemiaUCAS-Bold",
+          "scripts": { "canadian_syllabics": 628 }
+        },
+        {
+          "family": "Euphemia UCAS",
+          "subfamily": "Italic",
+          "postscript": "EuphemiaUCAS-Italic",
+          "scripts": { "canadian_syllabics": 628 }
+        }
+      ]
+    },
+    "28533d16827f00c94c1482007f4358ad29cbee5aa52e57cc8b482af97f890fe8": {
+      "file": "System/Library/Fonts/Core/HiraginoKakuGothic.ttc",
+      "size": 41229332,
+      "faces": [
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W1",
+          "postscript": ".HiraKakuInterface-W1",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W1",
+          "postscript": ".HiraKakuInterfaceWatch-W1",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W2",
+          "postscript": ".HiraKakuInterface-W2",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "Regular",
+          "postscript": ".HiraKakuInterfaceWatch-W2",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": "Hiragino Sans W3",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W3",
+          "postscript": ".HiraKakuInterface-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W3",
+          "postscript": ".HiraKakuInterfaceWatch-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic ProN W3",
+          "preferred": "Hiragino Kaku Gothic ProN",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuProN-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic Pro W3",
+          "preferred": "Hiragino Kaku Gothic Pro",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuPro-W3",
+          "scripts": { "japanese": 183, "chinese_hans": 330, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W4",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W4",
+          "postscript": ".HiraKakuInterface-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W4",
+          "postscript": ".HiraKakuInterfaceWatch-W4",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W5",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W5",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W5",
+          "postscript": ".HiraKakuInterface-W5",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W5",
+          "postscript": ".HiraKakuInterfaceWatch-W5",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W6",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W6",
+          "postscript": ".HiraKakuInterface-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W6",
+          "postscript": ".HiraKakuInterfaceWatch-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic ProN W6",
+          "preferred": "Hiragino Kaku Gothic ProN",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuProN-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic Pro W6",
+          "preferred": "Hiragino Kaku Gothic Pro",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuPro-W6",
+          "scripts": { "japanese": 183, "chinese_hans": 330, "chinese_hant": 4349 }
+        },
+        {
+          "family": "Hiragino Sans W7",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W7",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W7",
+          "postscript": ".HiraKakuInterface-W7",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W7",
+          "postscript": ".HiraKakuInterfaceWatch-W7",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": "Hiragino Sans W8",
+          "preferred": "Hiragino Sans",
+          "subfamily": "Regular",
+          "postscript": "HiraginoSans-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic Interface",
+          "preferred": ".Hiragino Kaku Gothic Interface",
+          "subfamily": "W8",
+          "postscript": ".HiraKakuInterface-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": ".Hiragino Kaku Gothic InterfaceWatch",
+          "preferred": ".Hiragino Kaku Gothic InterfaceWatch",
+          "subfamily": "W8",
+          "postscript": ".HiraKakuInterfaceWatch-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic Std W8",
+          "preferred": "Hiragino Kaku Gothic Std",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuStd-W8",
+          "scripts": { "japanese": 179, "chinese_hans": 197, "chinese_hant": 2370 }
+        },
+        {
+          "family": "Hiragino Kaku Gothic StdN W8",
+          "preferred": "Hiragino Kaku Gothic StdN",
+          "subfamily": "Regular",
+          "postscript": "HiraKakuStdN-W8",
+          "scripts": { "japanese": 181, "chinese_hans": 198, "chinese_hant": 2382 }
+        }
+      ]
+    },
+    "f89effe0ab7261b828835cde58c794e753d214ddc381d523225a1d66779f9a8c": {
+      "file": "System/Library/Fonts/Core/KefaIII.ttf",
+      "size": 528520,
+      "faces": [
+        {
+          "family": "Kefa III",
+          "subfamily": "Regular",
+          "postscript": "KefaIII-Regular",
+          "scripts": { "ethiopic": 326 }
+        }
+      ]
+    },
+    "ba98313de36d7e3b3bcfe0b9a8bfee0eff99460d7e2d3097a6dfd05d5d15b01e": {
+      "file": "System/Library/Fonts/Core/SFArabic.ttf",
+      "size": 722504,
+      "faces": [
+        {
+          "family": ".SF Arabic",
+          "preferred": ".SF Arabic",
+          "subfamily": "Regular",
+          "postscript": ".SFArabic-Regular",
+          "scripts": { "arabic": 153 }
+        }
+      ]
+    },
+    "ed2acafdf9cb8f55b584cfcc03ec06e3f84312fccb526b0c3b7c56d08e1d13a1": {
+      "file": "System/Library/Fonts/Core/SFArabicRounded.ttf",
+      "size": 786120,
+      "faces": [
+        {
+          "family": ".SF Arabic Rounded",
+          "preferred": ".SF Arabic Rounded",
+          "subfamily": "Regular",
+          "postscript": ".SFArabicRounded-Regular",
+          "scripts": { "arabic": 153 }
+        }
+      ]
+    },
+    "4eb5daed8fbed9bf4c2708003b78744b3d9beed164217e28d83680e83bd37437": {
+      "file": "System/Library/Fonts/Core/SFIndia.ttc",
+      "size": 2301520,
+      "faces": [
+        {
+          "family": ".SF Bangla",
+          "subfamily": "Regular",
+          "postscript": ".SFBangla-Regular",
+          "scripts": { "bengali": 54 }
+        },
+        {
+          "family": ".SF Devanagari",
+          "subfamily": "Regular",
+          "postscript": ".SFDevanagari-Regular",
+          "scripts": { "devanagari": 81 }
+        },
+        {
+          "family": ".SF Gujarati",
+          "subfamily": "Regular",
+          "postscript": ".SFGujarati-Regular",
+          "scripts": { "gujarati": 53 }
+        },
+        {
+          "family": ".SF Gurmukhi",
+          "subfamily": "Regular",
+          "postscript": ".SFGurmukhi-Regular",
+          "scripts": { "gurmukhi": 51 }
+        },
+        {
+          "family": ".SF Kannada",
+          "subfamily": "Regular",
+          "postscript": ".SFKannada-Regular",
+          "scripts": { "kannada": 57 }
+        },
+        {
+          "family": ".SF Malayalam",
+          "subfamily": "Regular",
+          "postscript": ".SFMalayalam-Regular",
+          "scripts": { "malayalam": 67 }
+        },
+        {
+          "family": ".SF Odia",
+          "subfamily": "Regular",
+          "postscript": ".SFOdia-Regular",
+          "scripts": { "oriya": 53 }
+        },
+        {
+          "family": ".SF Tamil",
+          "subfamily": "Regular",
+          "postscript": ".SFTamil-Regular",
+          "scripts": { "tamil": 37 }
+        },
+        {
+          "family": ".SF Telugu",
+          "subfamily": "Regular",
+          "postscript": ".SFTelugu-Regular",
+          "scripts": { "telugu": 57 }
+        }
+      ]
+    },
+    "13b201d63324db59de86956c11c46d1f0ad9ac0aeaa0b9d035c012a794062db7": {
+      "file": "System/Library/PrivateFrameworks/FontServices.framework/CorePrivate/PingFangUI.ttc",
+      "size": 61080840,
+      "faces": [
+        {
+          "family": ".PingFang UI SC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextSC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI TC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI HK",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI MO",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI JA",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUITextJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI SC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplaySC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI TC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI HK",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI MO",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI JA",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIDisplayJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch SC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextSC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch TC",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch HK",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch MO",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch JA",
+          "subfamily": "DefaultText",
+          "postscript": ".PingFangUIWatchTextJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch SC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplaySC-Default",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch TC",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayTC-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch HK",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayHK-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch MO",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayMO-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang UI Watch JA",
+          "subfamily": "DefaultDisplay",
+          "postscript": ".PingFangUIWatchDisplayJA-Default",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang SC",
+          "subfamily": "Medium",
+          "postscript": "PingFangSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang TC",
+          "subfamily": "Medium",
+          "postscript": "PingFangTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang HK",
+          "subfamily": "Medium",
+          "postscript": "PingFangHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": "PingFang MO",
+          "subfamily": "Medium",
+          "postscript": "PingFangMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang SC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang TC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang HK",
+          "subfamily": "Medium",
+          "postscript": ".PingFangHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang MO",
+          "subfamily": "Medium",
+          "postscript": ".PingFangMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch SC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchSC-Medium",
+          "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch TC",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchTC-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch HK",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchHK-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        },
+        {
+          "family": ".PingFang Watch MO",
+          "subfamily": "Medium",
+          "postscript": ".PingFangWatchMO-Medium",
+          "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+        }
+      ]
+    }
+  }
+}

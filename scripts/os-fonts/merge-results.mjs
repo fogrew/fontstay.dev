@@ -5,10 +5,11 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const data = join(root, 'src/modules/os-fonts/data');
 const dirs = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+const takeTotals = process.argv.includes('--totals');
 const replaceArg = process.argv.find((arg) => arg.startsWith('--replace='));
 const replace = new Set((replaceArg?.slice('--replace='.length) ?? '').split(',').filter(Boolean));
 if (dirs.length === 0)
-  throw new Error('usage: merge-results.mjs [--replace=id,id] <results dir>...');
+  throw new Error('usage: merge-results.mjs [--replace=id,id] [--totals] <results dir>...');
 
 const read = (dir, name) => {
   const path = join(dir, name);
@@ -16,6 +17,8 @@ const read = (dir, name) => {
 };
 const write = (name, value) => writeFileSync(join(data, name), `${JSON.stringify(value)}\n`);
 const added = [];
+const inventory = dirs.map((dir) => read(dir, 'ios-runtime.json')).find(Boolean);
+if (inventory) write('ios-runtime.json', inventory);
 
 for (const name of ['metrics.json', 'cjk-metrics.json', 'script-coverage.json']) {
   const target = read(data, name);
@@ -30,6 +33,9 @@ for (const name of ['metrics.json', 'cjk-metrics.json', 'script-coverage.json'])
       target.fonts.push(font);
       added.push(`${name}:${font.id}`);
     }
+  }
+  if (takeTotals && name === 'script-coverage.json') {
+    for (const dir of dirs) Object.assign(target.totals, read(dir, name)?.totals);
   }
   target.fonts.sort((a, b) => a.id.localeCompare(b.id));
   write(name, target);

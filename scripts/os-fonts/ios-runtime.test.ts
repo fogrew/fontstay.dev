@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildInventory,
+  coverageEntries,
+  mergeInventories,
+  type Runtime,
+  type RuntimeFace,
+} from './ios-runtime';
+
+const totals = { georgian: 47, armenian: 80, tamil: 37 };
+const face = (family: string, subfamily: string, scripts: Record<string, number>): RuntimeFace => ({
+  family,
+  subfamily,
+  postscript: family.replace(/\s/g, ''),
+  scripts,
+});
+const runtime = (name: string, build: string, files: Runtime['files']): Runtime => ({
+  name,
+  build,
+  files,
+});
+const file = (path: string, sha256: string, faces: RuntimeFace[]) => ({
+  file: path,
+  size: 1,
+  sha256,
+  faces,
+});
+
+const old = runtime('iOS 18.5', '22F77', [
+  file('Core/HelveticaNeue.ttc', 'a', [
+    face('Helvetica Neue', 'Bold', { georgian: 47 }),
+    face('Helvetica Neue', 'Regular', { georgian: 47 }),
+  ]),
+  file('Core/SFGeorgian.ttf', 'b', [face('.SF Georgian', 'Regular', { georgian: 47 })]),
+  file('Core/NotoSansKannada.ttc', 'f', [
+    {
+      ...face('Noto Sans Kannada Light', 'Regular', { tamil: 30 }),
+      preferred: 'Noto Sans Kannada',
+      postscript: 'NotoSansKannada-Light',
+    },
+    {
+      ...face('Noto Sans Kannada', 'Regular', { tamil: 37 }),
+      preferred: 'Noto Sans Kannada',
+      postscript: 'NotoSansKannada-Regular',
+    },
+  ]),
+  file('Core/TamilSangamMN.ttc', 'c', [face('Tamil Sangam MN', 'Regular', { tamil: 36 })]),
+  file('Core/Latin.ttf', 'd', [face('Latin Only', 'Regular', {})]),
+]);
+const current = runtime('iOS 26.5', '23F77', [
+  file('Core/HelveticaNeue.ttc', 'a', [face('Helvetica Neue', 'Regular', { georgian: 47 })]),
+  file('Core/TamilSangamMN.ttc', 'e', [face('Tamil Sangam MN', 'Regular', { tamil: 37 })]),
+]);
+
+describe('buildInventory', () => {
+  const inventory = buildInventory(totals, [old]);
+
+  it('keeps one record per file hash and drops fonts without letters of any script', () => {
+    expect(Object.keys(inventory.files).sort()).toEqual(['a', 'b', 'c', 'f']);
+    expect(inventory.runtimes[0]?.files['Core/Latin.ttf']).toBeUndefined();
+  });
+});
+
+describe('mergeInventories', () => {
+  it('joins runtimes from several runners once per build, in version order', () => {
+    const merged = mergeInventories([
+      buildInventory(totals, [current, old]),
+      buildInventory(totals, [old]),
+    ]);
+    expect(merged.runtimes.map((item) => item.name)).toEqual(['iOS 18.5', 'iOS 26.5']);
+    expect(Object.keys(merged.files).sort()).toEqual(['a', 'b', 'c', 'e', 'f']);
+  });
+});
+
+describe('coverageEntries', () => {
+  const inventory = mergeInventories([buildInventory(totals, [old, current])]);
+  const result = coverageEntries(inventory, ['georgian', 'armenian', 'tamil'], new Set());
+
+  it('names visible families once, on the Regular face', () => {
+    expect(result.entries.map((entry) => entry.family)).toEqual([
+      'Helvetica Neue',
+      'Noto Sans Kannada',
+      'Tamil Sangam MN',
+    ]);
+    expect(result.entries[1]?.aliases).toEqual([]);
+    expect(result.entries[1]?.scripts).toEqual({ tamil: 37 });
+    expect(result.entries.every((entry) => entry.os === 'ios')).toBe(true);
+  });
+
+  it('counts the fewest letters seen in any runtime and reports the difference', () => {
+    expect(result.entries[2]?.scripts).toEqual({ tamil: 36 });
+    expect(result.unstable).toEqual(['Tamil Sangam MN: tamil 36/37']);
+  });
+
+  it('records the newest file and the runtimes that ship the family', () => {
+    expect(result.sources['ios-tamil-sangam-mn']).toEqual({
+      kind: 'ios-runtime',
+      file: 'Core/TamilSangamMN.ttc',
+      sha256: 'e',
+      runtimes: ['iOS 18.5', 'iOS 26.5'],
+    });
+  });
+
+  it('skips families that only reach the skipped scripts', () => {
+    const skipped = coverageEntries(inventory, ['georgian', 'tamil'], new Set(['georgian']));
+    expect(skipped.entries.map((entry) => entry.family)).toEqual([
+      'Noto Sans Kannada',
+      'Tamil Sangam MN',
+    ]);
+  });
+});

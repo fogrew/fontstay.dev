@@ -103,7 +103,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     fonts: {
       windows: ['Nirmala UI'],
       macos: ['Bangla Sangam MN'],
-      ios: ['Bangla Sangam MN'],
+      ios: ['Kohinoor Bangla'],
       android: NOTO('Bengali'),
       linux: NOTO('Bengali'),
       chromeos: NOTO('Bengali'),
@@ -145,7 +145,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     fonts: {
       windows: ['Nirmala UI'],
       macos: ['Gujarati Sangam MN'],
-      ios: ['Gujarati Sangam MN'],
+      ios: ['Kohinoor Gujarati'],
       android: NOTO('Gujarati'),
       linux: NOTO('Gujarati'),
       chromeos: NOTO('Gujarati'),
@@ -159,7 +159,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     fonts: {
       windows: ['Nirmala UI'],
       macos: ['Gurmukhi Sangam MN'],
-      ios: ['Gurmukhi Sangam MN'],
+      ios: ['Mukta Mahee'],
       android: NOTO('Gurmukhi'),
       linux: NOTO('Gurmukhi'),
       chromeos: NOTO('Gurmukhi'),
@@ -173,7 +173,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     fonts: {
       windows: ['Nirmala UI'],
       macos: ['Telugu Sangam MN'],
-      ios: ['Telugu Sangam MN'],
+      ios: ['Kohinoor Telugu'],
       android: NOTO('Telugu'),
       linux: NOTO('Telugu'),
       chromeos: NOTO('Telugu'),
@@ -187,7 +187,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     fonts: {
       windows: ['Nirmala UI'],
       macos: ['Kannada Sangam MN'],
-      ios: ['Kannada Sangam MN'],
+      ios: ['Noto Sans Kannada'],
       android: NOTO('Kannada'),
       linux: NOTO('Kannada'),
       chromeos: NOTO('Kannada'),
@@ -257,7 +257,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     fonts: {
       windows: ['Myanmar Text'],
       macos: ['Myanmar Sangam MN'],
-      ios: ['Myanmar Sangam MN'],
+      ios: ['Noto Sans Myanmar'],
       android: NOTO('Myanmar'),
       linux: NOTO('Myanmar'),
       chromeos: NOTO('Myanmar'),
@@ -270,11 +270,12 @@ const STACKS: Record<StackScript, ScriptStack> = {
       [0x1c90, 0x1cbf],
       [0x2d00, 0x2d2f],
     ],
-    core: [[0x10a0, 0x10ff]],
+    core: [[0x10d0, 0x10ff]],
     minShare: 0.8,
     fonts: {
       windows: ['Segoe UI', 'Sylfaen'],
       macos: ['Arial Unicode MS'],
+      ios: ['Helvetica Neue'],
       android: NOTO('Georgian'),
       linux: NOTO('Georgian'),
       chromeos: NOTO('Georgian'),
@@ -401,20 +402,27 @@ export function uncoveredScripts(codePoints: ArrayLike<number>): StackScript[] {
   });
 }
 
-export function fontCoversScript(font: string, script: StackScript): boolean | undefined {
-  const entry = scriptCoverage(font);
+export function fontCoversScript(
+  font: string,
+  script: StackScript,
+  os?: OsId,
+): boolean | undefined {
+  const entry = scriptCoverage(font, os);
   if (!entry) return undefined;
   return scriptShare(entry, script) >= STACKS[script].minShare;
 }
 
 export function scriptStackFonts(script: StackScript, systems: readonly OsId[]): string[] {
   const stack = STACKS[script];
-  const fonts = systems.flatMap((os) => stack.fonts[os] ?? []);
-  return [...new Set(fonts)].filter((font) => fontCoversScript(font, script) !== false);
+  const fonts = systems.flatMap((os) =>
+    (stack.fonts[os] ?? []).filter((font) => fontCoversScript(font, script, os) !== false),
+  );
+  return [...new Set(fonts)];
 }
 
-export function scriptStackCandidates(script: StackScript): string[] {
-  return [...new Set(Object.values(STACKS[script].fonts).flat())];
+export function scriptStackCandidates(script: StackScript, os?: OsId): string[] {
+  const fonts = os ? (STACKS[script].fonts[os] ?? []) : Object.values(STACKS[script].fonts).flat();
+  return [...new Set(fonts)];
 }
 
 export function scriptStackRules(
