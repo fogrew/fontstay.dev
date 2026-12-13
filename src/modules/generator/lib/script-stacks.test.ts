@@ -258,7 +258,7 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
 
   it('lists only measured fonts that Apple preinstalls on iOS and that together cover every measured runtime', () => {
     const cjk = new Set(['japanese', 'korean', 'chinese_hans', 'chinese_hant']);
-    const renamed = new Set(['Kefa III']);
+    const renamed = new Set(['Kefa', 'Kefa III']);
     const runtimes: string[] = JSON.parse(
       readFileSync(new URL('../../os-fonts/data/ios-runtime.json', import.meta.url), 'utf8'),
     ).runtimes.map((runtime: { name: string }) => runtime.name);
@@ -271,7 +271,8 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
         );
         expect(entry, `${script}: ${font}`).toBeDefined();
         const source = sources[entry?.id ?? ''];
-        if (!renamed.has(font)) expect(source?.apple, `${script}: ${font}`).toBe('preinstalled');
+        if (font !== 'Kefa III') expect(source?.apple, `${script}: ${font}`).toBe('preinstalled');
+        if (!renamed.has(font)) expect(source?.runtimes, `${script}: ${font}`).toEqual(runtimes);
         for (const runtime of source?.runtimes ?? []) shipped.add(runtime);
       }
       if (fonts.length > 0) expect([...shipped].sort(), script).toEqual([...runtimes].sort());
