@@ -93,7 +93,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     core: [[0x700, 0x74f]],
     minShare: 0.8,
     fonts: {
-      windows: ['Estrangelo Edessa'],
+      windows: ['Segoe UI Historic'],
       macos: ['Noto Sans Syriac'],
       ios: ['Noto Sans Syriac'],
       android: [
@@ -263,7 +263,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
     core: [[0xb00, 0xb7f]],
     minShare: 0.8,
     fonts: {
-      windows: ['Nirmala UI', 'Kalinga'],
+      windows: ['Nirmala UI'],
       macos: ['Noto Sans Oriya', 'Oriya Sangam MN'],
       ios: ['Noto Sans Oriya'],
       android: NOTO('Oriya'),
@@ -376,10 +376,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
   },
   mongolian: {
     langs: ['mn-Mong'],
-    spans: [
-      [0x1800, 0x18af],
-      [0x11660, 0x1167f],
-    ],
+    spans: [[0x1800, 0x18af]],
     core: [[0x1800, 0x18af]],
     minShare: 0.8,
     fonts: {
