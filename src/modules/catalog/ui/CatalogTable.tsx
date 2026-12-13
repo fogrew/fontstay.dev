@@ -1,14 +1,17 @@
 import { type ComponentChildren, Fragment } from 'preact';
 import { useCallback, useMemo, useState } from 'preact/hooks';
 import { type Locale, localizeHref, messagesFor } from '@/common/i18n';
-import { Button, ScrollShadow, Select } from '@/common/ui';
+import { Button, ScrollShadow, Select, transition } from '@/common/ui';
 import { AudienceEditor, OsIcon } from '@/modules/audience';
-import { osFontsDataset } from '@/modules/os-fonts';
+import { type OsId, osFontsDataset } from '@/modules/os-fonts';
 import {
   audienceCoverage,
+  CATALOG_CATEGORIES,
   CATALOG_SYSTEMS,
   type CatalogCell,
   catalogRows,
+  type GroupBy,
+  groupRows,
   type SortKey,
   type SystemShares,
   sortRows,
@@ -25,7 +28,8 @@ interface Filters {
 }
 
 const NO_FILTERS: Filters = { name: '', category: '', levels: {}, minCoverage: '' };
-const CATEGORIES = ['serif', 'sans-serif', 'monospace', 'cursive'] as const;
+const CATEGORIES = CATALOG_CATEGORIES;
+const GROUPINGS: readonly GroupBy[] = ['none', 'type', 'os'];
 const LEVELS: readonly Level[] = ['preinstalled', 'partial', 'on-demand', 'unknown'];
 
 function matches(
@@ -62,7 +66,7 @@ export function CatalogTable({ locale }: { locale: Locale }) {
   });
   const handleShares = useCallback((next: SystemShares) => setShares(next), []);
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
-  const [grouped, setGrouped] = useState(false);
+  const [groupBy, setGroupBy] = useState<GroupBy>('none');
   const sorted = useMemo(
     () => sortRows(rows, sort.key, sort.descending, shares),
     [rows, sort, shares],
@@ -71,13 +75,7 @@ export function CatalogTable({ locale }: { locale: Locale }) {
     () => sorted.filter((row) => matches(row, filters, shares)),
     [sorted, filters, shares],
   );
-  const groups = useMemo(() => {
-    if (!grouped) return [{ key: '', rows: visible }];
-    return CATEGORIES.map((category) => ({
-      key: category,
-      rows: visible.filter((row) => row.category === category),
-    })).filter((group) => group.rows.length > 0);
-  }, [grouped, visible]);
+  const groups = useMemo(() => groupRows(visible, groupBy), [groupBy, visible]);
   const filtered = JSON.stringify(filters) !== JSON.stringify(NO_FILTERS);
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
   const levelLabel = (level: CatalogCell['level']) => {
@@ -89,6 +87,15 @@ export function CatalogTable({ locale }: { locale: Locale }) {
     if (category === 'serif') return t.type_serif();
     if (category === 'cursive') return t.type_cursive();
     return category === 'monospace' ? t.type_mono() : t.type_sans();
+  };
+
+  const groupingLabel = (by: GroupBy) => {
+    if (by === 'type') return t.catalog_col_type();
+    return by === 'os' ? t.catalog_col_system() : t.catalog_group_none();
+  };
+  const groupLabel = (key: string) => {
+    if (groupBy === 'type') return categoryLabel(key);
+    return key === 'other' ? t.catalog_group_other() : t[`audience_os_${key as OsId}`]();
   };
 
   const header = (key: SortKey, label: string, icon?: ComponentChildren) => {
@@ -119,15 +126,20 @@ export function CatalogTable({ locale }: { locale: Locale }) {
       <AudienceEditor locale={locale} onShares={handleShares} active />
       <p class="ff-catalog__text ff-muted">{t.catalog_note()}</p>
       <div class="ff-catalog__toolbar">
-        <label>
-          <input
-            class="ff-control"
-            type="checkbox"
-            checked={grouped}
-            onChange={(event) => setGrouped(event.currentTarget.checked)}
-          />
-          {t.catalog_group_type()}
-        </label>
+        <fieldset class="ff-button-group ff-button-group--compact">
+          <legend class="ff-sr-only">{t.catalog_group_label()}</legend>
+          {GROUPINGS.map((by) => (
+            <button
+              key={by}
+              type="button"
+              class="ff-control ff-button ff-button--secondary"
+              aria-pressed={groupBy === by}
+              onClick={() => transition(() => setGroupBy(by))}
+            >
+              {groupingLabel(by)}
+            </button>
+          ))}
+        </fieldset>
         <Button disabled={!filtered} onClick={() => setFilters(NO_FILTERS)}>
           {t.catalog_filters_reset()}
         </Button>
@@ -220,14 +232,14 @@ export function CatalogTable({ locale }: { locale: Locale }) {
           </thead>
           {groups.map((group) => (
             <tbody key={group.key}>
-              {grouped && (
+              {groupBy !== 'none' && (
                 <tr class="ff-catalog__group">
                   <th
                     class="ff-catalog__cell ff-catalog__cell--group"
                     scope="colgroup"
                     colSpan={3 + CATALOG_SYSTEMS.length}
                   >
-                    {`${categoryLabel(group.key)} (${group.rows.length})`}
+                    {`${groupLabel(group.key)} (${group.rows.length})`}
                   </th>
                 </tr>
               )}
