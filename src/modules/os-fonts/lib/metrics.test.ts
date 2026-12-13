@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { languageWeights, systemFonts } from '@/modules/fallback-fit';
 import { osFontsDataset } from './dataset';
-import { decodeMetrics, loadCjkMetrics, osFontMetrics } from './metrics';
+import { decodeMetrics, loadCjkMetrics, loadVariantMetrics, osFontMetrics } from './metrics';
 
 const byId = (id: string) => {
   const font = osFontMetrics().find((item) => item.id === id);
@@ -62,6 +62,39 @@ describe('bundled metrics', () => {
     for (const id of ['pingfang-sc', 'songti-sc'])
       expect(byId(id).ratios?.zh, id).toBeGreaterThan(0.5);
     expect(byId('pmingliu').ratios?.['zh-Hant']).toBeGreaterThan(0.5);
+  });
+
+  it('measures Noto Serif CJK for Simplified Chinese', async () => {
+    await loadCjkMetrics();
+    expect(byId('noto-serif-cjk-sc').ratios?.zh).toBeGreaterThan(0.5);
+    expect(byId('noto-serif-cjk').ratios?.zh).toBeUndefined();
+  });
+
+  it('measures the bold faces of the CJK fonts', async () => {
+    await loadCjkMetrics();
+    await loadVariantMetrics();
+    const bold = [
+      'yu-gothic',
+      'microsoft-yahei',
+      'microsoft-jhenghei',
+      'yu-mincho',
+      'meiryo',
+      'hiragino-sans',
+      'hiragino-mincho-pron',
+      'songti-sc',
+      'songti-tc',
+      'noto-sans-cjk',
+      'noto-sans-cjk-tc',
+      'noto-serif-cjk',
+      'noto-serif-cjk-sc',
+      'noto-serif-cjk-tc',
+    ];
+    for (const id of bold) {
+      const face = byId(id).variants.bold;
+      expect(face, id).toBeDefined();
+      expect(face?.codePoints.length, id).toBeGreaterThan(1000);
+    }
+    expect(Object.keys(byId('meiryo').variants).sort()).toEqual(['bold', 'bold-italic', 'italic']);
   });
 
   it('keeps sorted code points and positive units per em', () => {
