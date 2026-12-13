@@ -43,6 +43,8 @@ interface ScriptStack {
   fonts: Partial<Record<OsId, readonly string[]>>;
 }
 
+// Apple draws Georgian and Armenian with the hidden .SF faces that only this keyword reaches
+const SYSTEM_UI = 'system-ui';
 const NOTO = (name: string) => [`Noto Sans ${name}`];
 const CJK = (region: string) => [`Noto Sans CJK ${region}`];
 
@@ -354,8 +356,8 @@ const STACKS: Record<StackScript, ScriptStack> = {
     minShare: 0.8,
     fonts: {
       windows: ['Segoe UI', 'Sylfaen'],
-      macos: ['Arial Unicode MS'],
-      ios: ['Helvetica Neue'],
+      macos: [SYSTEM_UI, 'Helvetica Neue', 'Arial Unicode MS'],
+      ios: [SYSTEM_UI, 'Helvetica Neue'],
       android: NOTO('Georgian'),
       linux: NOTO('Georgian'),
       chromeos: NOTO('Georgian'),
@@ -368,7 +370,8 @@ const STACKS: Record<StackScript, ScriptStack> = {
     minShare: 0.8,
     fonts: {
       windows: ['Segoe UI', 'Sylfaen'],
-      macos: ['Mshtakan', 'Arial Unicode MS'],
+      macos: [SYSTEM_UI, 'Mshtakan', 'Arial Unicode MS'],
+      ios: [SYSTEM_UI],
       android: NOTO('Armenian'),
       linux: NOTO('Armenian'),
       chromeos: NOTO('Armenian'),
@@ -529,7 +532,7 @@ export function scriptStackRules(
     rules.push(
       [
         `${STACKS[script].langs.map((lang) => `:lang(${lang})`).join(', ')} {`,
-        `  font-family: ${[...fonts.map(quoteName), generic].join(', ')};`,
+        `  font-family: ${[...fonts.map((font) => (font === SYSTEM_UI ? font : quoteName(font))), generic].join(', ')};`,
         '}',
       ].join('\n'),
     );

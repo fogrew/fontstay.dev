@@ -69,7 +69,7 @@ export interface FitOptions {
   /** Restrict the fit to these systems. */
   systems?: readonly OsId[];
   /** Frequency profile of the fit. Default `en`. */
-  locale?: 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ja' | 'zh' | 'zh-Hant';
+  locale?: 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ka' | 'hy' | 'ja' | 'zh' | 'zh-Hant';
   /** Generic family of the fallbacks. Default: detected from the font. */
   kind?: Category;
   /** Add `unicode-range` with the glyphs each font covers. */
@@ -94,7 +94,7 @@ export interface FitFontReport {
   fileName: string;
   family: string;
   kind: Category;
-  language: 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ja' | 'zh' | 'zh-Hant';
+  language: 'en' | 'ru' | 'el' | 'ar' | 'th' | 'vi' | 'ka' | 'hy' | 'ja' | 'zh' | 'zh-Hant';
   /** Share of the glyph weight that the fallbacks have in common with the font, 0 to 1. */
   coverage: number;
   picks: { system: OsId; share: number; family: string }[];

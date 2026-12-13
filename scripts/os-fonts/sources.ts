@@ -147,6 +147,16 @@ export function parseOsFontListCsv(csv: string): Set<string> {
   return families;
 }
 
+export function parseOsFontListNames(csv: string): Set<string> {
+  const names = new Set<string>();
+  for (const line of csv.split(/\r?\n/).slice(1)) {
+    const name = /^(?:"(?:[^"]|"")*"|[^,]*),(?:"((?:[^"]|"")*)"|([^,]*))/.exec(line);
+    const value = (name?.[1]?.replace(/""/g, '"') ?? name?.[2])?.trim();
+    if (value) names.add(value);
+  }
+  return names;
+}
+
 export function parseAndroidFontFiles(xml: string): Set<string> {
   const files = new Set<string>();
   for (const match of xml.matchAll(/<font\b[^>]*>\s*([^<\s][^<]*?)\s*(?:<\/font>|<axis)/g)) {

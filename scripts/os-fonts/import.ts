@@ -26,6 +26,7 @@ import {
   parseAppleSystemFonts,
   parseChromeosFontPackages,
   parseOsFontListCsv,
+  parseOsFontListNames,
   parseUbuntuManifest,
   parseWindowsFontList,
 } from './sources.ts';
@@ -99,8 +100,11 @@ for (const [version, url] of MACOS_SUPPORT_PAGES) {
 }
 
 for (const [version, url] of OS_FONT_LIST_MACOS) {
+  const csv = await fetchText(url);
   const families = new Set(
-    [...parseOsFontListCsv(await fetchText(url))].map((family) => family.toLowerCase()),
+    [...parseOsFontListCsv(csv), ...parseOsFontListNames(csv)].map((family) =>
+      family.toLowerCase(),
+    ),
   );
   for (const spec of FAMILIES) {
     if (spec.apple && families.has(spec.apple.toLowerCase())) {

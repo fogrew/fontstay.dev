@@ -1,10 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { type FitFont, languageWeights } from '@/modules/fallback-fit';
+import { osFontMetrics } from '@/modules/os-fonts';
 import { loadCjkData } from './cjk';
 import { cjkOnlyPoints, fitLanguage, localeShare, profileCoverage } from './compute';
 import { fitFonts } from './fit-fonts';
 import { font } from './font.test-util';
 import { rankFor } from './per-os';
+import { scriptStackCandidates } from './script-stacks';
 import { detectScripts, scriptFaces, scriptWeights } from './scripts';
 import { groupCodePoints } from './split-fonts';
 
@@ -15,6 +17,8 @@ const latin = span(0x20, 0x7e);
 const greek = span(0x370, 0x3ff);
 const arabic = span(0x621, 0x652);
 const thai = span(0x0e01, 0x0e3a).concat(span(0x0e40, 0x0e4e));
+const georgian = span(0x10d0, 0x10ff);
+const armenian = span(0x531, 0x556).concat(span(0x561, 0x587));
 const vietnamese = [0x102, 0x103, 0x110, 0x111, 0x1a0, 0x1a1, 0x1af, 0x1b0].concat(
   span(0x1ea0, 0x1ef9),
 );
@@ -31,17 +35,22 @@ describe('reference weights', () => {
     ['ar', 0x627],
     ['th', 0x0e32],
     ['vi', 0x1ebf],
+    ['ka', 0x10d0],
+    ['hy', 0x561],
   ] as const)('has letters of its own for %s', (language, letter) => {
     const weights = languageWeights(language);
     expect(weights.find(({ codePoint }) => codePoint === letter)?.weight).toBeGreaterThan(0);
     expect(weights.some(({ codePoint }) => codePoint === 0x20)).toBe(true);
   });
 
-  it.each(['greek', 'arabic', 'thai'] as const)('weighs %s letters for its own face', (script) => {
-    const weights = scriptWeights(script);
-    expect(weights.length).toBeGreaterThan(20);
-    expect(weights.every(({ codePoint }) => codePoint > 0x36f)).toBe(true);
-  });
+  it.each(['greek', 'arabic', 'thai', 'georgian', 'armenian'] as const)(
+    'weighs %s letters for its own face',
+    (script) => {
+      const weights = scriptWeights(script);
+      expect(weights.length).toBeGreaterThan(20);
+      expect(weights.every(({ codePoint }) => codePoint > 0x36f)).toBe(true);
+    },
+  );
 });
 
 describe('fitLanguage', () => {
@@ -50,6 +59,8 @@ describe('fitLanguage', () => {
     ['ar', arabic],
     ['th', thai],
     ['vi', vietnamese],
+    ['ka', georgian],
+    ['hy', armenian],
   ] as const)('follows a %s file on its own locale only', (locale, codePoints) => {
     const web = font(codePoints, 500);
     expect(fitLanguage(web, locale)).toBe(locale);
@@ -61,6 +72,97 @@ describe('fitLanguage', () => {
     expect(fitLanguage(font(latin, 500), 'ja')).toBe('en');
     expect(fitLanguage(font(latin, 500), '__proto__')).toBe('en');
   });
+});
+
+describe('rankFor for Georgian and Armenian', () => {
+  it.each([
+    ['macos', 'ka', georgian, ['helvetica', 'helvetica-neue', 'arial-unicode-ms']],
+    ['ios', 'ka', georgian, ['helvetica', 'helvetica-neue']],
+    ['windows', 'ka', georgian, ['segoe-ui', 'sylfaen']],
+    ['android', 'ka', georgian, ['noto-sans-georgian']],
+    ['macos', 'hy', armenian, ['mshtakan', 'arial-unicode-ms']],
+    ['windows', 'hy', armenian, ['segoe-ui', 'sylfaen']],
+    ['android', 'hy', armenian, ['noto-sans-armenian']],
+  ] as const)(
+    'offers the %s %s system fonts, all above the coverage threshold',
+    (os, language, letters, expected) => {
+      const web = font([...latin, ...letters], 520);
+      const candidates = rankFor(web, os, language).candidates;
+      const own = candidates.filter((item) => item.language === language);
+      expect(own.map((item) => item.id).sort()).toEqual([...expected].sort());
+      for (const item of own) expect(item.coverage, item.id).toBeGreaterThan(0.95);
+    },
+  );
+
+  it('offers the multi-script fonts only for their scripts', () => {
+    for (const [os, id] of [
+      ['macos', 'arial-unicode-ms'],
+      ['windows', 'sylfaen'],
+    ] as const) {
+      const english = rankFor(font(latin, 520), os, 'en').candidates;
+      expect(
+        english.some((item) => item.id === id),
+        id,
+      ).toBe(false);
+      const greekRanking = rankFor(font([...latin, ...greek], 520), os, 'el').candidates;
+      expect(
+        greekRanking.some((item) => item.id === id),
+        id,
+      ).toBe(false);
+    }
+  });
+
+  it('sets size-adjust from the Georgian advances of the system font', () => {
+    const web = font([...latin, ...georgian], 520);
+    const candidate = rankFor(web, 'macos', 'ka').candidates.find(
+      (item) => item.id === 'helvetica-neue',
+    );
+    const fit = osFontMetrics().find((item) => item.id === 'helvetica-neue');
+    if (!candidate || !fit) throw new Error('Helvetica Neue is not measured');
+    const advance = new Map(
+      Array.from(fit.codePoints, (point, index) => [point, fit.advances[index]]),
+    );
+    let weighted = 0;
+    let total = 0;
+    for (const { codePoint, weight } of languageWeights('ka')) {
+      const width = advance.get(codePoint);
+      if (width === undefined) continue;
+      weighted += weight * (width / fit.unitsPerEm);
+      total += weight;
+    }
+    expect(candidate.adjustment.sizeAdjust).toBeCloseTo(0.52 / (weighted / total), 3);
+  });
+});
+
+describe('Georgian and Armenian stack order', () => {
+  const reference = (id: string) => {
+    const entry = osFontMetrics().find((item) => item.id === id);
+    if (!entry) throw new Error(`${id} is not measured`);
+    return {
+      ...font(Array.from(entry.codePoints), 500),
+      unitsPerEm: entry.unitsPerEm,
+      hhea: entry.hhea,
+      advances: Float64Array.from(entry.advances),
+    };
+  };
+
+  it.each([
+    ['georgian', 'ka', 'noto-sans-georgian'],
+    ['armenian', 'hy', 'noto-sans-armenian'],
+  ] as const)(
+    'lists the %s system fonts of each system in fit-cost order',
+    (script, language, id) => {
+      const web = reference(id);
+      for (const os of ['windows', 'macos', 'ios'] as const) {
+        const listed = scriptStackCandidates(script, os).filter((name) => name !== 'system-ui');
+        const ranked = rankFor(web, os, language)
+          .candidates.filter((item) => item.language === language)
+          .map((item) => item.family)
+          .filter((family) => listed.includes(family));
+        expect([...new Set(ranked)], os).toEqual(listed);
+      }
+    },
+  );
 });
 
 describe('rankFor with a script profile', () => {

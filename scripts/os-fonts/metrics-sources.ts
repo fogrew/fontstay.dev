@@ -31,7 +31,7 @@ export interface MetricsSource {
   localNames?: readonly string[];
   // written to the lazily loaded CJK metrics
   cjk?: boolean;
-  script?: 'ar' | 'th';
+  script?: 'ar' | 'th' | 'ka' | 'hy' | readonly ('ka' | 'hy')[];
   download?: Download;
 }
 
@@ -57,6 +57,34 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
   { id: 'helvetica', family: 'Helvetica', files: ['Helvetica.ttc'] },
   { id: 'helvetica-neue', family: 'Helvetica Neue', files: ['HelveticaNeue.ttc'] },
   { id: 'lucida-grande', family: 'Lucida Grande', files: ['LucidaGrande.ttc'] },
+  { id: 'sylfaen', family: 'Sylfaen', files: ['sylfaen.ttf'], script: ['ka', 'hy'] },
+  {
+    id: 'arial-unicode-ms',
+    family: 'Arial Unicode MS',
+    files: ['Arial Unicode.ttf'],
+    script: ['ka', 'hy'],
+  },
+  { id: 'mshtakan', family: 'Mshtakan', files: ['Mshtakan.ttc'], member: 'Mshtakan', script: 'hy' },
+  {
+    id: 'noto-sans-georgian',
+    family: 'Noto Sans Georgian',
+    script: 'ka',
+    files: [],
+    download: {
+      url: googleFonts('ofl/notosansgeorgian/NotoSansGeorgian%5Bwdth%2Cwght%5D.ttf'),
+      license: 'OFL-1.1',
+    },
+  },
+  {
+    id: 'noto-sans-armenian',
+    family: 'Noto Sans Armenian',
+    script: 'hy',
+    files: [],
+    download: {
+      url: googleFonts('ofl/notosansarmenian/NotoSansArmenian%5Bwdth%2Cwght%5D.ttf'),
+      license: 'OFL-1.1',
+    },
+  },
   {
     id: 'roboto',
     family: 'Roboto',
@@ -343,6 +371,7 @@ export const SCRIPT_RANGES: readonly (readonly [number, number])[] = [
   [0xa0, 0x24f],
   [0x370, 0x3ff],
   [0x400, 0x4ff],
+  [0x531, 0x58a],
   [0x60c, 0x60c],
   [0x61b, 0x61b],
   [0x61f, 0x61f],
@@ -350,6 +379,7 @@ export const SCRIPT_RANGES: readonly (readonly [number, number])[] = [
   [0x660, 0x669],
   [0xe01, 0xe3a],
   [0xe3f, 0xe5b],
+  [0x10d0, 0x10ff],
   [0x1ea0, 0x1ef9],
   [0x2010, 0x2027],
   [0x2030, 0x203a],

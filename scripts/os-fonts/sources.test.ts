@@ -6,6 +6,7 @@ import {
   parseAppleSystemFonts,
   parseChromeosFontPackages,
   parseOsFontListCsv,
+  parseOsFontListNames,
   parseUbuntuManifest,
   parseWindowsFontList,
 } from './sources';
@@ -103,6 +104,14 @@ describe('other sources', () => {
     expect([...parseOsFontListCsv('Family,Name,Filename\n"A, B","A, B",x.ttf\n')]).toEqual([
       'A, B',
     ]);
+  });
+
+  it('reads the name column of an os-font-list CSV, where a family is filed under another one', () => {
+    expect([
+      ...parseOsFontListNames(
+        'Family,Name,Filename\nArial,Arial Unicode MS,Arial Unicode.ttf\n"A, B","A, B Bold",x.ttf\n',
+      ),
+    ]).toEqual(['Arial Unicode MS', 'A, B Bold']);
   });
 
   it('reads the family column of an os-font-list CSV', () => {

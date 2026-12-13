@@ -1,5 +1,7 @@
 import raw from '../data/metrics.json';
 
+export type FitScript = 'ar' | 'th' | 'ka' | 'hy';
+
 export interface MetricsSource {
   kind: 'local' | 'download';
   file: string;
@@ -26,7 +28,7 @@ export interface OsFontMetrics extends FaceMetrics {
   id: string;
   cjk?: true;
   family: string;
-  script?: 'ar' | 'th';
+  script?: FitScript | readonly FitScript[];
   isVariable: boolean;
   variants: Partial<Record<StyleVariant, FaceMetrics>>;
 }
@@ -46,7 +48,7 @@ interface RawFace {
 interface RawMetrics extends RawFace {
   id: string;
   family: string;
-  script?: 'ar' | 'th';
+  script?: FitScript | readonly FitScript[];
   isVariable: boolean;
   variants?: Partial<Record<StyleVariant, RawFace>>;
 }
