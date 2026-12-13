@@ -6,18 +6,20 @@ import {
   fontCoversScript,
   lacksEmoji,
   STACK_SCRIPTS,
+  type StackScript,
   scriptStackCandidates,
   scriptStackFonts,
   scriptStackRules,
   uncoveredScripts,
 } from './script-stacks';
 
-const sources: Record<string, { sha256: string }> = JSON.parse(
-  readFileSync(
-    new URL('../../os-fonts/data/script-coverage-sources.json', import.meta.url),
-    'utf8',
-  ),
-);
+const sources: Record<string, { sha256: string; runtimes?: string[]; apple?: string | null }> =
+  JSON.parse(
+    readFileSync(
+      new URL('../../os-fonts/data/script-coverage-sources.json', import.meta.url),
+      'utf8',
+    ),
+  );
 const repeat = (codePoint: number, count: number) => new Uint32Array(count).fill(codePoint);
 const concat = (...parts: Uint32Array[]) => Uint32Array.from(parts.flatMap((part) => [...part]));
 const SIMPLIFIED = 0x5b66;
@@ -224,7 +226,8 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
     expect(fontCoversScript('Arial', 'armenian')).toBe(true);
     expect(fontCoversScript('Mshtakan', 'armenian')).toBe(true);
     expect(fontCoversScript('Arial Unicode MS', 'georgian')).toBe(true);
-    expect(fontCoversScript('Helvetica Neue', 'georgian')).toBe(false);
+    expect(fontCoversScript('Helvetica Neue', 'georgian')).toBe(true);
+    expect(fontCoversScript('Helvetica Neue', 'georgian', 'ios')).toBe(true);
     expect(fontCoversScript('Nirmala UI', 'khmer')).toBe(false);
   });
 
@@ -239,6 +242,39 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
       ':lang(hy) {\n  font-family: "Mshtakan", "Arial Unicode MS", sans-serif;\n}',
     );
     expect(scriptStackFonts('georgian', ['macos'])).not.toContain('Helvetica');
-    expect(scriptStackFonts('georgian', ['ios'])).toEqual([]);
+    expect(scriptStackFonts('georgian', ['ios'])).toEqual(['Helvetica Neue']);
+  });
+
+  it('offers the Indic and Burmese fonts that iOS preinstalls, not the macOS-only Sangam MN ones', () => {
+    const ios = (script: StackScript) => scriptStackFonts(script, ['ios']);
+    expect(ios('bengali')).toEqual(['Kohinoor Bangla']);
+    expect(ios('gujarati')).toEqual(['Kohinoor Gujarati']);
+    expect(ios('gurmukhi')).toEqual(['Mukta Mahee']);
+    expect(ios('telugu')).toEqual(['Kohinoor Telugu']);
+    expect(ios('kannada')).toEqual(['Noto Sans Kannada']);
+    expect(ios('myanmar')).toEqual(['Noto Sans Myanmar']);
+    expect(scriptStackFonts('bengali', ['macos'])).toEqual(['Bangla Sangam MN']);
+  });
+
+  it('lists only measured fonts that Apple preinstalls on iOS and every measured runtime ships', () => {
+    const cjk = new Set(['japanese', 'korean', 'chinese_hans', 'chinese_hant']);
+    const runtimes = JSON.parse(
+      readFileSync(new URL('../../os-fonts/data/ios-runtime.json', import.meta.url), 'utf8'),
+    ).runtimes.map((runtime: { name: string }) => runtime.name);
+    for (const script of STACK_SCRIPTS.filter((name) => !cjk.has(name))) {
+      for (const font of scriptStackCandidates(script, 'ios')) {
+        const entry = scriptCoverageEntries.find(
+          (item) => item.os === 'ios' && [item.family, ...item.aliases].includes(font),
+        );
+        expect(entry, `${script}: ${font}`).toBeDefined();
+        const source = sources[entry?.id ?? ''];
+        expect(source?.apple, `${script}: ${font}`).toBe('preinstalled');
+        expect(source?.runtimes, `${script}: ${font}`).toEqual(runtimes);
+      }
+    }
+  });
+
+  it('leaves Armenian to the system font on iOS, which has no named Armenian family', () => {
+    expect(scriptStackFonts('armenian', ['ios'])).toEqual([]);
   });
 });

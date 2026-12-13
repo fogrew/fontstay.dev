@@ -16,7 +16,7 @@
     "lao": 56,
     "khmer": 54,
     "myanmar": 74,
-    "georgian": 87,
+    "georgian": 47,
     "armenian": 80,
     "japanese": 183,
     "korean": 11172,
@@ -54,7 +54,7 @@
         "malayalam": 52,
         "thai": 57,
         "lao": 40,
-        "georgian": 77,
+        "georgian": 39,
         "armenian": 78,
         "japanese": 179,
         "korean": 11172,
@@ -99,6 +99,209 @@
       "family": "Hiragino Sans",
       "aliases": [],
       "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+    },
+    {
+      "id": "ios-arial",
+      "family": "Arial",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 147, "hebrew": 30 }
+    },
+    {
+      "id": "ios-arial-hebrew",
+      "family": "Arial Hebrew",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "hebrew": 30 }
+    },
+    {
+      "id": "ios-courier-new",
+      "family": "Courier New",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 147, "hebrew": 30 }
+    },
+    {
+      "id": "ios-damascus",
+      "family": "Damascus",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 152 }
+    },
+    {
+      "id": "ios-devanagari-sangam-mn",
+      "family": "Devanagari Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "devanagari": 81 }
+    },
+    {
+      "id": "ios-geeza-pro",
+      "family": "Geeza Pro",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 152 }
+    },
+    {
+      "id": "ios-grantha-sangam-mn",
+      "family": "Grantha Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "tamil": 37 }
+    },
+    {
+      "id": "ios-helvetica",
+      "family": "Helvetica",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "georgian": 47 }
+    },
+    {
+      "id": "ios-helvetica-neue",
+      "family": "Helvetica Neue",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "georgian": 47 }
+    },
+    {
+      "id": "ios-khmer-sangam-mn",
+      "family": "Khmer Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "khmer": 54 }
+    },
+    {
+      "id": "ios-kohinoor-bangla",
+      "family": "Kohinoor Bangla",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "bengali": 54 }
+    },
+    {
+      "id": "ios-kohinoor-devanagari",
+      "family": "Kohinoor Devanagari",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "devanagari": 81 }
+    },
+    {
+      "id": "ios-kohinoor-gujarati",
+      "family": "Kohinoor Gujarati",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "gujarati": 53 }
+    },
+    {
+      "id": "ios-kohinoor-telugu",
+      "family": "Kohinoor Telugu",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "telugu": 56 }
+    },
+    {
+      "id": "ios-lao-sangam-mn",
+      "family": "Lao Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "lao": 40 }
+    },
+    {
+      "id": "ios-malayalam-sangam-mn",
+      "family": "Malayalam Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "malayalam": 62 }
+    },
+    {
+      "id": "ios-menlo",
+      "family": "Menlo",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "georgian": 44 }
+    },
+    {
+      "id": "ios-mukta-mahee",
+      "family": "Mukta Mahee",
+      "aliases": ["MuktaMahee Regular"],
+      "os": "ios",
+      "scripts": { "gurmukhi": 51 }
+    },
+    {
+      "id": "ios-myanmar-sangam-mn",
+      "family": "Myanmar Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "myanmar": 48 }
+    },
+    {
+      "id": "ios-noto-nastaliq-urdu",
+      "family": "Noto Nastaliq Urdu",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 108 }
+    },
+    {
+      "id": "ios-noto-sans-armenian",
+      "family": "Noto Sans Armenian",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "armenian": 78 }
+    },
+    {
+      "id": "ios-noto-sans-kannada",
+      "family": "Noto Sans Kannada",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "kannada": 56 }
+    },
+    {
+      "id": "ios-noto-sans-myanmar",
+      "family": "Noto Sans Myanmar",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "myanmar": 74 }
+    },
+    {
+      "id": "ios-noto-sans-zawgyi",
+      "family": "Noto Sans Zawgyi",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "myanmar": 73 }
+    },
+    {
+      "id": "ios-sinhala-sangam-mn",
+      "family": "Sinhala Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "sinhala": 59 }
+    },
+    {
+      "id": "ios-sukhumvit-set",
+      "family": "Sukhumvit Set",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "thai": 57 }
+    },
+    {
+      "id": "ios-tamil-sangam-mn",
+      "family": "Tamil Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "tamil": 37 }
+    },
+    {
+      "id": "ios-thonburi",
+      "family": "Thonburi",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "thai": 57 }
+    },
+    {
+      "id": "ios-times-new-roman",
+      "family": "Times New Roman",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 147, "hebrew": 30 }
     },
     {
       "id": "kannada-sangam-mn",
@@ -219,7 +422,7 @@
       "id": "noto-sans-georgian",
       "family": "Noto Sans Georgian",
       "aliases": [],
-      "scripts": { "georgian": 87 }
+      "scripts": { "georgian": 47 }
     },
     {
       "id": "noto-sans-gujarati",
@@ -334,7 +537,7 @@
       "id": "segoe-ui",
       "family": "Segoe UI",
       "aliases": [],
-      "scripts": { "arabic": 153, "hebrew": 31, "georgian": 87, "armenian": 80 }
+      "scripts": { "arabic": 153, "hebrew": 31, "georgian": 47, "armenian": 80 }
     },
     {
       "id": "simsun",
@@ -352,7 +555,7 @@
       "id": "sylfaen",
       "family": "Sylfaen",
       "aliases": [],
-      "scripts": { "georgian": 87, "armenian": 80 }
+      "scripts": { "georgian": 47, "armenian": 80 }
     },
     {
       "id": "tahoma",

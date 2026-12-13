@@ -59,6 +59,441 @@
     "file": "ヒラギノ角ゴシック W3.ttc",
     "sha256": "fef81c9b637fe522abace8cf07a776aabbcf03e894e05ad71ae253f156c8e48a"
   },
+  "ios-arial": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/WebFonts/Arial.ttf",
+    "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-arial-hebrew": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/ArialHB.ttc",
+    "sha256": "d2f0a32fc62e2ca51dd7d802707336723e10ff0d0ed18e2a1c1b2b884d2fd02e",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-courier-new": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/CourierNew.ttf",
+    "sha256": "c886ca3172d8ce9189976992d145ec090500a4ff516ecb9d4df56b1a78336247",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-damascus": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/AppFonts/Damascus.ttc",
+    "sha256": "dcaab854252a14310b67b2358d43cc5ab0f5b9a690b52403fa95813019f1aaed",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-devanagari-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/AppFonts/DevanagariSangamMN.ttc",
+    "sha256": "aa26617121bda473948944563b7aae9b155236ec31340d3062ebad4d0b54d79b",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-geeza-pro": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/GeezaPro.ttc",
+    "sha256": "5b4309f8d596abee520c0826885a39483a16fb244489d2c313322575df4b04a2",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-grantha-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/TamilSangamMN.ttc",
+    "sha256": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-helvetica": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/Helvetica.ttc",
+    "sha256": "e5af39f85fa200eb0dfe5783c21de76139d76edeee6f3cebbe795b9d2f6cd5a1",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-helvetica-neue": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/HelveticaNeue.ttc",
+    "sha256": "8b59e12a051913e3c9f6d46888001facb70e685586b1a7c2a55e49dc788cf700",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-khmer-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/KhmerSangamMN.ttf",
+    "sha256": "60d4d878979f391fae7b3adfe69c03fc933001e9cfc8585e40b2f97047709424",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-kohinoor-bangla": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/KohinoorBangla.ttc",
+    "sha256": "4b20febd957f753edea3a8fc43e267435b6489ebf906a4674bb7fb450c84828d",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-kohinoor-devanagari": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/LanguageSupport/Kohinoor.ttc",
+    "sha256": "ebcd3a2e8605575fdefb37991119aefd020d0b3607005072fd3a3adfb331031e",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-kohinoor-gujarati": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/KohinoorGujarati.ttc",
+    "sha256": "67709848ad44a7258afefa74c7d86d98c629698cf767393baae540f3c3d218d3",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-kohinoor-telugu": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/KohinoorTelugu.ttc",
+    "sha256": "6fa88aca5459f9fc11976b377ebf949656df760ddd67dddcf43069b32d896bbd",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-lao-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/LaoSangamMN.ttf",
+    "sha256": "958682e1c151d1a1c9ef2508a2c44f0be869308c2aaad793a167739a23dc6356",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-malayalam-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/MalayalamSangamMN.ttc",
+    "sha256": "869a7cafc91c0b67053ee8f9bc5664f27482fea59baa198869d79bffd1a5e6c5",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-menlo": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/CoreUI/Menlo.ttc",
+    "sha256": "899d659bea53a309ff2d9f73f8640ffd8dd4b781e39a2299d950d3dbc835a6e6",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-mukta-mahee": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/MuktaMahee.ttc",
+    "sha256": "adcbae4cf5a7f93b87a88122683c6410608f90c34e90147a5b4018648c3584be",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-myanmar-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/MyanmarSangamMN.ttc",
+    "sha256": "3772190509b76977ec1c57120e1bc6c78dab0551d6a448dde95fbe25092c1504",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-noto-nastaliq-urdu": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/NotoNastaliq.ttc",
+    "sha256": "f2005c10b492399ed2de66d1090f1070cffd9a5905be8fcc0666f4d5ac506155",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-noto-sans-armenian": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/NotoSansArmenian.ttc",
+    "sha256": "25a0e532663e40e8a1c1a4adf17204f1ce9342c15728fb9513c3aa0e1c08258a",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": null
+  },
+  "ios-noto-sans-kannada": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/NotoSansKannada.ttc",
+    "sha256": "7ea2d83d1d24d47a9cef1a034ffc30ef9fd7d1f8f8676534b75410014eabc9cc",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-noto-sans-myanmar": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/NotoSansMyanmar.ttc",
+    "sha256": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-noto-sans-zawgyi": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/NotoSansMyanmar.ttc",
+    "sha256": "87924c2098d3c87c95b15eeac7e83322a8f1670279b8982c0c67572cf621e473",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": null
+  },
+  "ios-sinhala-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/SinhalaSangamMN.ttc",
+    "sha256": "ab965f76f05df703eb96dd93bc5a3708626cddd45cd037cacbfe3f47c3f51ba4",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-sukhumvit-set": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Watch/SukhumvitSet.ttc",
+    "sha256": "08b8ae91fe308a82d2390319e178cd578707412bb9df6841204ae9a68e772e75",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": null
+  },
+  "ios-tamil-sangam-mn": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/TamilSangamMN.ttc",
+    "sha256": "8a3606d50f768d1a0418906026f9665c6b6abadd9cdf700d86b08e0e085abbdf",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-thonburi": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/Thonburi.ttc",
+    "sha256": "005370c5ec29075f193ba8b67db94b15a27739cd9b46bebace758fd8c01cabb1",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-times-new-roman": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/TimesNewRoman.ttf",
+    "sha256": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
   "kannada-sangam-mn": {
     "kind": "local",
     "file": "Kannada Sangam MN.ttc",
@@ -306,7 +741,7 @@
   "segoe-ui": {
     "kind": "local",
     "file": "segoeui.ttf",
-    "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e"
+    "sha256": "8134dbcd09e7b123c9a7f229d49cffbcb01352cc72ea5e1076b65d0dca9f73cd"
   },
   "simsun": {
     "kind": "local",
