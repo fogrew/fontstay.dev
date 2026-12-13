@@ -54,7 +54,7 @@ test('the catalog table sorts and links to the font pages', async ({ page }) => 
     'preinstalled',
   );
 
-  await table.getByRole('link', { name: 'Georgia' }).click();
+  await table.getByRole('link', { name: 'Georgia', exact: true }).click();
   await expect(page).toHaveURL(/\/en\/fonts\/georgia\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Georgia' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Metrics' })).toBeVisible();

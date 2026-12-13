@@ -149,6 +149,26 @@ export const FAMILIES: readonly FamilySpec[] = [
     category: 'sans-serif',
     androidFiles: /^NotoSansThai-/,
   },
+  { id: 'sylfaen', family: 'Sylfaen', category: 'serif', windows: 'Sylfaen' },
+  {
+    id: 'arial-unicode-ms',
+    family: 'Arial Unicode MS',
+    category: 'sans-serif',
+    apple: 'Arial Unicode MS',
+  },
+  { id: 'mshtakan', family: 'Mshtakan', category: 'serif', apple: 'Mshtakan' },
+  {
+    id: 'noto-sans-georgian',
+    family: 'Noto Sans Georgian',
+    category: 'sans-serif',
+    androidFiles: /^NotoSansGeorgian-/,
+  },
+  {
+    id: 'noto-sans-armenian',
+    family: 'Noto Sans Armenian',
+    category: 'sans-serif',
+    androidFiles: /^NotoSansArmenian-/,
+  },
   {
     id: 'microsoft-jhenghei',
     family: 'Microsoft JhengHei',

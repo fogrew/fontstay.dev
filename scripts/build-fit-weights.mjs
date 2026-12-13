@@ -22,6 +22,14 @@ const CORPORA = {
     sha256: '1df180722db99b724f7368aca50597133bee28606de3394cd8d12a57da89978d',
     letters: 'A-Za-z\u00c0-\u01b0\u1ea0-\u1ef9',
   },
+  ka: {
+    sha256: '3db2b2ec574b01bc5880b6603cece9aaad52d7f625db6d3275768645dea00b5a',
+    letters: '\u10d0-\u10ff',
+  },
+  hy: {
+    sha256: 'ff3a446b751d56668a9e40ce8490d297b62fc31164ccf94e8baea10f87697987',
+    letters: '\u0531-\u058a',
+  },
   ja: {
     sha256: '7ac51383189bdf5513102f9f8ac7ee1b967d5449f8c2dc1a9108fa21a8f1a688',
     letters: '\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef',

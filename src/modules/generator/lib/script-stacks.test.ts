@@ -236,13 +236,13 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
       ':lang(km) {\n  font-family: "Leelawadee UI", "Khmer Sangam MN", sans-serif;\n}',
     );
     expect(scriptStackRules(['georgian'], ['windows', 'macos'], 'serif')).toBe(
-      ':lang(ka) {\n  font-family: "Segoe UI", "Sylfaen", "Arial Unicode MS", serif;\n}',
+      ':lang(ka) {\n  font-family: "Segoe UI", "Sylfaen", system-ui, "Helvetica Neue", "Arial Unicode MS", serif;\n}',
     );
     expect(scriptStackRules(['armenian'], ['macos'], 'sans-serif')).toBe(
-      ':lang(hy) {\n  font-family: "Mshtakan", "Arial Unicode MS", sans-serif;\n}',
+      ':lang(hy) {\n  font-family: system-ui, "Mshtakan", "Arial Unicode MS", sans-serif;\n}',
     );
     expect(scriptStackFonts('georgian', ['macos'])).not.toContain('Helvetica');
-    expect(scriptStackFonts('georgian', ['ios'])).toEqual(['Helvetica Neue']);
+    expect(scriptStackFonts('georgian', ['ios'])).toEqual(['system-ui', 'Helvetica Neue']);
   });
 
   it('offers the Indic and Burmese fonts that iOS preinstalls, not the macOS-only Sangam MN ones', () => {
@@ -264,7 +264,7 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
     ).runtimes.map((runtime: { name: string }) => runtime.name);
     for (const script of STACK_SCRIPTS.filter((name) => !cjk.has(name))) {
       const shipped = new Set<string>();
-      const fonts = scriptStackCandidates(script, 'ios');
+      const fonts = scriptStackCandidates(script, 'ios').filter((name) => name !== 'system-ui');
       for (const font of fonts) {
         const entry = scriptCoverageEntries.find(
           (item) => item.os === 'ios' && [item.family, ...item.aliases].includes(font),
@@ -279,8 +279,41 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
     }
   });
 
-  it('leaves Armenian to the system font on iOS, which has no named Armenian family', () => {
-    expect(scriptStackFonts('armenian', ['ios'])).toEqual([]);
+  it('leads the Apple lists with system-ui, which reaches the hidden SF faces', () => {
+    for (const script of ['georgian', 'armenian'] as const) {
+      for (const os of ['macos', 'ios'] as const) {
+        expect(scriptStackFonts(script, [os])[0], `${script} ${os}`).toBe('system-ui');
+      }
+    }
+    expect(scriptStackFonts('armenian', ['ios'])).toEqual(['system-ui']);
+    expect(scriptStackRules(['armenian'], ['ios'], 'sans-serif')).toBe(
+      ':lang(hy) {\n  font-family: system-ui, sans-serif;\n}',
+    );
+    expect(scriptStackRules(['georgian'], ['windows', 'macos'], 'sans-serif')).toContain(
+      '"Segoe UI", "Sylfaen", system-ui, "Helvetica Neue"',
+    );
+  });
+
+  it('finds .SF Georgian and .SF Armenian in every measured iOS runtime', () => {
+    const inventory = JSON.parse(
+      readFileSync(new URL('../../os-fonts/data/ios-runtime.json', import.meta.url), 'utf8'),
+    ) as {
+      runtimes: { name: string; files: Record<string, string> }[];
+      files: Record<string, { faces: { family: string; scripts: Record<string, number> }[] }>;
+    };
+    for (const [family, script, letters] of [
+      ['.SF Georgian', 'georgian', 47],
+      ['.SF Armenian', 'armenian', 78],
+    ] as const) {
+      for (const runtime of inventory.runtimes) {
+        const hit = Object.values(runtime.files).some((hash) =>
+          inventory.files[hash]?.faces.some(
+            (face) => face.family === family && face.scripts[script] === letters,
+          ),
+        );
+        expect(hit, `${runtime.name}: ${family}`).toBe(true);
+      }
+    }
   });
 });
 

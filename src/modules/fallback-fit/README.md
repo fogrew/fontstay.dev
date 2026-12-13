@@ -46,11 +46,11 @@ rendered-text optimization is a separate plan task.
 ## Frequency profiles
 
 `languageWeights(language)` returns fresh mutable copies for `en`, `ru`, `el`, `ar`,
-`th`, `vi`, `ja`, `zh` and `zh-Hant`. `ja`, `zh` and `zh-Hant` live in `frequencies-cjk.json`, a separate chunk:
+`th`, `vi`, `ka`, `hy`, `ja`, `zh` and `zh-Hant`. `ja`, `zh` and `zh-Hant` live in `frequencies-cjk.json`, a separate chunk:
 `loadCjkWeights()` has to resolve before `languageWeights('ja' | 'zh' | 'zh-Hant')` is called. English is the Latin profile shipped in Capsize unpack 4.0.1, based on
 4,999 English Wikinews abstracts. The others count the letters of the script and ASCII
 space, digits and punctuation in the `# text` lines of one Universal Dependencies file
-each, with case preserved (Vietnamese counts all Latin letters, NFC, with the space the
+each, with case preserved (Georgian counts the Mkhedruli letters U+10D0 to U+10FF and Armenian the letters and punctuation of U+0531 to U+058A; Vietnamese counts all Latin letters, NFC, with the space the
 treebank puts before punctuation removed):
 
 | Language  | Treebank file (commit)                                      | Sentences | License      |
@@ -60,6 +60,8 @@ treebank puts before punctuation removed):
 | `ar`      | UD_Arabic-PUD `ar_pud-ud-test.conllu` (`c606299`)           | 1,000     | CC BY-SA 3.0 |
 | `th`      | UD_Thai-PUD `th_pud-ud-test.conllu` (`6943238`)             | 1,000     | CC BY-SA 3.0 |
 | `vi`      | UD_Vietnamese-VTB `vi_vtb-ud-train.conllu` (`fa71308`)      | 1,400     | CC BY-SA 4.0 |
+| `ka`      | UD_Georgian-GLC `ka_glc-ud-train.conllu` (`ab9ba99`)        | 2,214     | CC BY-SA 4.0 |
+| `hy`      | UD_Armenian-ArmTDP `hy_armtdp-ud-train.conllu` (`81bf2c0`)  | 4,352     | CC BY-SA 4.0 |
 | `ja`      | UD_Japanese-PUD `ja_pud-ud-test.conllu` (`cf69c5c`)         | 1,000     | CC BY-SA 3.0 |
 | `zh`      | UD_Chinese-GSDSimp `zh_gsdsimp-ud-train.conllu` (`b79a1c2`) | 3,997     | CC BY-SA 4.0 |
 | `zh-Hant` | UD_Chinese-GSD `zh_gsd-ud-train.conllu` (`d01c0c0`)         | 3,997     | CC BY-SA 4.0 |
@@ -78,7 +80,7 @@ Capsize's MIT license. Regenerate with extracted Capsize unpack 4.0.1
 the SHA-256 of every input:
 
 ```sh
-node scripts/build-fit-weights.mjs <capsize-module> <ru> <el> <ar> <th> <vi> <ja> <zh> <zh-Hant>
+node scripts/build-fit-weights.mjs <capsize-module> <ru> <el> <ar> <th> <vi> <ka> <hy> <ja> <zh> <zh-Hant>
 ```
 
 ## Reference tests

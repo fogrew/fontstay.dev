@@ -85,7 +85,7 @@ interface PoolFont {
   family: string;
   localNames: readonly string[];
   category: Category;
-  script?: Language;
+  script?: readonly Language[];
   fit: FitFont | null;
   latinWidthEm: number | null;
   native: Vertical;
@@ -153,7 +153,9 @@ function fonts(): PoolFont[] {
       family: dataset.family,
       localNames: metrics.localNames.length > 0 ? metrics.localNames : [dataset.family],
       category: dataset.category,
-      ...(metrics.script ? { script: metrics.script } : {}),
+      ...(metrics.script
+        ? { script: typeof metrics.script === 'string' ? [metrics.script] : metrics.script }
+        : {}),
       fit: metrics,
       latinWidthEm: null,
       native: nativeOf(metrics),
@@ -265,6 +267,8 @@ const OWN_LETTERS: Record<Exclude<Language, 'en'>, RegExp> = {
   ar: /[\u0621-\u064a]/u,
   th: /[\u0e01-\u0e4e]/u,
   vi: /[\u00c0-\u01b0\u1ea0-\u1ef9]/u,
+  ka: /[\u10d0-\u10ff]/u,
+  hy: /[\u0531-\u0556\u0561-\u0587]/u,
   ja: /[\u3040-\u30ff\u4e00-\u9fff]/u,
   zh: /[\u4e00-\u9fff]/u,
   'zh-Hant': /[\u4e00-\u9fff]/u,
@@ -326,7 +330,7 @@ export function rankFor(
   for (const base of fonts()) {
     if (!preinstalledOn(base.dataset, os)) continue;
     if (!cjkLanguage && base.cjk) continue;
-    if (base.script && base.script !== language) continue;
+    if (base.script && !base.script.includes(language)) continue;
     const variant = style === 'regular' ? undefined : base.styles[style];
     const font = variant ? { ...base, ...variant } : base;
     try {

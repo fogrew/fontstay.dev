@@ -120,6 +120,7 @@ try {
     return preferredMember(faces, family, subfamily);
   };
 
+  // a font offered only for some scripts keeps only those advances and ratios
   const measure = async (
     found,
     source,
@@ -127,6 +128,7 @@ try {
     localNamesOverride,
     memberFamily,
     memberSubfamily,
+    onlyScripts,
   ) => {
     const index = memberIndex(found.bytes, memberFamily, memberSubfamily);
     const member = isCollection(found.bytes) ? collectionMember(found.bytes, index) : found.bytes;
@@ -161,7 +163,7 @@ try {
         }
       }
     }
-    for (const cp of CJK_POINTS) {
+    for (const cp of onlyScripts ? [] : CJK_POINTS) {
       const advance = covered.get(cp);
       if (advance !== undefined) {
         wanted.push(cp);
@@ -177,7 +179,8 @@ try {
       const present = letters.filter((char) => covered.has(char.codePointAt(0)));
       return present.length >= letters.length * 0.9;
     };
-    for (const language of ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh', 'zh-Hant']) {
+    const languages = ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ka', 'hy', 'ja', 'zh', 'zh-Hant'];
+    for (const language of onlyScripts ? ['en', ...onlyScripts] : languages) {
       if (!drawn(language)) continue;
       const ratio = await shapedRatio(bytes, font, language, { variation });
       ratios[language] = Math.round(ratio * 1e6) / 1e6;
@@ -224,7 +227,16 @@ try {
         );
         continue;
       }
-      const base = await measure(found, source, undefined, spec.localNames, spec.member);
+      const onlyScripts = Array.isArray(spec.script) ? spec.script : undefined;
+      const base = await measure(
+        found,
+        source,
+        undefined,
+        spec.localNames,
+        spec.member,
+        undefined,
+        onlyScripts,
+      );
       const variants = {};
       for (const style of STYLE_IDS) {
         const variant = VARIANT_SOURCES[spec.id]?.[style];
@@ -251,6 +263,7 @@ try {
           variant.localNames,
           variant.member,
           variant.subfamily,
+          onlyScripts,
         );
         variants[style] = measured.entry;
       }

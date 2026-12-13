@@ -12,7 +12,15 @@ import {
 import type { FontMetrics } from '@/modules/font-metrics';
 import type { Language } from './per-os';
 
-export const SCRIPT_IDS = ['latin', 'cyrillic', 'greek', 'arabic', 'thai'] as const;
+export const SCRIPT_IDS = [
+  'latin',
+  'cyrillic',
+  'greek',
+  'arabic',
+  'thai',
+  'georgian',
+  'armenian',
+] as const;
 export type ScriptId = (typeof SCRIPT_IDS)[number];
 
 type Span = readonly [number, number];
@@ -39,6 +47,12 @@ const SPANS: Record<ScriptId, readonly Span[]> = {
     [0x750, 0x77f],
   ],
   thai: [[0xe00, 0xe7f]],
+  georgian: [
+    [0x10a0, 0x10ff],
+    [0x1c90, 0x1cbf],
+    [0x2d00, 0x2d2f],
+  ],
+  armenian: [[0x530, 0x58f]],
 };
 
 const rangeOf = (spans: readonly Span[]) =>
@@ -76,6 +90,8 @@ const PRIMARY: Record<Language, ScriptId | 'cjk'> = {
   el: 'greek',
   ar: 'arabic',
   th: 'thai',
+  ka: 'georgian',
+  hy: 'armenian',
   ja: 'cjk',
   zh: 'cjk',
   'zh-Hant': 'cjk',
@@ -87,6 +103,8 @@ const WEIGHTS: Record<ScriptId, WeightsLanguage> = {
   greek: 'el',
   arabic: 'ar',
   thai: 'th',
+  georgian: 'ka',
+  armenian: 'hy',
 };
 
 export const primaryScript = (language: Language): ScriptId | 'cjk' => PRIMARY[language];

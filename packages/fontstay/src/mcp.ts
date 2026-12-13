@@ -79,9 +79,9 @@ const FIT_PROPERTIES = {
   },
   locale: {
     type: 'string',
-    enum: ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ja', 'zh', 'zh-Hant'],
+    enum: ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ka', 'hy', 'ja', 'zh', 'zh-Hant'],
     description:
-      'Frequency profile of the fit. A value other than "en" applies to fonts that cover that script (Vietnamese letters for "vi", kana for "ja", ideographs for "zh" and "zh-Hant").',
+      'Frequency profile of the fit. A value other than "en" applies to fonts that cover that script (Vietnamese letters for "vi", Georgian for "ka", Armenian for "hy", kana for "ja", ideographs for "zh" and "zh-Hant").',
   },
   kind: {
     type: 'string',
