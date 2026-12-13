@@ -47,7 +47,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force os-fonts-results | Out-Null
           Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Select-Object Name, State | ConvertTo-Json | Set-Content os-fonts-results/capabilities-before.json
-          foreach ($capability in Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Where-Object { $_.Name -match 'Jpan|Hant' }) {
+          foreach ($capability in Get-WindowsCapability -Online -Name 'Language.Fonts.*' | Where-Object { $_.Name -match 'Jpan|Hant|Ethi|Syrc|Orya' }) {
             Write-Host "Installing $($capability.Name)"
             Add-WindowsCapability -Online -Name $capability.Name
           }
@@ -84,6 +84,27 @@ jobs:
         with:
           name: os-fonts-${{ matrix.os }}
           path: os-fonts-results/
+          retention-days: 30
+
+  linux-fonts:
+    if: ${{ inputs.jobs != 'ios' }}
+    name: linux fonts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Install the Noto fonts of the Ubuntu desktop
+        run: |
+          mkdir -p linux-fonts-results
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-core
+          dpkg -L fonts-noto-core | grep -i '\.\(ttf\|otf\|ttc\)$' | sort > linux-fonts-results/fonts-noto-core-files.txt
+          fc-list : family file | sort > linux-fonts-results/fc-list.txt
+          echo "{\"os\":\"$ImageOS\",\"image\":\"$ImageVersion\",\"runner\":\"$RUNNER_OS $RUNNER_ARCH\"}" > linux-fonts-results/runner.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: linux-fonts
+          path: linux-fonts-results/
           retention-days: 30
 
   ios-runtime:

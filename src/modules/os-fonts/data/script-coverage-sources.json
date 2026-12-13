@@ -7,7 +7,7 @@
   "arial": {
     "kind": "local",
     "file": "arial.ttf",
-    "sha256": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404"
+    "sha256": "5f9f2d8104ad5e69e1be8107224063dc8c36f9e24680b2f9be324244c0b424a1"
   },
   "arial-hebrew": {
     "kind": "local",
@@ -28,6 +28,11 @@
     "kind": "local",
     "file": "Devanagari Sangam MN.ttc",
     "sha256": "1950b31597b2d2ee0ba861b2c6a58af94f0e0d61399f97e1221f923fe230d101"
+  },
+  "ebrima": {
+    "kind": "local",
+    "file": "ebrima.ttf",
+    "sha256": "1dcd304f0ba642dbc3c3f3ccb70c24e9fad7ada2e2d5d0061c7cacab86e8df92"
   },
   "geeza-pro": {
     "kind": "local",
@@ -193,6 +198,35 @@
       "iOS 26.5"
     ],
     "apple": "preinstalled"
+  },
+  "ios-kailasa": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/Kailasa.ttc",
+    "sha256": "1f97f782da61a3329fd7aaa889dea8a6468b58cb4128bea083e0e540e3c9e551",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-kefa": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/Kefa.ttf",
+    "sha256": "53c315b96f6a5abd3332327e4fe62de14951b96f546b8f7b8bd193d8e3c26bb1",
+    "runtimes": ["iOS 18.5", "iOS 18.6"],
+    "apple": "preinstalled"
+  },
+  "ios-kefa-iii": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/KefaIII.ttf",
+    "sha256": "f89effe0ab7261b828835cde58c794e753d214ddc381d523225a1d66779f9a8c",
+    "runtimes": ["iOS 26.0", "iOS 26.1", "iOS 26.2", "iOS 26.4", "iOS 26.5"],
+    "apple": null
   },
   "ios-khmer-sangam-mn": {
     "kind": "ios-runtime",
@@ -389,6 +423,21 @@
     ],
     "apple": "preinstalled"
   },
+  "ios-noto-sans-mongolian": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/UnicodeSupport/NotoSansMongolian-Regular.ttf",
+    "sha256": "df8e76675870a47f7dd97ea7e224fcf870713f43ebe6fe4ae6c260d0ee838a0d",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": null
+  },
   "ios-noto-sans-myanmar": {
     "kind": "ios-runtime",
     "file": "System/Library/Fonts/Core/NotoSansMyanmar.ttc",
@@ -403,6 +452,51 @@
       "iOS 26.5"
     ],
     "apple": "preinstalled"
+  },
+  "ios-noto-sans-oriya": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/Core/NotoSansOriya.ttc",
+    "sha256": "5cdd527c8ffa2f2d403ae700d4955294156edc8b75d258e7e8f6079229dcc6ee",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-noto-sans-syriac": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/UnicodeSupport/NotoSansSyriac-Regular.ttf",
+    "sha256": "d75500075158475aa8d9c5d586196945a0d92d1c27c5d66ecfb0c4f4af35ffe8",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": "preinstalled"
+  },
+  "ios-noto-sans-thaana": {
+    "kind": "ios-runtime",
+    "file": "System/Library/Fonts/UnicodeSupport/NotoSansThaana-Regular.ttf",
+    "sha256": "d518c8161d9ae68470c9ef5080f9c9aae887dd93bf3c1529a9913ba059ae60e4",
+    "runtimes": [
+      "iOS 18.5",
+      "iOS 18.6",
+      "iOS 26.0",
+      "iOS 26.1",
+      "iOS 26.2",
+      "iOS 26.4",
+      "iOS 26.5"
+    ],
+    "apple": null
   },
   "ios-noto-sans-zawgyi": {
     "kind": "ios-runtime",
@@ -494,10 +588,20 @@
     ],
     "apple": "preinstalled"
   },
+  "kailasa": {
+    "kind": "local",
+    "file": "Kailasa.ttc",
+    "sha256": "b6b732fe70ddcc5e4e26f8962a40a788e8273762ab509f4302dab642c1386e81"
+  },
   "kannada-sangam-mn": {
     "kind": "local",
     "file": "Kannada Sangam MN.ttc",
     "sha256": "e4af0997b7924435bba43bc21e26a806423023352ec8342025f6942e8a851b2e"
+  },
+  "kefa": {
+    "kind": "local",
+    "file": "KefaIII.ttf",
+    "sha256": "f89effe0ab7261b828835cde58c794e753d214ddc381d523225a1d66779f9a8c"
   },
   "khmer-sangam-mn": {
     "kind": "local",
@@ -529,6 +633,11 @@
     "file": "meiryo.ttc",
     "sha256": "8144d0336cb2abfc59cf2ed01ba4a5cb1d171d3eebf057a5afd9bfae75a8e691"
   },
+  "microsoft-himalaya": {
+    "kind": "local",
+    "file": "himalaya.ttf",
+    "sha256": "fdec3a7efacd57913d3c14111837908ccbabea5b0b44ec62527eb73acf743afb"
+  },
   "microsoft-jhenghei": {
     "kind": "local",
     "file": "msjh.ttc",
@@ -538,6 +647,11 @@
     "kind": "local",
     "file": "msyh.ttc",
     "sha256": "154a61e53a1227ea70365d31835d1bea6852d115c2fb16ad35f0ef94f7ed31da"
+  },
+  "mongolian-baiti": {
+    "kind": "local",
+    "file": "monbaiti.ttf",
+    "sha256": "707585b9acfc1507d9bd943bb5435f75768274b1a12b1f71de76ad78be4d7e7b"
   },
   "ms-gothic": {
     "kind": "local",
@@ -554,6 +668,11 @@
     "file": "Mshtakan.ttc",
     "sha256": "a21640d95f3a5fe65b2f44ab84a370e3974771ba46897b3c882b48d6ea50ee97"
   },
+  "mv-boli": {
+    "kind": "local",
+    "file": "mvboli.ttf",
+    "sha256": "5dfd7a4c708caeefae42cdb9540946de042beeb8c069dfde0dbc14c2fa0705ae"
+  },
   "myanmar-sangam-mn": {
     "kind": "local",
     "file": "Myanmar Sangam MN.ttc",
@@ -567,7 +686,7 @@
   "nirmala-ui": {
     "kind": "local",
     "file": "Nirmala.ttc",
-    "sha256": "2e399d1c792ed492712bf480befd217787017efe94885296d7fab8459cc7d437"
+    "sha256": "6f8c86f90573df9e105eb5712c25df8dc963608044a387a8c70e7df08eb6cbdf"
   },
   "noto-naskh-arabic": {
     "kind": "download",
@@ -603,6 +722,13 @@
     "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf",
     "license": "OFL-1.1",
     "sha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e"
+  },
+  "noto-sans-ethiopic": {
+    "kind": "download",
+    "file": "NotoSansEthiopic[wdth,wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansethiopic/NotoSansEthiopic%5Bwdth%2Cwght%5D.ttf",
+    "license": "OFL-1.1",
+    "sha256": "0dbccc00b22d180ebd6a4bd8a733918a29e709fa6798023adc3e6cd40da65077"
   },
   "noto-sans-georgian": {
     "kind": "download",
@@ -674,12 +800,26 @@
     "license": "OFL-1.1",
     "sha256": "312e0e7c3cc15fa09eb42a8f749eeb246b593ed420e3c81aafe8d910c3a6fb56"
   },
+  "noto-sans-mongolian": {
+    "kind": "download",
+    "file": "NotoSansMongolian-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansmongolian/NotoSansMongolian-Regular.ttf",
+    "license": "OFL-1.1",
+    "sha256": "805a55e10492c547ccadc1ad04faabdef61a74a5c02ecce69748378d66ef032d"
+  },
   "noto-sans-myanmar": {
     "kind": "download",
     "file": "NotoSansMyanmar[wdth,wght].ttf",
     "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf",
     "license": "OFL-1.1",
     "sha256": "7abbbfbe2514105d7ce94937aee3feb2ba89b73a256c8b77b5866bd9b83e32ec"
+  },
+  "noto-sans-oriya": {
+    "kind": "download",
+    "file": "NotoSansOriya[wdth,wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansoriya/NotoSansOriya%5Bwdth%2Cwght%5D.ttf",
+    "license": "OFL-1.1",
+    "sha256": "910342275d619081b896b4ed25fd9ad6ff320c25591b810de1fcc4beb153ba82"
   },
   "noto-sans-sc": {
     "kind": "download",
@@ -694,6 +834,27 @@
     "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosanssinhala/NotoSansSinhala%5Bwdth%2Cwght%5D.ttf",
     "license": "OFL-1.1",
     "sha256": "9bd93e407a278075be403324063bc94a7e306c44de4df81214e932330c22eecf"
+  },
+  "noto-sans-syriac": {
+    "kind": "download",
+    "file": "NotoSansSyriac[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosanssyriac/NotoSansSyriac%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "sha256": "775585cc3c12877115d588f70af3aa140c78cb440f9d42c98273bf05bed3f6b1"
+  },
+  "noto-sans-syriac-eastern": {
+    "kind": "download",
+    "file": "NotoSansSyriacEastern[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosanssyriaceastern/NotoSansSyriacEastern%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "sha256": "5f562f4ed8a00bcdf57a46726d15111e6b97bd06bb554a5e368a084c2116f5e4"
+  },
+  "noto-sans-syriac-western": {
+    "kind": "download",
+    "file": "NotoSansSyriacWestern[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosanssyriacwestern/NotoSansSyriacWestern%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "sha256": "29d375b81b36ab042c543f94b31a9ca4982ee1af02e352a6285fa6a0ce25c5b8"
   },
   "noto-sans-tamil": {
     "kind": "download",
@@ -716,12 +877,36 @@
     "license": "OFL-1.1",
     "sha256": "e618af7bf999df192ed4f388eba2e563f2b5015034e9cbb317b5bd793bd7334d"
   },
+  "noto-sans-thaana": {
+    "kind": "download",
+    "file": "NotoSansThaana[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansthaana/NotoSansThaana%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "sha256": "a296795c892a9ec2b0f4d3af315568506ef9fd55920386170992d3935d8866ca"
+  },
   "noto-sans-thai": {
     "kind": "download",
     "file": "NotoSansThai[wdth,wght].ttf",
     "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansthai/NotoSansThai%5Bwdth%2Cwght%5D.ttf",
     "license": "OFL-1.1",
     "sha256": "5a1c559bb539583c8a1fd99d1c5b9491e5e14478c9cd2bd0970d5c3096cc9ef8"
+  },
+  "noto-serif-tibetan": {
+    "kind": "download",
+    "file": "NotoSerifTibetan[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notoseriftibetan/NotoSerifTibetan%5Bwght%5D.ttf",
+    "license": "OFL-1.1",
+    "sha256": "060ec022b04c306de3f58d051fb0e1cf81a5b610c5910fbfc43bba154c057cda"
+  },
+  "nyala": {
+    "kind": "local",
+    "file": "nyala.ttf",
+    "sha256": "19cf85b190ef9cd121926554b1656e4edcdcd423f1784273da01e05e5824e712"
+  },
+  "oriya-sangam-mn": {
+    "kind": "local",
+    "file": "Oriya Sangam MN.ttc",
+    "sha256": "21aaf5e1fea34e1d9cd624a0b66af68f73eed2cd243582a05da5874c633c27c9"
   },
   "pingfang-sc": {
     "kind": "local",
@@ -743,6 +928,11 @@
     "file": "segoeui.ttf",
     "sha256": "8134dbcd09e7b123c9a7f229d49cffbcb01352cc72ea5e1076b65d0dca9f73cd"
   },
+  "segoe-ui-historic": {
+    "kind": "local",
+    "file": "seguihis.ttf",
+    "sha256": "a162ceeaf701b55d11c542daf1c39c52bfaf686496505bff2eb75ca24814c136"
+  },
   "simsun": {
     "kind": "local",
     "file": "simsun.ttc",
@@ -761,7 +951,7 @@
   "tahoma": {
     "kind": "local",
     "file": "tahoma.ttf",
-    "sha256": "9af03d4ad44a3b413d92f7de48b94aa7cc8a1471a75d498406eae837f62ee1d1"
+    "sha256": "dbccddcd68ffa5f9e4d2b9f8ca2507145e0c1f02f8f03298cb1f6281fe3ad12e"
   },
   "tamil-sangam-mn": {
     "kind": "local",

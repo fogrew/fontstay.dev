@@ -2,6 +2,8 @@ export type OsId = 'windows' | 'macos' | 'ios' | 'android' | 'linux' | 'chromeos
 export type StackScript =
   | 'arabic'
   | 'hebrew'
+  | 'syriac'
+  | 'thaana'
   | 'devanagari'
   | 'bengali'
   | 'tamil'
@@ -10,16 +12,21 @@ export type StackScript =
   | 'telugu'
   | 'kannada'
   | 'malayalam'
+  | 'oriya'
   | 'sinhala'
+  | 'tibetan'
   | 'thai'
   | 'lao'
   | 'khmer'
   | 'myanmar'
+  | 'ethiopic'
   | 'georgian'
   | 'armenian'
+  | 'mongolian'
   | 'japanese'
   | 'korean'
   | 'chinese_hans'
+  | 'chinese_hant'
   | 'chinese_hant';
 export type Category = 'sans-serif' | 'serif' | 'monospace' | 'cursive';
 export type ExportFormat =

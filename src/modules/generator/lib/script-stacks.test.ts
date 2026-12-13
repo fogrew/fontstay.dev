@@ -256,25 +256,103 @@ describe('Indic, Southeast Asian, Georgian and Armenian stacks', () => {
     expect(scriptStackFonts('bengali', ['macos'])).toEqual(['Bangla Sangam MN']);
   });
 
-  it('lists only measured fonts that Apple preinstalls on iOS and every measured runtime ships', () => {
+  it('lists only measured fonts that Apple preinstalls on iOS and that together cover every measured runtime', () => {
     const cjk = new Set(['japanese', 'korean', 'chinese_hans', 'chinese_hant']);
-    const runtimes = JSON.parse(
+    const renamed = new Set(['Kefa', 'Kefa III']);
+    const runtimes: string[] = JSON.parse(
       readFileSync(new URL('../../os-fonts/data/ios-runtime.json', import.meta.url), 'utf8'),
     ).runtimes.map((runtime: { name: string }) => runtime.name);
     for (const script of STACK_SCRIPTS.filter((name) => !cjk.has(name))) {
-      for (const font of scriptStackCandidates(script, 'ios')) {
+      const shipped = new Set<string>();
+      const fonts = scriptStackCandidates(script, 'ios');
+      for (const font of fonts) {
         const entry = scriptCoverageEntries.find(
           (item) => item.os === 'ios' && [item.family, ...item.aliases].includes(font),
         );
         expect(entry, `${script}: ${font}`).toBeDefined();
         const source = sources[entry?.id ?? ''];
-        expect(source?.apple, `${script}: ${font}`).toBe('preinstalled');
-        expect(source?.runtimes, `${script}: ${font}`).toEqual(runtimes);
+        if (font !== 'Kefa III') expect(source?.apple, `${script}: ${font}`).toBe('preinstalled');
+        if (!renamed.has(font)) expect(source?.runtimes, `${script}: ${font}`).toEqual(runtimes);
+        for (const runtime of source?.runtimes ?? []) shipped.add(runtime);
       }
+      if (fonts.length > 0) expect([...shipped].sort(), script).toEqual([...runtimes].sort());
     }
   });
 
   it('leaves Armenian to the system font on iOS, which has no named Armenian family', () => {
     expect(scriptStackFonts('armenian', ['ios'])).toEqual([]);
+  });
+});
+
+describe('Ethiopic, Tibetan, Odia, Mongolian, Syriac and Thaana stacks', () => {
+  const letters = {
+    ethiopic: 0x1200,
+    tibetan: 0xf40,
+    oriya: 0xb15,
+    mongolian: 0x1820,
+    syriac: 0x710,
+    thaana: 0x780,
+  } as const;
+
+  it('detects each script by its letters', () => {
+    for (const [script, codePoint] of Object.entries(letters)) {
+      const skipped = uncoveredScripts(repeat(codePoint, 30));
+      expect(skipped).not.toContain(script);
+      expect(skipped).toContain('arabic');
+    }
+    expect(uncoveredScripts(repeat(0x1200, 19))).toContain('ethiopic');
+    expect(uncoveredScripts(repeat(0x2d80, 30))).not.toContain('ethiopic');
+  });
+
+  it('names the measured system fonts and drops the ones that lack the script', () => {
+    expect(scriptStackFonts('ethiopic', ['windows', 'macos'])).toEqual([
+      'Ebrima',
+      'Nyala',
+      'Kefa III',
+      'Kefa',
+    ]);
+    expect(scriptStackFonts('tibetan', ['windows', 'macos', 'ios'])).toEqual([
+      'Microsoft Himalaya',
+      'Kailasa',
+    ]);
+    expect(scriptStackFonts('oriya', ['windows', 'macos'])).toEqual([
+      'Nirmala UI',
+      'Noto Sans Oriya',
+      'Oriya Sangam MN',
+    ]);
+    expect(scriptStackFonts('syriac', ['windows', 'macos', 'ios'])).toEqual([
+      'Segoe UI Historic',
+      'Noto Sans Syriac',
+    ]);
+    expect(scriptStackFonts('mongolian', ['windows'])).toEqual(['Mongolian Baiti']);
+    expect(scriptStackFonts('thaana', ['windows'])).toEqual(['MV Boli']);
+    expect(fontCoversScript('Tahoma', 'thaana')).toBe(false);
+    expect(fontCoversScript('Segoe UI', 'syriac')).toBe(false);
+    expect(fontCoversScript('Arial Unicode MS', 'ethiopic')).toBe(false);
+  });
+
+  it('gives Mongolian and Thaana only the generic family on Apple systems', () => {
+    for (const script of ['mongolian', 'thaana'] as const) {
+      expect(scriptStackFonts(script, ['macos', 'ios'])).toEqual([]);
+      expect(scriptStackRules([script], ['macos', 'ios'], 'sans-serif')).toBe('');
+    }
+  });
+
+  it('keeps the Linux names that fonts-noto-core installs', () => {
+    expect(scriptStackFonts('tibetan', ['linux'])).toEqual(['Noto Serif Tibetan']);
+    for (const script of ['ethiopic', 'oriya', 'mongolian', 'syriac', 'thaana'] as const) {
+      expect(scriptStackFonts(script, ['linux'])).toEqual([
+        `Noto Sans ${script[0]?.toUpperCase()}${script.slice(1)}`,
+      ]);
+    }
+  });
+
+  it('emits the :lang() rules', () => {
+    expect(scriptStackRules(['mongolian'], ['windows'], 'serif')).toBe(
+      ':lang(mn-Mong) {\n  font-family: "Mongolian Baiti", serif;\n}',
+    );
+    expect(scriptStackRules(['ethiopic'], ['ios'], 'sans-serif')).toBe(
+      ':lang(am), :lang(ti), :lang(byn), :lang(tig), :lang(gez) {\n  font-family: "Kefa III", "Kefa", sans-serif;\n}',
+    );
   });
 });

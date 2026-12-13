@@ -5,6 +5,8 @@ import { HANS_ONLY_SPANS, HANT_ONLY_SPANS, type Span } from './zh-variants';
 export const STACK_SCRIPTS = [
   'arabic',
   'hebrew',
+  'syriac',
+  'thaana',
   'devanagari',
   'bengali',
   'tamil',
@@ -13,13 +15,17 @@ export const STACK_SCRIPTS = [
   'telugu',
   'kannada',
   'malayalam',
+  'oriya',
   'sinhala',
+  'tibetan',
   'thai',
   'lao',
   'khmer',
   'myanmar',
+  'ethiopic',
   'georgian',
   'armenian',
+  'mongolian',
   'japanese',
   'korean',
   'chinese_hans',
@@ -78,6 +84,37 @@ const STACKS: Record<StackScript, ScriptStack> = {
       chromeos: NOTO('Hebrew'),
     },
   },
+  syriac: {
+    langs: ['syr', 'aii', 'arc', 'cld', 'tru'],
+    spans: [
+      [0x700, 0x74f],
+      [0x860, 0x86f],
+    ],
+    core: [[0x700, 0x74f]],
+    minShare: 0.8,
+    fonts: {
+      windows: ['Segoe UI Historic'],
+      macos: ['Noto Sans Syriac'],
+      ios: ['Noto Sans Syriac'],
+      android: [
+        'Noto Sans Syriac Estrangela',
+        'Noto Sans Syriac Eastern',
+        'Noto Sans Syriac Western',
+      ],
+      linux: NOTO('Syriac'),
+    },
+  },
+  thaana: {
+    langs: ['dv'],
+    spans: [[0x780, 0x7bf]],
+    core: [[0x780, 0x7bf]],
+    minShare: 0.8,
+    fonts: {
+      windows: ['MV Boli'],
+      android: NOTO('Thaana'),
+      linux: NOTO('Thaana'),
+    },
+  },
   devanagari: {
     langs: ['hi', 'mr', 'ne', 'sa'],
     spans: [
@@ -121,6 +158,19 @@ const STACKS: Record<StackScript, ScriptStack> = {
       android: NOTO('Tamil'),
       linux: NOTO('Tamil'),
       chromeos: NOTO('Tamil'),
+    },
+  },
+  tibetan: {
+    langs: ['bo', 'dz'],
+    spans: [[0xf00, 0xfff]],
+    core: [[0xf00, 0xfff]],
+    minShare: 0.8,
+    fonts: {
+      windows: ['Microsoft Himalaya'],
+      macos: ['Kailasa'],
+      ios: ['Kailasa'],
+      android: ['Noto Sans Tibetan', 'Noto Serif Tibetan'],
+      linux: ['Noto Serif Tibetan'],
     },
   },
   thai: {
@@ -207,6 +257,19 @@ const STACKS: Record<StackScript, ScriptStack> = {
       chromeos: NOTO('Malayalam'),
     },
   },
+  oriya: {
+    langs: ['or'],
+    spans: [[0xb00, 0xb7f]],
+    core: [[0xb00, 0xb7f]],
+    minShare: 0.8,
+    fonts: {
+      windows: ['Nirmala UI'],
+      macos: ['Noto Sans Oriya', 'Oriya Sangam MN'],
+      ios: ['Noto Sans Oriya'],
+      android: NOTO('Oriya'),
+      linux: NOTO('Oriya'),
+    },
+  },
   sinhala: {
     langs: ['si'],
     spans: [[0xd80, 0xdff]],
@@ -263,6 +326,23 @@ const STACKS: Record<StackScript, ScriptStack> = {
       chromeos: NOTO('Myanmar'),
     },
   },
+  ethiopic: {
+    langs: ['am', 'ti', 'byn', 'tig', 'gez'],
+    spans: [
+      [0x1200, 0x139f],
+      [0x2d80, 0x2ddf],
+      [0xab00, 0xab2f],
+    ],
+    core: [[0x1200, 0x137f]],
+    minShare: 0.8,
+    fonts: {
+      windows: ['Ebrima', 'Nyala'],
+      macos: ['Kefa III', 'Kefa'],
+      ios: ['Kefa III', 'Kefa'],
+      android: NOTO('Ethiopic'),
+      linux: NOTO('Ethiopic'),
+    },
+  },
   georgian: {
     langs: ['ka'],
     spans: [
@@ -292,6 +372,17 @@ const STACKS: Record<StackScript, ScriptStack> = {
       android: NOTO('Armenian'),
       linux: NOTO('Armenian'),
       chromeos: NOTO('Armenian'),
+    },
+  },
+  mongolian: {
+    langs: ['mn-Mong'],
+    spans: [[0x1800, 0x18af]],
+    core: [[0x1800, 0x18af]],
+    minShare: 0.8,
+    fonts: {
+      windows: ['Mongolian Baiti'],
+      android: NOTO('Mongolian'),
+      linux: NOTO('Mongolian'),
     },
   },
   japanese: {
