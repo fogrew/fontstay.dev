@@ -179,7 +179,6 @@ describe('script coverage dataset', () => {
       'armenian/macos/system-ui',
       'georgian/ios/system-ui',
       'georgian/macos/system-ui',
-      'tibetan/android/Noto Sans Tibetan',
     ]);
   });
 
@@ -462,6 +461,17 @@ describe('Ethiopic, Tibetan, Odia, Mongolian, Syriac and Thaana stacks', () => {
       expect(scriptStackFonts(script, ['linux'])).toEqual([
         `Noto Sans ${script[0]?.toUpperCase()}${script.slice(1)}`,
       ]);
+    }
+  });
+
+  it('names the Noto fonts on ChromeOS, drawn by each script and preinstalled in every version', () => {
+    for (const script of ['ethiopic', 'oriya', 'thaana', 'mongolian', 'tibetan'] as const) {
+      const family = `Noto Sans ${script[0]?.toUpperCase()}${script.slice(1)}`;
+      expect(scriptStackFonts(script, ['chromeos'])).toEqual([family]);
+      expect(fontCoversScript(family, script, 'chromeos')).toBe(true);
+      const font = osFontsDataset.fonts.find((item) => item.family === family);
+      expect(font).toBeDefined();
+      if (font) expect(osAvailability(font, 'chromeos', osFontsDataset).level).toBe('preinstalled');
     }
   });
 

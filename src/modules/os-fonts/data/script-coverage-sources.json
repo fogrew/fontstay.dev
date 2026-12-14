@@ -891,6 +891,13 @@
     "license": "OFL-1.1",
     "sha256": "5a1c559bb539583c8a1fd99d1c5b9491e5e14478c9cd2bd0970d5c3096cc9ef8"
   },
+  "noto-sans-tibetan": {
+    "kind": "download",
+    "file": "NotoSansTibetan-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/googlefonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/archive/hinted/NotoSansTibetan/NotoSansTibetan-Regular.ttf",
+    "license": "OFL-1.1",
+    "sha256": "ed7809eb77df99d06d5b19e070a8271b5332988d46ecd86fd82f5162c20cbab8"
+  },
   "noto-serif-tibetan": {
     "kind": "download",
     "file": "NotoSerifTibetan[wght].ttf",
