@@ -83,6 +83,8 @@ describe('bundled metrics', () => {
       'hiragino-mincho-pron',
       'songti-sc',
       'songti-tc',
+      'pingfang-sc',
+      'pingfang-tc',
       'noto-sans-cjk',
       'noto-sans-cjk-tc',
       'noto-serif-cjk',
@@ -95,6 +97,29 @@ describe('bundled metrics', () => {
       expect(face?.codePoints.length, id).toBeGreaterThan(1000);
     }
     expect(Object.keys(byId('meiryo').variants).sort()).toEqual(['bold', 'bold-italic', 'italic']);
+  });
+
+  it('measures PingFang Regular and Semibold on the weight axis, not the Medium default', async () => {
+    await loadCjkMetrics();
+    await loadVariantMetrics();
+    const width = (face: {
+      codePoints: Uint32Array;
+      advances: Float64Array;
+      unitsPerEm: number;
+    }) => {
+      const at = (char: string) => face.advances[face.codePoints.indexOf(char.codePointAt(0) ?? 0)];
+      return (
+        [...'Hamburgefonstiv'].reduce((sum, char) => sum + (at(char) ?? 0), 0) /
+        15 /
+        face.unitsPerEm
+      );
+    };
+    for (const id of ['pingfang-sc', 'pingfang-tc']) {
+      const regular = width(byId(id));
+      const bold = width(byId(id).variants.bold as Parameters<typeof width>[0]);
+      expect(regular, id).toBeCloseTo(0.528, 2);
+      expect(bold, id).toBeCloseTo(0.554, 2);
+    }
   });
 
   it('keeps sorted code points and positive units per em', () => {

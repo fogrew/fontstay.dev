@@ -7,7 +7,7 @@ on:
         description: Which jobs to run
         type: choice
         default: desktop
-        options: [desktop, ios, system-ui, system-ui-firefox, system-ui-ios, all]
+        options: [desktop, ios, system-ui, system-ui-firefox, system-ui-ios, pingfang, all]
 
 permissions:
   contents: read
@@ -251,4 +251,39 @@ jobs:
         with:
           name: system-ui-ios-${{ matrix.os }}
           path: system-ui-results/
+          retention-days: 30
+
+  pingfang:
+    if: ${{ inputs.jobs == 'pingfang' }}
+    name: pingfang (macos-latest)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install webkit chromium
+      - name: Download macOS on-demand fonts
+        continue-on-error: true
+        run: |
+          mkdir -p pingfang-results
+          swift scripts/os-fonts/download-apple-fonts.swift "PingFang SC" "PingFang TC" "PingFang HK" 2>&1 | tee pingfang-results/apple-download.log
+      - name: Probe PingFang weights
+        run: |
+          set -o pipefail
+          node scripts/os-fonts/probe-pingfang.mjs pingfang-results 2>&1 | tee pingfang-results/probe.log
+          pnpm os-fonts:metrics 2>&1 | tee pingfang-results/metrics.log
+          cp src/modules/os-fonts/data/*.json pingfang-results/
+          echo "{\"os\":\"$ImageOS\",\"image\":\"$ImageVersion\"}" > pingfang-results/runner.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: pingfang
+          path: pingfang-results/
           retention-days: 30
