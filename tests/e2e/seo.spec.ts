@@ -46,6 +46,7 @@ for (const locale of LOCALES) {
           am: 'am_ET',
           hy: 'hy_AM',
           lo: 'lo_LA',
+          uk: 'uk_UA',
         }[locale],
       );
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

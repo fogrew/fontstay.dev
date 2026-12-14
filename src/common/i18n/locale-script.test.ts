@@ -18,6 +18,7 @@ const added = {
   am: 'ethiopic',
   hy: 'armenian',
   lo: 'lao',
+  uk: 'cyrillic',
 };
 
 describe('added locale scripts', () => {
