@@ -87,7 +87,7 @@ jobs:
           retention-days: 30
 
   linux-fonts:
-    if: ${{ inputs.jobs != 'ios' }}
+    if: ${{ inputs.jobs != 'ios' && inputs.jobs != 'macos' }}
     name: linux fonts
     runs-on: ubuntu-24.04
     timeout-minutes: 15
