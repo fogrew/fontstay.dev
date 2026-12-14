@@ -80,9 +80,11 @@ describe('rankFor for Georgian and Armenian', () => {
     ['ios', 'ka', georgian, ['helvetica', 'helvetica-neue']],
     ['windows', 'ka', georgian, ['segoe-ui', 'sylfaen']],
     ['android', 'ka', georgian, ['noto-sans-georgian']],
+    ['chromeos', 'ka', georgian, ['noto-sans-georgian']],
     ['macos', 'hy', armenian, ['mshtakan', 'arial-unicode-ms']],
     ['windows', 'hy', armenian, ['segoe-ui', 'sylfaen']],
     ['android', 'hy', armenian, ['noto-sans-armenian']],
+    ['chromeos', 'hy', armenian, ['noto-sans-armenian']],
   ] as const)(
     'offers the %s %s system fonts, all above the coverage threshold',
     (os, language, letters, expected) => {

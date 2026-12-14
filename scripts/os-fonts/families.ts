@@ -162,12 +162,16 @@ export const FAMILIES: readonly FamilySpec[] = [
     family: 'Noto Sans Georgian',
     category: 'sans-serif',
     androidFiles: /^NotoSansGeorgian-/,
+    linuxPackages: ['fonts-noto-core'],
+    chromeosPackages: ['notofonts'],
   },
   {
     id: 'noto-sans-armenian',
     family: 'Noto Sans Armenian',
     category: 'sans-serif',
     androidFiles: /^NotoSansArmenian-/,
+    linuxPackages: ['fonts-noto-core'],
+    chromeosPackages: ['notofonts'],
   },
   {
     id: 'microsoft-jhenghei',
