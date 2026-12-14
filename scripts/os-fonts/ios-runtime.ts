@@ -22,7 +22,7 @@ export interface Runtime {
 export interface Inventory {
   schema: 1;
   totals: Record<string, number>;
-  runtimes: { name: string; build: string; files: Record<string, string> }[];
+  runtimes: { name: string; build: string; families?: string[]; files: Record<string, string> }[];
   files: Record<string, { file: string; size: number; faces: RuntimeFace[] }>;
 }
 
@@ -61,13 +61,22 @@ export function buildInventory(totals: Record<string, number>, runtimes: Runtime
   const listed: Inventory['runtimes'] = [];
   for (const runtime of runtimes) {
     const byPath: Record<string, string> = {};
+    const families = new Set<string>();
     for (const entry of runtime.files) {
+      for (const face of entry.faces) {
+        if (!isHidden(displayFamily(face))) families.add(displayFamily(face));
+      }
       const faces = entry.faces.filter((face) => Object.keys(face.scripts).length > 0);
       if (faces.length === 0) continue;
       byPath[entry.file] = entry.sha256;
       files[entry.sha256] ??= { file: entry.file, size: entry.size, faces };
     }
-    listed.push({ name: runtime.name, build: runtime.build, files: byPath });
+    listed.push({
+      name: runtime.name,
+      build: runtime.build,
+      families: [...families].sort(),
+      files: byPath,
+    });
   }
   return { schema: 1, totals, runtimes: listed, files };
 }
@@ -154,4 +163,25 @@ export function coverageEntries(
     };
   }
   return { entries, sources, unstable };
+}
+
+// family names (lower case) shipped by every measured runtime of an iOS major version
+export function runtimeFamiliesByMajor(inventory: Inventory): Map<string, Set<string>> {
+  const byMajor = new Map<string, Set<string>[]>();
+  for (const runtime of inventory.runtimes) {
+    const major = /^iOS (\d+)/.exec(runtime.name)?.[1];
+    if (!major) continue;
+    const names = new Set<string>();
+    for (const family of runtime.families ?? []) names.add(family.toLowerCase());
+    for (const sha256 of Object.values(runtime.files)) {
+      for (const face of inventory.files[sha256]?.faces ?? []) names.add(face.family.toLowerCase());
+    }
+    byMajor.set(major, [...(byMajor.get(major) ?? []), names]);
+  }
+  const result = new Map<string, Set<string>>();
+  for (const [major, runs] of byMajor) {
+    const [first = new Set<string>(), ...rest] = runs;
+    result.set(major, new Set([...first].filter((name) => rest.every((run) => run.has(name)))));
+  }
+  return result;
 }

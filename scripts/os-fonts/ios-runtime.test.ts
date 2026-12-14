@@ -5,6 +5,7 @@ import {
   mergeInventories,
   type Runtime,
   type RuntimeFace,
+  runtimeFamiliesByMajor,
 } from './ios-runtime';
 
 const totals = { georgian: 47, armenian: 80, tamil: 37 };
@@ -59,6 +60,15 @@ describe('buildInventory', () => {
     expect(Object.keys(inventory.files).sort()).toEqual(['a', 'b', 'c', 'f']);
     expect(inventory.runtimes[0]?.files['Core/Latin.ttf']).toBeUndefined();
   });
+
+  it('lists every visible family of a runtime, including fonts without script letters', () => {
+    expect(inventory.runtimes[0]?.families).toEqual([
+      'Helvetica Neue',
+      'Latin Only',
+      'Noto Sans Kannada',
+      'Tamil Sangam MN',
+    ]);
+  });
 });
 
 describe('mergeInventories', () => {
@@ -107,5 +117,25 @@ describe('coverageEntries', () => {
       'Noto Sans Kannada',
       'Tamil Sangam MN',
     ]);
+  });
+});
+
+describe('runtimeFamiliesByMajor', () => {
+  it('lists the families every runtime of a major version ships', () => {
+    const inventory = mergeInventories([buildInventory(totals, [old, current])]);
+    const byMajor = runtimeFamiliesByMajor(inventory);
+    expect([...(byMajor.get('18') ?? [])].sort()).toContain('helvetica neue');
+    expect(byMajor.get('26')?.has('tamil sangam mn')).toBe(true);
+    expect(byMajor.get('18')?.has('latin only')).toBe(true);
+    expect(byMajor.get('26')?.has('.sf georgian')).toBe(false);
+  });
+
+  it('drops a family that one runtime of the major version lacks', () => {
+    const later = runtime('iOS 18.6', '22G86', [
+      file('Core/HelveticaNeue.ttc', 'a', [face('Helvetica Neue', 'Regular', { georgian: 47 })]),
+    ]);
+    const byMajor = runtimeFamiliesByMajor(buildInventory(totals, [old, later]));
+    expect(byMajor.get('18')?.has('helvetica neue')).toBe(true);
+    expect(byMajor.get('18')?.has('tamil sangam mn')).toBe(false);
   });
 });
