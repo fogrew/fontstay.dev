@@ -26,17 +26,17 @@ All matches are within 1/1000 em (most exact). So on macOS `system-ui` draws Geo
 
 ### Firefox 159
 
-| Runner          | `system-ui` Georgian and Armenian                                                                                                                                                         |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| macOS 15 and 26 | Georgian: Helvetica Neue (33/33), not SF Georgian. Armenian: matches none of the probed fonts (not SF Armenian); `-apple-system` and `ui-sans-serif` give the same widths as `sans-serif` |
-| Windows         | same widths as `"Segoe UI"` for both scripts                                                                                                                                              |
-| Ubuntu 24.04    | same widths as `sans-serif` (DejaVu Sans; the runner has no Georgian or Armenian font)                                                                                                    |
+| Runner          | `system-ui` Georgian and Armenian                                                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS 15 and 26 | Georgian: Helvetica Neue (33/33), not SF Georgian. Armenian: matches none of the probed fonts (not SF Armenian); `-apple-system` and `ui-sans-serif` give widths different from `system-ui` |
+| Windows         | same widths as `"Segoe UI"` for both scripts                                                                                                                                                |
+| Ubuntu 24.04    | same widths as `sans-serif` and different from `-apple-system` (DejaVu Sans is the default font; the runner has no Georgian or Armenian font)                                               |
 
 So Firefox on macOS does not reach `.SF Georgian` and `.SF Armenian` through `system-ui`. There it falls through to the same Helvetica Neue that the next family in the Apple stacks names, so the stacks need no change.
 
 ### Spaces in a word
 
-The space advance of SF Georgian, SF Armenian and SF Pro is the same (205.08 units per 1000), and the width of a two-word phrase equals the sum of its parts (difference 0) in Safari on iOS and in Firefox, in every script and on every runner. A space from SF Pro between SF Georgian letters causes no extra advance or kerning, and the space is a word boundary anyway, so no word is shaped across the two fonts.
+In the SF files the space advance of SF Georgian, SF Armenian and SF Pro is the same (205.08 units per 1000), and in Safari on iOS the standalone `system-ui` space has that width. The width of a two-word phrase equals the sum of its parts plus the space (difference 0), in Safari on iOS and in Firefox. So a space between Georgian or Armenian words adds no advance or kerning, and the space is a word boundary anyway. Which font supplies the space inside the phrase was not observed directly.
 
 ## Decision
 

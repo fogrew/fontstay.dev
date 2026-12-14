@@ -32,8 +32,10 @@ const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content
 </script>`;
 
 let resolveResult;
-const result = new Promise((resolve) => {
+let rejectResult;
+const result = new Promise((resolve, reject) => {
   resolveResult = resolve;
+  rejectResult = reject;
 });
 const server = createServer((request, response) => {
   if (request.method === 'POST' && request.url === '/result') {
@@ -41,7 +43,11 @@ const server = createServer((request, response) => {
     request.on('data', (chunk) => chunks.push(chunk));
     request.on('end', () => {
       response.end('ok');
-      resolveResult(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      try {
+        resolveResult(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch (error) {
+        rejectResult(error);
+      }
     });
     return;
   }
