@@ -56,9 +56,10 @@ const runtimes = JSON.parse(simctl('list', 'runtimes', '-j', 'available')).runti
 );
 const runtime = runtimes.at(-1);
 if (!runtime) throw new Error('no iOS Simulator runtime');
-const deviceType = JSON.parse(simctl('list', 'devicetypes', '-j'))
-  .devicetypes.filter((type) => type.name.startsWith('iPhone'))
+const deviceType = runtime.supportedDeviceTypes
+  .filter((type) => type.name.startsWith('iPhone') && type.productFamily === 'iPhone')
   .at(-1);
+if (!deviceType) throw new Error('no iPhone device type for the runtime');
 console.log(`runtime ${runtime.name} (${runtime.identifier}), device ${deviceType.name}`);
 
 const udid = simctl('create', 'system-ui-probe', deviceType.identifier, runtime.identifier);
