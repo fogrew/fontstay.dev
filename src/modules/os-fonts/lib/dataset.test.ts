@@ -23,6 +23,16 @@ describe('bundled dataset', () => {
     }
   });
 
+  it.each(['noto-sans-georgian', 'noto-sans-armenian'])(
+    'records %s on Linux and ChromeOS',
+    (id) => {
+      const linux = osAvailability(byId(id), 'linux', osFontsDataset);
+      expect(linux.level).toBe('partial');
+      expect(linux.present).toEqual(['ubuntu-24.04', 'ubuntu-26.04', 'debian-12', 'debian-13']);
+      expect(osAvailability(byId(id), 'chromeos', osFontsDataset).level).toBe('preinstalled');
+    },
+  );
+
   it('reflects well-known facts', () => {
     expect(osAvailability(byId('segoe-ui'), 'windows', osFontsDataset).level).toBe('preinstalled');
     expect(osAvailability(byId('segoe-ui'), 'macos', osFontsDataset).level).toBe('unknown');
