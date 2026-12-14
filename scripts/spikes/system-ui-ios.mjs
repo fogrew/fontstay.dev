@@ -67,7 +67,16 @@ let timer;
 try {
   simctl('boot', udid);
   simctl('bootstatus', udid, '-b');
-  simctl('openurl', udid, `http://127.0.0.1:${PORT}/`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      simctl('openurl', udid, `http://127.0.0.1:${PORT}/`);
+      break;
+    } catch (error) {
+      if (attempt === 5) throw error;
+      console.log(`openurl attempt ${attempt} failed, retrying`);
+      await new Promise((resolve) => setTimeout(resolve, 15_000));
+    }
+  }
   const received = await Promise.race([
     result,
     new Promise((_, reject) => {
@@ -81,6 +90,12 @@ try {
   const report = {
     browser: `ios safari (${runtime.name})`,
     userAgent: received.userAgent,
+    candidates: candidates.map(({ label, family, unitsPerEm, space }) => ({
+      label,
+      family,
+      unitsPerEm,
+      space,
+    })),
     families: summarize('ios-safari', received.measured, candidates),
   };
   writeFileSync(join(output, 'report-ios-safari.json'), `${JSON.stringify(report, null, 2)}\n`);
