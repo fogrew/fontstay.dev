@@ -55,6 +55,10 @@ describe('bundled metrics', () => {
       expect(byId(id).ratios?.en, id).toBeGreaterThan(0.5);
   });
 
+  it('measures Apple SD Gothic Neo on the macOS runner', () => {
+    expect(byId('apple-sd-gothic-neo').ratios?.en).toBeGreaterThan(0.5);
+  });
+
   it('carries the runner-measured CJK fonts with their own scripts', async () => {
     await loadCjkMetrics();
     for (const id of ['hiragino-sans', 'hiragino-mincho-pron', 'ms-gothic', 'ms-mincho', 'meiryo'])

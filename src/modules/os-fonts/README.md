@@ -24,6 +24,17 @@ iOS 18 and 26 (#172): a family is `preinstalled` for a release when the current 
 
 Gaps (#172): iOS 17 and older (no per-release Apple source and no runtime to measure), vendor Android builds (Samsung, Xiaomi: no public per-build font list), Fedora (the Workstation image publishes no package manifest and its kickstarts and comps data could not be fetched; resolving the package set by hand would be a guess), other distributions, per-font local names (full and PostScript) per OS.
 
+## Offered versus measured (#741)
+
+Measured is wider than offered. A font is offered as a fallback only when the dataset lists it `preinstalled` on every known version of its system (`osAvailability` returns `preinstalled`); `partial`, `on-demand` and `unknown` are never offered, so a measured font that a user may lack is not suggested.
+
+- Windows Features on Demand (Meiryo, MS Mincho, Yu Mincho, PMingLiU, Nyala) and Apple on-demand fonts (PingFang SC and TC on macOS and iOS) stay measured but unoffered. A per-locale "installed with the language" rule is not implemented: the dataset records no per-locale installation state, and a wrong guess would name a font the visitor does not have. They are measured so a future rule needs no new run.
+- Hiragino Sans is `preinstalled` on macOS 10.15 as well: the 10.15 list names its files `Hiragino Sans W3` and `.Hiragino Kaku Gothic Interface`, and `appleAliases` in `scripts/os-fonts/families.ts` maps the first to the family.
+- Brush Script MT on Windows ships with Office only and no runner has it, so only the macOS file is measured and Windows stays unmeasured.
+- Heiti SC and TC are not named by any stack (PingFang replaced them) and are not measured. Apple SD Gothic Neo is measured on the macOS runner.
+- Geeza Pro and Thonburi are offered for `ar` and `th` on macOS and iOS; the fit ranking may put another candidate first, which is the intended behaviour: the stacks rank by fit cost, not by list order.
+- The cursive preset is tracked in #375.
+
 ## Metrics
 
 `data/metrics.json` holds, per family, the vertical metrics (`hhea`, `typo`, `win`), the local names for `@font-face` `local()` and the glyph advances for Latin (including Vietnamese), Greek, Cyrillic, Armenian, Arabic, Thai, Georgian (Mkhedruli) and common punctuation (code point runs plus an advance array).

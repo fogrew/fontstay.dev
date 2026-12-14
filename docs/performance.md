@@ -6,7 +6,7 @@
 
 | Page                                 | Measured | Budget |
 | ------------------------------------ | -------- | ------ |
-| `/en/` (generator)                   | 201.0 kB | 205 kB |
+| `/en/` (generator)                   | 206.2 kB | 210 kB |
 | `/en/fonts/` (catalog)               | 52.1 kB  | 54 kB  |
 | `/en/presets/`                       | 35.6 kB  | 38 kB  |
 | `/en/import/` (site import receiver) | 2.4 kB   | 4 kB   |
