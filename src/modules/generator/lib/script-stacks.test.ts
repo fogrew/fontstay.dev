@@ -228,7 +228,6 @@ describe('script coverage dataset', () => {
       'linux/Noto Sans Thaana: partial',
       'linux/Noto Sans Thai: partial',
       'linux/Noto Serif Tibetan: partial',
-      'macos/Hiragino Sans: partial',
       'macos/Kefa III: partial',
       'macos/Kefa: partial',
       'macos/Noto Sans Syriac: partial',

@@ -16,6 +16,12 @@ describe('bundled dataset', () => {
     expect(validateDataset(osFontsDataset)).toEqual([]);
   });
 
+  it('lists Hiragino Sans on every macOS release including 10.15', () => {
+    expect(osAvailability(byId('hiragino-sans'), 'macos', osFontsDataset).level).toBe(
+      'preinstalled',
+    );
+  });
+
   it('gives every availability entry an https source', () => {
     for (const font of osFontsDataset.fonts) {
       for (const entry of font.availability) {

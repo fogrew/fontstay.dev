@@ -127,7 +127,8 @@ for (const [version, url] of OS_FONT_LIST_MACOS) {
     ),
   );
   for (const spec of FAMILIES) {
-    if (spec.apple && families.has(spec.apple.toLowerCase())) {
+    const names = spec.apple ? [spec.apple, ...(spec.appleAliases ?? [])] : [];
+    if (names.some((name) => families.has(name.toLowerCase()))) {
       add(spec.id, { os: 'macos', version, status: 'preinstalled', source: url });
     }
   }

@@ -6,6 +6,7 @@ export interface FamilySpec {
   category: Category;
   windows?: string;
   apple?: string;
+  appleAliases?: readonly string[];
   androidFiles?: RegExp;
   linuxPackages?: readonly string[];
   chromeosPackages?: readonly string[];
@@ -194,7 +195,13 @@ export const FAMILIES: readonly FamilySpec[] = [
   { id: 'meiryo', family: 'Meiryo', category: 'sans-serif', windows: 'Meiryo' },
   { id: 'yu-mincho', family: 'Yu Mincho', category: 'serif', windows: 'Yu Mincho' },
   { id: 'pmingliu', family: 'PMingLiU', category: 'serif', windows: 'MingLiU' },
-  { id: 'hiragino-sans', family: 'Hiragino Sans', category: 'sans-serif', apple: 'Hiragino Sans' },
+  {
+    id: 'hiragino-sans',
+    family: 'Hiragino Sans',
+    category: 'sans-serif',
+    apple: 'Hiragino Sans',
+    appleAliases: ['Hiragino Sans W3'],
+  },
   {
     id: 'hiragino-mincho-pron',
     family: 'Hiragino Mincho ProN',
