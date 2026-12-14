@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { scriptCoverageEntries, scriptShare } from '@/modules/os-fonts';
+import { OS_IDS, scriptCoverageEntries, scriptShare } from '@/modules/os-fonts';
 import {
   emojiFonts,
   fontCoversScript,
@@ -156,6 +156,25 @@ describe('script coverage dataset', () => {
         expect(kept.includes(font)).toBe(covers !== false);
       }
     }
+  });
+
+  it('verifies every curated font against the dataset except the named ones', () => {
+    const unverified: string[] = [];
+    for (const script of STACK_SCRIPTS) {
+      for (const os of OS_IDS) {
+        for (const font of scriptStackCandidates(script, os)) {
+          if (fontCoversScript(font, script, os) === undefined)
+            unverified.push(`${script}/${os}/${font}`);
+        }
+      }
+    }
+    expect(unverified.sort()).toEqual([
+      'armenian/ios/system-ui',
+      'armenian/macos/system-ui',
+      'georgian/ios/system-ui',
+      'georgian/macos/system-ui',
+      'tibetan/android/Noto Sans Tibetan',
+    ]);
   });
 
   it('knows which curated fonts do not draw a script', () => {
