@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { OS_IDS, scriptCoverageEntries, scriptShare } from '@/modules/os-fonts';
+import {
+  OS_IDS,
+  osAvailability,
+  osFontsDataset,
+  scriptCoverageEntries,
+  scriptShare,
+} from '@/modules/os-fonts';
 import {
   emojiFonts,
   fontCoversScript,
@@ -174,6 +180,66 @@ describe('script coverage dataset', () => {
       'georgian/ios/system-ui',
       'georgian/macos/system-ui',
       'tibetan/android/Noto Sans Tibetan',
+    ]);
+  });
+
+  it('checks every curated font against the availability dataset except the named ones', () => {
+    const notEverywhere = new Set<string>();
+    for (const script of STACK_SCRIPTS) {
+      for (const os of OS_IDS) {
+        for (const family of scriptStackCandidates(script, os)) {
+          if (family === 'system-ui') continue;
+          const font = osFontsDataset.fonts.find((item) => item.family === family);
+          expect(font, `${os}/${family} has no availability entry`).toBeDefined();
+          if (!font) continue;
+          const { level } = osAvailability(font, os, osFontsDataset);
+          if (level !== 'preinstalled') notEverywhere.add(`${os}/${family}: ${level}`);
+        }
+      }
+    }
+    expect([...notEverywhere].sort()).toEqual([
+      'android/Noto Sans Arabic: unknown',
+      'android/Noto Sans Myanmar: partial',
+      'android/Noto Sans Tibetan: partial',
+      'android/Noto Serif Tibetan: partial',
+      'ios/Kefa III: unknown',
+      'ios/PingFang SC: on-demand',
+      'ios/PingFang TC: on-demand',
+      'linux/Noto Sans Arabic: partial',
+      'linux/Noto Sans Armenian: partial',
+      'linux/Noto Sans Bengali: partial',
+      'linux/Noto Sans Devanagari: partial',
+      'linux/Noto Sans Ethiopic: partial',
+      'linux/Noto Sans Georgian: partial',
+      'linux/Noto Sans Gujarati: partial',
+      'linux/Noto Sans Gurmukhi: partial',
+      'linux/Noto Sans Hebrew: partial',
+      'linux/Noto Sans Kannada: partial',
+      'linux/Noto Sans Khmer: partial',
+      'linux/Noto Sans Lao: partial',
+      'linux/Noto Sans Malayalam: partial',
+      'linux/Noto Sans Mongolian: partial',
+      'linux/Noto Sans Myanmar: partial',
+      'linux/Noto Sans Oriya: partial',
+      'linux/Noto Sans Sinhala: partial',
+      'linux/Noto Sans Syriac: partial',
+      'linux/Noto Sans Tamil: partial',
+      'linux/Noto Sans Telugu: partial',
+      'linux/Noto Sans Thaana: partial',
+      'linux/Noto Sans Thai: partial',
+      'linux/Noto Serif Tibetan: partial',
+      'macos/Hiragino Sans: partial',
+      'macos/Kefa III: partial',
+      'macos/Kefa: partial',
+      'macos/Noto Sans Syriac: partial',
+      'macos/PingFang SC: on-demand',
+      'macos/PingFang TC: on-demand',
+      'windows/Leelawadee UI: partial',
+      'windows/Myanmar Text: partial',
+      'windows/Nirmala UI: partial',
+      'windows/Nyala: on-demand',
+      'windows/Segoe UI Historic: partial',
+      'windows/Yu Gothic: partial',
     ]);
   });
 

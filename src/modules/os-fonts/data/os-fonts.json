@@ -2,12 +2,16 @@
   "schema": 1,
   "generated": "2026-11-07",
   "platforms": {
-    "windows": { "versions": ["7", "8.1", "10", "11"] },
+    "windows": {
+      "versions": ["7", "8.1", "10", "11"]
+    },
     "macos": {
       "versions": ["10.15", "11", "12", "13", "14", "15", "26", "current"],
       "note": "Releases 11 to 26 come from the per-release Apple support lists, which do not separate installed from downloadable fonts; the status is inferred from the current Apple system fonts page."
     },
-    "ios": { "versions": ["current"] },
+    "ios": {
+      "versions": ["current"]
+    },
     "android": {
       "versions": ["10", "11", "12", "13", "14", "15", "16"],
       "note": "AOSP fonts only; vendor builds add or replace fonts, and local() support depends on the browser."
@@ -2888,6 +2892,72 @@
           "versions": ["16"],
           "status": "preinstalled",
           "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
         }
       ]
     },
@@ -4274,6 +4344,4488 @@
           "versions": ["current"],
           "status": "preinstalled",
           "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-arabic",
+      "family": "Noto Sans Arabic",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-hebrew",
+      "family": "Noto Sans Hebrew",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-syriac",
+      "family": "Noto Sans Syriac",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-thaana",
+      "family": "Noto Sans Thaana",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-devanagari",
+      "family": "Noto Sans Devanagari",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-bengali",
+      "family": "Noto Sans Bengali",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-tamil",
+      "family": "Noto Sans Tamil",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-gujarati",
+      "family": "Noto Sans Gujarati",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-gurmukhi",
+      "family": "Noto Sans Gurmukhi",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-telugu",
+      "family": "Noto Sans Telugu",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-kannada",
+      "family": "Noto Sans Kannada",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        },
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-malayalam",
+      "family": "Noto Sans Malayalam",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-oriya",
+      "family": "Noto Sans Oriya",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        },
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-sinhala",
+      "family": "Noto Sans Sinhala",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-tibetan",
+      "family": "Noto Sans Tibetan",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-serif-tibetan",
+      "family": "Noto Serif Tibetan",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-lao",
+      "family": "Noto Sans Lao",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-khmer",
+      "family": "Noto Sans Khmer",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-myanmar",
+      "family": "Noto Sans Myanmar",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-ethiopic",
+      "family": "Noto Sans Ethiopic",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-mongolian",
+      "family": "Noto Sans Mongolian",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-syriac-estrangela",
+      "family": "Noto Sans Syriac Estrangela",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-syriac-eastern",
+      "family": "Noto Sans Syriac Eastern",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-syriac-western",
+      "family": "Noto Sans Syriac Western",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-cjk-kr",
+      "family": "Noto Sans CJK KR",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-20.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/20.04/ubuntu-20.04.6-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-22.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "noto-sans-cjk-sc",
+      "family": "Noto Sans CJK SC",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "android",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-10.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-12.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-13.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-15.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "android",
+          "versions": ["16"],
+          "status": "preinstalled",
+          "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/data/fonts/fonts.xml"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-20.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/20.04/ubuntu-20.04.6-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-22.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/22.04/ubuntu-22.04.5-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-24.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["ubuntu-26.04"],
+          "status": "preinstalled",
+          "source": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.manifest"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-12"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/12.15.0-live/amd64/iso-hybrid/debian-live-12.15.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "linux",
+          "versions": ["debian-13"],
+          "status": "preinstalled",
+          "source": "https://cdimage.debian.org/cdimage/archive/13.6.0-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-gnome.iso.packages"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R100"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R100-14526.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R110"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R110-15278.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R120"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R120-15662.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R130"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R130-16033.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R140"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R140-16371.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["R150"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/release-R150-16700.B/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        },
+        {
+          "os": "chromeos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://chromium.googlesource.com/chromiumos/overlays/chromiumos-overlay/+/refs/heads/main/chromeos-base/chromeos-fonts/chromeos-fonts-0.0.1.ebuild"
+        }
+      ]
+    },
+    {
+      "id": "nirmala-ui",
+      "family": "Nirmala UI",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "leelawadee-ui",
+      "family": "Leelawadee UI",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "myanmar-text",
+      "family": "Myanmar Text",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "ebrima",
+      "family": "Ebrima",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "nyala",
+      "family": "Nyala",
+      "category": "serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "on-demand",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-himalaya",
+      "family": "Microsoft Himalaya",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "mongolian-baiti",
+      "family": "Mongolian Baiti",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "segoe-ui-historic",
+      "family": "Segoe UI Historic",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "mv-boli",
+      "family": "MV Boli",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "malgun-gothic",
+      "family": "Malgun Gothic",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "windows",
+          "versions": ["7"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["8.1"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["10"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list"
+        },
+        {
+          "os": "windows",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        }
+      ]
+    },
+    {
+      "id": "arial-hebrew",
+      "family": "Arial Hebrew",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "apple-sd-gothic-neo",
+      "family": "Apple SD Gothic Neo",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "kailasa",
+      "family": "Kailasa",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "kefa",
+      "family": "Kefa",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "kefa-iii",
+      "family": "Kefa III",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "on-demand",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        }
+      ]
+    },
+    {
+      "id": "kohinoor-bangla",
+      "family": "Kohinoor Bangla",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "kohinoor-gujarati",
+      "family": "Kohinoor Gujarati",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "kohinoor-telugu",
+      "family": "Kohinoor Telugu",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "mukta-mahee",
+      "family": "Mukta Mahee",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "devanagari-sangam-mn",
+      "family": "Devanagari Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "bangla-sangam-mn",
+      "family": "Bangla Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "tamil-sangam-mn",
+      "family": "Tamil Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "gujarati-sangam-mn",
+      "family": "Gujarati Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "gurmukhi-sangam-mn",
+      "family": "Gurmukhi Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "telugu-sangam-mn",
+      "family": "Telugu Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "kannada-sangam-mn",
+      "family": "Kannada Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "malayalam-sangam-mn",
+      "family": "Malayalam Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "oriya-sangam-mn",
+      "family": "Oriya Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "on-demand",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "sinhala-sangam-mn",
+      "family": "Sinhala Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "lao-sangam-mn",
+      "family": "Lao Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "khmer-sangam-mn",
+      "family": "Khmer Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
+        }
+      ]
+    },
+    {
+      "id": "myanmar-sangam-mn",
+      "family": "Myanmar Sangam MN",
+      "category": "sans-serif",
+      "availability": [
+        {
+          "os": "macos",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "ios",
+          "versions": ["current"],
+          "status": "preinstalled",
+          "source": "https://developer.apple.com/fonts/system-fonts/"
+        },
+        {
+          "os": "macos",
+          "versions": ["11"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT211240",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["12"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT212587",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["13"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/HT213266",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["14"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/108939",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["15"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/120414",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["26"],
+          "status": "preinstalled",
+          "source": "https://support.apple.com/en-us/122869",
+          "inferred": true
+        },
+        {
+          "os": "macos",
+          "versions": ["10.15"],
+          "status": "preinstalled",
+          "source": "https://raw.githubusercontent.com/adrg/os-font-list/master/csv/macOS/macOS-10.15_Catalina.csv"
         }
       ]
     }
