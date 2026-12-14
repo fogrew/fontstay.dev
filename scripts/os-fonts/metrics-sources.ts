@@ -32,13 +32,15 @@ export interface MetricsSource {
   // written to the lazily loaded CJK metrics
   cjk?: boolean;
   script?: 'ar' | 'th' | 'ka' | 'hy' | readonly ('ka' | 'hy')[];
+  // systems whose file of this family draws the script (a file of the same name elsewhere may not)
+  drawsOn?: Partial<Record<'ka' | 'hy', readonly string[]>>;
   download?: Download;
 }
 
 export const METRICS_SOURCES: readonly MetricsSource[] = [
-  { id: 'arial', family: 'Arial', files: ['arial.ttf'] },
+  { id: 'arial', family: 'Arial', files: ['arial.ttf'], drawsOn: { hy: ['windows'] } },
   { id: 'verdana', family: 'Verdana', files: ['verdana.ttf'] },
-  { id: 'tahoma', family: 'Tahoma', files: ['tahoma.ttf'] },
+  { id: 'tahoma', family: 'Tahoma', files: ['tahoma.ttf'], drawsOn: { hy: ['windows'] } },
   { id: 'trebuchet-ms', family: 'Trebuchet MS', files: ['trebuc.ttf'] },
   { id: 'times-new-roman', family: 'Times New Roman', files: ['times.ttf'] },
   { id: 'georgia', family: 'Georgia', files: ['georgia.ttf'] },

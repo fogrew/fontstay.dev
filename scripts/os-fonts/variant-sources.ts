@@ -100,6 +100,14 @@ const face = (file: string, member?: string, subfamily?: string): VariantSource 
   ...(subfamily ? { subfamily } : {}),
 });
 
+const variableBold = (family: string, upright: string): VariantSources => ({
+  bold: {
+    download: { url: googleFonts(upright), license: 'OFL-1.1' },
+    variation: { wght: 700 },
+    localNames: [`${family} Bold`, `${family.replaceAll(' ', '')}-Bold`],
+  },
+});
+
 const DEJAVU_PREFIX = 'dejavu-fonts-ttf-2.37/ttf/';
 const LIBERATION_PREFIX = 'liberation-fonts-ttf-2.1.5/';
 
@@ -158,6 +166,29 @@ export const VARIANT_SOURCES: Readonly<Record<string, VariantSources>> = {
     'Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf',
     'Noto Serif CJK TC',
     'NotoSerifCJKtc',
+  ),
+  helvetica: {
+    bold: face('Helvetica.ttc', 'Helvetica', 'Bold'),
+    italic: face('Helvetica.ttc', 'Helvetica', 'Oblique'),
+    'bold-italic': face('Helvetica.ttc', 'Helvetica', 'Bold Oblique'),
+  },
+  'helvetica-neue': {
+    bold: face('HelveticaNeue.ttc', 'Helvetica Neue', 'Bold'),
+    italic: face('HelveticaNeue.ttc', 'Helvetica Neue', 'Italic'),
+    'bold-italic': face('HelveticaNeue.ttc', 'Helvetica Neue', 'Bold Italic'),
+  },
+  mshtakan: {
+    bold: face('Mshtakan.ttc', 'Mshtakan', 'Bold'),
+    italic: face('Mshtakan.ttc', 'Mshtakan', 'Oblique'),
+    'bold-italic': face('Mshtakan.ttc', 'Mshtakan', 'BoldOblique'),
+  },
+  'noto-sans-georgian': variableBold(
+    'Noto Sans Georgian',
+    'ofl/notosansgeorgian/NotoSansGeorgian%5Bwdth%2Cwght%5D.ttf',
+  ),
+  'noto-sans-armenian': variableBold(
+    'Noto Sans Armenian',
+    'ofl/notosansarmenian/NotoSansArmenian%5Bwdth%2Cwght%5D.ttf',
   ),
   roboto: variable(
     'Roboto',
