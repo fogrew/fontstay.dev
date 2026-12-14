@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type {
   Availability,
@@ -19,6 +19,7 @@ import {
   WINDOWS_LISTS,
   WINDOWS_WITHOUT_ON_DEMAND,
 } from './families.ts';
+import { type Inventory, iosReleaseStatus, runtimeFamiliesByMajor } from './ios-runtime.ts';
 import {
   appleStatus,
   parseAndroidFontFiles,
@@ -79,6 +80,25 @@ for (const spec of FAMILIES) {
   ] as const) {
     const status = appleStatus(apple, spec.apple, platform);
     if (status) add(spec.id, { os, version: 'current', status, source: APPLE_SOURCE });
+  }
+}
+
+const IOS_RUNTIME_SOURCE =
+  'https://github.com/fogrew/fontstay.dev/blob/develop/src/modules/os-fonts/data/ios-runtime.json';
+const iosInventory = JSON.parse(
+  readFileSync(
+    new URL('../../src/modules/os-fonts/data/ios-runtime.json', import.meta.url),
+    'utf8',
+  ),
+) as Inventory;
+const iosVersions = runtimeFamiliesByMajor(iosInventory);
+expectAtLeast('iOS runtime majors', iosVersions.size, 2);
+for (const [version, release] of iosVersions) {
+  for (const spec of FAMILIES) {
+    if (!spec.apple) continue;
+    const status = iosReleaseStatus(appleStatus(apple, spec.apple, 'iOS'), spec.apple, release);
+    if (!status) continue;
+    add(spec.id, { os: 'ios', version, status, source: IOS_RUNTIME_SOURCE, inferred: true });
   }
 }
 
@@ -184,7 +204,10 @@ const dataset: OsFontsDataset = {
       ],
       note: 'Releases 11 to 26 come from the per-release Apple support lists, which do not separate installed from downloadable fonts; the status is inferred from the current Apple system fonts page.',
     },
-    ios: { versions: ['current'] },
+    ios: {
+      versions: [...iosVersions.keys(), 'current'],
+      note: 'Releases 18 and 26 are read from the iOS Simulator runtimes on the GitHub runner images (a system font of the current release that every measured runtime of the release ships is preinstalled; a downloadable one that no runtime ships is on-demand), so the statuses are inferred from the current Apple system fonts page.',
+    },
     android: {
       versions: ANDROID_TAGS.map(([version]) => version),
       note: 'AOSP fonts only; vendor builds add or replace fonts, and local() support depends on the browser.',
