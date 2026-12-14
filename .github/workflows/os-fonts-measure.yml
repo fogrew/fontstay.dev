@@ -7,7 +7,7 @@ on:
         description: Which jobs to run
         type: choice
         default: desktop
-        options: [desktop, ios, system-ui, system-ui-firefox, system-ui-ios, pingfang, all]
+        options: [desktop, macos, ios, system-ui, system-ui-firefox, system-ui-ios, pingfang, all]
 
 permissions:
   contents: read
@@ -21,14 +21,14 @@ env:
 
 jobs:
   measure:
-    if: ${{ inputs.jobs == 'desktop' || inputs.jobs == 'all' }}
+    if: ${{ inputs.jobs == 'desktop' || inputs.jobs == 'macos' || inputs.jobs == 'all' }}
     name: measure (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: ${{ fromJSON(inputs.jobs == 'macos' && '["macos-latest"]' || '["macos-latest","windows-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

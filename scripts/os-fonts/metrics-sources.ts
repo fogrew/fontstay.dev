@@ -309,6 +309,12 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
   },
   { id: 'songti-sc', family: 'Songti SC', files: ['Songti.ttc'], member: 'Songti SC', cjk: true },
   { id: 'songti-tc', family: 'Songti TC', files: ['Songti.ttc'], member: 'Songti TC', cjk: true },
+  {
+    id: 'apple-sd-gothic-neo',
+    family: 'Apple SD Gothic Neo',
+    files: ['AppleSDGothicNeo.ttc'],
+    member: 'Apple SD Gothic Neo',
+  },
   { id: 'geeza-pro', family: 'Geeza Pro', files: ['GeezaPro.ttc'], script: 'ar' },
   { id: 'thonburi', family: 'Thonburi', files: ['Thonburi.ttc'], script: 'th' },
   { id: 'apple-chancery', family: 'Apple Chancery', files: ['Apple Chancery.ttf'] },
