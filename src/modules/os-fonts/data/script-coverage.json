@@ -632,6 +632,12 @@
       "scripts": { "thai": 57 }
     },
     {
+      "id": "noto-sans-tibetan",
+      "family": "Noto Sans Tibetan",
+      "aliases": [],
+      "scripts": { "tibetan": 50 }
+    },
+    {
       "id": "noto-serif-tibetan",
       "family": "Noto Serif Tibetan",
       "aliases": [],

@@ -1,6 +1,7 @@
 import type { Download } from './metrics-sources';
 
 const GOOGLE_FONTS = 'bd8f81ddb5c74d5c8897b36ad88b440266245103';
+const NOTO_FONTS = 'ffebf8c1ee449e544955a7e813c54f9b73848eac';
 const noto = (path: string): Download => ({
   url: `https://raw.githubusercontent.com/google/fonts/${GOOGLE_FONTS}/ofl/${path}`,
   license: 'OFL-1.1',
@@ -187,6 +188,15 @@ export const SCRIPT_SOURCES: readonly ScriptSource[] = [
     family: 'Noto Sans Ethiopic',
     files: [],
     download: noto('notosansethiopic/NotoSansEthiopic%5Bwdth%2Cwght%5D.ttf'),
+  },
+  {
+    id: 'noto-sans-tibetan',
+    family: 'Noto Sans Tibetan',
+    files: [],
+    download: {
+      url: `https://raw.githubusercontent.com/googlefonts/noto-fonts/${NOTO_FONTS}/archive/hinted/NotoSansTibetan/NotoSansTibetan-Regular.ttf`,
+      license: 'OFL-1.1',
+    },
   },
   {
     id: 'noto-serif-tibetan',

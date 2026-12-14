@@ -115,6 +115,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
       windows: ['MV Boli'],
       android: NOTO('Thaana'),
       linux: NOTO('Thaana'),
+      chromeos: NOTO('Thaana'),
     },
   },
   devanagari: {
@@ -173,6 +174,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
       ios: ['Kailasa'],
       android: ['Noto Sans Tibetan', 'Noto Serif Tibetan'],
       linux: ['Noto Serif Tibetan'],
+      chromeos: NOTO('Tibetan'),
     },
   },
   thai: {
@@ -270,6 +272,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
       ios: ['Noto Sans Oriya'],
       android: NOTO('Oriya'),
       linux: NOTO('Oriya'),
+      chromeos: NOTO('Oriya'),
     },
   },
   sinhala: {
@@ -343,6 +346,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
       ios: ['Kefa III', 'Kefa'],
       android: NOTO('Ethiopic'),
       linux: NOTO('Ethiopic'),
+      chromeos: NOTO('Ethiopic'),
     },
   },
   georgian: {
@@ -386,6 +390,7 @@ const STACKS: Record<StackScript, ScriptStack> = {
       windows: ['Mongolian Baiti'],
       android: NOTO('Mongolian'),
       linux: NOTO('Mongolian'),
+      chromeos: NOTO('Mongolian'),
     },
   },
   japanese: {
