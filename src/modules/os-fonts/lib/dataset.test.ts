@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { osFontsDataset } from './dataset';
 import { osFontMetrics } from './metrics';
+import type { OsId } from './model';
 import { fontsAvailableOn, osAvailability } from './query';
 import { validateDataset } from './validate';
 
@@ -32,6 +33,35 @@ describe('bundled dataset', () => {
       expect(osAvailability(byId(id), 'chromeos', osFontsDataset).level).toBe('preinstalled');
     },
   );
+
+  it('records the Noto script fonts per system from their file lists', () => {
+    const present = (id: string, os: OsId) => osAvailability(byId(id), os, osFontsDataset).present;
+    expect(present('noto-sans-myanmar', 'android')).toEqual(['11', '12', '13', '14', '15', '16']);
+    expect(present('noto-sans-tibetan', 'android')).toEqual(['10', '11']);
+    expect(present('noto-serif-tibetan', 'android')).toEqual(['12', '13', '14', '15', '16']);
+    expect(present('noto-sans-syriac', 'chromeos')).toEqual([]);
+    expect(present('noto-sans-tibetan', 'linux')).toEqual([]);
+    expect(present('noto-sans-syriac-western', 'android')).toHaveLength(7);
+    expect(osAvailability(byId('noto-sans-bengali'), 'chromeos', osFontsDataset).level).toBe(
+      'preinstalled',
+    );
+    expect(osAvailability(byId('noto-sans-bengali'), 'linux', osFontsDataset).present).toEqual([
+      'ubuntu-24.04',
+      'ubuntu-26.04',
+      'debian-12',
+      'debian-13',
+    ]);
+  });
+
+  it('records the Windows and Apple script fonts from the vendor lists', () => {
+    expect(osAvailability(byId('nirmala-ui'), 'windows', osFontsDataset).missing).toEqual(['7']);
+    expect(osAvailability(byId('ebrima'), 'windows', osFontsDataset).level).toBe('preinstalled');
+    expect(osAvailability(byId('nyala'), 'windows', osFontsDataset).level).toBe('on-demand');
+    expect(osAvailability(byId('kohinoor-bangla'), 'ios', osFontsDataset).level).toBe(
+      'preinstalled',
+    );
+    expect(osAvailability(byId('bangla-sangam-mn'), 'ios', osFontsDataset).level).toBe('on-demand');
+  });
 
   it('reflects well-known facts', () => {
     expect(osAvailability(byId('segoe-ui'), 'windows', osFontsDataset).level).toBe('preinstalled');

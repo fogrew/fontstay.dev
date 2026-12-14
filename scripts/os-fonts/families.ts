@@ -19,6 +19,115 @@ const shared = (id: string, family: string, category: Category): FamilySpec => (
   apple: family,
 });
 
+interface NotoOptions {
+  android?: RegExp;
+  linux?: boolean;
+  chromeos?: boolean;
+  apple?: boolean;
+  windows?: string;
+}
+
+const noto = (
+  style: 'Sans' | 'Serif',
+  script: string,
+  { android, linux = true, chromeos = true, apple, windows }: NotoOptions = {},
+): FamilySpec => {
+  const file = script.replaceAll(' ', '');
+  return {
+    id: `noto-${style.toLowerCase()}-${script.toLowerCase().replaceAll(' ', '-')}`,
+    family: `Noto ${style} ${script}`,
+    category: style === 'Sans' ? 'sans-serif' : 'serif',
+    ...(apple ? { apple: `Noto ${style} ${script}` } : {}),
+    ...(windows ? { windows } : {}),
+    androidFiles: android ?? new RegExp(`^Noto${style}${file}-`),
+    ...(linux ? { linuxPackages: ['fonts-noto-core'] } : {}),
+    ...(chromeos ? { chromeosPackages: ['notofonts'] } : {}),
+  };
+};
+
+const sans = (id: string, family: string, apple?: string, windows?: string): FamilySpec => ({
+  id,
+  family,
+  category: 'sans-serif',
+  ...(apple ? { apple } : {}),
+  ...(windows ? { windows } : {}),
+});
+
+const sangam = (script: string): FamilySpec =>
+  sans(`${script.toLowerCase()}-sangam-mn`, `${script} Sangam MN`, `${script} Sangam MN`);
+
+const SCRIPT_FONTS: readonly FamilySpec[] = [
+  noto('Sans', 'Arabic'),
+  noto('Sans', 'Hebrew'),
+  noto('Sans', 'Syriac', { chromeos: false, apple: true }),
+  noto('Sans', 'Thaana'),
+  noto('Sans', 'Devanagari'),
+  noto('Sans', 'Bengali'),
+  noto('Sans', 'Tamil'),
+  noto('Sans', 'Gujarati'),
+  noto('Sans', 'Gurmukhi'),
+  noto('Sans', 'Telugu'),
+  noto('Sans', 'Kannada', { apple: true }),
+  noto('Sans', 'Malayalam'),
+  noto('Sans', 'Oriya', { apple: true }),
+  noto('Sans', 'Sinhala'),
+  noto('Sans', 'Tibetan', { linux: false }),
+  noto('Serif', 'Tibetan', { chromeos: false }),
+  noto('Sans', 'Lao'),
+  noto('Sans', 'Khmer'),
+  noto('Sans', 'Myanmar', { android: /^NotoSansMyanmar-(?!.*ZawDecode)/, apple: true }),
+  noto('Sans', 'Ethiopic'),
+  noto('Sans', 'Mongolian'),
+  ...(['Estrangela', 'Eastern', 'Western'] as const).map((variant) => ({
+    id: `noto-sans-syriac-${variant.toLowerCase()}`,
+    family: `Noto Sans Syriac ${variant}`,
+    category: 'sans-serif' as const,
+    androidFiles: new RegExp(`^NotoSansSyriac${variant}-`),
+  })),
+  ...(['KR', 'SC'] as const).map((region) => ({
+    id: `noto-sans-cjk-${region.toLowerCase()}`,
+    family: `Noto Sans CJK ${region}`,
+    category: 'sans-serif' as const,
+    androidFiles: /^NotoSansCJK-/,
+    linuxPackages: ['fonts-noto-cjk'],
+    chromeosPackages: ['noto-cjk'],
+  })),
+  sans('nirmala-ui', 'Nirmala UI', undefined, 'Nirmala UI'),
+  sans('leelawadee-ui', 'Leelawadee UI', undefined, 'Leelawadee UI'),
+  sans('myanmar-text', 'Myanmar Text', undefined, 'Myanmar Text'),
+  sans('ebrima', 'Ebrima', undefined, 'Ebrima'),
+  { ...sans('nyala', 'Nyala', undefined, 'Nyala'), category: 'serif' },
+  sans('microsoft-himalaya', 'Microsoft Himalaya', undefined, 'Microsoft Himalaya'),
+  sans('mongolian-baiti', 'Mongolian Baiti', undefined, 'Mongolian Baiti'),
+  sans('segoe-ui-historic', 'Segoe UI Historic', undefined, 'Segoe UI Historic'),
+  sans('mv-boli', 'MV Boli', undefined, 'MV Boli'),
+  sans('malgun-gothic', 'Malgun Gothic', undefined, 'Malgun Gothic'),
+  sans('arial-hebrew', 'Arial Hebrew', 'Arial Hebrew'),
+  sans('apple-sd-gothic-neo', 'Apple SD Gothic Neo', 'Apple SD Gothic Neo'),
+  sans('kailasa', 'Kailasa', 'Kailasa'),
+  sans('kefa', 'Kefa', 'Kefa'),
+  sans('kefa-iii', 'Kefa III', 'Kefa III'),
+  sans('kohinoor-bangla', 'Kohinoor Bangla', 'Kohinoor Bangla'),
+  sans('kohinoor-gujarati', 'Kohinoor Gujarati', 'Kohinoor Gujarati'),
+  sans('kohinoor-telugu', 'Kohinoor Telugu', 'Kohinoor Telugu'),
+  sans('mukta-mahee', 'Mukta Mahee', 'MuktaMahee'),
+  ...[
+    'Devanagari',
+    'Bangla',
+    'Tamil',
+    'Gujarati',
+    'Gurmukhi',
+    'Telugu',
+    'Kannada',
+    'Malayalam',
+    'Oriya',
+    'Sinhala',
+    'Lao',
+    'Khmer',
+    'Myanmar',
+  ].map(sangam),
+];
+
 export const FAMILIES: readonly FamilySpec[] = [
   shared('arial', 'Arial', 'sans-serif'),
   shared('verdana', 'Verdana', 'sans-serif'),
@@ -148,6 +257,8 @@ export const FAMILIES: readonly FamilySpec[] = [
     family: 'Noto Sans Thai',
     category: 'sans-serif',
     androidFiles: /^NotoSansThai-/,
+    linuxPackages: ['fonts-noto-core'],
+    chromeosPackages: ['notofonts'],
   },
   { id: 'sylfaen', family: 'Sylfaen', category: 'serif', windows: 'Sylfaen' },
   {
@@ -263,6 +374,7 @@ export const FAMILIES: readonly FamilySpec[] = [
     chromeosPackages: ['crosextrafonts-carlito'],
   },
   { id: 'caladea', family: 'Caladea', category: 'serif', chromeosPackages: ['crosextrafonts'] },
+  ...SCRIPT_FONTS,
 ];
 
 const chromeosEbuild = (ref: string) =>
