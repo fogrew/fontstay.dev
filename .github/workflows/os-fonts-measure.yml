@@ -166,7 +166,7 @@ jobs:
           set -o pipefail
           mkdir -p system-ui-results
           xcrun simctl runtime list | tee system-ui-results/runtimes.txt
-          sudo find /System /Library -iname 'SF*Georgian*' -o -iname 'SF*Armenian*' 2>/dev/null | tee system-ui-results/sf-files.txt
+          sudo find /System /Library -iname 'SF*Georgian*' -o -iname 'SF*Armenian*' 2>/dev/null | tee system-ui-results/sf-files.txt || true
           node scripts/spikes/apple-system-ui.mjs system-ui-results 2>&1 | tee system-ui-results/probe.log
           echo "{\"os\":\"$ImageOS\",\"image\":\"$ImageVersion\"}" > system-ui-results/runner.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -204,7 +204,7 @@ jobs:
           set -o pipefail
           mkdir -p system-ui-results
           if [ "$RUNNER_OS" = "macOS" ]; then
-            sudo find /System /Library -iname 'SF*Georgian*' -o -iname 'SF*Armenian*' 2>/dev/null | tee system-ui-results/sf-files.txt
+            sudo find /System /Library -iname 'SF*Georgian*' -o -iname 'SF*Armenian*' 2>/dev/null | tee system-ui-results/sf-files.txt || true
           fi
           if [ "$RUNNER_OS" = "Linux" ]; then
             fc-match system-ui:lang=ka | tee system-ui-results/fc-match.txt
