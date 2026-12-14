@@ -92,12 +92,12 @@ test('language switcher keeps the page and the URL hash', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Язык' })).toBeVisible();
 });
 
-test('language switcher exposes all 26 locales at narrow widths', async ({ page }) => {
+test('language switcher exposes all 27 locales at narrow widths', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/he/');
   const nav = page.locator('nav.ff-locale');
   await nav.locator('summary').click();
-  await expect(nav.getByRole('link')).toHaveCount(26);
+  await expect(nav.getByRole('link')).toHaveCount(27);
   await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeVisible();
   await nav.getByRole('link', { name: 'ລາວ' }).focus();
   await expect(nav.getByRole('link', { name: 'ລາວ' })).toBeFocused();

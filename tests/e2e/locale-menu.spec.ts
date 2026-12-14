@@ -10,7 +10,7 @@ test('filters the language list by native name, English name and code', async ({
   await menu(page).locator('summary').click();
   const search = page.getByRole('searchbox', { name: 'Search languages' });
   await expect(search).toBeFocused();
-  await expect(visibleLinks(page)).toHaveCount(26);
+  await expect(visibleLinks(page)).toHaveCount(27);
 
   await search.fill('Русский');
   await expect(visibleLinks(page)).toHaveText(['Русский']);
@@ -28,7 +28,7 @@ test('filters the language list by native name, English name and code', async ({
   await menu(page).locator('summary').click();
   await menu(page).locator('summary').click();
   await expect(search).toHaveValue('');
-  await expect(visibleLinks(page)).toHaveCount(26);
+  await expect(visibleLinks(page)).toHaveCount(27);
 });
 
 test('navigates the language menu with the keyboard', async ({ page }) => {
