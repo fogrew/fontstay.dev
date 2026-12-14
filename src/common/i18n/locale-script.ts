@@ -55,6 +55,7 @@ const SCRIPTS: Record<string, LocaleScript> = {
   el: script('greek', 'Grek', 'αβγδεζηθικλμ', 'Ωω'),
   ja: script('japanese', 'Jpan', SLICED_PROBES.japanese, 'あ'),
   ru: script('cyrillic', 'Cyrl', 'абвгдежзиклмн', 'Яя'),
+  uk: script('cyrillic', 'Cyrl', 'абвгдежзиклмн', 'Яя'),
   th: script('thai', 'Thai', 'กขคงจชดตนบ', 'กข'),
   vi: script('vietnamese', 'vi', 'ạảấầẩậắằ', 'Ệệ', 'language'),
   zh: script('chinese-simplified', 'Hans', SLICED_PROBES['chinese-simplified'], '汉'),

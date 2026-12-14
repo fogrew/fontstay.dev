@@ -29,6 +29,7 @@ const LOCALES = {
   am: 0x1200,
   hy: 0x561,
   lo: 0xe81,
+  uk: 0x430,
 };
 
 function pickLocale(tag) {

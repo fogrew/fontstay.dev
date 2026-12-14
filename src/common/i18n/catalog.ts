@@ -21,6 +21,7 @@ import si from '../../../messages/si.json';
 import ta from '../../../messages/ta.json';
 import te from '../../../messages/te.json';
 import th from '../../../messages/th.json';
+import uk from '../../../messages/uk.json';
 import vi from '../../../messages/vi.json';
 import zh from '../../../messages/zh.json';
 import zh_Hant from '../../../messages/zh-Hant.json';
@@ -55,4 +56,5 @@ export const catalogs = {
   am,
   hy,
   lo,
+  uk,
 } satisfies Record<Locale, Record<MessageKey, string>>;

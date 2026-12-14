@@ -27,9 +27,10 @@ export const LOCALES = [
   'am',
   'hy',
   'lo',
+  'uk',
 ] as const;
 // browser checks that cost seconds per locale run on these; one per script direction and shape
-export const SAMPLE_LOCALES = ['en', 'ru', 'ar', 'he', 'el', 'hi', 'ml', 'zh-Hant'] as const;
+export const SAMPLE_LOCALES = ['en', 'ru', 'uk', 'ar', 'he', 'el', 'hi', 'ml', 'zh-Hant'] as const;
 export const RTL_LOCALES: readonly string[] = ['ar', 'he'];
 
 export const test = base.extend({

@@ -47,5 +47,6 @@ describe('localeName', () => {
     expect(localeName('th')).toBe('ไทย');
     expect(localeName('zh')).toBe('中文');
     expect(localeName('ja')).toBe('日本語');
+    expect(localeName('uk')).toBe('Українська');
   });
 });
