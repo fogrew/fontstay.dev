@@ -11,7 +11,7 @@
     },
     "ios": {
       "versions": ["18", "26", "current"],
-      "note": "Releases 18 and 26 are read from the iOS Simulator runtimes on the GitHub runner images (a system font of the current release that every measured runtime of the release ships is preinstalled; a downloadable one that the runtimes do not ship is on-demand), so the statuses are inferred from the current Apple system fonts page."
+      "note": "Releases 18 and 26 are read from the iOS Simulator runtimes on the GitHub runner images (a system font of the current release that every measured runtime of the release ships is preinstalled; a downloadable one that no runtime ships is on-demand), so the statuses are inferred from the current Apple system fonts page."
     },
     "android": {
       "versions": ["10", "11", "12", "13", "14", "15", "16"],

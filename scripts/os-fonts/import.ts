@@ -19,7 +19,7 @@ import {
   WINDOWS_LISTS,
   WINDOWS_WITHOUT_ON_DEMAND,
 } from './families.ts';
-import { type Inventory, runtimeFamiliesByMajor } from './ios-runtime.ts';
+import { type Inventory, iosReleaseStatus, runtimeFamiliesByMajor } from './ios-runtime.ts';
 import {
   appleStatus,
   parseAndroidFontFiles,
@@ -93,21 +93,12 @@ const iosInventory = JSON.parse(
 ) as Inventory;
 const iosVersions = runtimeFamiliesByMajor(iosInventory);
 expectAtLeast('iOS runtime majors', iosVersions.size, 2);
-const squash = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
-for (const [version, names] of iosVersions) {
-  const shipped = new Set([...names].map(squash));
+for (const [version, release] of iosVersions) {
   for (const spec of FAMILIES) {
     if (!spec.apple) continue;
-    const current = appleStatus(apple, spec.apple, 'iOS');
-    const inRuntime = shipped.has(squash(spec.apple));
-    if (!current || (current === 'preinstalled') !== inRuntime) continue;
-    add(spec.id, {
-      os: 'ios',
-      version,
-      status: current,
-      source: IOS_RUNTIME_SOURCE,
-      inferred: true,
-    });
+    const status = iosReleaseStatus(appleStatus(apple, spec.apple, 'iOS'), spec.apple, release);
+    if (!status) continue;
+    add(spec.id, { os: 'ios', version, status, source: IOS_RUNTIME_SOURCE, inferred: true });
   }
 }
 
@@ -215,7 +206,7 @@ const dataset: OsFontsDataset = {
     },
     ios: {
       versions: [...iosVersions.keys(), 'current'],
-      note: 'Releases 18 and 26 are read from the iOS Simulator runtimes on the GitHub runner images (a system font of the current release that every measured runtime of the release ships is preinstalled; a downloadable one that the runtimes do not ship is on-demand), so the statuses are inferred from the current Apple system fonts page.',
+      note: 'Releases 18 and 26 are read from the iOS Simulator runtimes on the GitHub runner images (a system font of the current release that every measured runtime of the release ships is preinstalled; a downloadable one that no runtime ships is on-demand), so the statuses are inferred from the current Apple system fonts page.',
     },
     android: {
       versions: ANDROID_TAGS.map(([version]) => version),

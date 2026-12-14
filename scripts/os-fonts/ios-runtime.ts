@@ -165,23 +165,41 @@ export function coverageEntries(
   return { entries, sources, unstable };
 }
 
-// family names (lower case) shipped by every measured runtime of an iOS major version
-export function runtimeFamiliesByMajor(inventory: Inventory): Map<string, Set<string>> {
-  const byMajor = new Map<string, Set<string>[]>();
+export interface ReleaseFamilies {
+  every: Set<string>;
+  some: Set<string>;
+}
+
+const squash = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// squashed family names that every, and that at least one, measured runtime of an iOS major version ships
+export function runtimeFamiliesByMajor(inventory: Inventory): Map<string, ReleaseFamilies> {
+  const runs = new Map<string, Set<string>[]>();
   for (const runtime of inventory.runtimes) {
     const major = /^iOS (\d+)/.exec(runtime.name)?.[1];
     if (!major) continue;
-    const names = new Set<string>();
-    for (const family of runtime.families ?? []) names.add(family.toLowerCase());
-    for (const sha256 of Object.values(runtime.files)) {
-      for (const face of inventory.files[sha256]?.faces ?? []) names.add(face.family.toLowerCase());
-    }
-    byMajor.set(major, [...(byMajor.get(major) ?? []), names]);
+    if (!runtime.families?.length) throw new Error(`${runtime.name}: no family list`);
+    runs.set(major, [...(runs.get(major) ?? []), new Set(runtime.families.map(squash))]);
   }
-  const result = new Map<string, Set<string>>();
-  for (const [major, runs] of byMajor) {
-    const [first = new Set<string>(), ...rest] = runs;
-    result.set(major, new Set([...first].filter((name) => rest.every((run) => run.has(name)))));
+  const result = new Map<string, ReleaseFamilies>();
+  for (const [major, sets] of runs) {
+    const [first = new Set<string>(), ...rest] = sets;
+    result.set(major, {
+      every: new Set([...first].filter((name) => rest.every((run) => run.has(name)))),
+      some: new Set(sets.flatMap((run) => [...run])),
+    });
   }
   return result;
+}
+
+// preinstalled now and shipped by every runtime, or downloadable now and shipped by none
+export function iosReleaseStatus(
+  current: 'preinstalled' | 'on-demand' | null,
+  family: string,
+  release: ReleaseFamilies,
+): 'preinstalled' | 'on-demand' | null {
+  const name = squash(family);
+  if (current === 'preinstalled' && release.every.has(name)) return 'preinstalled';
+  if (current === 'on-demand' && !release.some.has(name)) return 'on-demand';
+  return null;
 }

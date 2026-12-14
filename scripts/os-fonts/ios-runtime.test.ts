@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildInventory,
   coverageEntries,
+  iosReleaseStatus,
   mergeInventories,
   type Runtime,
   type RuntimeFace,
@@ -121,21 +122,44 @@ describe('coverageEntries', () => {
 });
 
 describe('runtimeFamiliesByMajor', () => {
-  it('lists the families every runtime of a major version ships', () => {
-    const inventory = mergeInventories([buildInventory(totals, [old, current])]);
-    const byMajor = runtimeFamiliesByMajor(inventory);
-    expect([...(byMajor.get('18') ?? [])].sort()).toContain('helvetica neue');
-    expect(byMajor.get('26')?.has('tamil sangam mn')).toBe(true);
-    expect(byMajor.get('18')?.has('latin only')).toBe(true);
-    expect(byMajor.get('26')?.has('.sf georgian')).toBe(false);
+  const later = runtime('iOS 18.6', '22G86', [
+    file('Core/HelveticaNeue.ttc', 'a', [face('Helvetica Neue', 'Regular', { georgian: 47 })]),
+  ]);
+
+  it('separates the families every runtime of a major version ships from those some ship', () => {
+    const byMajor = runtimeFamiliesByMajor(buildInventory(totals, [old, later]));
+    const release = byMajor.get('18');
+    expect(release?.every.has('helveticaneue')).toBe(true);
+    expect(release?.every.has('tamilsangammn')).toBe(false);
+    expect(release?.some.has('tamilsangammn')).toBe(true);
+    expect(release?.some.has('latinonly')).toBe(true);
+    expect(byMajor.get('26')).toBeUndefined();
   });
 
-  it('drops a family that one runtime of the major version lacks', () => {
-    const later = runtime('iOS 18.6', '22G86', [
-      file('Core/HelveticaNeue.ttc', 'a', [face('Helvetica Neue', 'Regular', { georgian: 47 })]),
-    ]);
-    const byMajor = runtimeFamiliesByMajor(buildInventory(totals, [old, later]));
-    expect(byMajor.get('18')?.has('helvetica neue')).toBe(true);
-    expect(byMajor.get('18')?.has('tamil sangam mn')).toBe(false);
+  it('skips hidden families and rejects a runtime without a family list', () => {
+    const byMajor = runtimeFamiliesByMajor(buildInventory(totals, [old]));
+    expect(byMajor.get('18')?.some.has('sfgeorgian')).toBe(false);
+    const inventory = buildInventory(totals, [old]);
+    delete inventory.runtimes[0]?.families;
+    expect(() => runtimeFamiliesByMajor(inventory)).toThrow('no family list');
+  });
+});
+
+describe('iosReleaseStatus', () => {
+  const release = { every: new Set(['helveticaneue']), some: new Set(['helveticaneue', 'kefa']) };
+
+  it('records preinstalled only when every runtime ships a current system font', () => {
+    expect(iosReleaseStatus('preinstalled', 'Helvetica Neue', release)).toBe('preinstalled');
+    expect(iosReleaseStatus('preinstalled', 'Kefa', release)).toBeNull();
+  });
+
+  it('records on-demand only when no runtime ships a current downloadable font', () => {
+    expect(iosReleaseStatus('on-demand', 'Tahoma', release)).toBe('on-demand');
+    expect(iosReleaseStatus('on-demand', 'Kefa', release)).toBeNull();
+    expect(iosReleaseStatus('on-demand', 'Helvetica Neue', release)).toBeNull();
+  });
+
+  it('records nothing for a family the current page does not list', () => {
+    expect(iosReleaseStatus(null, 'Tahoma', release)).toBeNull();
   });
 });
