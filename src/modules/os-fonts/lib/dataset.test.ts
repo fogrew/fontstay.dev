@@ -88,7 +88,7 @@ describe('bundled dataset', () => {
     );
     for (const font of osFontsDataset.fonts) {
       for (const entry of font.availability) {
-        if (entry.inferred) expect(entry.os, font.id).toBe('macos');
+        if (entry.inferred) expect(['macos', 'ios'], font.id).toContain(entry.os);
       }
     }
   });
