@@ -207,6 +207,11 @@ function abbreviates(short: string, long: string): boolean {
   return true;
 }
 
+const MIN_ABBREVIATION_LENGTH = 2;
+
+const abbreviatedBy = (short: string, long: string) =>
+  short.length >= MIN_ABBREVIATION_LENGTH && abbreviates(short, long);
+
 function stripStyleByHead(family: string, head: string, suffix: string): string {
   if (!head || !suffix) return family;
   const words = [...family.matchAll(/[^\s\-_]+/g)];
@@ -221,7 +226,7 @@ function stripStyleByHead(family: string, head: string, suffix: string): string 
     const next = words[count]?.index ?? family.length;
     if (words.length - count > MAX_STYLE_WORDS || family.length - next > MAX_STYLE_LENGTH) break;
     const rest = normalize(family.slice(next));
-    if (rest[0] !== suffix[0] || !abbreviates(suffix, rest)) break;
+    if (rest[0] !== suffix[0] || !(abbreviates(suffix, rest) || abbreviatedBy(rest, suffix))) break;
     return family.slice(0, (word?.index ?? 0) + (word?.[0].length ?? 0));
   }
   return family;
