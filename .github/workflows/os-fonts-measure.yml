@@ -7,7 +7,7 @@ on:
         description: Which jobs to run
         type: choice
         default: desktop
-        options: [desktop, ios, system-ui, all]
+        options: [desktop, ios, system-ui, system-ui-firefox, system-ui-ios, all]
 
 permissions:
   contents: read
@@ -166,12 +166,89 @@ jobs:
           set -o pipefail
           mkdir -p system-ui-results
           xcrun simctl runtime list | tee system-ui-results/runtimes.txt
-          sudo find /System /Library -iname 'SF*Georgian*' -o -iname 'SF*Armenian*' 2>/dev/null | tee system-ui-results/sf-files.txt
+          sudo find /System /Library -iname 'SF*Georgian*' -o -iname 'SF*Armenian*' 2>/dev/null | tee system-ui-results/sf-files.txt || true
           node scripts/spikes/apple-system-ui.mjs system-ui-results 2>&1 | tee system-ui-results/probe.log
           echo "{\"os\":\"$ImageOS\",\"image\":\"$ImageVersion\"}" > system-ui-results/runner.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
           name: system-ui-${{ matrix.os }}
+          path: system-ui-results/
+          retention-days: 30
+
+  system-ui-firefox:
+    if: ${{ inputs.jobs == 'system-ui-firefox' || inputs.jobs == 'all' }}
+    name: system-ui firefox (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps firefox
+      - name: Probe system-ui in Firefox
+        shell: bash
+        env:
+          PROBE_ENGINES: firefox
+        run: |
+          set -o pipefail
+          mkdir -p system-ui-results
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            sudo find /System /Library -iname 'SF*Georgian*' -o -iname 'SF*Armenian*' 2>/dev/null | tee system-ui-results/sf-files.txt || true
+          fi
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            fc-match system-ui:lang=ka | tee system-ui-results/fc-match.txt
+            fc-match system-ui:lang=hy | tee -a system-ui-results/fc-match.txt
+            fc-list : family | sort -u > system-ui-results/fc-list.txt
+          fi
+          node scripts/spikes/apple-system-ui.mjs system-ui-results 2>&1 | tee system-ui-results/probe.log
+          echo "{\"os\":\"$ImageOS\",\"image\":\"$ImageVersion\"}" > system-ui-results/runner.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: system-ui-firefox-${{ matrix.os }}
+          path: system-ui-results/
+          retention-days: 30
+
+  system-ui-ios:
+    if: ${{ inputs.jobs == 'system-ui-ios' || inputs.jobs == 'all' }}
+    name: system-ui ios safari (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Probe system-ui in Safari on an iOS Simulator
+        run: |
+          set -o pipefail
+          mkdir -p system-ui-results
+          xcrun simctl runtime list | tee system-ui-results/runtimes.txt
+          node scripts/spikes/system-ui-ios.mjs system-ui-results 2>&1 | tee system-ui-results/probe.log
+          echo "{\"os\":\"$ImageOS\",\"image\":\"$ImageVersion\"}" > system-ui-results/runner.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: system-ui-ios-${{ matrix.os }}
           path: system-ui-results/
           retention-days: 30
