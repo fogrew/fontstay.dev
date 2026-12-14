@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { type FitFont, languageWeights } from '@/modules/fallback-fit';
-import { osFontMetrics } from '@/modules/os-fonts';
+import { loadVariantMetrics, osFontMetrics } from '@/modules/os-fonts';
 import { loadCjkData } from './cjk';
 import { cjkOnlyPoints, fitLanguage, localeShare, profileCoverage } from './compute';
 import { fitFonts } from './fit-fonts';
@@ -82,7 +82,7 @@ describe('rankFor for Georgian and Armenian', () => {
     ['android', 'ka', georgian, ['noto-sans-georgian']],
     ['chromeos', 'ka', georgian, ['noto-sans-georgian']],
     ['macos', 'hy', armenian, ['mshtakan', 'arial-unicode-ms']],
-    ['windows', 'hy', armenian, ['segoe-ui', 'sylfaen']],
+    ['windows', 'hy', armenian, ['arial', 'segoe-ui', 'sylfaen', 'tahoma']],
     ['android', 'hy', armenian, ['noto-sans-armenian']],
     ['chromeos', 'hy', armenian, ['noto-sans-armenian']],
   ] as const)(
@@ -133,6 +133,54 @@ describe('rankFor for Georgian and Armenian', () => {
       total += weight;
     }
     expect(candidate.adjustment.sizeAdjust).toBeCloseTo(0.52 / (weighted / total), 3);
+  });
+});
+
+describe('bold and italic faces for Georgian and Armenian', () => {
+  beforeAll(async () => {
+    await loadVariantMetrics();
+  });
+
+  it.each([
+    ['windows', 'ka', georgian, 'segoe-ui', 'bold'],
+    ['windows', 'ka', georgian, 'segoe-ui', 'italic'],
+    ['windows', 'hy', armenian, 'segoe-ui', 'bold-italic'],
+    ['macos', 'ka', georgian, 'helvetica', 'bold'],
+    ['macos', 'ka', georgian, 'helvetica-neue', 'italic'],
+    ['macos', 'hy', armenian, 'mshtakan', 'bold'],
+    ['android', 'ka', georgian, 'noto-sans-georgian', 'bold'],
+    ['android', 'hy', armenian, 'noto-sans-armenian', 'bold'],
+  ] as const)('ranks %s %s on the %s %s face', (os, language, letters, id, style) => {
+    const candidate = rankFor(
+      font([...latin, ...letters], 520),
+      os,
+      language,
+      style,
+    ).candidates.find((item) => item.id === id);
+    expect(candidate?.style).toBe(style);
+    expect(candidate?.language).toBe(language);
+  });
+
+  it('names only known systems in drawsOn', () => {
+    const systems = ['windows', 'macos', 'ios', 'android', 'linux', 'chromeos'];
+    for (const metrics of osFontMetrics()) {
+      for (const list of Object.values(metrics.drawsOn ?? {})) {
+        for (const os of list) expect(systems, metrics.id).toContain(os);
+      }
+    }
+  });
+
+  it('draws Armenian with Arial and Tahoma on Windows only', () => {
+    const web = font([...latin, ...armenian], 520);
+    for (const id of ['arial', 'tahoma']) {
+      const windows = rankFor(web, 'windows', 'hy', 'bold').candidates.find(
+        (item) => item.id === id,
+      );
+      expect(windows?.language, id).toBe('hy');
+      expect(windows?.style, id).toBe('bold');
+      const macos = rankFor(web, 'macos', 'hy').candidates.find((item) => item.id === id);
+      expect(macos?.language, id).toBe('en');
+    }
   });
 });
 

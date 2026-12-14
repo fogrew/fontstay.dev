@@ -250,7 +250,7 @@ describe('rankFor with a style', () => {
 
   it('keeps the regular face where no bold metrics exist', () => {
     const candidates = rankFor(font(ascii, 520), 'macos', 'en', 'bold').candidates;
-    expect(candidates.find((item) => item.id === 'helvetica')?.style).toBe('regular');
+    expect(candidates.find((item) => item.id === 'lucida-grande')?.style).toBe('regular');
   });
 });
 

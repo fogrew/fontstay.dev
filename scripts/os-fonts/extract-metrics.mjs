@@ -117,6 +117,13 @@ try {
       family: font.familyName,
       subfamily: font.subfamilyName,
     }));
+    if (subfamily && subfamily !== 'Regular') {
+      const found = faces.some((face) => face.family === family && face.subfamily === subfamily);
+      if (!found) {
+        const names = faces.map((face) => `${face.family} / ${face.subfamily}`).join(', ');
+        throw new Error(`no collection member ${family} / ${subfamily}; members: ${names}`);
+      }
+    }
     return preferredMember(faces, family, subfamily);
   };
 
@@ -272,6 +279,7 @@ try {
         id: spec.id,
         family: spec.family,
         ...(spec.script ? { script: spec.script } : {}),
+        ...(spec.drawsOn ? { drawsOn: spec.drawsOn } : {}),
         ...base.entry,
         isVariable: base.isVariable,
         variants: { ...previous, ...variants },

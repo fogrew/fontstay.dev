@@ -86,6 +86,7 @@ interface PoolFont {
   localNames: readonly string[];
   category: Category;
   script?: readonly Language[];
+  drawsOn?: Partial<Record<string, readonly string[]>>;
   fit: FitFont | null;
   latinWidthEm: number | null;
   native: Vertical;
@@ -156,6 +157,7 @@ function fonts(): PoolFont[] {
       ...(metrics.script
         ? { script: typeof metrics.script === 'string' ? [metrics.script] : metrics.script }
         : {}),
+      ...(metrics.drawsOn ? { drawsOn: metrics.drawsOn } : {}),
       fit: metrics,
       latinWidthEm: null,
       native: nativeOf(metrics),
@@ -319,8 +321,9 @@ export function rankFor(
     latin ??= basisOf('en');
     return latin;
   };
-  const basisFor = (fallback: FitFont) => {
-    if (draws(fallback, language)) return primary;
+  const basisFor = (fallback: FitFont, base: PoolFont) => {
+    const systems = base.drawsOn?.[language];
+    if ((!systems || systems.includes(os)) && draws(fallback, language)) return primary;
     return hasLatin ? latinBasis() : undefined;
   };
   // Russian pages never offered width-only fallbacks
@@ -335,7 +338,7 @@ export function rankFor(
     const font = variant ? { ...base, ...variant } : base;
     try {
       if (font.fit) {
-        const basis = basisFor(font.fit);
+        const basis = basisFor(font.fit, base);
         if (!basis) continue;
         const result = fitFont(web, font.fit, basis.weights);
         const candidate: Candidate = {
