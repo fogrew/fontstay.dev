@@ -161,6 +161,15 @@ describe('bold and italic faces for Georgian and Armenian', () => {
     expect(candidate?.language).toBe(language);
   });
 
+  it('names only known systems in drawsOn', () => {
+    const systems = ['windows', 'macos', 'ios', 'android', 'linux', 'chromeos'];
+    for (const metrics of osFontMetrics()) {
+      for (const list of Object.values(metrics.drawsOn ?? {})) {
+        for (const os of list) expect(systems, metrics.id).toContain(os);
+      }
+    }
+  });
+
   it('draws Armenian with Arial and Tahoma on Windows only', () => {
     const web = font([...latin, ...armenian], 520);
     for (const id of ['arial', 'tahoma']) {
