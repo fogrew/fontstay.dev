@@ -51,6 +51,9 @@ try {
   const { collectionMember, isCollection, preferredMember } = await server.ssrLoadModule(
     '/scripts/os-fonts/sfnt.ts',
   );
+  const { hasOutlineVariations, shapedAdvances } = await server.ssrLoadModule(
+    '/scripts/os-fonts/shaped-advances.ts',
+  );
   const { MAX_FONT_BYTES } = await server.ssrLoadModule('/src/modules/font-metrics/lib/model.ts');
   const { VARIANT_SOURCES, STYLE_IDS } = await server.ssrLoadModule(
     '/scripts/os-fonts/variant-sources.ts',
@@ -156,11 +159,15 @@ try {
       );
     }
     const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-    const font = parseFontBuffer(buffer, variation ? { variation } : {});
+    const shaped = Boolean(variation) && !hasOutlineVariations(member);
+    const font = parseFontBuffer(buffer, variation && !shaped ? { variation } : {});
     const wanted = [];
     const advances = [];
     const covered = new Map();
-    for (const [index, cp] of font.codePoints.entries()) covered.set(cp, font.advances[index]);
+    const varied = shaped ? await shapedAdvances(bytes, [...font.codePoints], variation) : null;
+    for (const [index, cp] of font.codePoints.entries())
+      covered.set(cp, varied ? varied[index] : font.advances[index]);
+    const modeled = varied ? { ...font, advances: Float64Array.from(varied) } : font;
     for (const [from, to] of SCRIPT_RANGES) {
       for (let cp = from; cp <= to; cp++) {
         const advance = covered.get(cp);
@@ -189,7 +196,7 @@ try {
     const languages = ['en', 'ru', 'el', 'ar', 'th', 'vi', 'ka', 'hy', 'ja', 'zh', 'zh-Hant'];
     for (const language of onlyScripts ? ['en', ...onlyScripts] : languages) {
       if (!drawn(language)) continue;
-      const ratio = await shapedRatio(bytes, font, language, { variation });
+      const ratio = await shapedRatio(bytes, modeled, language, { variation });
       ratios[language] = Math.round(ratio * 1e6) / 1e6;
     }
     return {
@@ -238,7 +245,7 @@ try {
       const base = await measure(
         found,
         source,
-        undefined,
+        spec.variation,
         spec.localNames,
         spec.member,
         undefined,

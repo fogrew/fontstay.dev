@@ -29,6 +29,8 @@ export interface MetricsSource {
   // family name of the collection member to measure (the first member by default)
   member?: string;
   localNames?: readonly string[];
+  // axis position to measure instead of the font's default instance
+  variation?: Readonly<Record<string, number>>;
   // written to the lazily loaded CJK metrics
   cjk?: boolean;
   script?: 'ar' | 'th' | 'ka' | 'hy' | readonly ('ka' | 'hy')[];
@@ -294,6 +296,7 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
     family: 'PingFang SC',
     files: ['PingFangUI.ttc'],
     member: 'PingFang SC',
+    variation: { wght: 400 },
     cjk: true,
   },
   {
@@ -301,6 +304,7 @@ export const METRICS_SOURCES: readonly MetricsSource[] = [
     family: 'PingFang TC',
     files: ['PingFangUI.ttc'],
     member: 'PingFang TC',
+    variation: { wght: 400 },
     cjk: true,
   },
   { id: 'songti-sc', family: 'Songti SC', files: ['Songti.ttc'], member: 'Songti SC', cjk: true },

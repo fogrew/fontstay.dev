@@ -140,6 +140,12 @@ export const VARIANT_SOURCES: Readonly<Record<string, VariantSources>> = {
   },
   'hiragino-sans': { bold: face('ヒラギノ角ゴシック W6.ttc', 'Hiragino Sans W6') },
   'hiragino-mincho-pron': { bold: face('ヒラギノ明朝 ProN.ttc', 'Hiragino Mincho ProN W6') },
+  'pingfang-sc': {
+    bold: { files: ['PingFangUI.ttc'], member: 'PingFang SC', variation: { wght: 600 } },
+  },
+  'pingfang-tc': {
+    bold: { files: ['PingFangUI.ttc'], member: 'PingFang TC', variation: { wght: 600 } },
+  },
   'songti-sc': { bold: face('Songti.ttc', 'Songti SC', 'Bold') },
   'songti-tc': { bold: face('Songti.ttc', 'Songti TC', 'Bold') },
   'noto-sans-cjk': notoCjkBold(
