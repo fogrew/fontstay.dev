@@ -1,6 +1,6 @@
 {
   "name": "fontstay",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Metric-adjusted fallback fonts for web fonts: Node library and CLI of the fontstay.dev fit engine",
   "license": "MIT",
   "keywords": [
