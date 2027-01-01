@@ -106,3 +106,4 @@
 - [WordPress theme.json font library reference](https://developer.wordpress.org/themes/global-settings-and-styles/settings/typography/#registering-font-families) and [Fontaine README](https://github.com/unjs/fontaine#readme) (MIT) — the `fontFamilies`/`fontFace` structure and the `FontaineTransform.vite` options used by the export formats.
 - [Split webfont text layout](https://www.ivankristianto.com/split-webfont-text-layout/) by Ivan Kristianto — the measurements and the reverse-order check of overlapping `unicode-range` rules behind the split web font audit.
 - [IANA special-use domain names registry](https://www.iana.org/assignments/special-use-domain-names/) (RFC 6761, RFC 8375) — the reserved names refused by the direct import's private-host check.
+- [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) — GitHub Actions publisher configuration for the CLI.

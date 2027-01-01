@@ -1,0 +1,48 @@
+name: Publish CLI
+
+on:
+  push:
+    tags: ["cli-v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    timeout-minutes: 15
+    env:
+      LEFTHOOK: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release ancestry
+        run: |
+          git merge-base --is-ancestor HEAD origin/develop ||
+            git merge-base --is-ancestor HEAD origin/main || {
+              echo "The tagged commit must be on develop or main." >&2
+              exit 1
+            }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Check CLI version
+        run: |
+          version=$(node -p "require('./packages/fontstay/package.json').version")
+          if [[ "$GITHUB_REF_NAME" != "cli-v$version" ]]; then
+            echo "Expected tag cli-v$version." >&2
+            exit 1
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test packages/fontstay
+      - run: pnpm cli:build
+      - run: npm pack --dry-run --ignore-scripts
+        working-directory: packages/fontstay
+      - run: npm publish --provenance --access public --ignore-scripts
+        working-directory: packages/fontstay
