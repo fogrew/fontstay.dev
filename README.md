@@ -1,5 +1,10 @@
 # fontstay.dev
 
+[![Pull request CI](https://img.shields.io/github/actions/workflow/status/fogrew/fontstay.dev/ci.yml?event=pull_request&label=PR%20CI)](https://github.com/fogrew/fontstay.dev/actions/workflows/ci.yml?query=event%3Apull_request)
+[![Test command on develop](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffogrew%2Ffontstay.dev%2Fdevelop%2F.github%2Fworkflows%2Fci.yml&query=%24.jobs.e2e.steps%5B-2%3A-1%5D.run&label=tests)](https://github.com/fogrew/fontstay.dev/blob/develop/.github/workflows/ci.yml#L68)
+[![Last commit on develop](https://img.shields.io/github/last-commit/fogrew/fontstay.dev/develop)](https://github.com/fogrew/fontstay.dev/commits/develop/)
+[![GitHub stars](https://img.shields.io/github/stars/fogrew/fontstay.dev?style=flat)](https://github.com/fogrew/fontstay.dev/stargazers)
+
 Generator of metric-adjusted fallback font stacks with live preview and layout-shift (CLS) estimation. Static [Astro](https://astro.build) site. Scope and roadmap: [`docs/plan.md`](docs/plan.md). Contribution rules: [`AGENTS.md`](AGENTS.md).
 
 ## Architecture
