@@ -103,6 +103,7 @@ Site release procedure:
 1. `git switch -c release/v<semver> develop`.
 2. `pnpm release <semver>` bumps `package.json` and stamps `CHANGELOG.md`, regenerating it from the whole history (clean tree and a matching `release/v<semver>` branch required). Review the generated entries.
 3. Commit `chore(release): v<semver>` (signed), push the branch and open two pull requests from it, into `main` and into `develop`. The owner squash-merges both, then tags the updated `main` with `git tag -s v<semver>` and pushes the tag.
+4. After the owner pushes the tag, CI creates the GitHub Release from the matching section of the tagged root `CHANGELOG.md`. Cloudflare deploys independently from `main`. To backfill or retry, run `gh workflow run release-site.yml --ref develop -f tag=v1.0.0` with the existing site tag. The commit must be reachable from `origin/main`. Existing releases are left untouched.
 
 ## Code
 
