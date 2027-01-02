@@ -4,6 +4,8 @@ Metric-adjusted fallback fonts for web fonts, from the [fontstay.dev](https://fo
 
 Requires Node.js 24.21 or newer. Install [fontstay from npm](https://www.npmjs.com/package/fontstay) with `npm install --save-dev fontstay` for a project or `npm i -g fontstay` for the global CLI. To run it once, use `npx fontstay fit font.woff2`.
 
+[Changelog](CHANGELOG.md)
+
 ## CLI
 
 ```sh
