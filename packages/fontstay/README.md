@@ -9,7 +9,6 @@
 [![npm last update](https://img.shields.io/npm/last-update/fontstay)](https://www.npmjs.com/package/fontstay?activeTab=versions)
 [![Latest npm release](https://img.shields.io/npm/last-update/fontstay/latest?label=release)](https://www.npmjs.com/package/fontstay?activeTab=versions)
 [![Supported Node.js versions](https://img.shields.io/node/v/fontstay)](https://github.com/fogrew/fontstay.dev/blob/develop/packages/fontstay/package.json)
-[![Runtime dependencies](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.npmjs.org%2Ffontstay%2Flatest&query=%24.dependencies.*~&label=dependencies)](https://www.npmjs.com/package/fontstay?activeTab=dependencies)
 [![License](https://img.shields.io/npm/l/fontstay)](https://github.com/fogrew/fontstay.dev/blob/develop/packages/fontstay/LICENSE)
 
 Metric-adjusted fallback fonts for web fonts, from the [fontstay.dev](https://fontstay.dev) fit engine. A Node library and a CLI for build pipelines and CI: it parses a font file, fits fallbacks from the system fonts of each operating system in your audience and prints the `@font-face` rules (`size-adjust`, `ascent-override`, `descent-override`, `line-gap-override`), the same way the web app does. No DOM, no network access.
