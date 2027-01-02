@@ -6,6 +6,7 @@ test('MCP setup tabs switch with arrows and offer verified install URLs', async 
   await expect
     .poll(() => page.locator('astro-island[component-url*="McpSetupTabs"]').getAttribute('ssr'))
     .toBeNull();
+  await expect(page.getByText('audit_font_faces', { exact: true })).toBeVisible();
   const tabs = page.getByRole('tablist', { name: 'Setup' }).getByRole('tab');
   await expect(tabs).toHaveCount(5);
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
@@ -48,6 +49,9 @@ test('MCP setup tabs switch with arrows and offer verified install URLs', async 
   for (let index = 0; index < 5; index++) {
     await tabs.nth(index).click();
     await expect(page.getByRole('tabpanel')).toHaveCount(1);
+    await expect(page.getByRole('tabpanel').locator('pre')).toHaveText(
+      /npx.*?-y.*?fontstay.*?mcp/s,
+    );
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

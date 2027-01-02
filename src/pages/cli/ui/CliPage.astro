@@ -9,11 +9,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = messagesFor(locale);
 
-const installCode = `git clone https://github.com/fogrew/fontstay.dev.git
-cd fontstay.dev
-pnpm install
-pnpm cli:build
-node packages/fontstay/dist/bin.js --version`;
+const installCode = 'npm i -g fontstay';
 
 const exampleCommand = 'fontstay fit font.woff2 --systems windows,macos --no-scripts';
 const exampleOutput = `@font-face {
@@ -78,9 +74,12 @@ const exitCodes = [
   <p class="ff-page__text">{t.cli_intro()}</p>
 
   <h2 class="ff-heading ff-page__heading ff-prose__heading">{t.cli_install_heading()}</h2>
-  <p class="ff-page__text">{t.cli_install_text()}</p>
+  <p class="ff-page__text">{t.cli_install_text()} · <a class="ff-link" href="https://www.npmjs.com/package/fontstay">{t.cli_install_npm()}</a></p>
   <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code needs a keyboard focus target -->
   <pre class="ff-prose__code" tabindex="0" dir="ltr"><code>{installCode}</code></pre>
+  <p class="ff-page__text">{t.cli_install_once()}</p>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable code needs a keyboard focus target -->
+  <pre class="ff-prose__code" tabindex="0" dir="ltr"><code>{`npx ${exampleCommand}`}</code></pre>
 
   <h2 class="ff-heading ff-page__heading ff-prose__heading">{t.cli_commands_heading()}</h2>
   <p class="ff-page__text">{t.cli_commands_text()}</p>
