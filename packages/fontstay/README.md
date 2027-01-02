@@ -2,7 +2,7 @@
 
 Metric-adjusted fallback fonts for web fonts, from the [fontstay.dev](https://fontstay.dev) fit engine. A Node library and a CLI for build pipelines and CI: it parses a font file, fits fallbacks from the system fonts of each operating system in your audience and prints the `@font-face` rules (`size-adjust`, `ascent-override`, `descent-override`, `line-gap-override`), the same way the web app does. No DOM, no network access.
 
-Requires Node 24 or newer. Built from this repository with `pnpm cli:build` into `packages/fontstay/dist/`.
+Requires Node.js 24.21 or newer. Install [fontstay from npm](https://www.npmjs.com/package/fontstay) with `npm install --save-dev fontstay` for a project or `npm i -g fontstay` for the global CLI. To run it once, use `npx fontstay fit font.woff2`.
 
 ## CLI
 
@@ -44,9 +44,9 @@ Reads the `@font-face` rules of CSS files and warns, per family, weight and styl
 
 ## MCP server
 
-`fontstay mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server on stdio, so an agent in an editor can analyze local font files and write the fallback CSS for them. It reads only the font files the agent names, writes nothing and makes no network requests. Protocol versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05; tools only.
+`fontstay mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server on stdio, so an agent in an editor can analyze local font files and write the fallback CSS for them. It reads only the font and CSS files the agent names, writes nothing and makes no network requests. Protocol versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05; tools only.
 
-Once the package is published to npm, add it to an editor with:
+Add the server to your editor’s MCP configuration:
 
 ```json
 {
@@ -56,7 +56,7 @@ Once the package is published to npm, add it to an editor with:
 }
 ```
 
-Claude Code: `claude mcp add fontstay -- npx -y fontstay mcp`. Before that, or from a checkout, use `node /path/to/packages/fontstay/dist/bin.js mcp` after `pnpm cli:build`. Relative paths resolve against the directory the editor starts the server in.
+Claude Code: `claude mcp add fontstay -- npx -y fontstay mcp`. Relative paths resolve against the directory the editor starts the server in.
 
 | Tool                | Input                          | Result                                                                                                                                                  |
 | ------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |

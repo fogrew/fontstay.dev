@@ -45,11 +45,11 @@ describe('messagesFor', () => {
     ['cli_opt_kind', ['sans-serif', 'monospace', 'cursive']],
     ['cli_library_text', ['fitFiles', 'FitRunError', 'invalid-audience', 'no-systems', 'no-fit']],
     ['cli_library_text', ['FontParseError', 'invalid-font', 'index.d.ts']],
-    ['mcp_options_text', ['analyze_font', 'unicode_range']],
+    ['mcp_options_text', ['analyze_font', 'audit_font_faces', 'unicode_range']],
     ['mcp_sample_text', ['get_css', 'tests/fixtures/fonts/FiraSans-Regular.ttf']],
     ['mcp_prompt_1', ['fonts/Inter.woff2']],
     ['mcp_prompt_2', ['fonts/Inter.woff2', 'src/styles/fonts.css']],
-    ['cli_install_text', ['packages/fontstay/dist/bin.js']],
+    ['cli_install_text', ['Node.js', '24.21']],
     ['wordpress_note', ['theme.json', 'local()', '@font-face']],
     ['stack_note', [':lang()', 'font-family']],
   ] as const)('keeps the code literals of %s in every locale', (key, literals) => {

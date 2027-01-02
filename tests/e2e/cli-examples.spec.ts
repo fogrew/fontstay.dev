@@ -6,6 +6,12 @@ test('CLI export examples cover every format with accessible tabs', async ({ pag
   await expect
     .poll(() => page.locator('astro-island[component-url*="CliExportTabs"]').getAttribute('ssr'))
     .toBeNull();
+  await expect(page.getByRole('link', { name: 'fontstay on npm' })).toHaveAttribute(
+    'href',
+    'https://www.npmjs.com/package/fontstay',
+  );
+  await expect(page.getByText('npm i -g fontstay', { exact: true })).toBeVisible();
+  await expect(page.getByText('npx fontstay fit font.woff2')).toBeVisible();
   const tabs = page.getByRole('tablist', { name: 'Output formats' }).getByRole('tab');
   const formats = [
     'css',

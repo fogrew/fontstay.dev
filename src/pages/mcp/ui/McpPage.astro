@@ -11,6 +11,7 @@ const t = messagesFor(locale);
 const tools = [
   ['analyze_font', t.mcp_tool_analyze()],
   ['suggest_fallbacks', t.mcp_tool_suggest()],
+  ['audit_font_faces', t.mcp_tool_audit()],
   ['get_css', t.mcp_tool_css()],
   ['get_export', t.mcp_tool_export()],
 ] as const;
@@ -62,7 +63,6 @@ body {
   <h2 class="ff-heading ff-page__heading ff-prose__heading">{t.mcp_setup_heading()}</h2>
   <p class="ff-page__text">{t.mcp_setup_text()}</p>
   <McpSetupTabs locale={locale} client:load />
-  <p class="ff-page__text ff-muted">{t.mcp_setup_checkout()}</p>
 
   <h2 class="ff-heading ff-page__heading ff-prose__heading">{t.mcp_prompts_heading()}</h2>
   <p class="ff-page__text">{t.mcp_prompts_text()}</p>
