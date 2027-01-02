@@ -4,8 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
+import pkg from '../../package.json' with { type: 'json' };
 import { expect, openSupport, test } from './fixtures';
 
+const currentVersion = pkg.version;
+const changelogUrl = `/en/changelog/?since=${currentVersion}`;
 const font = new URL(
   '../fixtures/fonts/SourceSansPro-Regular.woff2',
   import.meta.url,
@@ -168,7 +171,7 @@ test.describe('update flow', () => {
       if (!name.endsWith('.js')) continue;
       const text = readFileSync(path, 'utf8');
       if (text.includes('fontstay:version'))
-        writeFileSync(path, text.replaceAll('`0.0.0`', '`9.9.9`'));
+        writeFileSync(path, text.replaceAll(`\`${currentVersion}\``, '`9.9.9`'));
     }
     const worker = readFileSync(join(directory, 'sw.js'), 'utf8');
     writeFileSync(
@@ -181,7 +184,7 @@ test.describe('update flow', () => {
     await expect(toast).toBeVisible({ timeout: 20_000 });
     await expect(toast.getByRole('link', { name: 'Changelog' })).toHaveAttribute(
       'href',
-      '/en/changelog/?since=0.0.0',
+      changelogUrl,
     );
 
     // Opened while the update waits: the waiting worker has to cache it.
@@ -199,11 +202,13 @@ test.describe('update flow', () => {
     await page.goto(`${base}/en/`);
 
     await toast.getByRole('button', { name: 'Update' }).click();
-    const updated = page.getByRole('status').filter({ hasText: 'updated from 0.0.0 to 9.9.9' });
+    const updated = page
+      .getByRole('status')
+      .filter({ hasText: `updated from ${currentVersion} to 9.9.9` });
     await expect(updated).toBeVisible({ timeout: 20_000 });
     await expect(updated.getByRole('link', { name: 'What is new' })).toHaveAttribute(
       'href',
-      '/en/changelog/?since=0.0.0',
+      changelogUrl,
     );
     await updated.getByRole('button', { name: 'Dismiss' }).click();
     await expect(updated).toHaveCount(0);
@@ -213,11 +218,12 @@ test.describe('update flow', () => {
 });
 
 test('the changelog page can show only the changes since a version', async ({ page }) => {
-  await page.goto('/en/changelog/?since=0.0.0');
+  await page.goto(changelogUrl);
   await expect(page.getByRole('heading', { level: 1, name: 'Changelog' })).toBeVisible();
-  await expect(page.getByText('Showing the changes since version 0.0.0.')).toBeVisible();
+  const notice = page.getByText(`Showing the changes since version ${currentVersion}.`);
+  await expect(notice).toBeVisible();
   await page.getByRole('button', { name: 'Show all versions' }).click();
-  await expect(page.getByText('Showing the changes since version 0.0.0.')).toHaveCount(0);
+  await expect(notice).toHaveCount(0);
 });
 
 test('shared scripts and styles have content-hashed names the worker precaches', async ({
