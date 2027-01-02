@@ -1,6 +1,6 @@
 {
   "name": "fontstay",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Generator of metric-adjusted fallback font stacks with live preview and CLS estimation",
