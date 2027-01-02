@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 export const manifest = 'packages/fontstay/package.json';
 export const changelog = 'packages/fontstay/CHANGELOG.md';
 
-export const releaseLinks = /^\[(?:Unreleased|\d+\.\d+\.\d+)\]: /m;
+export const releaseLinks = /^\[(?:Unreleased|\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\]: /m;
 
 export function git(...args: string[]): string {
   return execFileSync('git', args, { encoding: 'utf8' }).trim();
