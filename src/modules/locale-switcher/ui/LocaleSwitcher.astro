@@ -1,0 +1,250 @@
+---
+import { type Locale, localeName, locales, localizeHref, messagesFor } from '@/common/i18n';
+
+interface Props {
+  current: Locale;
+  path: string;
+}
+
+const { current } = Astro.props;
+const path = Astro.props.path.endsWith('/') ? Astro.props.path : `${Astro.props.path}/`;
+const t = messagesFor(current);
+const english = new Intl.DisplayNames(['en'], { type: 'language' });
+const searchText = (locale: Locale) => `${localeName(locale)} ${english.of(locale) ?? ''} ${locale}`;
+---
+
+<nav class="ff-locale" aria-label={t.locale_switcher_label()}>
+  <details class="ff-locale__menu" data-locale-menu>
+    <summary class="ff-locale__summary" title={t.locale_switcher_label()}>
+      <svg class="ff-locale__icon" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><ellipse cx="12" cy="12" rx="4" ry="9" /></g></svg>
+      <span class="ff-sr-only">{t.locale_switcher_label()}: <span lang={current}>{localeName(current)}</span></span>
+    </summary>
+    <div class="ff-locale__panel">
+      <input
+        class="ff-input ff-locale__search"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        placeholder={t.locale_search_label()}
+        aria-label={t.locale_search_label()}
+        data-locale-search
+      />
+      <p class="ff-sr-only" role="status" data-locale-status data-template={t.locale_search_count({ count: '{count}' })}></p>
+      <p class="ff-locale__empty" hidden data-locale-empty>{t.locale_search_empty()}</p>
+      <ul class="ff-locale__list" data-locale-list>
+      {
+        locales.map((locale) => (
+          <li data-locale-item data-search={searchText(locale)}>
+            <a
+              class="ff-link ff-locale__link"
+              href={localizeHref(path, { locale })}
+              data-locale-link
+              hreflang={locale}
+              lang={locale}
+              aria-current={locale === current ? 'true' : undefined}
+            >
+              {localeName(locale)}
+            </a>
+          </li>
+        ))
+      }
+      </ul>
+    </div>
+  </details>
+</nav>
+
+<style>
+  .ff-locale {
+    position: relative;
+  }
+
+  .ff-locale__summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2rem;
+    min-inline-size: 2rem;
+    padding: 0.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--ff-radius);
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .ff-locale__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ff-locale__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .ff-locale__summary:hover {
+    background: color-mix(in srgb, var(--ff-accent) 12%, transparent);
+  }
+
+  .ff-locale__menu[open] > .ff-locale__summary {
+    border-color: var(--ff-accent);
+    background: color-mix(in srgb, var(--ff-accent) 18%, transparent);
+    color: var(--ff-accent);
+  }
+
+  .ff-locale__panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    z-index: 40;
+    display: grid;
+    gap: 0.25rem;
+    inline-size: min(34rem, calc(100vw - 1rem));
+    margin: 0.25rem 0 0;
+    padding: 0.25rem;
+    border: 1px solid var(--ff-border);
+    border-radius: var(--ff-radius);
+    background: var(--ff-surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+  }
+
+  .ff-locale__search {
+    inline-size: 100%;
+  }
+
+  .ff-locale__empty {
+    margin: 0;
+    padding: 0.5rem;
+    color: var(--ff-muted);
+  }
+
+  .ff-locale__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0.125rem;
+    max-block-size: min(22rem, 60dvh);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    list-style: none;
+  }
+
+  .ff-locale__link {
+    display: block;
+    min-block-size: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--ff-radius);
+    line-height: 1.5;
+    text-align: start;
+    text-decoration: none;
+  }
+
+  .ff-locale__link:hover {
+    background: color-mix(in srgb, var(--ff-accent) 12%, transparent);
+  }
+
+  .ff-locale__link[aria-current="true"] {
+    background: color-mix(in srgb, var(--ff-accent) 18%, transparent);
+    font-weight: 700;
+  }
+
+  @media (forced-colors: active) {
+    .ff-locale__menu[open] > .ff-locale__summary,
+    .ff-locale__link:hover,
+    .ff-locale__link[aria-current="true"] {
+      outline: 2px solid Highlight;
+    }
+  }
+</style>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[data-locale-link]');
+  for (const link of links) {
+    link.dataset.base = link.getAttribute('href') ?? '';
+  }
+  const syncHash = () => {
+    for (const link of links) {
+      link.href = (link.dataset.base ?? '') + location.hash;
+    }
+  };
+  syncHash();
+  addEventListener('hashchange', syncHash);
+
+  const menu = document.querySelector<HTMLDetailsElement>('details[data-locale-menu]');
+  const search = menu?.querySelector<HTMLInputElement>('[data-locale-search]');
+  const status = menu?.querySelector<HTMLElement>('[data-locale-status]');
+  const empty = menu?.querySelector<HTMLElement>('[data-locale-empty]');
+  const items = menu ? [...menu.querySelectorAll<HTMLLIElement>('[data-locale-item]')] : [];
+  const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
+  const haystacks = items.map((item) => fold(item.dataset.search ?? ''));
+  const visibleLinks = () =>
+    items.filter((item) => !item.hidden).map((item) => item.querySelector<HTMLAnchorElement>('a[data-locale-link]'));
+
+  const applyFilter = () => {
+    const terms = fold(search?.value ?? '').split(/\s+/).filter(Boolean);
+    let shown = 0;
+    items.forEach((item, index) => {
+      const match = terms.every((term) => haystacks[index]?.includes(term));
+      item.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (empty) empty.hidden = shown > 0;
+    if (status) status.textContent = terms.length ? (status.dataset.template ?? '').replace('{count}', String(shown)) : '';
+  };
+  search?.addEventListener('input', applyFilter);
+  search?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      visibleLinks()[0]?.focus();
+    } else if (event.key === 'Enter') {
+      const links = visibleLinks();
+      if (links.length === 1) links[0]?.click();
+    }
+  });
+
+  menu?.querySelector('summary')?.addEventListener('click', (event) => {
+    if (menu.open) return;
+    if ((event as MouseEvent).detail === 0 || matchMedia('(hover: hover)').matches) {
+      requestAnimationFrame(() => search?.focus());
+    }
+  });
+  const panel = menu?.querySelector<HTMLElement>('.ff-locale__panel');
+  const keepInViewport = () => {
+    if (!panel || !menu?.open) return;
+    panel.style.translate = '';
+    const { left, right } = panel.getBoundingClientRect();
+    const margin = 4;
+    const shift = left < margin ? margin - left : Math.min(0, document.documentElement.clientWidth - margin - right);
+    panel.style.translate = shift ? `${shift}px` : '';
+  };
+  addEventListener('resize', keepInViewport);
+  menu?.addEventListener('toggle', () => {
+    keepInViewport();
+    if (menu.open || !search) return;
+    search.value = '';
+    applyFilter();
+  });
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+      return;
+    }
+    const link = (event.target as Element).closest('a[data-locale-link]');
+    if (!link || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
+    event.preventDefault();
+    const links = visibleLinks();
+    const index = links.indexOf(link as HTMLAnchorElement);
+    if (event.key === 'ArrowDown') links[index + 1]?.focus();
+    else if (index > 0) links[index - 1]?.focus();
+    else search?.focus();
+  });
+  menu?.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (menu.open && next && !menu.contains(next)) menu.open = false;
+  });
+  document.addEventListener('click', (event) => {
+    if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+  });
+</script>

@@ -1,0 +1,733 @@
+{
+  "schema": 1,
+  "totals": {
+    "arabic": 153,
+    "hebrew": 31,
+    "devanagari": 81,
+    "bengali": 55,
+    "tamil": 37,
+    "gujarati": 53,
+    "gurmukhi": 51,
+    "telugu": 58,
+    "kannada": 58,
+    "malayalam": 67,
+    "sinhala": 59,
+    "thai": 57,
+    "lao": 56,
+    "khmer": 54,
+    "myanmar": 74,
+    "georgian": 47,
+    "armenian": 80,
+    "japanese": 183,
+    "korean": 11172,
+    "chinese_hans": 2380,
+    "chinese_hant": 8668,
+    "syriac": 34,
+    "thaana": 39,
+    "oriya": 53,
+    "tibetan": 50,
+    "ethiopic": 326,
+    "mongolian": 129
+  },
+  "fonts": [
+    {
+      "id": "apple-sd-gothic-neo",
+      "family": "Apple SD Gothic Neo",
+      "aliases": [],
+      "scripts": { "japanese": 170, "korean": 11172, "chinese_hans": 37, "chinese_hant": 1700 }
+    },
+    {
+      "id": "arial",
+      "family": "Arial",
+      "aliases": [],
+      "scripts": { "arabic": 153, "hebrew": 31, "armenian": 80 }
+    },
+    { "id": "arial-hebrew", "family": "Arial Hebrew", "aliases": [], "scripts": { "hebrew": 30 } },
+    {
+      "id": "arial-unicode-ms",
+      "family": "Arial Unicode MS",
+      "aliases": [],
+      "scripts": {
+        "arabic": 135,
+        "hebrew": 30,
+        "devanagari": 65,
+        "bengali": 51,
+        "tamil": 35,
+        "gujarati": 50,
+        "gurmukhi": 51,
+        "telugu": 51,
+        "kannada": 52,
+        "malayalam": 52,
+        "oriya": 51,
+        "tibetan": 46,
+        "thai": 57,
+        "lao": 40,
+        "georgian": 39,
+        "armenian": 78,
+        "japanese": 179,
+        "korean": 11172,
+        "chinese_hans": 2380,
+        "chinese_hant": 8668
+      }
+    },
+    {
+      "id": "bangla-sangam-mn",
+      "family": "Bangla Sangam MN",
+      "aliases": [],
+      "scripts": { "bengali": 54 }
+    },
+    {
+      "id": "devanagari-sangam-mn",
+      "family": "Devanagari Sangam MN",
+      "aliases": [],
+      "scripts": { "devanagari": 81 }
+    },
+    { "id": "ebrima", "family": "Ebrima", "aliases": [], "scripts": { "ethiopic": 326 } },
+    { "id": "geeza-pro", "family": "Geeza Pro", "aliases": [], "scripts": { "arabic": 152 } },
+    {
+      "id": "gujarati-sangam-mn",
+      "family": "Gujarati Sangam MN",
+      "aliases": [],
+      "scripts": { "gujarati": 52 }
+    },
+    {
+      "id": "gurmukhi-sangam-mn",
+      "family": "Gurmukhi Sangam MN",
+      "aliases": [],
+      "scripts": { "gurmukhi": 51 }
+    },
+    { "id": "helvetica", "family": "Helvetica", "aliases": [], "scripts": { "georgian": 47 } },
+    {
+      "id": "helvetica-neue",
+      "family": "Helvetica Neue",
+      "aliases": [],
+      "scripts": { "georgian": 47 }
+    },
+    {
+      "id": "hiragino-sans",
+      "family": "Hiragino Sans",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 331, "chinese_hant": 4349 }
+    },
+    {
+      "id": "ios-arial",
+      "family": "Arial",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 147, "hebrew": 30 }
+    },
+    {
+      "id": "ios-arial-hebrew",
+      "family": "Arial Hebrew",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "hebrew": 30 }
+    },
+    {
+      "id": "ios-courier-new",
+      "family": "Courier New",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 147, "hebrew": 30 }
+    },
+    {
+      "id": "ios-damascus",
+      "family": "Damascus",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 152 }
+    },
+    {
+      "id": "ios-devanagari-sangam-mn",
+      "family": "Devanagari Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "devanagari": 81 }
+    },
+    {
+      "id": "ios-geeza-pro",
+      "family": "Geeza Pro",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 152 }
+    },
+    {
+      "id": "ios-grantha-sangam-mn",
+      "family": "Grantha Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "tamil": 37 }
+    },
+    {
+      "id": "ios-helvetica",
+      "family": "Helvetica",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "georgian": 47 }
+    },
+    {
+      "id": "ios-helvetica-neue",
+      "family": "Helvetica Neue",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "georgian": 47 }
+    },
+    {
+      "id": "ios-kailasa",
+      "family": "Kailasa",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "tibetan": 49 }
+    },
+    {
+      "id": "ios-kefa",
+      "family": "Kefa",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "ethiopic": 326 }
+    },
+    {
+      "id": "ios-kefa-iii",
+      "family": "Kefa III",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "ethiopic": 326 }
+    },
+    {
+      "id": "ios-khmer-sangam-mn",
+      "family": "Khmer Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "khmer": 54 }
+    },
+    {
+      "id": "ios-kohinoor-bangla",
+      "family": "Kohinoor Bangla",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "bengali": 54 }
+    },
+    {
+      "id": "ios-kohinoor-devanagari",
+      "family": "Kohinoor Devanagari",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "devanagari": 81 }
+    },
+    {
+      "id": "ios-kohinoor-gujarati",
+      "family": "Kohinoor Gujarati",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "gujarati": 53 }
+    },
+    {
+      "id": "ios-kohinoor-telugu",
+      "family": "Kohinoor Telugu",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "telugu": 56 }
+    },
+    {
+      "id": "ios-lao-sangam-mn",
+      "family": "Lao Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "lao": 40 }
+    },
+    {
+      "id": "ios-malayalam-sangam-mn",
+      "family": "Malayalam Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "malayalam": 62 }
+    },
+    {
+      "id": "ios-menlo",
+      "family": "Menlo",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "georgian": 44 }
+    },
+    {
+      "id": "ios-mukta-mahee",
+      "family": "Mukta Mahee",
+      "aliases": ["MuktaMahee Regular"],
+      "os": "ios",
+      "scripts": { "gurmukhi": 51 }
+    },
+    {
+      "id": "ios-myanmar-sangam-mn",
+      "family": "Myanmar Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "myanmar": 48 }
+    },
+    {
+      "id": "ios-noto-nastaliq-urdu",
+      "family": "Noto Nastaliq Urdu",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 108 }
+    },
+    {
+      "id": "ios-noto-sans-armenian",
+      "family": "Noto Sans Armenian",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "armenian": 78 }
+    },
+    {
+      "id": "ios-noto-sans-kannada",
+      "family": "Noto Sans Kannada",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "kannada": 56 }
+    },
+    {
+      "id": "ios-noto-sans-mongolian",
+      "family": "Noto Sans Mongolian",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "mongolian": 129 }
+    },
+    {
+      "id": "ios-noto-sans-myanmar",
+      "family": "Noto Sans Myanmar",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "myanmar": 74 }
+    },
+    {
+      "id": "ios-noto-sans-oriya",
+      "family": "Noto Sans Oriya",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "oriya": 53 }
+    },
+    {
+      "id": "ios-noto-sans-syriac",
+      "family": "Noto Sans Syriac",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 2, "syriac": 34 }
+    },
+    {
+      "id": "ios-noto-sans-thaana",
+      "family": "Noto Sans Thaana",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "thaana": 39 }
+    },
+    {
+      "id": "ios-noto-sans-zawgyi",
+      "family": "Noto Sans Zawgyi",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "myanmar": 73 }
+    },
+    {
+      "id": "ios-sinhala-sangam-mn",
+      "family": "Sinhala Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "sinhala": 59 }
+    },
+    {
+      "id": "ios-sukhumvit-set",
+      "family": "Sukhumvit Set",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "thai": 57 }
+    },
+    {
+      "id": "ios-tamil-sangam-mn",
+      "family": "Tamil Sangam MN",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "tamil": 37 }
+    },
+    {
+      "id": "ios-thonburi",
+      "family": "Thonburi",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "thai": 57 }
+    },
+    {
+      "id": "ios-times-new-roman",
+      "family": "Times New Roman",
+      "aliases": [],
+      "os": "ios",
+      "scripts": { "arabic": 147, "hebrew": 30 }
+    },
+    { "id": "kailasa", "family": "Kailasa", "aliases": [], "scripts": { "tibetan": 49 } },
+    {
+      "id": "kannada-sangam-mn",
+      "family": "Kannada Sangam MN",
+      "aliases": [],
+      "scripts": { "kannada": 56 }
+    },
+    { "id": "kefa", "family": "Kefa", "aliases": ["Kefa III"], "scripts": { "ethiopic": 326 } },
+    {
+      "id": "khmer-sangam-mn",
+      "family": "Khmer Sangam MN",
+      "aliases": [],
+      "scripts": { "khmer": 54 }
+    },
+    { "id": "lao-sangam-mn", "family": "Lao Sangam MN", "aliases": [], "scripts": { "lao": 40 } },
+    {
+      "id": "leelawadee-ui",
+      "family": "Leelawadee UI",
+      "aliases": [],
+      "scripts": { "thai": 57, "lao": 56, "khmer": 54 }
+    },
+    {
+      "id": "malayalam-sangam-mn",
+      "family": "Malayalam Sangam MN",
+      "aliases": [],
+      "scripts": { "malayalam": 62 }
+    },
+    {
+      "id": "malgun-gothic",
+      "family": "Malgun Gothic",
+      "aliases": [],
+      "scripts": { "japanese": 169, "korean": 11172, "chinese_hans": 88, "chinese_hant": 3183 }
+    },
+    {
+      "id": "meiryo",
+      "family": "Meiryo",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 352, "chinese_hant": 5320 }
+    },
+    {
+      "id": "microsoft-himalaya",
+      "family": "Microsoft Himalaya",
+      "aliases": [],
+      "scripts": { "tibetan": 50 }
+    },
+    {
+      "id": "microsoft-jhenghei",
+      "family": "Microsoft JhengHei",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 2380, "chinese_hant": 8668 }
+    },
+    {
+      "id": "microsoft-yahei",
+      "family": "Microsoft YaHei",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 2380, "chinese_hant": 8668 }
+    },
+    {
+      "id": "mongolian-baiti",
+      "family": "Mongolian Baiti",
+      "aliases": [],
+      "scripts": { "mongolian": 128 }
+    },
+    {
+      "id": "ms-gothic",
+      "family": "MS Gothic",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 325, "chinese_hant": 5284 }
+    },
+    {
+      "id": "ms-mincho",
+      "family": "MS Mincho",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 325, "chinese_hant": 5284 }
+    },
+    { "id": "mshtakan", "family": "Mshtakan", "aliases": [], "scripts": { "armenian": 78 } },
+    { "id": "mv-boli", "family": "MV Boli", "aliases": [], "scripts": { "thaana": 39 } },
+    {
+      "id": "myanmar-sangam-mn",
+      "family": "Myanmar Sangam MN",
+      "aliases": [],
+      "scripts": { "myanmar": 48 }
+    },
+    { "id": "myanmar-text", "family": "Myanmar Text", "aliases": [], "scripts": { "myanmar": 74 } },
+    {
+      "id": "nirmala-ui",
+      "family": "Nirmala UI",
+      "aliases": [],
+      "scripts": {
+        "devanagari": 81,
+        "bengali": 55,
+        "tamil": 37,
+        "gujarati": 53,
+        "gurmukhi": 51,
+        "telugu": 57,
+        "kannada": 57,
+        "malayalam": 67,
+        "oriya": 53,
+        "sinhala": 59
+      }
+    },
+    {
+      "id": "noto-naskh-arabic",
+      "family": "Noto Naskh Arabic",
+      "aliases": [],
+      "scripts": { "arabic": 153 }
+    },
+    {
+      "id": "noto-sans-arabic",
+      "family": "Noto Sans Arabic",
+      "aliases": [],
+      "scripts": { "arabic": 153 }
+    },
+    {
+      "id": "noto-sans-armenian",
+      "family": "Noto Sans Armenian",
+      "aliases": [],
+      "scripts": { "armenian": 80 }
+    },
+    {
+      "id": "noto-sans-bengali",
+      "family": "Noto Sans Bengali",
+      "aliases": [],
+      "scripts": { "bengali": 55 }
+    },
+    {
+      "id": "noto-sans-devanagari",
+      "family": "Noto Sans Devanagari",
+      "aliases": [],
+      "scripts": { "devanagari": 81 }
+    },
+    {
+      "id": "noto-sans-ethiopic",
+      "family": "Noto Sans Ethiopic",
+      "aliases": [],
+      "scripts": { "ethiopic": 326 }
+    },
+    {
+      "id": "noto-sans-georgian",
+      "family": "Noto Sans Georgian",
+      "aliases": [],
+      "scripts": { "georgian": 47 }
+    },
+    {
+      "id": "noto-sans-gujarati",
+      "family": "Noto Sans Gujarati",
+      "aliases": [],
+      "scripts": { "gujarati": 53 }
+    },
+    {
+      "id": "noto-sans-gurmukhi",
+      "family": "Noto Sans Gurmukhi",
+      "aliases": [],
+      "scripts": { "gurmukhi": 51 }
+    },
+    {
+      "id": "noto-sans-hebrew",
+      "family": "Noto Sans Hebrew",
+      "aliases": [],
+      "scripts": { "hebrew": 31 }
+    },
+    {
+      "id": "noto-sans-jp",
+      "family": "Noto Sans JP",
+      "aliases": ["Noto Sans CJK JP"],
+      "scripts": { "japanese": 183, "chinese_hans": 375, "chinese_hant": 5321 }
+    },
+    {
+      "id": "noto-sans-kannada",
+      "family": "Noto Sans Kannada",
+      "aliases": [],
+      "scripts": { "kannada": 57 }
+    },
+    {
+      "id": "noto-sans-khmer",
+      "family": "Noto Sans Khmer",
+      "aliases": [],
+      "scripts": { "khmer": 54 }
+    },
+    {
+      "id": "noto-sans-kr",
+      "family": "Noto Sans KR",
+      "aliases": ["Noto Sans CJK KR"],
+      "scripts": { "japanese": 183, "korean": 11172, "chinese_hans": 188, "chinese_hant": 3465 }
+    },
+    { "id": "noto-sans-lao", "family": "Noto Sans Lao", "aliases": [], "scripts": { "lao": 56 } },
+    {
+      "id": "noto-sans-malayalam",
+      "family": "Noto Sans Malayalam",
+      "aliases": [],
+      "scripts": { "malayalam": 67 }
+    },
+    {
+      "id": "noto-sans-mongolian",
+      "family": "Noto Sans Mongolian",
+      "aliases": [],
+      "scripts": { "mongolian": 129 }
+    },
+    {
+      "id": "noto-sans-myanmar",
+      "family": "Noto Sans Myanmar",
+      "aliases": [],
+      "scripts": { "myanmar": 74 }
+    },
+    {
+      "id": "noto-sans-oriya",
+      "family": "Noto Sans Oriya",
+      "aliases": [],
+      "scripts": { "oriya": 53 }
+    },
+    {
+      "id": "noto-sans-sc",
+      "family": "Noto Sans SC",
+      "aliases": ["Noto Sans CJK SC"],
+      "scripts": { "japanese": 183, "chinese_hans": 2380, "chinese_hant": 8668 }
+    },
+    {
+      "id": "noto-sans-sinhala",
+      "family": "Noto Sans Sinhala",
+      "aliases": [],
+      "scripts": { "sinhala": 59 }
+    },
+    {
+      "id": "noto-sans-syriac",
+      "family": "Noto Sans Syriac",
+      "aliases": ["Noto Sans Syriac Estrangela"],
+      "scripts": { "arabic": 2, "syriac": 34 }
+    },
+    {
+      "id": "noto-sans-syriac-eastern",
+      "family": "Noto Sans Syriac Eastern",
+      "aliases": [],
+      "scripts": { "arabic": 2, "syriac": 34 }
+    },
+    {
+      "id": "noto-sans-syriac-western",
+      "family": "Noto Sans Syriac Western",
+      "aliases": [],
+      "scripts": { "arabic": 2, "syriac": 34 }
+    },
+    {
+      "id": "noto-sans-tamil",
+      "family": "Noto Sans Tamil",
+      "aliases": [],
+      "scripts": { "tamil": 37 }
+    },
+    {
+      "id": "noto-sans-tc",
+      "family": "Noto Sans TC",
+      "aliases": ["Noto Sans CJK TC"],
+      "scripts": { "japanese": 183, "chinese_hans": 482, "chinese_hant": 8668 }
+    },
+    {
+      "id": "noto-sans-telugu",
+      "family": "Noto Sans Telugu",
+      "aliases": [],
+      "scripts": { "telugu": 57 }
+    },
+    {
+      "id": "noto-sans-thaana",
+      "family": "Noto Sans Thaana",
+      "aliases": [],
+      "scripts": { "thaana": 39 }
+    },
+    {
+      "id": "noto-sans-thai",
+      "family": "Noto Sans Thai",
+      "aliases": [],
+      "scripts": { "thai": 57 }
+    },
+    {
+      "id": "noto-sans-tibetan",
+      "family": "Noto Sans Tibetan",
+      "aliases": [],
+      "scripts": { "tibetan": 50 }
+    },
+    {
+      "id": "noto-serif-tibetan",
+      "family": "Noto Serif Tibetan",
+      "aliases": [],
+      "scripts": { "tibetan": 50 }
+    },
+    { "id": "nyala", "family": "Nyala", "aliases": [], "scripts": { "ethiopic": 326 } },
+    {
+      "id": "oriya-sangam-mn",
+      "family": "Oriya Sangam MN",
+      "aliases": [],
+      "scripts": { "oriya": 53 }
+    },
+    {
+      "id": "pingfang-sc",
+      "family": "PingFang SC",
+      "aliases": [],
+      "scripts": { "chinese_hans": 2380, "chinese_hant": 8668 }
+    },
+    {
+      "id": "pingfang-tc",
+      "family": "PingFang TC",
+      "aliases": [],
+      "scripts": { "chinese_hans": 2358, "chinese_hant": 8668 }
+    },
+    {
+      "id": "pmingliu",
+      "family": "PMingLiU",
+      "aliases": [],
+      "scripts": { "japanese": 174, "chinese_hans": 2380, "chinese_hant": 8668 }
+    },
+    {
+      "id": "segoe-ui",
+      "family": "Segoe UI",
+      "aliases": [],
+      "scripts": { "arabic": 153, "hebrew": 31, "georgian": 47, "armenian": 80 }
+    },
+    {
+      "id": "segoe-ui-historic",
+      "family": "Segoe UI Historic",
+      "aliases": [],
+      "scripts": { "arabic": 2, "syriac": 34 }
+    },
+    {
+      "id": "simsun",
+      "family": "SimSun",
+      "aliases": [],
+      "scripts": { "japanese": 174, "chinese_hans": 2380, "chinese_hant": 8668 }
+    },
+    {
+      "id": "sinhala-sangam-mn",
+      "family": "Sinhala Sangam MN",
+      "aliases": [],
+      "scripts": { "sinhala": 59 }
+    },
+    {
+      "id": "sylfaen",
+      "family": "Sylfaen",
+      "aliases": [],
+      "scripts": { "georgian": 47, "armenian": 80 }
+    },
+    {
+      "id": "tahoma",
+      "family": "Tahoma",
+      "aliases": [],
+      "scripts": { "arabic": 153, "hebrew": 31, "thaana": 1, "thai": 57, "armenian": 80 }
+    },
+    {
+      "id": "tamil-sangam-mn",
+      "family": "Tamil Sangam MN",
+      "aliases": [],
+      "scripts": { "tamil": 37 }
+    },
+    {
+      "id": "telugu-sangam-mn",
+      "family": "Telugu Sangam MN",
+      "aliases": [],
+      "scripts": { "telugu": 55 }
+    },
+    { "id": "thonburi", "family": "Thonburi", "aliases": [], "scripts": { "thai": 57 } },
+    {
+      "id": "yu-gothic",
+      "family": "Yu Gothic",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 353, "chinese_hant": 5320 }
+    },
+    {
+      "id": "yu-mincho",
+      "family": "Yu Mincho",
+      "aliases": [],
+      "scripts": { "japanese": 183, "chinese_hans": 353, "chinese_hant": 5320 }
+    }
+  ]
+}

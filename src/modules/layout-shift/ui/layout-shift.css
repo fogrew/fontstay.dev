@@ -1,0 +1,8 @@
+.ff-cls {
+  display: grid;
+  gap: var(--ff-space-1);
+  justify-items: start;
+}
+.ff-cls__text {
+  margin: 0;
+}

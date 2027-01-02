@@ -1,0 +1,10 @@
+allowBuilds:
+  esbuild: true
+  lefthook: false
+saveExact: true
+minimumReleaseAge: 1440
+overrides:
+  # unifont (via astro) accepts undici ^8.0.0; force the patched 8.12.x.
+  undici: 8.12.4
+patchedDependencies:
+  fontkitten: patches/fontkitten.patch

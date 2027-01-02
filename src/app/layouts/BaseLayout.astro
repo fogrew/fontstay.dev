@@ -1,0 +1,345 @@
+---
+import { catalogUrl, getTextDirection, type Locale, locales, localizeHref, messagesFor } from '@/common/i18n';
+import { Icon } from '@/common/ui';
+import { LocaleSwitcher } from '@/modules/locale-switcher';
+import { PwaManager } from '@/modules/pwa';
+import '../styles/tokens.css';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  page?:
+    | 'generator'
+    | 'fonts'
+    | 'presets'
+    | 'guide'
+    | 'cli'
+    | 'mcp'
+    | 'extensions'
+    | 'credits'
+    | 'changelog';
+  title?: string;
+  description?: string;
+}
+
+const {
+  locale,
+  path,
+  page = 'generator',
+  title: pageTitle,
+  description: pageDescription,
+} = Astro.props;
+const t = messagesFor(locale);
+const canonical = new URL(localizeHref(path, { locale }), Astro.site);
+const title = pageTitle ?? t.seo_home_title();
+const description = pageDescription ?? t.seo_home_description();
+const image = new URL('/og.png', Astro.site);
+const ogLocale = {
+  en: 'en_US',
+  ru: 'ru_RU',
+  ar: 'ar_AR',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  vi: 'vi_VN',
+  th: 'th_TH',
+  el: 'el_GR',
+  zh: 'zh_CN',
+  ja: 'ja_JP',
+  he: 'he_IL',
+  hi: 'hi_IN',
+  bn: 'bn_BD',
+  ta: 'ta_IN',
+  ko: 'ko_KR',
+  'zh-Hant': 'zh_TW',
+  km: 'km_KH',
+  te: 'te_IN',
+  gu: 'gu_IN',
+  pa: 'pa_IN',
+  kn: 'kn_IN',
+  ml: 'ml_IN',
+  si: 'si_LK',
+  am: 'am_ET',
+  hy: 'hy_AM',
+  lo: 'lo_LA',
+  uk: 'uk_UA',
+}[locale];
+const structured = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.app_title(),
+  url: new URL(localizeHref('/', { locale }), Astro.site).toString(),
+  description: t.seo_home_description(),
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  inLanguage: locale,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+});
+const navItems = [
+  { page: 'generator', href: '/', label: t.nav_generator() },
+  { page: 'fonts', href: '/fonts/', label: t.nav_fonts() },
+  { page: 'presets', href: '/presets/', label: t.nav_presets() },
+  { page: 'guide', href: '/guide/', label: t.nav_guide() },
+  { page: 'cli', href: '/cli/', label: t.nav_cli() },
+  { page: 'mcp', href: '/mcp/', label: t.nav_mcp() },
+  { page: 'extensions', href: '/extensions/', label: t.nav_extensions() },
+  { page: 'credits', href: '/credits/', label: t.nav_credits() },
+  { page: 'changelog', href: '/changelog/', label: t.nav_changelog() },
+];
+const indexable = !process.env.WORKERS_CI_BRANCH || process.env.WORKERS_CI_BRANCH === 'main';
+---
+
+<html lang={locale} dir={getTextDirection(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/appearance-init.js"></script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="fetch" href={catalogUrl(locale)} crossorigin="anonymous" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#161a19" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.app_title()} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.seo_image_alt()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localizeHref(path, { locale: 'en' }), Astro.site)} />
+    <script type="application/ld+json" set:html={structured} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((code) => (
+      <link rel="alternate" hreflang={code} href={new URL(localizeHref(path, { locale: code }), Astro.site)} />
+    ))}
+    {!indexable && <meta name="robots" content="noindex" />}
+    <slot name="head" />
+  </head>
+  <body class="ff-appearance-surface">
+    <svg class="ff-vision-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="ff-protanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0" /></filter>
+        <filter id="ff-deuteranopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0" /></filter>
+        <filter id="ff-tritanopia" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0" /></filter>
+        <filter id="ff-achromatopsia" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0" /></filter>
+      </defs>
+    </svg>
+    <a class="ff-link ff-skip-link" href="#main-content">{t.ui_skip_content()}</a>
+    <header class="ff-header" data-header>
+      <a class="ff-link ff-link--tap ff-brand" href={localizeHref('/', { locale })}><img class="ff-brand__logo" src="/favicon.svg" alt="" width="24" height="24" />{t.app_title()}</a>
+      <nav class="ff-header__menu" id="ff-nav" aria-label={t.nav_label()}>
+        <ul class="ff-header__nav">
+          {navItems.map((item) => (
+            <li data-nav-item>
+              <a class="ff-link ff-link--tap ff-header__nav-link" href={localizeHref(item.href, { locale })} aria-current={page === item.page ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+          <li class="ff-header__more" data-more hidden>
+            <details class="ff-header__more-menu" data-more-menu>
+              <summary class="ff-link--tap ff-header__nav-link ff-header__more-summary">{t.nav_more()}</summary>
+              <ul class="ff-header__more-list" data-more-list></ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <div class="ff-header__end">
+        <a class="ff-link ff-link--tap ff-header__link" href="https://github.com/fogrew/fontstay.dev" title={t.header_github()}><Icon name="github" /><span class="ff-sr-only">{t.header_github()}</span></a>
+        <details class="ff-appearance" data-appearance-menu>
+          <summary class="ff-appearance__summary" title={t.appearance_label()} aria-label={t.appearance_label()}>
+            <svg class="ff-appearance__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" /></svg>
+          </summary>
+          <div class="ff-appearance__panel">
+            <fieldset class="ff-appearance__group">
+              <legend class="ff-appearance__legend">{t.appearance_theme()}</legend>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="theme" value="system" data-appearance-theme />{t.appearance_system()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="theme" value="light" data-appearance-theme />{t.appearance_light()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="theme" value="dark" data-appearance-theme />{t.appearance_dark()}</label>
+            </fieldset>
+            <fieldset class="ff-appearance__group">
+              <legend class="ff-appearance__legend">{t.appearance_vision()}</legend>
+              <p class="ff-appearance__note">{t.appearance_simulation_note()}</p>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="vision" value="none" data-appearance-vision />{t.appearance_none()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="vision" value="protanopia" data-appearance-vision />{t.appearance_protanopia()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="vision" value="deuteranopia" data-appearance-vision />{t.appearance_deuteranopia()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="vision" value="tritanopia" data-appearance-vision />{t.appearance_tritanopia()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="vision" value="achromatopsia" data-appearance-vision />{t.appearance_achromatopsia()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="radio" name="vision" value="blur" data-appearance-vision />{t.appearance_blur()}</label>
+            </fieldset>
+            <fieldset class="ff-appearance__group">
+              <legend class="ff-appearance__legend">{t.appearance_aids()}</legend>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="checkbox" data-appearance-aid="contrast" />{t.appearance_contrast()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="checkbox" data-appearance-aid="motion" />{t.appearance_motion()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="checkbox" data-appearance-aid="spacing" />{t.appearance_spacing()}</label>
+              <label class="ff-appearance__option"><input class="ff-appearance__input" type="checkbox" data-appearance-aid="largeText" />{t.appearance_large_text()}</label>
+            </fieldset>
+          </div>
+        </details>
+        <div class="ff-header__group"><LocaleSwitcher current={locale} {path} /></div>
+        <button class="ff-control ff-header__toggle" type="button" hidden aria-expanded="false" aria-controls="ff-nav" aria-label={t.nav_menu()} data-nav-toggle>
+          <svg class="ff-icon" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="ff-main" id="main-content" tabindex="-1"><slot /></main>
+    <script>
+      import { transition } from '@/common/ui';
+      import { type Aid, appearanceKey, applyAppearance, parseAppearance, type Theme, type Vision } from '../lib/appearance';
+
+      const appearance = document.querySelector<HTMLDetailsElement>('[data-appearance-menu]');
+      if (appearance) {
+        let settings: ReturnType<typeof parseAppearance>;
+        try { settings = parseAppearance(localStorage.getItem(appearanceKey)); }
+        catch { settings = parseAppearance(null); }
+        const sync = () => {
+          for (const radio of appearance.querySelectorAll<HTMLInputElement>('[data-appearance-theme]')) radio.checked = radio.value === settings.theme;
+          for (const radio of appearance.querySelectorAll<HTMLInputElement>('[data-appearance-vision]')) radio.checked = radio.value === settings.vision;
+          for (const input of appearance.querySelectorAll<HTMLInputElement>('[data-appearance-aid]')) input.checked = settings[input.dataset.appearanceAid as Aid];
+        };
+        sync();
+        appearance.addEventListener('change', (event) => {
+          const input = event.target;
+          if (!(input instanceof HTMLInputElement)) return;
+          if (input.matches('[data-appearance-theme]')) settings.theme = input.value as Theme;
+          if (input.matches('[data-appearance-vision]')) settings.vision = input.value as Vision;
+          if (input.dataset.appearanceAid) settings[input.dataset.appearanceAid as Aid] = input.checked;
+          if (input.dataset.appearanceAid === 'motion') applyAppearance(document.documentElement, settings);
+          else transition(() => applyAppearance(document.documentElement, settings));
+          try { localStorage.setItem(appearanceKey, JSON.stringify(settings)); } catch { /* Storage may be unavailable. */ }
+        });
+        appearance.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || !appearance.open) return;
+          appearance.open = false;
+          appearance.querySelector('summary')?.focus();
+        });
+        appearance.addEventListener('focusout', (event) => {
+          const next = event.relatedTarget as Node | null;
+          if (next && !appearance.contains(next)) appearance.open = false;
+        });
+        document.addEventListener('click', (event) => {
+          if (appearance.open && !appearance.contains(event.target as Node)) appearance.open = false;
+        });
+      }
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      const nav = header?.querySelector<HTMLElement>('#ff-nav');
+      if (header && toggle && nav) {
+        const wide = matchMedia('(min-width: 48rem)');
+        const setOpen = (open: boolean) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          header.dataset.menu = open ? 'open' : 'closed';
+        };
+        const locale = document.querySelector<HTMLDetailsElement>('[data-locale-menu]');
+        const more = nav.querySelector<HTMLDetailsElement>('[data-more-menu]');
+        const navList = nav.querySelector<HTMLUListElement>('.ff-header__nav');
+        const moreItem = nav.querySelector<HTMLLIElement>('[data-more]');
+        const moreList = nav.querySelector<HTMLUListElement>('[data-more-list]');
+        const items = [...nav.querySelectorAll<HTMLLIElement>('[data-nav-item]')];
+        let collapsed = 0;
+        const layoutNav = () => {
+          if (!navList || !moreItem || !moreList) return;
+          if (!wide.matches && collapsed === 0) return;
+          const focused = nav.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
+          for (const item of items) navList.insertBefore(item, moreItem);
+          moreItem.hidden = true;
+          let hidden = 0;
+          if (wide.matches) {
+            while (navList.scrollWidth > navList.clientWidth && hidden < items.length - 1) {
+              moreItem.hidden = false;
+              hidden += 1;
+              const last = items[items.length - hidden];
+              if (last) moreList.prepend(last);
+            }
+          }
+          if (more && (hidden !== collapsed || hidden === 0)) more.open = false;
+          collapsed = hidden;
+          if (focused && document.activeElement !== focused) focused.focus({ preventScroll: true });
+          moreItem.querySelector('summary')?.classList.toggle('ff-header__more-summary--active', moreList.querySelector('[aria-current]') !== null);
+        };
+        toggle.hidden = false;
+        setOpen(false);
+        toggle.addEventListener('click', (event) => {
+          const open = toggle.getAttribute('aria-expanded') !== 'true';
+          if (open && locale) locale.open = false;
+          if (open && appearance) appearance.open = false;
+          setOpen(open);
+          if (open && event.detail === 0) nav.querySelector<HTMLElement>('a')?.focus();
+        });
+        document.addEventListener('click', (event) => {
+          if (!header.contains(event.target as Node)) setOpen(false);
+        });
+        locale?.addEventListener('toggle', () => {
+          if (!locale.open) return;
+          setOpen(false);
+          if (appearance) appearance.open = false;
+          if (more && wide.matches) more.open = false;
+        });
+        appearance?.addEventListener('toggle', () => {
+          if (!appearance.open) return;
+          setOpen(false);
+          if (locale) locale.open = false;
+          if (more) more.open = false;
+        });
+        document.addEventListener('click', (event) => {
+          if (appearance?.open && !appearance.contains(event.target as Node)) appearance.open = false;
+        });
+        more?.addEventListener('toggle', () => {
+          if (more.open && wide.matches && locale) locale.open = false;
+          if (more?.open && appearance) appearance.open = false;
+        });
+        document.addEventListener('click', (event) => {
+          if (more && wide.matches && more.open && !more.contains(event.target as Node)) more.open = false;
+        });
+        header.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape') return;
+          if (more?.open && wide.matches) {
+            more.open = false;
+            more.querySelector('summary')?.focus();
+            return;
+          }
+          if (toggle.getAttribute('aria-expanded') !== 'true') return;
+          setOpen(false);
+          toggle.focus();
+        });
+        header.addEventListener('focusout', (event) => {
+          const next = event.relatedTarget as Node | null;
+          if (next && !header.contains(next)) setOpen(false);
+          if (next && more && wide.matches && !more.contains(next)) more.open = false;
+        });
+        wide.addEventListener('change', () => {
+          setOpen(false);
+          layoutNav();
+        });
+        let frame = 0;
+        nav.dataset.ready = '';
+        new ResizeObserver(() => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(layoutNav);
+        }).observe(nav);
+        document.fonts?.ready.then(layoutNav);
+        layoutNav();
+      }
+    </script>
+    <PwaManager locale={locale} client:idle />
+    {page !== 'generator' && (
+      <footer class="ff-footer">
+        <a class="ff-link ff-link--tap" href={localizeHref('/guide/', { locale })} aria-current={page === 'guide' ? 'page' : undefined}>{t.nav_guide()}</a>
+        <a class="ff-link ff-link--tap" href={localizeHref('/mcp/', { locale })} aria-current={page === 'mcp' ? 'page' : undefined}>{t.nav_mcp()}</a>
+        <a class="ff-link ff-link--tap" href={localizeHref('/cli/', { locale })} aria-current={page === 'cli' ? 'page' : undefined}>{t.nav_cli()}</a>
+        <a class="ff-link ff-link--tap" href={localizeHref('/extensions/', { locale })} aria-current={page === 'extensions' ? 'page' : undefined}>{t.nav_extensions()}</a>
+        <a class="ff-link ff-link--tap" href={localizeHref('/credits/', { locale })} aria-current={page === 'credits' ? 'page' : undefined}>{t.nav_credits()}</a>
+        <a class="ff-link ff-link--tap" href={localizeHref('/changelog/', { locale })} aria-current={page === 'changelog' ? 'page' : undefined}>{t.nav_changelog()}</a>
+        <a class="ff-link ff-link--tap" href="https://github.com/fogrew/fontstay.dev"><Icon name="github" />{t.header_github()}</a>
+      </footer>
+    )}
+  </body>
+</html>
+
