@@ -109,3 +109,4 @@
 - [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) — GitHub Actions publisher configuration for the CLI.
 - [Shields.io](https://shields.io/) — README badges using workflow, commit and star data from [GitHub](https://github.com/), test configuration from [GitHub Actions](https://github.com/features/actions) and package metadata from the [npm registry](https://registry.npmjs.org/fontstay).
 - [Socket](https://socket.dev/npm/package/fontstay) — package score badge for the CLI.
+- [Create GitHub App Token](https://github.com/actions/create-github-app-token) and GitHub's [workflow trigger](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) and [ruleset](https://docs.github.com/en/rest/repos/rules) documentation — site tag authentication, publication and protections.

@@ -1,0 +1,17 @@
+{
+  "name": "Other tag signatures",
+  "target": "tag",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": ["refs/tags/v[0-9]*"],
+      "include": ["~ALL"]
+    }
+  },
+  "rules": [
+    {
+      "type": "required_signatures"
+    }
+  ],
+  "bypass_actors": []
+}

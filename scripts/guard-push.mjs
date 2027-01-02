@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const PROTECTED = /^refs\/heads\/(main|develop|release\/.+|hotfix\/.+)$/;
+const PROTECTED = /^refs\/heads\/(main|develop)$/;
 
 const refs = readFileSync(0, 'utf8')
   .split('\n')

@@ -1,16 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { updateChangelog as updateSections } from '../changelog.ts';
 import { setPackageVersion } from '../release.ts';
-import {
-  changelog,
-  checkedTag,
-  cliTag,
-  git,
-  manifest,
-  releaseLinks,
-  releaseNotes,
-} from './notes.ts';
+import { changelog, checkedTag, cliTag, git, manifest, releaseNotes } from './notes.ts';
 
 export function assertRelease(branch: string, current: string, version: string): void {
   if (!/^chore\/\d+-[a-z0-9]+(-[a-z0-9]+)*$/.test(branch)) {
@@ -28,27 +21,7 @@ export function updateChangelog(
   current: string,
   version?: string,
 ): string {
-  const start = source.search(/^## /m);
-  const history = source.search(/^## \[\d/m);
-  if (start < 0 || !source.startsWith(`## [${current}] - `, history)) {
-    throw new Error(`Expected ${current} as the latest CLI release`);
-  }
-  const heading = version ? `## [${version}] - ` : '## [Unreleased]';
-  if (!generated.startsWith(heading) || generated.includes('\n## ')) {
-    throw new Error(`Expected git-cliff to generate only ${heading}`);
-  }
-  const compare = `https://github.com/fogrew/fontstay.dev/compare/${cliTag(current)}...`;
-  const link = version
-    ? `[${version}]: ${compare}${cliTag(version)}`
-    : `[Unreleased]: ${compare}HEAD`;
-  const released = source.slice(history).replace(/^\[Unreleased\]: .*\n/m, '');
-  const links = released.search(releaseLinks);
-  if (links < 0) throw new Error('Missing CLI release links');
-  let section = generated;
-  if (version && !section.includes('\n')) {
-    section += `\n\n[Full comparison](${compare}${cliTag(version)})`;
-  }
-  return `${source.slice(0, start)}${section}\n\n${released.slice(0, links)}${link}\n${released.slice(links)}`;
+  return updateSections(source, generated, current, version, cliTag);
 }
 
 if (import.meta.main) {
