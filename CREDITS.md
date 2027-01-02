@@ -107,3 +107,5 @@
 - [Split webfont text layout](https://www.ivankristianto.com/split-webfont-text-layout/) by Ivan Kristianto — the measurements and the reverse-order check of overlapping `unicode-range` rules behind the split web font audit.
 - [IANA special-use domain names registry](https://www.iana.org/assignments/special-use-domain-names/) (RFC 6761, RFC 8375) — the reserved names refused by the direct import's private-host check.
 - [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) — GitHub Actions publisher configuration for the CLI.
+- [Shields.io](https://shields.io/) — README badges using workflow, commit and star data from [GitHub](https://github.com/), test configuration from [GitHub Actions](https://github.com/features/actions) and package metadata from the [npm registry](https://registry.npmjs.org/fontstay).
+- [Socket](https://socket.dev/npm/package/fontstay) — package score badge for the CLI.

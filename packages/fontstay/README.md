@@ -1,5 +1,16 @@
 # fontstay
 
+[![Pull request CI](https://img.shields.io/github/actions/workflow/status/fogrew/fontstay.dev/ci.yml?event=pull_request&label=PR%20CI)](https://github.com/fogrew/fontstay.dev/actions/workflows/ci.yml?query=event%3Apull_request)
+[![Test command on develop](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffogrew%2Ffontstay.dev%2Fdevelop%2F.github%2Fworkflows%2Fci.yml&query=%24.jobs.e2e.steps%5B-2%3A-1%5D.run&label=tests)](https://github.com/fogrew/fontstay.dev/blob/develop/.github/workflows/ci.yml#L68)
+[![Socket score](https://socket.dev/api/badge/npm/package/fontstay)](https://socket.dev/npm/package/fontstay)
+[![GitHub stars](https://img.shields.io/github/stars/fogrew/fontstay.dev?style=flat)](https://github.com/fogrew/fontstay.dev/stargazers)
+
+[![npm version](https://img.shields.io/npm/v/fontstay)](https://www.npmjs.com/package/fontstay)
+[![npm last update](https://img.shields.io/npm/last-update/fontstay)](https://www.npmjs.com/package/fontstay?activeTab=versions)
+[![Latest npm release](https://img.shields.io/npm/last-update/fontstay/latest?label=release)](https://www.npmjs.com/package/fontstay?activeTab=versions)
+[![Supported Node.js versions](https://img.shields.io/node/v/fontstay)](https://github.com/fogrew/fontstay.dev/blob/develop/packages/fontstay/package.json)
+[![License](https://img.shields.io/npm/l/fontstay)](https://github.com/fogrew/fontstay.dev/blob/develop/packages/fontstay/LICENSE)
+
 Metric-adjusted fallback fonts for web fonts, from the [fontstay.dev](https://fontstay.dev) fit engine. A Node library and a CLI for build pipelines and CI: it parses a font file, fits fallbacks from the system fonts of each operating system in your audience and prints the `@font-face` rules (`size-adjust`, `ascent-override`, `descent-override`, `line-gap-override`), the same way the web app does. No DOM, no network access.
 
 Requires Node.js 24.21 or newer. Install [fontstay from npm](https://www.npmjs.com/package/fontstay) with `npm install --save-dev fontstay` for a project or `npm i -g fontstay` for the global CLI. To run it once, use `npx fontstay fit font.woff2`.
