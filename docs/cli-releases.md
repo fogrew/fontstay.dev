@@ -1,6 +1,6 @@
 # CLI releases
 
-For site tags, see the [site release procedure](../AGENTS.md#changelog--keep-a-changelog--conventional-changelog). After the owner pushes a signed site tag, CI creates the GitHub Release from the root changelog.
+For site tags, see the [site release procedure](releases.md). The site workflow uses a dedicated GitHub App.
 
 The [package changelog](../packages/fontstay/CHANGELOG.md) supplies the npm tarball and GitHub Release notes. The CLI uses stable `MAJOR.MINOR.PATCH` versions in `packages/fontstay/package.json` and signed `cli-v<version>` tags. The site's `pnpm release`, root changelog and `v*` tags are independent.
 

@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop, main, "release/*", "hotfix/*"]
 
 permissions:
   contents: read
@@ -48,8 +48,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Branch name
         env:
+          # Only the repository's own main can be a release back-merge.
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
+          if [[ "$HEAD_REF" == main && "$BASE_REF" == develop && "$HEAD_REPO" == "$GITHUB_REPOSITORY" ]]; then
+            exit 0
+          fi
           printf '%s\n' "$HEAD_REF" | grep -Eq '^((feature|bugfix|chore)/[0-9]+-[a-z0-9]+(-[a-z0-9]+)*|release/v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?|hotfix/v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?|dependabot/.+)$' || {
             echo "Branch '$HEAD_REF' does not follow the Conventional Branch rules in AGENTS.md" >&2
             exit 1

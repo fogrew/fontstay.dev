@@ -9,7 +9,7 @@ Static Astro site that generates metric-adjusted fallback font stacks. Full scop
 | `pnpm dev` / `pnpm build` / `pnpm preview`    | Astro dev server, static build to `dist/` plus the PWA step (service worker, `version.json`), serve the build                                                                                                                                                                                                                                                                                                                                  |
 | `pnpm check`                                  | Compile messages, then typecheck (`astro check`)                                                                                                                                                                                                                                                                                                                                                                                               |
 | `pnpm changelog`                              | Regenerate `CHANGELOG.md` (the `Unreleased` section) from Conventional Commits with git-cliff (`cliff.toml`)                                                                                                                                                                                                                                                                                                                                   |
-| `pnpm release <semver>`                       | On `release/v<semver>`: bump `package.json`, stamp `CHANGELOG.md` with the version; commit and signed tag are manual                                                                                                                                                                                                                                                                                                                           |
+| `pnpm release <semver>`                       | On a release or hotfix branch, bump `package.json` and stamp `CHANGELOG.md` for the site release PR                                                                                                                                                                                                                                                                                                                                            |
 | `pnpm cli:build`                              | Bundle the Node library and CLI of the fit engine from `packages/fontstay/src` into `packages/fontstay/dist/` (rolldown; `browserslist` stays external). `packages/fontstay/index.d.ts` is hand-written and checked against the implementation by `astro check`                                                                                                                                                                                |
 | `pnpm cli:changelog`                          | Refresh Unreleased in `packages/fontstay/CHANGELOG.md` from CLI commits since the current package tag (`cliff.cli.toml`)                                                                                                                                                                                                                                                                                                                       |
 | `pnpm cli:release <semver>`                   | On a clean `chore/<issue>-<desc>` branch, bump the CLI package version and stamp its changelog for a PR to `develop`                                                                                                                                                                                                                                                                                                                           |
@@ -63,28 +63,28 @@ Reviewers that only read code work in an already installed checkout (no `pnpm in
 
 `<type>(<scope>)!: <subject>` — types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Breaking changes via `!` or a `BREAKING CHANGE:` footer. Subject in imperative mood, no trailing period. Enforced by commitlint in the `commit-msg` hook.
 
-All commits and tags are GPG-signed. Never bypass signing.
+GPG-sign and verify every commit and CLI tag. Only the release workflow may create an unsigned annotated site tag with the release App.
 
 ### Branches — [Conventional Branch](https://conventional-branch.github.io/) + [git flow](https://nvie.com/posts/a-successful-git-branching-model/)
 
-| Branch                   | From      | Into               | Purpose                                                                                    |
-| ------------------------ | --------- | ------------------ | ------------------------------------------------------------------------------------------ |
-| `main`                   | —         | —                  | Production; every commit is a tagged release. Cloudflare Workers Builds production branch. |
-| `develop`                | `main`    | —                  | Integration branch; default PR target.                                                     |
-| `feature/<issue>-<desc>` | `develop` | `develop`          | New functionality, e.g. `feature/12-font-upload`.                                          |
-| `bugfix/<issue>-<desc>`  | `develop` | `develop`          | Non-urgent fixes.                                                                          |
-| `chore/<issue>-<desc>`   | `develop` | `develop`          | Tooling, deps, docs.                                                                       |
-| `release/v<semver>`      | `develop` | `main` + `develop` | Release stabilization: version bump, changelog.                                            |
-| `hotfix/v<semver>`       | `main`    | `main` + `develop` | Urgent production fixes.                                                                   |
+| Branch                   | From      | Into      | Purpose                                                                      |
+| ------------------------ | --------- | --------- | ---------------------------------------------------------------------------- |
+| `main`                   | —         | —         | Production. Cloudflare deploys from the release merge commit, which CI tags. |
+| `develop`                | `main`    | —         | Integration branch; default PR target.                                       |
+| `feature/<issue>-<desc>` | `develop` | `develop` | New functionality, e.g. `feature/12-font-upload`.                            |
+| `bugfix/<issue>-<desc>`  | `develop` | `develop` | Non-urgent fixes.                                                            |
+| `chore/<issue>-<desc>`   | `develop` | `develop` | Tooling, deps, docs.                                                         |
+| `release/v<semver>`      | `develop` | `main`    | Release stabilization: version bump, changelog.                              |
+| `hotfix/v<semver>`       | `main`    | `main`    | Urgent production fixes.                                                     |
 
-Lowercase, hyphen-separated, issue number first.
+Use lowercase hyphenated issue branches with the issue number first. Site release and hotfix branches use the version instead. Link the issue in the PR.
 
 ### Merging
 
-- Agents never push to `develop` or `main` and never merge a branch into them locally. Every change goes through a pull request from an issue branch, and an agent may squash-merge its own PR with `gh pr merge --squash` only when every required check is green and the branch is up to date; the rulesets enforce this.
-- Rulesets (`.github/rulesets/`): pull requests only with squash merge, signed commits and tags, linear history, no force push or deletion, signed tags that cannot be moved or deleted. The `pnpm verify` and `commitlint` checks (which also validate the branch name, PR title and commits) from `.github/workflows/ci.yml` must pass. A squash merge uses the PR title as the commit subject, so the PR title is a Conventional Commit.
-- Locally, `lefthook` refuses pushes to `develop`, `main`, `release/*` and `hotfix/*`, and `.claude/settings.json` denies pushes to them, merges and repository setting changes for agents.
-- After the merge: GitHub's "automatically delete head branches" removes the remote branch; delete the local branch with `git branch -D <branch>` (a squash merge leaves it unmerged for git). `fetch.prune` is enabled so stale remote-tracking refs disappear on `git fetch`.
+- Never push to `develop` or `main`, merge into them locally, force push, delete protected refs or change repository settings. Agents may create and push signed release and hotfix branches.
+- Agents may merge their own PRs on GitHub only with every required check green, all threads resolved and the head up to date with its base. Use `gh pr merge --squash` for feature, bugfix, chore and dependency PRs into `develop`. The Conventional Commit title becomes the squash subject.
+- Use `gh pr merge --merge` for both site release PRs, first into `main` and then from `main` into `develop`. Never delete `main` after the back-merge. The [rulesets](.github/rulesets/README.md) allow both methods on these targets, so enforce this distinction by convention.
+- Clean up only merged, disposable issue branches. Release and hotfix branches have deletion protection.
 
 ### Versioning — [SemVer](https://semver.org/)
 
@@ -94,16 +94,16 @@ Lowercase, hyphen-separated, issue number first.
 
 `CHANGELOG.md` is generated from Conventional Commits by git-cliff into Keep a Changelog sections (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`) under `Unreleased`, and stamped with the version on each `release/*` branch. Review the generated entries before release.
 
-Mapping (`cliff.toml`): `feat` → Added; `refactor`, `perf`, `style` → Changed; `revert` → Removed; `fix` → Fixed; scope `security` → Security; scope `deprecate` → Deprecated. `docs`, `test`, `build`, `ci`, `chore` are left out. Run `pnpm changelog` to refresh `Unreleased`; the file is regenerated from the whole history, so do not edit it by hand between releases.
+Mapping (`cliff.toml`): `feat` → Added; `refactor`, `perf`, `style` → Changed; `revert` → Removed; `fix` → Fixed; scope `security` → Security; scope `deprecate` → Deprecated. `docs`, `test`, `build`, `ci`, `chore` are left out. Run `pnpm changelog` to refresh `Unreleased`; it preserves released sections and uses the previous version as the starting point.
 
 The [CLI changelog](packages/fontstay/CHANGELOG.md) ships with the npm package. Its generator preserves released sections, including the hand-written 1.0.0 and 1.0.1 entries. After a CLI release PR merges, only the owner may run `pnpm cli:tag` and push the signed `cli-v<version>` tag. CI publishes to npm, then creates a GitHub Release from that section. See [CLI releases](docs/cli-releases.md) for preparation and release-only retries.
 
-Site release procedure:
+An agent may run the entire [site release procedure](docs/releases.md) after the owner completes setup.
 
-1. `git switch -c release/v<semver> develop`.
-2. `pnpm release <semver>` bumps `package.json` and stamps `CHANGELOG.md`, regenerating it from the whole history (clean tree and a matching `release/v<semver>` branch required). Review the generated entries.
-3. Commit `chore(release): v<semver>` (signed), push the branch and open two pull requests from it, into `main` and into `develop`. The owner squash-merges both, then tags the updated `main` with `git tag -s v<semver>` and pushes the tag.
-4. After the owner pushes the tag, CI creates the GitHub Release from the matching section of the tagged root `CHANGELOG.md`. Cloudflare deploys independently from `main`. To backfill or retry, run `gh workflow run release-site.yml --ref develop -f tag=v1.0.0` with the existing site tag. The commit must be reachable from `origin/main`. Existing releases are left untouched.
+1. Start `release/v<semver>` from freshly fetched `origin/develop`. Follow the one-time v1.0.0 ancestry check in the guide.
+2. Run `pnpm release <semver>`, review the notes, run `pnpm verify`, sign and verify `chore(release): v<semver>`, then push the prepared branch.
+3. Open and merge the two PRs in order under the checks above. Keep `develop` stable until the back-merge lands.
+4. Run `gh workflow run release.yml --ref main -f version=<semver>`. Verify the tag, the downstream GitHub Release and the independent Cloudflare deployment. Never create or push a site tag directly.
 
 ## Code
 

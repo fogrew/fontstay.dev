@@ -5,18 +5,12 @@
   "conditions": {
     "ref_name": {
       "exclude": [],
-      "include": ["~ALL"]
+      "include": ["refs/tags/v[0-9]*"]
     }
   },
   "rules": [
     {
-      "type": "deletion"
-    },
-    {
-      "type": "non_fast_forward"
-    },
-    {
-      "type": "update"
+      "type": "creation"
     },
     {
       "type": "required_signatures"
